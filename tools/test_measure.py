@@ -1,6 +1,6 @@
 """Small input fixtures for the release report checks."""
 import csv
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
@@ -67,15 +67,24 @@ class Reports(unittest.TestCase):
         guide = (ROOT / 'docs/RELEASES.md').read_text()
         for path in folders:
             with self.subTest(report=path.parent.name):
-                self.assertIn(f'results/{path.parent.name}/summary.md', guide)
-                self.check_cases(path.parent)
-                self.check_medians(path.parent, path.read_text())
+                link = f'results/{path.parent.name}/summary.md'
+                rows = [line for line in guide.splitlines() if line.startswith('|') and link in line]
+                self.assertEqual(len(rows), 1)
+                cells = [cell.strip() for cell in rows[0].strip('|').split('|')]
+                counts = self.check_cases(path.parent)
+                self.assertEqual(cells[3:7], [str(counts[k]) for k in ('FAIL', 'ERROR', 'XFAIL', 'XPASS')])
+                self.check_medians(path.parent / 'cpu.txt', path.read_text())
+                for trials in path.parent.glob('cpu-*.txt'):
+                    self.check_medians(trials, path.read_text())
 
     def check_cases(self, folder):
+        counts = Counter()
         with (folder / 'cases.txt').open() as f:
             rows = csv.DictReader(f, delimiter='\t')
             orders = defaultdict(set)
             for row in rows:
+                if row['order'] == 'original':
+                    counts[row['Within']] += 1
                 cases = orders[row['order']]
                 self.assertNotIn(row['case'], cases)
                 cases.add(row['case'])
@@ -83,10 +92,11 @@ class Reports(unittest.TestCase):
                     self.assertIn(row[engine], STATUS)
             self.assertTrue(orders['original'])
             self.assertEqual(orders['42'], orders['original'])
+        return counts
 
-    def check_medians(self, folder, report):
+    def check_medians(self, trials, report):
         data = {}
-        with (folder / 'cpu.txt').open() as f:
+        with trials.open() as f:
             for record in csv.DictReader(f, delimiter='\t'):
                 name = record['case']
                 self.assertEqual(record['output'], RESULTS[name])

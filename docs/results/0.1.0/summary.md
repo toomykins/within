@@ -2,7 +2,7 @@
 
 Within retained **810 of 810** cases that DreamDaemon 516.1684 passed in the main naptime server suite. The suite still reported **ERROR** on Within. One case exposed a difference in reference counts after an output operation failed.
 
-Two local players joined a /vg/station round, exchanged a toolbox and verified its contents. One player reconnected with the same character and equipment. This experimental release is intended for local evaluation.
+Compared with the baseline, two failures now match DreamDaemon’s expected failures. DMRun with JIT used the least CPU time on the mixed loop in both runs. This experimental release is intended for local evaluation.
 
 ## Compatibility
 
@@ -72,7 +72,13 @@ Each trial produced the expected printed result. The list checksum has limited p
 
 DreamDaemon 516.1684, Within and RustDream used the same compiled worlds. DMRun used the same source with fast headless ticks, a warm parse cache and next-round warming disabled. The timings include JIT costs. The comparison with RustDream and DMRun in this release covers CPU time only. DMRun v0.1.71 could not compile the original naptime suite in the [earlier comparison](../33549a3/summary.md#separate-source-comparison-5161689).
 
-## Two-player game test
+## Package verification
+
+The executable extracted from the Linux x86-64 archive matched the measured binary byte for byte. All 11 checks in the [guest connection test](../../../game/tests/join_test.cpp) passed on the bundled example world. The server started on loopback, accepted a guest, delivered the greeting, logged the disconnect and exited normally. A separate start with the documented command also shut down cleanly on Ctrl+C.
+
+## Game-specific observations for /vg/station
+
+This run checked whether two clients saw consistent movement, inventory changes and chat, and whether reconnecting restored the same character. The observations apply to the game and configuration below.
 
 Two guests used [Fugue 0.6.1](https://github.com/toomykins/fugue/releases/tag/v0.6.1) on Box Station in /vg/station revision `f42ed2876a58adeb3d678fc57d3db6a4cf8b2443`. Both set the Assistant preference to High and entered the round at its start.
 
@@ -102,7 +108,7 @@ The server logged five runtime messages before round start and a caught HUD clea
 
 ## Build and inputs
 
-* [Server source 447abf5](https://github.com/toomykins/within/tree/447abf52f623f5bfb1bf4e717d06b365240a7db4). The release commit adds documentation and measurements.
+* [Server source 447abf5](https://github.com/toomykins/within/tree/447abf52f623f5bfb1bf4e717d06b365240a7db4). Subsequent commits through this release cover documentation and measurements.
 * AMD Ryzen 9 7900X, Ubuntu 24.04.4 x86-64, GCC 13.3, CMake Release with system SQLite and libjpeg.
 * Executable SHA-256 `e009b39185ce4a1b6c7da588886fca660c7924dca0d2e7782b14c3cc142426c3`.
 * Archive SHA-256 `9e252ae8cdb16b8fb6ea88753d1651963520fe17b8be958e27527472cdd0970c`.

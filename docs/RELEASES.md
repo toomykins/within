@@ -1,17 +1,19 @@
 # Release measurements
 
-Each release records the server build, compatibility with DreamDaemon, CPU time for small DM programs and the outcome of a live game check. Keep old results available so that a change in hardware, compiler or test suite is visible.
+The table compares Within on the same [naptime server suite](https://github.com/auxtools/naptime/tree/53de51ba07cab2d1d3d3b6eaca8f1ba9d8f5a679). Each row uses the original test order and the indicated DreamMaker and DreamDaemon build. Each report includes the shuffled run, CPU timings and test conditions.
 
-| Build | Reference | Cases retained | Live check | Report |
-|---|---|---:|---|---|
-| [0.1.0](https://github.com/toomykins/within/releases/tag/v0.1.0) · experimental | 516.1684 | 810 / 810 | Two Assistants exchanged a toolbox and one reconnected | [Results and limitations](results/0.1.0/summary.md) |
-| [33549a3](https://github.com/toomykins/within/tree/33549a3ab8d0c8d289f616da2a84792bf5f26442) · initial baseline | 516.1684 | 810 / 810 | Joined as Assistant and moved | [Results and limitations](results/33549a3/summary.md) |
+| Build | Reference | Stock passes retained | FAIL | ERROR | XFAIL | XPASS | Report |
+|---|---|---:|---:|---:|---:|---:|---|
+| [0.1.0](https://github.com/toomykins/within/releases/tag/v0.1.0) · experimental | 516.1684 | 810 / 810 | 0 | 1 | 154 | 39 | [Results](results/0.1.0/summary.md) |
+| [33549a3](https://github.com/toomykins/within/tree/33549a3ab8d0c8d289f616da2a84792bf5f26442) · baseline | 516.1684 | 810 / 810 | 2 | 1 | 152 | 39 | [Results](results/33549a3/summary.md) |
 
 ## Reading the numbers
 
 A retained case is one that passes on DreamDaemon and on the other server with the same sequence of check locations and outcomes. Only cases that stock passes enter the denominator. This lets two servers be compared even when one reports a different engine version and the suite classifies known failures differently. Passing a check can still allow multiple valid values.
 
-Report known failures, unexpected passes, failures, errors, skipped and unsupported cases alongside the fraction. A case that satisfies the suite when DreamDaemon has a known bug can be a useful improvement, but existing games can also depend on that behavior.
+The remaining columns count cases that naptime classifies as failures (FAIL), errors (ERROR), expected failures (XFAIL) and unexpected passes (XPASS) on Within. These counts cover the full suite. In 0.1.0, two failures became expected failures because the results now match DreamDaemon. The error concerns a case that also fails on DreamDaemon, so it falls outside the 810 passing cases.
+
+Compare rows that use the same reference build and suite revision. An unexpected pass can differ from behavior a game relies on. Each report lists skipped, unsupported and unavailable cases separately.
 
 CPU time is the sum of user and system time of a fresh server process. Each workload includes startup, loading, execution and shutdown. Timing excludes DreamMaker compilation. No startup cost is subtracted. One warm-up is excluded, the engine order rotates, and each server uses the same logical CPU. Wall times include different tick and shutdown delays. The empty world shows the approximate fixed cost.
 
@@ -48,10 +50,26 @@ Optional inputs for comparisons with other projects are listed below. Use local 
 
 The tool stops on incomplete logs, failed commands and wrong benchmark output. A completed comparison exits nonzero if Within loses a passing stock case, changes a check sequence in one, or loses a previously satisfied case. The summary still records differences for review. A zero comparison exit does not imply a clean naptime result. Always review the suite's own result and the case file.
 
+## Verifying the package
+
+Run the [guest connection test](../game/tests/join_test.cpp) from the matching source build against the server and example world extracted from the release archive. Set `PACKAGE` to the extracted directory.
+
+```bash
+build/game/within_join_test "$PACKAGE/within_d" "$PACKAGE/example/hello.dmb"
+```
+
+The test starts the server on loopback, connects a guest, checks the greeting, disconnects and verifies logout and normal shutdown. Record the outcome and the executable hash in the report.
+
+## Game-specific observations
+
+A game can exercise interactions absent from the small test worlds. Keep observations in a separate section of the report. Identify the game revision, map, configuration, client, native extensions, player count, actions and duration. Record runtime messages and any untested steps. Compare runs only when the scenario and environment match.
+
+For timing samples, record the tick budget, number of ticks over budget, peak resident memory and available percentiles. Label per-interval statistics separately from percentiles of the full run. A functional test with a few local clients cannot establish player capacity.
+
 ## Release checklist
 
 1. Record the source revision, binary SHA-256, build options, host CPU, OS, compiler and all comparison revisions. Verify that the extracted package contains the measured executable.
 2. Run the matching stock version and both test orders. Review every changed case ID, including unexpected passes and skips. Repeat discrepancies using `-params "verbose=1&trace=1&exact=1&filter=CASE"`. Keep a reduced regression world for confirmed fixes.
 3. Run at least five measured samples after warm-up. Check the per-run output and ranges. Include each comparison engine that ran successfully. Mark missing measurements and explain changed inputs. Rerun the previous binary on the same host before attributing a change to the new release.
-4. Boot the target game, join with a released client, enter the round and verify movement. Record the map, game revision, client, native extensions, player count, runtime messages and any untested steps. For a load test include duration, player actions, tick interval, p50/p95/p99 tick times, missed ticks and peak resident memory.
-5. Copy the reviewed `summary.md`, `cases.txt` and `cpu.txt` into a new directory under `docs/results/`. Add the environment, limits, live check and findings. Keep raw logs local. Add a row above and link the report from the release notes. Do not copy previous results forward as new measurements.
+4. Run the package test above. Document any additional game tests with their scope and limitations.
+5. Copy the reviewed `summary.md`, `cases.txt` and `cpu.txt` into a new directory under `docs/results/`. Include the environment, limits and findings. Keep raw logs local. Add a row using the original order and primary reference above. Link the report from the release notes. Do not copy previous results forward as new measurements.
