@@ -1,0 +1,28 @@
+item Del, loc null
+good Del, loc null
+bad Del
+runtime error: Cannot modify null.y.
+proc name: Del (/obj/bad/Del)
+  usr: null
+  src: the bad (/obj/bad)
+  src.loc: null
+  call stack:
+the bad (/obj/bad): Del()
+world: New()
+B 1 I 0 G 1 F 0
+I.loc null
+F.loc null
+I.loc null
+item Del, loc null
+item Del, loc null
+I 1
+bad Del
+runtime error: Cannot modify null.y.
+proc name: Del (/obj/bad/Del)
+  usr: null
+  src: the bad (/obj/bad)
+  src.loc: null
+  call stack:
+the bad (/obj/bad): Del()
+world: New()
+done

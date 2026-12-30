@@ -1,0 +1,234 @@
+// /icon member-proc surface: defaults for omitted arguments, return semantics, edges.
+/proc/gf()
+	var/f = 'two.dmi'
+	return f
+
+var/global/gx = 5
+var/global/gy = 7
+var/global/gs = "a"
+var/global/gsb = "b"
+var/global/gcol = "#3080c0"
+var/global/gnone = "nope"
+var/global/gzero = 0
+var/global/gneg = -3
+var/global/ghalf = 0.5
+var/global/gnegangle = -90
+
+/proc/sig(icon/I)
+	var/s = ""
+	var/w = I.Width()
+	var/h = I.Height()
+	for(var/i = 1 to 3)
+		for(var/j = 1 to 3)
+			var/x = round((i - 0.5) * w / 3)
+			var/y = round((j - 0.5) * h / 3)
+			s += "[I.GetPixel(x, y)];"
+	return "[w]x[h] [s]"
+
+/proc/A_meta()
+	var/icon/I = icon(gf(), gs)
+	world.log << "META w=[I.Width()] h=[I.Height()] states=[json_encode(I.IconStates())]"
+	var/icon/W = icon(gf())
+	world.log << "METAWHOLE w=[W.Width()] h=[W.Height()] states=[json_encode(W.IconStates())]"
+	var/icon/E = new /icon()
+	world.log << "METAEMPTY w=[E.Width()] h=[E.Height()] states=[json_encode(E.IconStates())] px=[E.GetPixel(gx,gy)]"
+	var/icon/M = icon(gf(), gnone)
+	world.log << "METAMISSING w=[M.Width()] h=[M.Height()] states=[json_encode(M.IconStates())] px=[M.GetPixel(gx,gy)]"
+	world.log << "STATES1 [json_encode(W.IconStates(1))]"
+	world.log << "STATESGLOBAL [json_encode(icon_states(gf()))]"
+
+/proc/B_getpixel()
+	var/icon/W = icon(gf())
+	world.log << "GPCORNERS a=[W.GetPixel(1,1)] b=[W.GetPixel(32,32)]"
+	world.log << "GPOOR x=[W.GetPixel(33,1)] y=[W.GetPixel(1,33)] z=[W.GetPixel(gzero,gzero)] n=[W.GetPixel(gneg,gneg)]"
+	world.log << "GPSTATE a=[W.GetPixel(gx,gy,gs)] b=[W.GetPixel(gx,gy,gsb)] none=[W.GetPixel(gx,gy,gnone)]"
+	world.log << "GPDIR sdir=[W.GetPixel(gx,gy,gsb,2)] frame=[W.GetPixel(gx,gy,gsb,2,1)]"
+	world.log << "GPNOARG v=[W.GetPixel()]"
+
+/proc/C_scale()
+	var/icon/A = icon(gf(), gs)
+	var/r = A.Scale()
+	world.log << "SCALEDEF isnull=[isnull(r)] [sig(A)]"
+	var/icon/B = icon(gf(), gs)
+	B.Scale(gx * 2)
+	world.log << "SCALE1ARG [sig(B)]"
+	var/icon/C = icon(gf(), gs)
+	C.Scale(gzero, gzero)
+	world.log << "SCALEZERO [sig(C)]"
+	var/icon/D = icon(gf(), gs)
+	D.Scale(gneg, gneg)
+	world.log << "SCALENEG [sig(D)]"
+
+/proc/D_crop()
+	var/icon/A = icon(gf(), gs)
+	var/r = A.Crop()
+	world.log << "CROPDEF isnull=[isnull(r)] [sig(A)]"
+	var/icon/B = icon(gf(), gs)
+	B.Crop(gx, gy)
+	world.log << "CROP2ARG [sig(B)]"
+	var/icon/C = icon(gf(), gs)
+	C.Crop(gzero, gzero, gx, gy)
+	world.log << "CROPZERO [sig(C)]"
+	var/icon/D = icon(gf(), gs)
+	D.Crop(gneg, gneg, gx, gy)
+	world.log << "CROPNEG [sig(D)]"
+
+/proc/E_turnflip()
+	var/icon/A = icon(gf(), gs)
+	var/r = A.Turn()
+	world.log << "TURNDEF isnull=[isnull(r)] [sig(A)]"
+	for(var/d in list(45, 90, 180, 270, 360, 30))
+		var/icon/T = icon(gf(), gs)
+		T.Turn(d)
+		world.log << "TURN[d] [sig(T)]"
+	var/icon/TN = icon(gf(), gs)
+	TN.Turn(gnegangle)
+	world.log << "TURNNEG [sig(TN)]"
+	var/icon/F = icon(gf(), gs)
+	var/rf = F.Flip()
+	world.log << "FLIPDEF isnull=[isnull(rf)] [sig(F)]"
+	for(var/d in list(1, 2, 4, 8, 5))
+		var/icon/T = icon(gf(), gs)
+		T.Flip(d)
+		world.log << "FLIP[d] [sig(T)]"
+
+/proc/F_shift()
+	var/icon/A = icon(gf(), gs)
+	var/r = A.Shift()
+	world.log << "SHIFTDEF isnull=[isnull(r)] [sig(A)]"
+	var/icon/B = icon(gf(), gs)
+	B.Shift(1)
+	world.log << "SHIFT1ARG [sig(B)]"
+	for(var/d in list(1, 2, 4, 8))
+		var/icon/T = icon(gf(), gs)
+		T.Shift(d, gx)
+		world.log << "SHIFT[d] [sig(T)]"
+		var/icon/U = icon(gf(), gs)
+		U.Shift(d, gx, 1)
+		world.log << "SHIFTW[d] [sig(U)]"
+	var/icon/N = icon(gf(), gs)
+	N.Shift(1, gneg)
+	world.log << "SHIFTNEG [sig(N)]"
+
+/proc/G_swap()
+	var/icon/A = icon(gf(), gs)
+	var/oldc = A.GetPixel(gx, gy)
+	var/r = A.SwapColor(oldc, gcol)
+	world.log << "SWAP isnull=[isnull(r)] old=[oldc] now=[A.GetPixel(gx,gy)] [sig(A)]"
+	var/icon/B = icon(gf(), gs)
+	var/oc2 = B.GetPixel(gx, gy)
+	B.SwapColor(oc2, null)
+	world.log << "SWAPNULLNEW now=[B.GetPixel(gx,gy)] [sig(B)]"
+	var/icon/C = icon(gf(), gs)
+	C.SwapColor(null, gcol)
+	world.log << "SWAPNULLOLD [sig(C)]"
+	var/icon/D = icon(gf(), gs)
+	D.SwapColor(gcol)
+	world.log << "SWAP1ARG [sig(D)]"
+
+/proc/H_intensity()
+	var/icon/A = icon(gf(), gs)
+	var/r = A.SetIntensity()
+	world.log << "SIDEF isnull=[isnull(r)] [sig(A)]"
+	var/icon/B = icon(gf(), gs)
+	B.SetIntensity(ghalf)
+	world.log << "SI1 [sig(B)]"
+	var/icon/C = icon(gf(), gs)
+	C.SetIntensity(ghalf, gzero)
+	world.log << "SI2 [sig(C)]"
+	var/icon/D = icon(gf(), gs)
+	D.SetIntensity(ghalf, null, 2)
+	world.log << "SI3NULL [sig(D)]"
+	var/icon/E = icon(gf(), gs)
+	E.SetIntensity(ghalf, gneg)
+	world.log << "SINEG [sig(E)]"
+	var/icon/F = icon(gf(), gs)
+	F.SetIntensity(gneg)
+	world.log << "SINEGR [sig(F)]"
+	var/icon/G = icon(gf(), gs)
+	G.SetIntensity(2)
+	world.log << "SIUP [sig(G)]"
+
+/proc/I_drawbox()
+	var/icon/A = icon(gf(), gs)
+	var/r = A.DrawBox(gcol)
+	world.log << "DBNOCOORD isnull=[isnull(r)] p11=[A.GetPixel(1,1)] [sig(A)]"
+	var/icon/B = icon(gf(), gs)
+	B.DrawBox(gcol, gx, gy, 1000, 1000)
+	world.log << "DBHUGE p3232=[B.GetPixel(32,32)] p11=[B.GetPixel(1,1)] [sig(B)]"
+	var/icon/C = icon(gf(), gs)
+	C.DrawBox(gcol, gzero, gzero, gx, gy)
+	world.log << "DBZERO p11=[C.GetPixel(1,1)] p55=[C.GetPixel(5,5)]"
+	var/icon/D = icon(gf(), gs)
+	D.DrawBox(gcol, gneg, gneg, gx, gy)
+	world.log << "DBNEG p11=[D.GetPixel(1,1)] p55=[D.GetPixel(5,5)]"
+
+/proc/J_mapcolors()
+	var/icon/A = icon(gf(), gs)
+	A.MapColors(0,ghalf,0, 0,0,ghalf, ghalf,0,0)
+	world.log << "MC9 [sig(A)]"
+	var/icon/B = icon(gf(), gs)
+	B.MapColors(0,ghalf,0, 0,0,ghalf, ghalf,0,0, 0.25,0.25,0.25)
+	world.log << "MC12 [sig(B)]"
+	var/icon/C = icon(gf(), gs)
+	C.MapColors("#ff0000","#00ff00","#0000ff")
+	world.log << "MC3COL [sig(C)]"
+	var/icon/D = icon(gf(), gs)
+	D.MapColors("#4d4d4d","#969696","#1c1c1c","#000000")
+	world.log << "MC4COL [sig(D)]"
+	var/icon/E = icon(gf(), gs)
+	E.MapColors()
+	world.log << "MCNONE [sig(E)]"
+
+/proc/K_insert()
+	var/icon/A = icon(gf(), gs)
+	var/icon/B = icon(gf(), gsb)
+	var/r = A.Insert(B)
+	world.log << "INS isnull=[isnull(r)] [sig(A)] states=[json_encode(A.IconStates())]"
+	var/icon/C = icon(gf(), gs)
+	var/icon/D = icon(gf(), gsb)
+	C.Insert(D, gsb)
+	world.log << "INSNAMED [sig(C)] states=[json_encode(C.IconStates())] b=[C.GetPixel(gx,gy,gsb)]"
+	var/icon/E = icon(gf(), gs)
+	var/icon/F = icon(gf(), gsb)
+	E.Insert(F, gsb, 1)
+	world.log << "INSDIR [sig(E)] states=[json_encode(E.IconStates())]"
+	var/icon/G = icon(gf(), gs)
+	G.Insert(null)
+	world.log << "INSNULL [sig(G)]"
+	var/icon/H = icon(gf(), gs)
+	H.Insert(gf(), gsb)
+	world.log << "INSFILE [sig(H)] states=[json_encode(H.IconStates())]"
+
+/proc/L_chain()
+	// chained ops: does each see the previous one's pixels?
+	var/icon/A = icon(gf(), gs)
+	A.Scale(16, 16)
+	A.Turn(90)
+	A.Flip(1)
+	world.log << "CHAIN [sig(A)]"
+	// a mutated icon used as a Blend operand
+	var/icon/B = icon(gf(), gs)
+	var/icon/C = icon(gf(), gsb)
+	C.SwapColor(C.GetPixel(gx,gy), gcol)
+	B.Blend(C, 0)
+	world.log << "CHAINBLEND [sig(B)]"
+	// icon arithmetic operators next to the member procs
+	var/icon/D = icon(gf(), gs)
+	var/icon/E = D + gcol
+	world.log << "PLUSCOL same=[E == D] d=[sig(D)] e=[sig(E)]"
+
+/world/New()
+	A_meta()
+	B_getpixel()
+	C_scale()
+	D_crop()
+	E_turnflip()
+	F_shift()
+	G_swap()
+	H_intensity()
+	I_drawbox()
+	J_mapcolors()
+	K_insert()
+	L_chain()
+	del(world)

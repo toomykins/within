@@ -1,0 +1,26 @@
+// A five by five map, a mob and a verb: enough to start a server and join it.
+#include "hello.dmm"
+
+/world
+	name = "hello"
+	mob = /mob/player
+	turf = /turf/floor
+
+/turf/floor
+
+/mob/player/Login()
+	..()
+	loc = locate(3, 3, 1)
+	world.log << "login"
+	src << "Welcome to hello."
+
+/mob/player/Logout()
+	world.log << "logout"
+	del(src)
+
+/mob/player/verb/say(t as text)
+	world << "[src]: [t]"
+
+/world/New()
+	..()
+	world.log << "hello is up"

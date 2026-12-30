@@ -1,0 +1,82 @@
+a: (3,4,0) len=2 size=5
+b: (1,2,2) len=3 size=3
+a-b: (2,2,-2) len=3 size=3.4641
+a+b: (4,6,2) len=3 size=7.48331
+a*n: (6,8,0) len=2 size=10
+n*a: [0]
+a/n: (1.5,2,0) len=2 size=2.5
+-a: (-3,-4,0) len=2 size=5
+a*b: (3,8,0) len=3 size=8.544
+a==a2: [0]
+a!=b: [1]
+a.size: [5]
+b.size: [3]
+text: [vector(3,4)]
+c+=b: (4,6,2) len=3 size=7.48331
+a after: (4,6,2) len=3 size=7.48331
+d*=3: (3,3,0) len=2 size=4.24264
+e: (1.5,-2.5,0) len=2 size=2.91548
+a.Dot(b): [20]
+cross: (8,-6,2) len=3 size=10.198
+norm: (0.534522,0.801784,0.267261) len=3 size=1
+interp: (0.767261,1.40089,1.13363) len=3 size=1.95865
+turn: (0,1,0) len=2 size=1
+a.size=10: (5.34523,8.01784,2.67261) len=3 size=10
+runtime error: bad vector size
+proc name: part1 (/proc/part1)
+  usr: (src)
+  src: null
+  call stack:
+part1()
+world: New()
+a after Normalize: (0.6,0.8,0) len=2 size=1
+n: (0.6,0.8,0) len=2 size=1
+same=1
+turn01: (-1,0,0) len=2 size=1
+turn10-90: (0,-1,0) len=2 size=1
+turn45: (1.41421,1.41421,0) len=2 size=2
+a-1: ERR type mismatch: vector(3,4) - 1
+a+1: ERR type mismatch: vector(3,4) + 1
+a+null: ERR type mismatch: vector(3,4) + null
+a*null: (0,0,0) len=2 size=0
+a/0: ERR Division by zero
+a/b: (3,2,0) len=2 size=3.60555
+a+list: (4,6,0) len=2 size=7.2111
+copy: (1,2,3) len=3 size=3.74166
+fromlist: (5,6,0) len=2 size=7.81025
+fromlist3: (5,6,7) len=3 size=10.4881
+c-=: (0,1,-1) len=3 size=1.41421
+b: (0,1,-1) len=3 size=1.41421
+d/=2: (1,2,0) len=2 size=2.23607
+e*2: (2,4,0) len=2 size=4.47214
+norm0: (0,0,0) len=2 size=0
+runtime error: cannot write to vector/var/z
+proc name: part2 (/proc/part2)
+  usr: (src)
+  src: null
+  call stack:
+part2()
+world: New()
+turn ret: (0,1,0) len=2 size=1
+turn a: (0,1,0) len=2 size=1
+turn same=1
+interp ret: (1.5,2,2.5) len=3 size=3.53553
+interp b: (1,2,3) len=3 size=3.74166
+size=10: (6,8,0) len=2 size=10
+zero size=5: (0,0,0) len=2 size=0
+q.len=3: (1,1,0) len=3 size=1.41421
+q.z=4: (1,1,4) len=3 size=4.24264
+q.len=2: (1,1,0) len=2 size=1.41421
+text vector(1.5,2,3) vector(1,2) vector(-0.5,1000000)
+dot 11 cross (0,0,1) len=3 size=1
+cross2 (0,0,-2) len=3 size=2
+type /vector istype 1
+m after k=k+: (2,3,0) len=2 size=3.60555
+neg (-1,2,-3) len=3 size=3.74166
+runtime error: division by zero
+proc name: part3 (/proc/part3)
+  usr: (src)
+  src: null
+  call stack:
+part3()
+world: New()

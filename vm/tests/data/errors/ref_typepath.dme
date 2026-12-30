@@ -1,0 +1,36 @@
+
+
+/obj/a
+/obj/b
+/obj/a/c
+/mob/d
+/proc/same(x, y)
+	return "[x]" == "[y]"
+/proc/pr(label, v)
+	world.log << "[label]: [copytext(ref(v), 1, 5)]"
+/world/New()
+	..()
+	var/p1 = /obj/a
+	var/p2 = /obj/b
+	var/p3 = /obj/a/c
+	var/p4 = /obj/a
+	pr("a", p1)
+	pr("b", p2)
+	pr("c", p3)
+	pr("d", /mob/d)
+	pr("datum", /datum)
+	pr("obj", /obj)
+	pr("mob", /mob)
+	pr("turf", /turf)
+	pr("area", /area)
+	pr("list", /list)
+	pr("a1", /obj/a)
+	pr("null", null)
+	world.log << "ab=[same(ref(p1), ref(p2))] ac=[same(ref(p1), ref(p3))] aa=[same(ref(p1), ref(p4))] bc=[same(ref(p2), ref(p3))]"
+	world.log << "pa=[same(list2params(list(p1)), list2params(list(p2)))] pb=[same(list2params(list(p1, 1)), list2params(list(p1, 1)))]"
+	var/list/L = list()
+	L["[ref(p1)]"] = 1
+	L["[ref(p2)]"] = 2
+	L["[ref(p3)]"] = 3
+	world.log << "n=[L.len]"
+	shutdown()

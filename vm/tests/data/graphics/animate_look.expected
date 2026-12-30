@@ -1,0 +1,46 @@
+ a255 x5 d2 de0 nnn
+ma  a255 x5 d4 de1 nnn
+time = 5 a255 x5 d2 de0 nnn
+ma time = 5 a255 x5 d4 de1 nnn
+loop = 2 a255 x5 d2 de0 nnn
+ma loop = 2 a255 x5 d4 de1 nnn
+easing = 1 a255 x5 d2 de0 nnn
+ma easing = 1 a255 x5 d4 de1 nnn
+flags = 256 a255 x5 d4 de1 nnn
+ma flags = 256 a255 x5 d4 de1 nnn
+flags = 0 a255 x5 d2 de0 nnn
+ma flags = 0 a255 x5 d4 de1 nnn
+flags = 4 a255 x5 d2 de0 nnn
+ma flags = 4 a255 x5 d4 de1 nnn
+delay = 1 a255 x5 d2 de0 nnn
+ma delay = 1 a255 x5 d4 de1 nnn
+tag = 't' a255 x5 d2 de0 nnn
+ma tag = 't' a255 x5 d4 de1 nnn
+command = 'x' a255 x5 d2 de0 nnn
+ma command = 'x' a255 x5 d4 de1 nnn
+pixel_x = 9 a255 x9 d4 de1 nnn
+ma pixel_x = 9 a255 x9 d4 de1 nnn
+time = 0 a255 x5 d2 de0 nnn
+ma time = 0 a255 x5 d4 de1 nnn
+time = 5, loop = 1 a255 x5 d2 de0 nnn
+ma time = 5, loop = 1 a255 x5 d4 de1 nnn
+time = 5, loop = 1, easing = 0 a255 x5 d2 de0 nnn
+ma time = 5, loop = 1, easing = 0 a255 x5 d4 de1 nnn
+time = 5, easing = 1 a255 x5 d2 de0 nnn
+ma time = 5, easing = 1 a255 x5 d4 de1 nnn
+time = 5, flags = 1 a255 x5 d2 de0 nnn
+ma time = 5, flags = 1 a255 x5 d4 de1 nnn
+time = 5, flags = 4 a255 x5 d2 de0 nnn
+ma time = 5, flags = 4 a255 x5 d4 de1 nnn
+time = 5, tag = 'q' a255 x5 d2 de0 nnn
+ma time = 5, tag = 'q' a255 x5 d4 de1 nnn
+time = 5, dir = 8 a255 x5 d8 de1 nnn
+ma time = 5, dir = 8 a255 x5 d8 de1 nnn
+after time a255 x5 d2 de0 nnn
+after flags a255 x5 d2 de0 nnn
+onto dense a255 x0 d8 de1 nobj
+chained a255 x5 d2 de0 nnn
+chained loop a255 x5 d2 de0 nnn
+image 2 nn
+image 2 nn
+END

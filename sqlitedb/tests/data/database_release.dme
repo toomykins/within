@@ -1,0 +1,68 @@
+/proc/R(n, x)
+	world.log << "R:[n]=[isnull(x) ? "null" : x]"
+/proc/Rq(n, database/query/Q)
+	world.log << "R:[n]: err=[Q.Error()] msg=[Q.ErrorMsg()]"
+
+// Opens a transaction on the "x.db" connection and drops every reference to it as the proc returns.
+/proc/hold(path)
+	var/database/D = new(path)
+	var/database/query/Q = new("CREATE TABLE IF NOT EXISTS t(a)")
+	Q.Execute(D)
+	Q.Add("BEGIN")
+	Q.Execute(D)
+	Q.Add("INSERT INTO t VALUES (1)")
+	Q.Execute(D)
+
+// The same, but the database variable is nulled while a query that ran on it is still alive.
+/proc/hold_query_alive(path, database/query/Q)
+	var/database/D = new(path)
+	Q.Add("BEGIN")
+	Q.Execute(D)
+	Q.Add("INSERT INTO t VALUES (2)")
+	Q.Execute(D)
+	D = null
+
+// The same, with the query nulled while the database variable is still alive.
+/proc/hold_db_alive(path, database/D)
+	var/database/query/Q = new("BEGIN")
+	Q.Execute(D)
+	Q.Add("INSERT INTO t VALUES (3)")
+	Q.Execute(D)
+	Q = null
+
+/proc/probe_write(n, path)
+	var/database/D = new(path)
+	var/database/query/Q = new("INSERT INTO t VALUES (100)")
+	R("[n]_exec", Q.Execute(D))
+	Rq("[n]", Q)
+
+/world/New()
+	..()
+	hold("x.db")
+	probe_write("after_proc_return", "./x.db")
+
+	var/database/query/KEEP = new
+	hold_query_alive("./x.db", KEEP)
+	probe_write("query_alive_db_dropped", "././x.db")
+	KEEP = null
+	probe_write("query_dropped", "./././x.db")
+
+	var/database/DK = new("x.db")
+	hold_db_alive("x.db", DK)
+	probe_write("db_alive_query_dropped", ".//x.db")
+	DK = null
+	probe_write("db_dropped", "x.db")
+
+	var/database/DE = new("x.db")
+	var/database/query/QB = new("BEGIN")
+	QB.Execute(DE)
+	QB.Add("INSERT INTO t VALUES (4)")
+	QB.Execute(DE)
+	DE.Close()
+	probe_write("closed_db_open_query", "./x.db")
+	QB.Close()
+	probe_write("closed_query", "./x.db")
+	del(DE)
+	probe_write("deleted_db", "./x.db")
+	world.log << "R:DONE"
+	del(src)

@@ -1,0 +1,177 @@
+// Filters by name and number, and what a filter read from a list still is once the list has changed.
+/proc/d(o)
+	var/t = "[length(o)]:"
+	for(var/i in 1 to length(o))
+		var/f = o[i]
+		t += " [f:type]/[f:name]/[f:type == "motion_blur" ? f:x : f:size]"
+	return t
+/proc/F(n, s, t = "blur")
+	return t == "motion_blur" ? filter(type = t, x = s, name = n) : filter(type = t, size = s, name = n)
+/proc/O(list/names)
+	var/obj/o = new
+	var/i = 0
+	for(var/n in names)
+		o.filters += F(n, ++i)
+	return o
+/proc/say(t)
+	world.log << t
+/proc/tr(what, obj/o)
+	say("[what] -> [d(o.filters)]")
+/world/New()
+	// a new filter with a name already used
+	for(var/ty in list("blur", "outline", "motion_blur"))
+		for(var/nm in list("a", "b", "c", null, ""))
+			var/obj/o = O(list("a", "b", "c"))
+			o.filters += F(nm, 9, ty)
+			tr("+= [ty] [nm]", o)
+	// put in a place
+	for(var/list/st in list(list("a","b","c"), list("b","a","c"), list("a","b"), list("b","a"), list("a", null, "b"), list("b","x","a")))
+		for(var/i in 1 to length(st))
+			for(var/ty in list("blur", "outline"))
+				for(var/nm in list("a", "b", null))
+					var/obj/o = O(st)
+					o.filters[i] = F(nm, 9, ty)
+					tr("[json_encode(st)]\[[i]] = [ty] [nm]", o)
+		for(var/k in list("a", "b", "zz"))
+			for(var/ty in list("blur", "outline"))
+				for(var/nm in list("a", "b", null))
+					var/obj/o = O(st)
+					try
+						o.filters[k] = F(nm, 9, ty)
+					catch(var/exception/e)
+						say("throw [e.name]")
+					tr("[json_encode(st)]\[\"[k]\"] = [ty] [nm]", o)
+	var/obj/o = new
+	o.filters = list(F("a", 1), F("b", 2), F("a", 3), F("a", 4, "outline"))
+	tr("= list dup", o)
+	o = O(list("x"))
+	o.filters += list(F("a", 1), F("b", 2), F("a", 3), F("x", 4, "outline"), F("b", 5))
+	tr("+= list dup", o)
+	o = O(list("a", "b"))
+	var/f = o.filters[1]
+	o.filters[1] = f
+	tr("own over itself", o)
+	o.filters[2] = f
+	tr("own over the other", o)
+	o = O(list(null, null))
+	f = o.filters[1]
+	o.filters += f
+	tr("own unnamed again", o)
+	o = O(list("a", "b"))
+	try
+		o.filters[1] = null
+	catch(var/exception/e2)
+		say("throw [e2.name]")
+	tr("\[1] = null", o)
+	o = O(list("a", "b"))
+	try
+		o.filters["a"] = null
+	catch(var/exception/e3)
+		say("throw [e3.name]")
+	tr("\[a] = null", o)
+	try
+		o.filters[3] = F("q", 7)
+	catch(var/exception/e4)
+		say("throw [e4.name]")
+	tr("\[len+1] =", o)
+	// writes through one of two of a name
+	for(var/i in 1 to 2)
+		o = O(list("a", "b"))
+		o.filters += F("a", 5)
+		o.filters[i == 1 ? 1 : 3]:size = 20
+		tr("write [i]", o)
+		o.filters["a"]:size = 21
+		tr("write by name", o)
+		o.filters -= o.filters[i == 1 ? 1 : 3]
+		tr("taken [i]", o)
+		o.filters["a"]:size = 22
+		tr("after", o)
+	o = O(list("a", "b"))
+	o.filters += F("a", 5, "outline")
+	animate(o.filters[1], size = 30, time = 5)
+	tr("animated", o)
+	o.filters -= "a"
+	tr("name taken", o)
+	o.filters -= "a"
+	tr("name taken again", o)
+	var/obj/o2 = new
+	o = O(list("a", "b"))
+	o.filters += F("a", 5)
+	o2.appearance = o.appearance
+	o2.filters[1]:size = 40
+	tr("copy", o2)
+	tr("first", o)
+	o2 = new
+	o2.filters = o.filters
+	tr("list copy", o2)
+	kept()
+	say("END")
+	del(world)
+/proc/try_get(f)
+	try
+		return "[f:type] [f:name] [f:size]"
+	catch(var/exception/e)
+		return "throw [e.name]"
+/proc/try_set(f, n)
+	try
+		f:size = n
+		return try_get(f)
+	catch(var/exception/e)
+		return "throw [e.name]"
+/proc/try_anim(f, n, t)
+	try
+		animate(f, size = n, time = t)
+		return try_get(f)
+	catch(var/exception/e)
+		return "throw [e.name]"
+/proc/try_stop(f)
+	try
+		animate(f)
+		return try_get(f)
+	catch(var/exception/e)
+		return "throw [e.name]"
+/proc/all(what, f)
+	say("[what]: get [try_get(f)] | set [try_set(f, 12)] | stop [try_stop(f)] | anim0 [try_anim(f, 6, 0)] | anim [try_anim(f, 7, 5)] | text '[f]' | null [isnull(f)]")
+/proc/kept()
+	for(var/nm in list("a", null))
+		var/obj/o = O(list(nm, "b"))
+		var/f = o.filters[1]
+		o.filters = null
+		all("nulled [nm]", f)
+		o.filters += f
+		tr("back", o)
+		o = O(list(nm, "b"))
+		f = o.filters[1]
+		o.filters -= f
+		all("taken [nm]", f)
+		o = O(list(nm, "b"))
+		f = o.filters[1]
+		var/g = o.filters[2]
+		o.filters -= f
+		all("other taken [nm]", g)
+		o = O(list(nm, "b"))
+		f = o.filters[1]
+		o.filters = list(F(nm, 77), F("z", 78))
+		all("replaced [nm]", f)
+		tr("now", o)
+		o = O(list(nm, "b"))
+		f = o.filters[1]
+		o.filters[1] = F("k", 79)
+		all("set over [nm]", f)
+		o = O(list(nm, "b"))
+		f = o.filters[1]
+		animate(f, size = 9, time = 5, loop = -1)
+		o.filters = null
+		all("nulled while animated [nm]", f)
+		o = O(list(nm, "b"))
+		f = o.filters[1]
+		del o
+		all("owner gone [nm]", f)
+		all("loose [nm]", F(nm, 3))
+		o = O(list(nm, "b"))
+		f = o.filters[1]
+		var/obj/p = new
+		p.filters += f
+		o.filters = null
+		all("in another [nm]", f)
+		tr("another", p)

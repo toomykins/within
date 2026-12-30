@@ -1,0 +1,87 @@
+cut one: one First 
+cut has one: 1
+cut First: one First 
+cut has First: 1
+cut two: two two
+cut has two: 1
+cut three: three Third|third desc|
+cut has three: 1
+cut Third: three Third|third desc|
+cut has Third: 1
+ungranted three: three Third|third desc|
+ungranted has three: 1
+ungranted Third: three Third|third desc|
+ungranted has Third: 1
+B one: one First 
+B has one: 1
+B First: three First|desc of it|
+B has First: 1
+B two: three two|third desc|
+B has two: 1
+B three: three Fresh|desc of it|
+B has three: 1
+B Third: three Third|third desc|
+B has Third: 1
+B Fresh: three Fresh|desc of it|
+B has Fresh: 1
+B fresh: EX undefined proc or verb /obj/v1/fresh().
+
+B has fresh: 0
+B by Fresh: three Fresh|desc of it|
+B by two: three two|third desc|
+B by First: three First|desc of it|
+B by two: two two
+B by First: one First 
+S one: one First 
+S has one: 1
+S First: one First 
+S has First: 1
+S three: three Third|third desc|
+S has three: 1
+S Third: three Third|third desc|
+S has Third: 1
+S seven: seven src=/obj/v2/sub  4
+S has seven: 1
+S six: sub six
+S has six: 1
+S Sixth: sub six
+S has Sixth: 1
+S two: v2 two src=/obj/v2/sub two
+S has two: 1
+S by First: one First 
+S by seven: seven src=/obj/v2/sub  4
+S by Third: three Third|third desc|
+S by Sixth: sub six
+S by Sixth: six src=/obj/v2/sub
+S by two: v2 two src=/obj/v2/sub two
+plain six: sub six
+plain has six: 1
+plain Sixth: sub six
+plain has Sixth: 1
+plain two: v2 two src=/obj two
+plain has two: 1
+plain seven: seven src=/obj  4
+plain has seven: 1
+R by /obj/v2/verb/six Fresh: six src=/obj/v2
+R by /obj/v2/verb/six Sixth: six src=/obj/v2
+R by /obj/v2/verb/two two: v2 two src=/obj/v2 two
+Q by /obj/v2/verb/six Fresh: six src=/obj/v2/sub
+Q by /obj/v2/sub/six Sixth: sub six
+Q by /obj/v2/verb/six Sixth: six src=/obj/v2/sub
+Q by /obj/v2/verb/two two: v2 two src=/obj/v2/sub two
+Q name: six src=/obj/v2/sub
+loc named after: EX Invalid location in new/verb(location). 0
+other name: 0
+name first: 0
+positional and named: 1 Third
+made: /obj/v1/proc/three Fresh desc of it  0 0 0
+again: 1 1 ["/obj/v1/proc/three"]
+removed: 0
+added: 1 Fresh
+made of made: /obj/v1/proc/three First desc of it 2 0
+made of made plain: /obj/v1/proc/three Fresh desc of it 1
+keys: 2 1 2
+image: EX Invalid location in new/verb(location).
+turf: ok
+area: 1 1
+tests: 85

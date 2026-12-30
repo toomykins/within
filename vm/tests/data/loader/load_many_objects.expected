@@ -1,0 +1,13 @@
+far at 1,1,1 far
+far at 300,300,1 edited
+300x300x1, 66502 things
+/obj/o/far row 1: 1
+/obj/o row 1: 17250
+/obj/o/one row 1: 250
+/obj/o row 2: 17250
+/obj/o/one row 2: 250
+/obj/o row 3: 17250
+/obj/o/one row 3: 250
+/obj/o row 4: 13800
+/obj/o/one row 4: 200
+/obj/o/far row 300: 1

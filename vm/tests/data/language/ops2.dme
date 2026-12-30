@@ -1,0 +1,68 @@
+// User operators on datums, indexing through operator[], null-conditional access, an atom's name in text.
+/proc/say(t)
+	world.log << "[t]"
+
+/datum/vec
+	var/x
+	var/y
+
+/datum/vec/New(x, y)
+	src.x = x
+	src.y = y
+
+/datum/vec/proc/operator+(datum/vec/o)
+	return new /datum/vec(x + o.x, y + o.y)
+
+/datum/vec/proc/operator-(datum/vec/o)
+	if(isnull(o))
+		return new /datum/vec(-x, -y)
+	return new /datum/vec(x - o.x, y - o.y)
+
+/datum/vec/proc/operator*(n)
+	return new /datum/vec(x * n, y * n)
+
+/datum/vec/proc/operator<(datum/vec/o)
+	return x < o.x
+
+/datum/vec/proc/operator+=(datum/vec/o)
+	x += o.x
+	y += o.y
+	return src
+
+/datum/vec/proc/operator[](i)
+	return i == 1 ? x : y
+
+/datum/vec/proc/operator[]=(i, v)
+	if(i == 1)
+		x = v
+	else
+		y = v
+
+/proc/show(datum/vec/v)
+	return "([v.x],[v.y])"
+
+/obj/thing
+
+/proc/maybe(datum/vec/v)
+	return v?.x
+
+/world/New()
+	var/datum/vec/a = new(1, 2)
+	var/datum/vec/b = new(10, 20)
+	say("a+b=[show(a + b)] b-a=[show(b - a)] -a=[show(-a)] a*3=[show(a * 3)]")
+	say("a<b=[a < b] b<a=[b < a]")
+	a += b
+	say("a+=b -> [show(a)]")
+	a[1] = 99
+	a[2] = 98
+	say("a[1]=[a[1]] a[2]=[a[2]]")
+	a[1] += 1
+	say("after += [show(a)]")
+	say("maybe=[maybe(a)] maybe(null)=[maybe(null)]")
+	var/obj/thing/t = new
+	t.name = "widget"
+	var/obj/thing/u = new
+	u.name = "Widget"
+	say("t=[t] u=[u] \the[t] [t.name]")
+	say("[a] / [t.type] / [a.type]")
+	del(src)

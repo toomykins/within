@@ -1,0 +1,27 @@
+new: 0x0 []  
+Scale: 0x0 []  
+Crop: 0x0 []  
+Shift, Turn, Flip: 0x0 []  
+Insert: 0x0 {"s":null} #009600 #2a9600
+Insert, Scale: 0x0 {"s":null} #038c00 
+two states: 0x0 {"s":null,"t":null} #009600 #2a9600
+a copy: 0x0 {"s":null,"t":null} #009600 #2a9600
+a copy of its file: 8x6 {"s":null,"t":null} #009600 #2a9600
+1 put in: 0x0
+2 put in: 0x0
+3 put in: 0x0
+4 put in: 0x0
+5 put in: 0x0
+6 put in: 8x6
+7 put in: 8x6
+8 put in: 8x6
+9 put in: 8x6
+one that moves: 0x0 {"walk":null} #009600 
+still 1: 0x0
+still 2: 0x0
+still 3: 0x0
+still 4: 8x6
+still 5: 8x6
+still 6: 8x6
+the long one put in: 0x0 {"l":null} #009600 
+Scale(0, 0): bad icon operation

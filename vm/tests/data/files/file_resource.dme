@@ -1,0 +1,16 @@
+// The file builtins given a compiled resource literal ('a.txt'): file2text reads the copy compiled into the .rsc,
+// file() is the resource itself, fexists has no answer (null), text2file refuses it and fdel is a "bad file".
+/world/New()
+	var/r = 'file_resource.txt'
+	world.log << "F2T lit=[json_encode(file2text('file_resource.txt'))]"
+	world.log << "F2T var=[json_encode(file2text(r))]"
+	var/f = file('file_resource.txt')
+	world.log << "FILE [f] isfile=[isfile(f)] same=[f == r] f2t=[json_encode(file2text(f))]"
+	world.log << "FEXISTS [json_encode(fexists('file_resource.txt'))] [json_encode(fexists(r))] [json_encode(fexists(f))]"
+	world.log << "T2F [text2file("x", 'file_resource.txt')] after=[json_encode(file2text(r))]"
+	try
+		world.log << "FDEL [fdel('file_resource.txt')]"
+	catch(var/exception/e)
+		world.log << "FDEL err: [e.name]"
+	world.log << "F2T num=[json_encode(file2text(5))] null=[json_encode(file2text(null))]"
+	del(src)

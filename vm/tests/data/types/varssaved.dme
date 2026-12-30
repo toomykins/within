@@ -1,0 +1,58 @@
+world
+	maxx=2
+	maxy=2
+/datum/foo
+	var/aa=1
+	var/tmp/tt=3
+	var/const/cc=5
+	var/static/ss=5
+	var/list/nn
+	var/obj/oo
+	New()
+		aa=3
+proc/iv2(var/list/L,k)
+	return issaved(L[k])
+proc/iv3(var/list/L,k)
+	return initial(L[k])
+proc/s(n,D)
+	var/t=""
+	for(var/v in D:vars)
+		if(!iv2(D:vars,v)) t+=" [v]"
+	world.log << "U [n][t]"
+	t=""
+	for(var/v in D:vars)
+		var/x="E"
+		try
+			x=iv3(D:vars,v)
+		catch
+		t+=" [v]=[isnull(x)?"null":x]"
+	world.log << "I [n][t]"
+/obj/m
+	name="hello"
+	icon_state="q"
+	color="#ff0000"
+	pixel_x=5
+	luminosity=2
+	density=1
+	overlays=list("a","b")
+world/New()
+	s("foo",new/datum/foo)
+	s("mob",new/mob(locate(1,1,1)))
+	s("turf",locate(1,1,1))
+	var/turf/T=locate(1,1,1)
+	s("area",T.loc)
+	s("image",image(null))
+	s("ma",new/mutable_appearance)
+	s("sound",sound())
+	s("matrix",matrix())
+	s("part",new/particles)
+	var/obj/m/M=new(T)
+	M.name="other"
+	M.pixel_x=9
+	M.dir=4
+	M.density=0
+	s("objm",M)
+	var/datum/foo/F=new
+	world.log << "[issaved(F.aa)][issaved(F.tt)][issaved(F.cc)][issaved(F.ss)][issaved(F.type)][issaved(F.tag)] [issaved(M.loc)][issaved(M.name)][issaved(M.x)][issaved(M.dir)]"
+	world.log << "[initial(M.name)][initial(M.x)][initial(M.dir)][initial(M.loc)] [initial(M.type)] [isnull(initial(M.overlays))] [initial(F.ss)] [initial(F.cc)]"
+	del(world)

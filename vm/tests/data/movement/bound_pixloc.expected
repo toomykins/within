@@ -1,0 +1,60 @@
+A dir 0 81,113,1 /pixloc loc=3,4
+A dir 1 81,129,1 /pixloc loc=3,5
+A dir 2 81,97,1 /pixloc loc=3,4
+A dir 4 97,113,1 /pixloc loc=4,4
+A dir 5 97,129,1 /pixloc loc=4,5
+A dir 6 97,97,1 /pixloc loc=4,4
+A dir 8 65,113,1 /pixloc loc=3,4
+A dir 9 65,129,1 /pixloc loc=3,5
+A dir 10 65,97,1 /pixloc loc=3,4
+A dir 3 81,129,1 /pixloc loc=3,5
+A dir 7 97,129,1 /pixloc loc=4,5
+A dir 16 81,113,1 /pixloc loc=3,4
+A dir 32 81,113,1 /pixloc loc=3,4
+big dir 1 65,97,1 /pixloc loc=3,4
+off dir 1 143,173,1 /pixloc loc=5,6
+step dir 1 216,234,1 /pixloc loc=7,8
+big dir 2 65,33,1 /pixloc loc=3,2
+off dir 2 143,163,1 /pixloc loc=5,6
+step dir 2 216,202,1 /pixloc loc=7,7
+big dir 4 97,65,1 /pixloc loc=4,3
+off dir 4 153,168,1 /pixloc loc=5,6
+step dir 4 232,218,1 /pixloc loc=8,7
+big dir 8 33,65,1 /pixloc loc=2,3
+off dir 8 133,168,1 /pixloc loc=5,6
+step dir 8 200,218,1 /pixloc loc=7,7
+big dir 6 97,33,1 /pixloc loc=4,2
+off dir 6 153,163,1 /pixloc loc=5,6
+step dir 6 232,202,1 /pixloc loc=8,7
+big dir 10 33,33,1 /pixloc loc=2,2
+off dir 10 133,163,1 /pixloc loc=5,6
+step dir 10 200,202,1 /pixloc loc=7,7
+turf 129,161,1 /pixloc loc=5,6
+null null
+num null
+nulldir 81,113,1 /pixloc loc=3,4
+strdir 81,113,1 /pixloc loc=3,4
+istype 1 81 129
+loc the tplain
+pixloc var 65,97,1 /pixloc loc=3,4 133,163,1 /pixloc loc=5,6
+A pixel_x 12 w 3 65,113,1 /pixloc loc=3,4
+contained null
+odd dir 0 108.5,104.5,1 /pixloc loc=4,4
+neg dir 0 73,110,1 /pixloc loc=3,4
+odd dir 1 108.5,112,1 /pixloc loc=4,4
+neg dir 1 73,126,1 /pixloc loc=3,4
+odd dir 2 108.5,97,1 /pixloc loc=4,4
+neg dir 2 73,94,1 /pixloc loc=3,3
+odd dir 4 119,104.5,1 /pixloc loc=4,4
+neg dir 4 89,110,1 /pixloc loc=3,4
+odd dir 8 98,104.5,1 /pixloc loc=4,4
+neg dir 8 57,110,1 /pixloc loc=2,4
+odd dir 12 119,104.5,1 /pixloc loc=4,4
+neg dir 12 89,110,1 /pixloc loc=3,4
+odd dir 15 119,112,1 /pixloc loc=4,4
+neg dir 15 89,126,1 /pixloc loc=3,4
+odd dir 5 119,112,1 /pixloc loc=4,4
+neg dir 5 89,126,1 /pixloc loc=3,4
+odd dir 10 98,97,1 /pixloc loc=4,4
+neg dir 10 57,94,1 /pixloc loc=2,3
+set 5

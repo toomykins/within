@@ -1,0 +1,1432 @@
+start
+rx0 f1=1 idx=1 next=null match="" group=null text=null
+rx1 f1=1 idx=1 next=null match="" group=null text=null
+rx2 f1=1 idx=1 next=null match="" group=null text=null
+rx3 f1=0 idx=null next=null match=null group=null text=null
+rx4 f1=0 idx=null next=null match=null group=null text=null
+rx5 f1=0 idx=null next=null match=null group=null text=null
+rx6 f1=1 idx=1 next=null match="" group=null text=null
+rx7 f1=1 idx=1 next=null match="" group=null text=null
+rx8 f1=1 idx=1 next=null match="" group=null text=null
+rx9 f1=0 idx=null next=null match=null group=null text=null
+rx10 f1=1 idx=1 next=null match="" group=null text=null
+rx11 f1=3 idx=3 next=null match="" group=null text=null
+rx12 f1=0 idx=null next=null match=null group=null text=null
+rx13 f1=3 idx=3 next=null match="" group=null text=null
+rx14 f1=1 idx=1 next=null match="" group=null text=null
+rx15 f1=1 idx=1 next=null match="" group=null text=null
+rx16 f1=1 idx=1 next=null match="" group=null text=null
+rx17 f1=3 idx=3 next=null match="" group=null text=null
+rx18 f1=0 idx=null next=null match=null group=null text=null
+rx19 f1=0 idx=null next=null match=null group=null text=null
+rx20 f1=1 idx=1 next=null match="" group=null text=null
+rx21 f1=2 idx=2 next=null match="" group=null text=null
+rx22 f1=1 idx=1 next=null match="a" group=null text=null
+rx23 f1=1 idx=1 next=null match="a" group=null text=null
+rx24 f1=1 idx=1 next=null match="a" group=null text=null
+rx25 f1=0 idx=null next=null match=null group=null text=null
+rx26 f1=0 idx=null next=null match=null group=null text=null
+rx27 f1=0 idx=null next=null match=null group=null text=null
+rx28 f1=1 idx=1 next=null match="a" group=null text=null
+rx29 f1=1 idx=1 next=null match="x" group=null text=null
+rx30 f1=1 idx=1 next=null match="a" group=null text=null
+rx31 f1=0 idx=null next=null match=null group=null text=null
+rx32 f1=2 idx=2 next=null match="b" group=null text=null
+rx33 f1=1 idx=1 next=null match="a" group=null text=null
+rx34 f1=1 idx=1 next=null match="a" group=null text=null
+rx35 f1=1 idx=1 next=null match="a" group=null text=null
+rx36 f1=0 idx=null next=null match=null group=null text=null
+rx37 f1=0 idx=null next=null match=null group=null text=null
+rx38 f1=0 idx=null next=null match=null group=null text=null
+rx39 f1=1 idx=1 next=null match="a" group=null text=null
+rx40 f1=1 idx=1 next=null match="x" group=null text=null
+rx41 f1=1 idx=1 next=null match="a" group=null text=null
+rx42 f1=0 idx=null next=null match=null group=null text=null
+rx43 f1=1 idx=1 next=null match="a" group=null text=null
+rx44 f1=0 idx=null next=null match=null group=null text=null
+rx45 f1=2 idx=2 next=null match=" " group=null text=null
+rx46 f1=0 idx=null next=null match=null group=null text=null
+rx47 f1=0 idx=null next=null match=null group=null text=null
+rx48 f1=0 idx=null next=null match=null group=null text=null
+rx49 f1=0 idx=null next=null match=null group=null text=null
+rx50 f1=0 idx=null next=null match=null group=null text=null
+rx51 f1=2 idx=2 next=null match="." group=null text=null
+rx52 f1=0 idx=null next=null match=null group=null text=null
+rx53 f1=0 idx=null next=null match=null group=null text=null
+rx54 f1=0 idx=null next=null match=null group=null text=null
+rx55 f1=1 idx=1 next=null match="a" group=null text=null
+rx56 f1=1 idx=1 next=null match="a" group=null text=null
+rx57 f1=1 idx=1 next=null match="a" group=null text=null
+rx58 f1=0 idx=null next=null match=null group=null text=null
+rx59 f1=0 idx=null next=null match=null group=null text=null
+rx60 f1=0 idx=null next=null match=null group=null text=null
+rx61 f1=1 idx=1 next=null match="a" group=null text=null
+rx62 f1=1 idx=1 next=null match="x" group=null text=null
+rx63 f1=1 idx=1 next=null match="a" group=null text=null
+rx64 f1=0 idx=null next=null match=null group=null text=null
+rx65 f1=2 idx=2 next=null match="b" group=null text=null
+rx66 f1=0 idx=null next=null match=null group=null text=null
+rx67 f1=2 idx=2 next=null match=" " group=null text=null
+rx68 f1=0 idx=null next=null match=null group=null text=null
+rx69 f1=0 idx=null next=null match=null group=null text=null
+rx70 f1=0 idx=null next=null match=null group=null text=null
+rx71 f1=0 idx=null next=null match=null group=null text=null
+rx72 f1=0 idx=null next=null match=null group=null text=null
+rx73 f1=2 idx=2 next=null match="." group=null text=null
+rx74 f1=0 idx=null next=null match=null group=null text=null
+rx75 f1=0 idx=null next=null match=null group=null text=null
+rx76 f1=0 idx=null next=null match=null group=null text=null
+rx77 f1=0 idx=null next=null match=null group=null text=null
+rx78 f1=0 idx=null next=null match=null group=null text=null
+rx79 f1=0 idx=null next=null match=null group=null text=null
+rx80 f1=0 idx=null next=null match=null group=null text=null
+rx81 f1=0 idx=null next=null match=null group=null text=null
+rx82 f1=0 idx=null next=null match=null group=null text=null
+rx83 f1=0 idx=null next=null match=null group=null text=null
+rx84 f1=0 idx=null next=null match=null group=null text=null
+rx85 f1=0 idx=null next=null match=null group=null text=null
+rx86 f1=0 idx=null next=null match=null group=null text=null
+rx87 f1=1 idx=1 next=null match="a" group=null text=null
+rx88 f1=0 idx=null next=null match=null group=null text=null
+rx89 f1=2 idx=2 next=null match=" " group=null text=null
+rx90 f1=0 idx=null next=null match=null group=null text=null
+rx91 f1=0 idx=null next=null match=null group=null text=null
+rx92 f1=0 idx=null next=null match=null group=null text=null
+rx93 f1=0 idx=null next=null match=null group=null text=null
+rx94 f1=0 idx=null next=null match=null group=null text=null
+rx95 f1=0 idx=null next=null match=null group=null text=null
+rx96 f1=0 idx=null next=null match=null group=null text=null
+rx97 f1=0 idx=null next=null match=null group=null text=null
+rx98 f1=0 idx=null next=null match=null group=null text=null
+rx99 f1=1 idx=1 next=null match="a" group=null text=null
+rx100 f1=1 idx=1 next=null match="a" group=null text=null
+rx101 f1=1 idx=1 next=null match="a" group=null text=null
+rx102 f1=0 idx=null next=null match=null group=null text=null
+rx103 f1=0 idx=null next=null match=null group=null text=null
+rx104 f1=0 idx=null next=null match=null group=null text=null
+rx105 f1=1 idx=1 next=null match="a" group=null text=null
+rx106 f1=1 idx=1 next=null match="x" group=null text=null
+rx107 f1=1 idx=1 next=null match="a" group=null text=null
+rx108 f1=0 idx=null next=null match=null group=null text=null
+rx109 f1=2 idx=2 next=null match="b" group=null text=null
+rx110 f1=0 idx=null next=null match=null group=null text=null
+rx111 f1=2 idx=2 next=null match=" " group=null text=null
+rx112 f1=0 idx=null next=null match=null group=null text=null
+rx113 f1=0 idx=null next=null match=null group=null text=null
+rx114 f1=0 idx=null next=null match=null group=null text=null
+rx115 f1=0 idx=null next=null match=null group=null text=null
+rx116 f1=3 idx=3 next=null match="\n" group=null text=null
+rx117 f1=1 idx=1 next=null match="x" group=null text=null
+rx118 f1=2 idx=2 next=null match="\r" group=null text=null
+rx119 f1=0 idx=null next=null match=null group=null text=null
+rx120 f1=2 idx=2 next=null match="b" group=null text=null
+rx121 f1=0 idx=null next=null match=null group=null text=null
+rx122 f1=0 idx=null next=null match=null group=null text=null
+rx123 f1=2 idx=2 next=null match="." group=null text=null
+rx124 f1=1 idx=1 next=null match="." group=null text=null
+rx125 f1=2 idx=2 next=null match="." group=null text=null
+rx126 f1=1 idx=1 next=null match=" " group=null text=null
+rx127 f1=0 idx=null next=null match=null group=null text=null
+rx128 f1=0 idx=null next=null match=null group=null text=null
+rx129 f1=0 idx=null next=null match=null group=null text=null
+rx130 f1=0 idx=null next=null match=null group=null text=null
+rx131 f1=1 idx=1 next=null match="a" group=null text=null
+rx132 f1=0 idx=null next=null match=null group=null text=null
+rx133 f1=0 idx=null next=null match=null group=null text=null
+rx134 f1=0 idx=null next=null match=null group=null text=null
+rx135 f1=1 idx=1 next=null match="." group=null text=null
+rx136 f1=2 idx=2 next=null match="." group=null text=null
+rx137 f1=1 idx=1 next=null match=" " group=null text=null
+rx138 f1=0 idx=null next=null match=null group=null text=null
+rx139 f1=0 idx=null next=null match=null group=null text=null
+rx140 f1=0 idx=null next=null match=null group=null text=null
+rx141 f1=0 idx=null next=null match=null group=null text=null
+rx142 f1=2 idx=2 next=null match="b" group=null text=null
+rx143 f1=1 idx=1 next=null match="" group=null text=null
+rx144 f1=1 idx=1 next=null match="" group=null text=null
+rx145 f1=1 idx=1 next=null match="" group=null text=null
+rx146 f1=2 idx=2 next=null match="" group=null text=null
+rx147 f1=2 idx=2 next=null match="" group=null text=null
+rx148 f1=2 idx=2 next=null match="" group=null text=null
+rx149 f1=1 idx=1 next=null match="" group=null text=null
+rx150 f1=1 idx=1 next=null match="" group=null text=null
+rx151 f1=1 idx=1 next=null match="" group=null text=null
+rx152 f1=2 idx=2 next=null match="" group=null text=null
+rx153 f1=1 idx=1 next=null match="" group=null text=null
+rx154 f1=3 idx=3 next=null match="" group=null text=null
+rx155 f1=0 idx=null next=null match=null group=null text=null
+rx156 f1=4 idx=4 next=null match="" group=null text=null
+rx157 f1=1 idx=1 next=null match="" group=null text=null
+rx158 f1=1 idx=1 next=null match="" group=null text=null
+rx159 f1=1 idx=1 next=null match="" group=null text=null
+rx160 f1=0 idx=null next=null match=null group=null text=null
+rx161 f1=0 idx=null next=null match=null group=null text=null
+rx162 f1=0 idx=null next=null match=null group=null text=null
+rx163 f1=1 idx=1 next=null match="" group=null text=null
+rx164 f1=2 idx=2 next=null match="" group=null text=null
+rx165 f1=1 idx=1 next=null match="a" group=null text=null
+rx166 f1=1 idx=1 next=null match="a" group=null text=null
+rx167 f1=1 idx=1 next=null match="a" group=null text=null
+rx168 f1=1 idx=1 next=null match="." group=null text=null
+rx169 f1=0 idx=null next=null match=null group=null text=null
+rx170 f1=1 idx=1 next=null match=" " group=null text=null
+rx171 f1=1 idx=1 next=null match="a" group=null text=null
+rx172 f1=1 idx=1 next=null match="x" group=null text=null
+rx173 f1=1 idx=1 next=null match="a" group=null text=null
+rx174 f1=0 idx=null next=null match=null group=null text=null
+rx175 f1=2 idx=2 next=null match="b" group=null text=null
+rx176 f1=1 idx=1 next=null match="a" group=null text=null
+rx177 f1=1 idx=1 next=null match="a" group=null text=null
+rx178 f1=1 idx=1 next=null match="a" group=null text=null
+rx179 f1=0 idx=null next=null match=null group=null text=null
+rx180 f1=2 idx=2 next=null match="." group=null text=null
+rx181 f1=3 idx=3 next=null match=" " group=null text=null
+rx182 f1=1 idx=1 next=null match="a" group=null text=null
+rx183 f1=1 idx=1 next=null match="x" group=null text=null
+rx184 f1=1 idx=1 next=null match="a" group=null text=null
+rx185 f1=0 idx=null next=null match=null group=null text=null
+rx186 f1=1 idx=1 next=null match="a" group=null text=null
+rx187 f1=0 idx=null next=null match=null group=null text=null
+rx188 f1=2 idx=2 next=null match=" " group=null text=null
+rx189 f1=2 idx=2 next=null match="." group=null text=null
+rx190 f1=1 idx=1 next=null match="." group=null text=null
+rx191 f1=0 idx=null next=null match=null group=null text=null
+rx192 f1=1 idx=1 next=null match=" " group=null text=null
+rx193 f1=0 idx=null next=null match=null group=null text=null
+rx194 f1=2 idx=2 next=null match="." group=null text=null
+rx195 f1=0 idx=null next=null match=null group=null text=null
+rx196 f1=0 idx=null next=null match=null group=null text=null
+rx197 f1=0 idx=null next=null match=null group=null text=null
+rx198 f1=1 idx=1 next=null match="a" group=null text=null
+rx199 f1=1 idx=1 next=null match="a" group=null text=null
+rx200 f1=1 idx=1 next=null match="a" group=null text=null
+rx201 f1=1 idx=1 next=null match="." group=null text=null
+rx202 f1=0 idx=null next=null match=null group=null text=null
+rx203 f1=0 idx=null next=null match=null group=null text=null
+rx204 f1=1 idx=1 next=null match="a" group=null text=null
+rx205 f1=1 idx=1 next=null match="x" group=null text=null
+rx206 f1=1 idx=1 next=null match="a" group=null text=null
+rx207 f1=0 idx=null next=null match=null group=null text=null
+rx208 f1=2 idx=2 next=null match="b" group=null text=null
+rx209 f1=0 idx=null next=null match=null group=null text=null
+rx210 f1=2 idx=2 next=null match=" " group=null text=null
+rx211 f1=2 idx=2 next=null match="." group=null text=null
+rx212 f1=1 idx=1 next=null match="." group=null text=null
+rx213 f1=0 idx=null next=null match=null group=null text=null
+rx214 f1=1 idx=1 next=null match=" " group=null text=null
+rx215 f1=0 idx=null next=null match=null group=null text=null
+rx216 f1=2 idx=2 next=null match="." group=null text=null
+rx217 f1=0 idx=null next=null match=null group=null text=null
+rx218 f1=0 idx=null next=null match=null group=null text=null
+rx219 f1=0 idx=null next=null match=null group=null text=null
+rx220 f1=0 idx=null next=null match=null group=null text=null
+rx221 f1=0 idx=null next=null match=null group=null text=null
+rx222 f1=0 idx=null next=null match=null group=null text=null
+rx223 f1=0 idx=null next=null match=null group=null text=null
+rx224 f1=0 idx=null next=null match=null group=null text=null
+rx225 f1=0 idx=null next=null match=null group=null text=null
+rx226 f1=0 idx=null next=null match=null group=null text=null
+rx227 f1=0 idx=null next=null match=null group=null text=null
+rx228 f1=0 idx=null next=null match=null group=null text=null
+rx229 f1=0 idx=null next=null match=null group=null text=null
+rx230 f1=1 idx=1 next=null match="a" group=null text=null
+rx231 f1=0 idx=null next=null match=null group=null text=null
+rx232 f1=2 idx=2 next=null match=" " group=null text=null
+rx233 f1=0 idx=null next=null match=null group=null text=null
+rx234 f1=0 idx=null next=null match=null group=null text=null
+rx235 f1=0 idx=null next=null match=null group=null text=null
+rx236 f1=1 idx=1 next=null match=" " group=null text=null
+rx237 f1=0 idx=null next=null match=null group=null text=null
+rx238 f1=0 idx=null next=null match=null group=null text=null
+rx239 f1=0 idx=null next=null match=null group=null text=null
+rx240 f1=0 idx=null next=null match=null group=null text=null
+rx241 f1=0 idx=null next=null match=null group=null text=null
+rx242 f1=1 idx=1 next=null match="a" group=null text=null
+rx243 f1=1 idx=1 next=null match="a" group=null text=null
+rx244 f1=1 idx=1 next=null match="a" group=null text=null
+rx245 f1=1 idx=1 next=null match="." group=null text=null
+rx246 f1=0 idx=null next=null match=null group=null text=null
+rx247 f1=1 idx=1 next=null match=" " group=null text=null
+rx248 f1=1 idx=1 next=null match="a" group=null text=null
+rx249 f1=1 idx=1 next=null match="x" group=null text=null
+rx250 f1=1 idx=1 next=null match="a" group=null text=null
+rx251 f1=0 idx=null next=null match=null group=null text=null
+rx252 f1=2 idx=2 next=null match="b" group=null text=null
+rx253 f1=0 idx=null next=null match=null group=null text=null
+rx254 f1=2 idx=2 next=null match=" " group=null text=null
+rx255 f1=2 idx=2 next=null match="." group=null text=null
+rx256 f1=1 idx=1 next=null match="." group=null text=null
+rx257 f1=0 idx=null next=null match=null group=null text=null
+rx258 f1=1 idx=1 next=null match=" " group=null text=null
+rx259 f1=4 idx=4 next=null match="b" group=null text=null
+rx260 f1=1 idx=1 next=null match="x" group=null text=null
+rx261 f1=3 idx=3 next=null match="b" group=null text=null
+rx262 f1=0 idx=null next=null match=null group=null text=null
+rx263 f1=2 idx=2 next=null match="b" group=null text=null
+rx264 f1=0 idx=null next=null match=null group=null text=null
+rx265 f1=0 idx=null next=null match=null group=null text=null
+rx266 f1=0 idx=null next=null match=null group=null text=null
+rx267 f1=0 idx=null next=null match=null group=null text=null
+rx268 f1=2 idx=2 next=null match="." group=null text=null
+rx269 f1=3 idx=3 next=null match=" " group=null text=null
+rx270 f1=0 idx=null next=null match=null group=null text=null
+rx271 f1=0 idx=null next=null match=null group=null text=null
+rx272 f1=0 idx=null next=null match=null group=null text=null
+rx273 f1=0 idx=null next=null match=null group=null text=null
+rx274 f1=1 idx=1 next=null match="a" group=null text=null
+rx275 f1=0 idx=null next=null match=null group=null text=null
+rx276 f1=0 idx=null next=null match=null group=null text=null
+rx277 f1=0 idx=null next=null match=null group=null text=null
+rx278 f1=1 idx=1 next=null match="." group=null text=null
+rx279 f1=0 idx=null next=null match=null group=null text=null
+rx280 f1=1 idx=1 next=null match=" " group=null text=null
+rx281 f1=0 idx=null next=null match=null group=null text=null
+rx282 f1=0 idx=null next=null match=null group=null text=null
+rx283 f1=0 idx=null next=null match=null group=null text=null
+rx284 f1=0 idx=null next=null match=null group=null text=null
+rx285 f1=2 idx=2 next=null match="b" group=null text=null
+rx286 f1=1 idx=1 next=2 match="" group=null text="a\n"
+rx286 f2=2 idx=2 next=3 match="" group=null text="a\n"
+rx286 f3=0 idx=2 next=null match="" group=null text="a\n"
+rx286 f4=1 idx=1 next=2 match="" group=null text="a\n"
+rx287 f1=1 idx=1 next=2 match="" group=null text="a b"
+rx287 f2=2 idx=2 next=3 match="" group=null text="a b"
+rx287 f3=3 idx=3 next=4 match="" group=null text="a b"
+rx287 f4=4 idx=4 next=5 match="" group=null text="a b"
+rx288 f1=1 idx=1 next=2 match="" group=null text="a.\n"
+rx288 f2=2 idx=2 next=3 match="" group=null text="a.\n"
+rx288 f3=0 idx=2 next=null match="" group=null text="a.\n"
+rx288 f4=1 idx=1 next=2 match="" group=null text="a.\n"
+rx289 f1=0 idx=null next=null match=null group=null text=".\n"
+rx289 f2=0 idx=null next=null match=null group=null text=".\n"
+rx289 f3=0 idx=null next=null match=null group=null text=".\n"
+rx289 f4=0 idx=null next=null match=null group=null text=".\n"
+rx290 f1=0 idx=null next=null match=null group=null text="\n."
+rx290 f2=0 idx=null next=null match=null group=null text="\n."
+rx290 f3=0 idx=null next=null match=null group=null text="\n."
+rx290 f4=0 idx=null next=null match=null group=null text="\n."
+rx291 f1=0 idx=null next=null match=null group=null text=" \n "
+rx291 f2=0 idx=null next=null match=null group=null text=" \n "
+rx291 f3=0 idx=null next=null match=null group=null text=" \n "
+rx291 f4=0 idx=null next=null match=null group=null text=" \n "
+rx292 f1=1 idx=1 next=2 match="" group=null text="a\r\nb"
+rx292 f2=2 idx=2 next=3 match="" group=null text="a\r\nb"
+rx292 f3=4 idx=4 next=5 match="" group=null text="a\r\nb"
+rx292 f4=5 idx=5 next=6 match="" group=null text="a\r\nb"
+rx293 f1=1 idx=1 next=2 match="" group=null text="x.y"
+rx293 f2=2 idx=2 next=3 match="" group=null text="x.y"
+rx293 f3=3 idx=3 next=4 match="" group=null text="x.y"
+rx293 f4=4 idx=4 next=5 match="" group=null text="x.y"
+rx294 f1=1 idx=1 next=2 match="" group=null text="a\rb"
+rx294 f2=2 idx=2 next=3 match="" group=null text="a\rb"
+rx294 f3=3 idx=3 next=4 match="" group=null text="a\rb"
+rx294 f4=4 idx=4 next=5 match="" group=null text="a\rb"
+rx295 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx295 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx295 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx295 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx296 f1=1 idx=1 next=2 match="" group=null text="ab"
+rx296 f2=3 idx=3 next=4 match="" group=null text="ab"
+rx296 f3=0 idx=3 next=null match="" group=null text="ab"
+rx296 f4=1 idx=1 next=2 match="" group=null text="ab"
+rx297 f1=3 idx=3 next=4 match="" group=null text="a\n"
+rx297 f2=0 idx=3 next=null match="" group=null text="a\n"
+rx297 f3=3 idx=3 next=4 match="" group=null text="a\n"
+rx297 f4=0 idx=3 next=null match="" group=null text="a\n"
+rx298 f1=0 idx=null next=null match=null group=null text="a b"
+rx298 f2=0 idx=null next=null match=null group=null text="a b"
+rx298 f3=0 idx=null next=null match=null group=null text="a b"
+rx298 f4=0 idx=null next=null match=null group=null text="a b"
+rx299 f1=3 idx=3 next=4 match="" group=null text="a.\n"
+rx299 f2=4 idx=4 next=5 match="" group=null text="a.\n"
+rx299 f3=0 idx=4 next=null match="" group=null text="a.\n"
+rx299 f4=3 idx=3 next=4 match="" group=null text="a.\n"
+rx300 f1=1 idx=1 next=2 match="" group=null text=".\n"
+rx300 f2=2 idx=2 next=3 match="" group=null text=".\n"
+rx300 f3=3 idx=3 next=4 match="" group=null text=".\n"
+rx300 f4=0 idx=3 next=null match="" group=null text=".\n"
+rx301 f1=1 idx=1 next=2 match="" group=null text="\n."
+rx301 f2=2 idx=2 next=3 match="" group=null text="\n."
+rx301 f3=3 idx=3 next=4 match="" group=null text="\n."
+rx301 f4=0 idx=3 next=null match="" group=null text="\n."
+rx302 f1=1 idx=1 next=2 match="" group=null text=" \n "
+rx302 f2=2 idx=2 next=3 match="" group=null text=" \n "
+rx302 f3=3 idx=3 next=4 match="" group=null text=" \n "
+rx302 f4=4 idx=4 next=5 match="" group=null text=" \n "
+rx303 f1=3 idx=3 next=4 match="" group=null text="a\r\nb"
+rx303 f2=0 idx=3 next=null match="" group=null text="a\r\nb"
+rx303 f3=3 idx=3 next=4 match="" group=null text="a\r\nb"
+rx303 f4=0 idx=3 next=null match="" group=null text="a\r\nb"
+rx304 f1=0 idx=null next=null match=null group=null text="x.y"
+rx304 f2=0 idx=null next=null match=null group=null text="x.y"
+rx304 f3=0 idx=null next=null match=null group=null text="x.y"
+rx304 f4=0 idx=null next=null match=null group=null text="x.y"
+rx305 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx305 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx305 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx305 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx306 f1=1 idx=1 next=2 match="" group=null text="\n\n"
+rx306 f2=2 idx=2 next=3 match="" group=null text="\n\n"
+rx306 f3=3 idx=3 next=4 match="" group=null text="\n\n"
+rx306 f4=0 idx=3 next=null match="" group=null text="\n\n"
+rx307 f1=2 idx=2 next=3 match="" group=null text="ab"
+rx307 f2=0 idx=2 next=null match="" group=null text="ab"
+rx307 f3=2 idx=2 next=3 match="" group=null text="ab"
+rx307 f4=0 idx=2 next=null match="" group=null text="ab"
+rx308 f1=1 idx=1 next=2 match="a" group=null text="a\n"
+rx308 f2=0 idx=1 next=null match="a" group=null text="a\n"
+rx308 f3=1 idx=1 next=2 match="a" group=null text="a\n"
+rx308 f4=0 idx=1 next=null match="a" group=null text="a\n"
+rx309 f1=1 idx=1 next=2 match="a" group=null text="a b"
+rx309 f2=2 idx=2 next=3 match=" " group=null text="a b"
+rx309 f3=3 idx=3 next=4 match="b" group=null text="a b"
+rx309 f4=0 idx=3 next=null match="b" group=null text="a b"
+rx310 f1=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx310 f2=0 idx=1 next=null match="a" group=null text="a.\n"
+rx310 f3=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx310 f4=0 idx=1 next=null match="a" group=null text="a.\n"
+rx311 f1=0 idx=null next=null match=null group=null text=".\n"
+rx311 f2=0 idx=null next=null match=null group=null text=".\n"
+rx311 f3=0 idx=null next=null match=null group=null text=".\n"
+rx311 f4=0 idx=null next=null match=null group=null text=".\n"
+rx312 f1=0 idx=null next=null match=null group=null text="\n."
+rx312 f2=0 idx=null next=null match=null group=null text="\n."
+rx312 f3=0 idx=null next=null match=null group=null text="\n."
+rx312 f4=0 idx=null next=null match=null group=null text="\n."
+rx313 f1=0 idx=null next=null match=null group=null text=" \n "
+rx313 f2=0 idx=null next=null match=null group=null text=" \n "
+rx313 f3=0 idx=null next=null match=null group=null text=" \n "
+rx313 f4=0 idx=null next=null match=null group=null text=" \n "
+rx314 f1=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx314 f2=4 idx=4 next=5 match="b" group=null text="a\r\nb"
+rx314 f3=0 idx=4 next=null match="b" group=null text="a\r\nb"
+rx314 f4=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx315 f1=1 idx=1 next=2 match="x" group=null text="x.y"
+rx315 f2=2 idx=2 next=3 match="." group=null text="x.y"
+rx315 f3=3 idx=3 next=4 match="y" group=null text="x.y"
+rx315 f4=0 idx=3 next=null match="y" group=null text="x.y"
+rx316 f1=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx316 f2=3 idx=3 next=4 match="b" group=null text="a\rb"
+rx316 f3=0 idx=3 next=null match="b" group=null text="a\rb"
+rx316 f4=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx317 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx317 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx317 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx317 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx318 f1=2 idx=2 next=3 match="b" group=null text="ab"
+rx318 f2=0 idx=2 next=null match="b" group=null text="ab"
+rx318 f3=2 idx=2 next=3 match="b" group=null text="ab"
+rx318 f4=0 idx=2 next=null match="b" group=null text="ab"
+rx319 f1=1 idx=1 next=2 match="a" group=null text="a\n"
+rx319 f2=0 idx=1 next=null match="a" group=null text="a\n"
+rx319 f3=1 idx=1 next=2 match="a" group=null text="a\n"
+rx319 f4=0 idx=1 next=null match="a" group=null text="a\n"
+rx320 f1=1 idx=1 next=2 match="a" group=null text="a b"
+rx320 f2=2 idx=2 next=3 match=" " group=null text="a b"
+rx320 f3=3 idx=3 next=4 match="b" group=null text="a b"
+rx320 f4=0 idx=3 next=null match="b" group=null text="a b"
+rx321 f1=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx321 f2=2 idx=2 next=3 match="." group=null text="a.\n"
+rx321 f3=0 idx=2 next=null match="." group=null text="a.\n"
+rx321 f4=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx322 f1=0 idx=null next=null match=null group=null text=".\n"
+rx322 f2=0 idx=null next=null match=null group=null text=".\n"
+rx322 f3=0 idx=null next=null match=null group=null text=".\n"
+rx322 f4=0 idx=null next=null match=null group=null text=".\n"
+rx323 f1=0 idx=null next=null match=null group=null text="\n."
+rx323 f2=0 idx=null next=null match=null group=null text="\n."
+rx323 f3=0 idx=null next=null match=null group=null text="\n."
+rx323 f4=0 idx=null next=null match=null group=null text="\n."
+rx324 f1=0 idx=null next=null match=null group=null text=" \n "
+rx324 f2=0 idx=null next=null match=null group=null text=" \n "
+rx324 f3=0 idx=null next=null match=null group=null text=" \n "
+rx324 f4=0 idx=null next=null match=null group=null text=" \n "
+rx325 f1=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx325 f2=4 idx=4 next=5 match="b" group=null text="a\r\nb"
+rx325 f3=0 idx=4 next=null match="b" group=null text="a\r\nb"
+rx325 f4=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx326 f1=1 idx=1 next=2 match="x" group=null text="x.y"
+rx326 f2=2 idx=2 next=3 match="." group=null text="x.y"
+rx326 f3=3 idx=3 next=4 match="y" group=null text="x.y"
+rx326 f4=0 idx=3 next=null match="y" group=null text="x.y"
+rx327 f1=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx327 f2=3 idx=3 next=4 match="b" group=null text="a\rb"
+rx327 f3=0 idx=3 next=null match="b" group=null text="a\rb"
+rx327 f4=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx328 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx328 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx328 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx328 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx329 f1=1 idx=1 next=2 match="a" group=null text="ab"
+rx329 f2=0 idx=1 next=null match="a" group=null text="ab"
+rx329 f3=1 idx=1 next=2 match="a" group=null text="ab"
+rx329 f4=0 idx=1 next=null match="a" group=null text="ab"
+rx330 f1=0 idx=null next=null match=null group=null text="a\n"
+rx330 f2=0 idx=null next=null match=null group=null text="a\n"
+rx330 f3=0 idx=null next=null match=null group=null text="a\n"
+rx330 f4=0 idx=null next=null match=null group=null text="a\n"
+rx331 f1=2 idx=2 next=3 match=" " group=null text="a b"
+rx331 f2=0 idx=2 next=null match=" " group=null text="a b"
+rx331 f3=2 idx=2 next=3 match=" " group=null text="a b"
+rx331 f4=0 idx=2 next=null match=" " group=null text="a b"
+rx332 f1=0 idx=null next=null match=null group=null text="a.\n"
+rx332 f2=0 idx=null next=null match=null group=null text="a.\n"
+rx332 f3=0 idx=null next=null match=null group=null text="a.\n"
+rx332 f4=0 idx=null next=null match=null group=null text="a.\n"
+rx333 f1=0 idx=null next=null match=null group=null text=".\n"
+rx333 f2=0 idx=null next=null match=null group=null text=".\n"
+rx333 f3=0 idx=null next=null match=null group=null text=".\n"
+rx333 f4=0 idx=null next=null match=null group=null text=".\n"
+rx334 f1=0 idx=null next=null match=null group=null text="\n."
+rx334 f2=0 idx=null next=null match=null group=null text="\n."
+rx334 f3=0 idx=null next=null match=null group=null text="\n."
+rx334 f4=0 idx=null next=null match=null group=null text="\n."
+rx335 f1=0 idx=null next=null match=null group=null text=" \n "
+rx335 f2=0 idx=null next=null match=null group=null text=" \n "
+rx335 f3=0 idx=null next=null match=null group=null text=" \n "
+rx335 f4=0 idx=null next=null match=null group=null text=" \n "
+rx336 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx336 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx336 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx336 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx337 f1=2 idx=2 next=3 match="." group=null text="x.y"
+rx337 f2=0 idx=2 next=null match="." group=null text="x.y"
+rx337 f3=2 idx=2 next=3 match="." group=null text="x.y"
+rx337 f4=0 idx=2 next=null match="." group=null text="x.y"
+rx338 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx338 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx338 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx338 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx339 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx339 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx339 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx339 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx340 f1=0 idx=null next=null match=null group=null text="ab"
+rx340 f2=0 idx=null next=null match=null group=null text="ab"
+rx340 f3=0 idx=null next=null match=null group=null text="ab"
+rx340 f4=0 idx=null next=null match=null group=null text="ab"
+rx341 f1=1 idx=1 next=2 match="a" group=null text="a\n"
+rx341 f2=0 idx=1 next=null match="a" group=null text="a\n"
+rx341 f3=1 idx=1 next=2 match="a" group=null text="a\n"
+rx341 f4=0 idx=1 next=null match="a" group=null text="a\n"
+rx342 f1=1 idx=1 next=2 match="a" group=null text="a b"
+rx342 f2=3 idx=3 next=4 match="b" group=null text="a b"
+rx342 f3=0 idx=3 next=null match="b" group=null text="a b"
+rx342 f4=1 idx=1 next=2 match="a" group=null text="a b"
+rx343 f1=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx343 f2=0 idx=1 next=null match="a" group=null text="a.\n"
+rx343 f3=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx343 f4=0 idx=1 next=null match="a" group=null text="a.\n"
+rx344 f1=0 idx=null next=null match=null group=null text=".\n"
+rx344 f2=0 idx=null next=null match=null group=null text=".\n"
+rx344 f3=0 idx=null next=null match=null group=null text=".\n"
+rx344 f4=0 idx=null next=null match=null group=null text=".\n"
+rx345 f1=0 idx=null next=null match=null group=null text="\n."
+rx345 f2=0 idx=null next=null match=null group=null text="\n."
+rx345 f3=0 idx=null next=null match=null group=null text="\n."
+rx345 f4=0 idx=null next=null match=null group=null text="\n."
+rx346 f1=0 idx=null next=null match=null group=null text=" \n "
+rx346 f2=0 idx=null next=null match=null group=null text=" \n "
+rx346 f3=0 idx=null next=null match=null group=null text=" \n "
+rx346 f4=0 idx=null next=null match=null group=null text=" \n "
+rx347 f1=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx347 f2=4 idx=4 next=5 match="b" group=null text="a\r\nb"
+rx347 f3=0 idx=4 next=null match="b" group=null text="a\r\nb"
+rx347 f4=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx348 f1=1 idx=1 next=2 match="x" group=null text="x.y"
+rx348 f2=2 idx=2 next=3 match="." group=null text="x.y"
+rx348 f3=3 idx=3 next=4 match="y" group=null text="x.y"
+rx348 f4=0 idx=3 next=null match="y" group=null text="x.y"
+rx349 f1=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx349 f2=3 idx=3 next=4 match="b" group=null text="a\rb"
+rx349 f3=0 idx=3 next=null match="b" group=null text="a\rb"
+rx349 f4=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx350 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx350 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx350 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx350 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx351 f1=2 idx=2 next=3 match="b" group=null text="ab"
+rx351 f2=0 idx=2 next=null match="b" group=null text="ab"
+rx351 f3=2 idx=2 next=3 match="b" group=null text="ab"
+rx351 f4=0 idx=2 next=null match="b" group=null text="ab"
+rx352 f1=0 idx=null next=null match=null group=null text="a\n"
+rx352 f2=0 idx=null next=null match=null group=null text="a\n"
+rx352 f3=0 idx=null next=null match=null group=null text="a\n"
+rx352 f4=0 idx=null next=null match=null group=null text="a\n"
+rx353 f1=2 idx=2 next=3 match=" " group=null text="a b"
+rx353 f2=0 idx=2 next=null match=" " group=null text="a b"
+rx353 f3=2 idx=2 next=3 match=" " group=null text="a b"
+rx353 f4=0 idx=2 next=null match=" " group=null text="a b"
+rx354 f1=0 idx=null next=null match=null group=null text="a.\n"
+rx354 f2=0 idx=null next=null match=null group=null text="a.\n"
+rx354 f3=0 idx=null next=null match=null group=null text="a.\n"
+rx354 f4=0 idx=null next=null match=null group=null text="a.\n"
+rx355 f1=0 idx=null next=null match=null group=null text=".\n"
+rx355 f2=0 idx=null next=null match=null group=null text=".\n"
+rx355 f3=0 idx=null next=null match=null group=null text=".\n"
+rx355 f4=0 idx=null next=null match=null group=null text=".\n"
+rx356 f1=0 idx=null next=null match=null group=null text="\n."
+rx356 f2=0 idx=null next=null match=null group=null text="\n."
+rx356 f3=0 idx=null next=null match=null group=null text="\n."
+rx356 f4=0 idx=null next=null match=null group=null text="\n."
+rx357 f1=0 idx=null next=null match=null group=null text=" \n "
+rx357 f2=0 idx=null next=null match=null group=null text=" \n "
+rx357 f3=0 idx=null next=null match=null group=null text=" \n "
+rx357 f4=0 idx=null next=null match=null group=null text=" \n "
+rx358 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx358 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx358 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx358 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx359 f1=2 idx=2 next=3 match="." group=null text="x.y"
+rx359 f2=0 idx=2 next=null match="." group=null text="x.y"
+rx359 f3=2 idx=2 next=3 match="." group=null text="x.y"
+rx359 f4=0 idx=2 next=null match="." group=null text="x.y"
+rx360 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx360 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx360 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx360 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx361 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx361 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx361 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx361 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx362 f1=0 idx=null next=null match=null group=null text="ab"
+rx362 f2=0 idx=null next=null match=null group=null text="ab"
+rx362 f3=0 idx=null next=null match=null group=null text="ab"
+rx362 f4=0 idx=null next=null match=null group=null text="ab"
+rx363 f1=0 idx=null next=null match=null group=null text="a\n"
+rx363 f2=0 idx=null next=null match=null group=null text="a\n"
+rx363 f3=0 idx=null next=null match=null group=null text="a\n"
+rx363 f4=0 idx=null next=null match=null group=null text="a\n"
+rx364 f1=0 idx=null next=null match=null group=null text="a b"
+rx364 f2=0 idx=null next=null match=null group=null text="a b"
+rx364 f3=0 idx=null next=null match=null group=null text="a b"
+rx364 f4=0 idx=null next=null match=null group=null text="a b"
+rx365 f1=0 idx=null next=null match=null group=null text="a.\n"
+rx365 f2=0 idx=null next=null match=null group=null text="a.\n"
+rx365 f3=0 idx=null next=null match=null group=null text="a.\n"
+rx365 f4=0 idx=null next=null match=null group=null text="a.\n"
+rx366 f1=0 idx=null next=null match=null group=null text=".\n"
+rx366 f2=0 idx=null next=null match=null group=null text=".\n"
+rx366 f3=0 idx=null next=null match=null group=null text=".\n"
+rx366 f4=0 idx=null next=null match=null group=null text=".\n"
+rx367 f1=0 idx=null next=null match=null group=null text="\n."
+rx367 f2=0 idx=null next=null match=null group=null text="\n."
+rx367 f3=0 idx=null next=null match=null group=null text="\n."
+rx367 f4=0 idx=null next=null match=null group=null text="\n."
+rx368 f1=0 idx=null next=null match=null group=null text=" \n "
+rx368 f2=0 idx=null next=null match=null group=null text=" \n "
+rx368 f3=0 idx=null next=null match=null group=null text=" \n "
+rx368 f4=0 idx=null next=null match=null group=null text=" \n "
+rx369 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx369 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx369 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx369 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx370 f1=0 idx=null next=null match=null group=null text="x.y"
+rx370 f2=0 idx=null next=null match=null group=null text="x.y"
+rx370 f3=0 idx=null next=null match=null group=null text="x.y"
+rx370 f4=0 idx=null next=null match=null group=null text="x.y"
+rx371 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx371 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx371 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx371 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx372 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx372 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx372 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx372 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx373 f1=1 idx=1 next=2 match="a" group=null text="ab"
+rx373 f2=0 idx=1 next=null match="a" group=null text="ab"
+rx373 f3=1 idx=1 next=2 match="a" group=null text="ab"
+rx373 f4=0 idx=1 next=null match="a" group=null text="ab"
+rx374 f1=0 idx=null next=null match=null group=null text="a\n"
+rx374 f2=0 idx=null next=null match=null group=null text="a\n"
+rx374 f3=0 idx=null next=null match=null group=null text="a\n"
+rx374 f4=0 idx=null next=null match=null group=null text="a\n"
+rx375 f1=2 idx=2 next=3 match=" " group=null text="a b"
+rx375 f2=0 idx=2 next=null match=" " group=null text="a b"
+rx375 f3=2 idx=2 next=3 match=" " group=null text="a b"
+rx375 f4=0 idx=2 next=null match=" " group=null text="a b"
+rx376 f1=0 idx=null next=null match=null group=null text="a.\n"
+rx376 f2=0 idx=null next=null match=null group=null text="a.\n"
+rx376 f3=0 idx=null next=null match=null group=null text="a.\n"
+rx376 f4=0 idx=null next=null match=null group=null text="a.\n"
+rx377 f1=0 idx=null next=null match=null group=null text=".\n"
+rx377 f2=0 idx=null next=null match=null group=null text=".\n"
+rx377 f3=0 idx=null next=null match=null group=null text=".\n"
+rx377 f4=0 idx=null next=null match=null group=null text=".\n"
+rx378 f1=0 idx=null next=null match=null group=null text="\n."
+rx378 f2=0 idx=null next=null match=null group=null text="\n."
+rx378 f3=0 idx=null next=null match=null group=null text="\n."
+rx378 f4=0 idx=null next=null match=null group=null text="\n."
+rx379 f1=0 idx=null next=null match=null group=null text=" \n "
+rx379 f2=0 idx=null next=null match=null group=null text=" \n "
+rx379 f3=0 idx=null next=null match=null group=null text=" \n "
+rx379 f4=0 idx=null next=null match=null group=null text=" \n "
+rx380 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx380 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx380 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx380 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx381 f1=0 idx=null next=null match=null group=null text="x.y"
+rx381 f2=0 idx=null next=null match=null group=null text="x.y"
+rx381 f3=0 idx=null next=null match=null group=null text="x.y"
+rx381 f4=0 idx=null next=null match=null group=null text="x.y"
+rx382 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx382 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx382 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx382 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx383 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx383 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx383 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx383 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx384 f1=0 idx=null next=null match=null group=null text="ab"
+rx384 f2=0 idx=null next=null match=null group=null text="ab"
+rx384 f3=0 idx=null next=null match=null group=null text="ab"
+rx384 f4=0 idx=null next=null match=null group=null text="ab"
+rx385 f1=1 idx=1 next=2 match="a" group=null text="a\n"
+rx385 f2=0 idx=1 next=null match="a" group=null text="a\n"
+rx385 f3=1 idx=1 next=2 match="a" group=null text="a\n"
+rx385 f4=0 idx=1 next=null match="a" group=null text="a\n"
+rx386 f1=1 idx=1 next=2 match="a" group=null text="a b"
+rx386 f2=2 idx=2 next=3 match=" " group=null text="a b"
+rx386 f3=3 idx=3 next=4 match="b" group=null text="a b"
+rx386 f4=0 idx=3 next=null match="b" group=null text="a b"
+rx387 f1=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx387 f2=0 idx=1 next=null match="a" group=null text="a.\n"
+rx387 f3=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx387 f4=0 idx=1 next=null match="a" group=null text="a.\n"
+rx388 f1=0 idx=null next=null match=null group=null text=".\n"
+rx388 f2=0 idx=null next=null match=null group=null text=".\n"
+rx388 f3=0 idx=null next=null match=null group=null text=".\n"
+rx388 f4=0 idx=null next=null match=null group=null text=".\n"
+rx389 f1=0 idx=null next=null match=null group=null text="\n."
+rx389 f2=0 idx=null next=null match=null group=null text="\n."
+rx389 f3=0 idx=null next=null match=null group=null text="\n."
+rx389 f4=0 idx=null next=null match=null group=null text="\n."
+rx390 f1=0 idx=null next=null match=null group=null text=" \n "
+rx390 f2=0 idx=null next=null match=null group=null text=" \n "
+rx390 f3=0 idx=null next=null match=null group=null text=" \n "
+rx390 f4=0 idx=null next=null match=null group=null text=" \n "
+rx391 f1=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx391 f2=4 idx=4 next=5 match="b" group=null text="a\r\nb"
+rx391 f3=0 idx=4 next=null match="b" group=null text="a\r\nb"
+rx391 f4=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx392 f1=1 idx=1 next=2 match="x" group=null text="x.y"
+rx392 f2=2 idx=2 next=3 match="." group=null text="x.y"
+rx392 f3=3 idx=3 next=4 match="y" group=null text="x.y"
+rx392 f4=0 idx=3 next=null match="y" group=null text="x.y"
+rx393 f1=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx393 f2=3 idx=3 next=4 match="b" group=null text="a\rb"
+rx393 f3=0 idx=3 next=null match="b" group=null text="a\rb"
+rx393 f4=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx394 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx394 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx394 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx394 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx395 f1=2 idx=2 next=3 match="b" group=null text="ab"
+rx395 f2=0 idx=2 next=null match="b" group=null text="ab"
+rx395 f3=2 idx=2 next=3 match="b" group=null text="ab"
+rx395 f4=0 idx=2 next=null match="b" group=null text="ab"
+rx396 f1=0 idx=null next=null match=null group=null text="a\n"
+rx396 f2=0 idx=null next=null match=null group=null text="a\n"
+rx396 f3=0 idx=null next=null match=null group=null text="a\n"
+rx396 f4=0 idx=null next=null match=null group=null text="a\n"
+rx397 f1=2 idx=2 next=3 match=" " group=null text="a b"
+rx397 f2=3 idx=3 next=4 match="b" group=null text="a b"
+rx397 f3=0 idx=3 next=null match="b" group=null text="a b"
+rx397 f4=2 idx=2 next=3 match=" " group=null text="a b"
+rx398 f1=0 idx=null next=null match=null group=null text="a.\n"
+rx398 f2=0 idx=null next=null match=null group=null text="a.\n"
+rx398 f3=0 idx=null next=null match=null group=null text="a.\n"
+rx398 f4=0 idx=null next=null match=null group=null text="a.\n"
+rx399 f1=0 idx=null next=null match=null group=null text=".\n"
+rx399 f2=0 idx=null next=null match=null group=null text=".\n"
+rx399 f3=0 idx=null next=null match=null group=null text=".\n"
+rx399 f4=0 idx=null next=null match=null group=null text=".\n"
+rx400 f1=0 idx=null next=null match=null group=null text="\n."
+rx400 f2=0 idx=null next=null match=null group=null text="\n."
+rx400 f3=0 idx=null next=null match=null group=null text="\n."
+rx400 f4=0 idx=null next=null match=null group=null text="\n."
+rx401 f1=0 idx=null next=null match=null group=null text=" \n "
+rx401 f2=0 idx=null next=null match=null group=null text=" \n "
+rx401 f3=0 idx=null next=null match=null group=null text=" \n "
+rx401 f4=0 idx=null next=null match=null group=null text=" \n "
+rx402 f1=3 idx=3 next=4 match="\n" group=null text="a\r\nb"
+rx402 f2=4 idx=4 next=5 match="b" group=null text="a\r\nb"
+rx402 f3=0 idx=4 next=null match="b" group=null text="a\r\nb"
+rx402 f4=3 idx=3 next=4 match="\n" group=null text="a\r\nb"
+rx403 f1=1 idx=1 next=2 match="x" group=null text="x.y"
+rx403 f2=2 idx=2 next=3 match="." group=null text="x.y"
+rx403 f3=3 idx=3 next=4 match="y" group=null text="x.y"
+rx403 f4=0 idx=3 next=null match="y" group=null text="x.y"
+rx404 f1=2 idx=2 next=3 match="\r" group=null text="a\rb"
+rx404 f2=3 idx=3 next=4 match="b" group=null text="a\rb"
+rx404 f3=0 idx=3 next=null match="b" group=null text="a\rb"
+rx404 f4=2 idx=2 next=3 match="\r" group=null text="a\rb"
+rx405 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx405 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx405 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx405 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx406 f1=2 idx=2 next=3 match="b" group=null text="ab"
+rx406 f2=0 idx=2 next=null match="b" group=null text="ab"
+rx406 f3=2 idx=2 next=3 match="b" group=null text="ab"
+rx406 f4=0 idx=2 next=null match="b" group=null text="ab"
+rx407 f1=0 idx=null next=null match=null group=null text="a\n"
+rx407 f2=0 idx=null next=null match=null group=null text="a\n"
+rx407 f3=0 idx=null next=null match=null group=null text="a\n"
+rx407 f4=0 idx=null next=null match=null group=null text="a\n"
+rx408 f1=0 idx=null next=null match=null group=null text="a b"
+rx408 f2=0 idx=null next=null match=null group=null text="a b"
+rx408 f3=0 idx=null next=null match=null group=null text="a b"
+rx408 f4=0 idx=null next=null match=null group=null text="a b"
+rx409 f1=2 idx=2 next=3 match="." group=null text="a.\n"
+rx409 f2=0 idx=2 next=null match="." group=null text="a.\n"
+rx409 f3=2 idx=2 next=3 match="." group=null text="a.\n"
+rx409 f4=0 idx=2 next=null match="." group=null text="a.\n"
+rx410 f1=1 idx=1 next=2 match="." group=null text=".\n"
+rx410 f2=0 idx=1 next=null match="." group=null text=".\n"
+rx410 f3=1 idx=1 next=2 match="." group=null text=".\n"
+rx410 f4=0 idx=1 next=null match="." group=null text=".\n"
+rx411 f1=2 idx=2 next=3 match="." group=null text="\n."
+rx411 f2=0 idx=2 next=null match="." group=null text="\n."
+rx411 f3=2 idx=2 next=3 match="." group=null text="\n."
+rx411 f4=0 idx=2 next=null match="." group=null text="\n."
+rx412 f1=1 idx=1 next=2 match=" " group=null text=" \n "
+rx412 f2=3 idx=3 next=4 match=" " group=null text=" \n "
+rx412 f3=0 idx=3 next=null match=" " group=null text=" \n "
+rx412 f4=1 idx=1 next=2 match=" " group=null text=" \n "
+rx413 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx413 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx413 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx413 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx414 f1=0 idx=null next=null match=null group=null text="x.y"
+rx414 f2=0 idx=null next=null match=null group=null text="x.y"
+rx414 f3=0 idx=null next=null match=null group=null text="x.y"
+rx414 f4=0 idx=null next=null match=null group=null text="x.y"
+rx415 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx415 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx415 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx415 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx416 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx416 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx416 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx416 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx417 f1=1 idx=1 next=2 match="a" group=null text="ab"
+rx417 f2=0 idx=1 next=null match="a" group=null text="ab"
+rx417 f3=1 idx=1 next=2 match="a" group=null text="ab"
+rx417 f4=0 idx=1 next=null match="a" group=null text="ab"
+rx418 f1=0 idx=null next=null match=null group=null text="a\n"
+rx418 f2=0 idx=null next=null match=null group=null text="a\n"
+rx418 f3=0 idx=null next=null match=null group=null text="a\n"
+rx418 f4=0 idx=null next=null match=null group=null text="a\n"
+rx419 f1=0 idx=null next=null match=null group=null text="a b"
+rx419 f2=0 idx=null next=null match=null group=null text="a b"
+rx419 f3=0 idx=null next=null match=null group=null text="a b"
+rx419 f4=0 idx=null next=null match=null group=null text="a b"
+rx420 f1=0 idx=null next=null match=null group=null text="a.\n"
+rx420 f2=0 idx=null next=null match=null group=null text="a.\n"
+rx420 f3=0 idx=null next=null match=null group=null text="a.\n"
+rx420 f4=0 idx=null next=null match=null group=null text="a.\n"
+rx421 f1=1 idx=1 next=2 match="." group=null text=".\n"
+rx421 f2=0 idx=1 next=null match="." group=null text=".\n"
+rx421 f3=1 idx=1 next=2 match="." group=null text=".\n"
+rx421 f4=0 idx=1 next=null match="." group=null text=".\n"
+rx422 f1=2 idx=2 next=3 match="." group=null text="\n."
+rx422 f2=0 idx=2 next=null match="." group=null text="\n."
+rx422 f3=2 idx=2 next=3 match="." group=null text="\n."
+rx422 f4=0 idx=2 next=null match="." group=null text="\n."
+rx423 f1=1 idx=1 next=2 match=" " group=null text=" \n "
+rx423 f2=3 idx=3 next=4 match=" " group=null text=" \n "
+rx423 f3=0 idx=3 next=null match=" " group=null text=" \n "
+rx423 f4=1 idx=1 next=2 match=" " group=null text=" \n "
+rx424 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx424 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx424 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx424 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx425 f1=0 idx=null next=null match=null group=null text="x.y"
+rx425 f2=0 idx=null next=null match=null group=null text="x.y"
+rx425 f3=0 idx=null next=null match=null group=null text="x.y"
+rx425 f4=0 idx=null next=null match=null group=null text="x.y"
+rx426 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx426 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx426 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx426 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx427 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx427 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx427 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx427 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx428 f1=2 idx=2 next=3 match="b" group=null text="ab"
+rx428 f2=0 idx=2 next=null match="b" group=null text="ab"
+rx428 f3=2 idx=2 next=3 match="b" group=null text="ab"
+rx428 f4=0 idx=2 next=null match="b" group=null text="ab"
+rx429 f1=1 idx=1 next=2 match="" group=null text="a\n"
+rx429 f2=2 idx=2 next=3 match="" group=null text="a\n"
+rx429 f3=0 idx=2 next=null match="" group=null text="a\n"
+rx429 f4=1 idx=1 next=2 match="" group=null text="a\n"
+rx430 f1=1 idx=1 next=2 match="" group=null text="a b"
+rx430 f2=2 idx=2 next=3 match="" group=null text="a b"
+rx430 f3=3 idx=3 next=4 match="" group=null text="a b"
+rx430 f4=4 idx=4 next=5 match="" group=null text="a b"
+rx431 f1=1 idx=1 next=2 match="" group=null text="a.\n"
+rx431 f2=2 idx=2 next=3 match="" group=null text="a.\n"
+rx431 f3=3 idx=3 next=4 match="" group=null text="a.\n"
+rx431 f4=0 idx=3 next=null match="" group=null text="a.\n"
+rx432 f1=2 idx=2 next=3 match="" group=null text=".\n"
+rx432 f2=0 idx=2 next=null match="" group=null text=".\n"
+rx432 f3=2 idx=2 next=3 match="" group=null text=".\n"
+rx432 f4=0 idx=2 next=null match="" group=null text=".\n"
+rx433 f1=2 idx=2 next=3 match="" group=null text="\n."
+rx433 f2=0 idx=2 next=null match="" group=null text="\n."
+rx433 f3=2 idx=2 next=3 match="" group=null text="\n."
+rx433 f4=0 idx=2 next=null match="" group=null text="\n."
+rx434 f1=2 idx=2 next=3 match="" group=null text=" \n "
+rx434 f2=3 idx=3 next=4 match="" group=null text=" \n "
+rx434 f3=0 idx=3 next=null match="" group=null text=" \n "
+rx434 f4=2 idx=2 next=3 match="" group=null text=" \n "
+rx435 f1=1 idx=1 next=2 match="" group=null text="a\r\nb"
+rx435 f2=2 idx=2 next=3 match="" group=null text="a\r\nb"
+rx435 f3=3 idx=3 next=4 match="" group=null text="a\r\nb"
+rx435 f4=4 idx=4 next=5 match="" group=null text="a\r\nb"
+rx436 f1=1 idx=1 next=2 match="" group=null text="x.y"
+rx436 f2=2 idx=2 next=3 match="" group=null text="x.y"
+rx436 f3=3 idx=3 next=4 match="" group=null text="x.y"
+rx436 f4=4 idx=4 next=5 match="" group=null text="x.y"
+rx437 f1=1 idx=1 next=2 match="" group=null text="a\rb"
+rx437 f2=2 idx=2 next=3 match="" group=null text="a\rb"
+rx437 f3=3 idx=3 next=4 match="" group=null text="a\rb"
+rx437 f4=4 idx=4 next=5 match="" group=null text="a\rb"
+rx438 f1=2 idx=2 next=3 match="" group=null text="\n\n"
+rx438 f2=0 idx=2 next=null match="" group=null text="\n\n"
+rx438 f3=2 idx=2 next=3 match="" group=null text="\n\n"
+rx438 f4=0 idx=2 next=null match="" group=null text="\n\n"
+rx439 f1=1 idx=1 next=2 match="" group=null text="ab"
+rx439 f2=3 idx=3 next=4 match="" group=null text="ab"
+rx439 f3=0 idx=3 next=null match="" group=null text="ab"
+rx439 f4=1 idx=1 next=2 match="" group=null text="ab"
+rx440 f1=3 idx=3 next=4 match="" group=null text="a\n"
+rx440 f2=0 idx=3 next=null match="" group=null text="a\n"
+rx440 f3=3 idx=3 next=4 match="" group=null text="a\n"
+rx440 f4=0 idx=3 next=null match="" group=null text="a\n"
+rx441 f1=0 idx=null next=null match=null group=null text="a b"
+rx441 f2=0 idx=null next=null match=null group=null text="a b"
+rx441 f3=0 idx=null next=null match=null group=null text="a b"
+rx441 f4=0 idx=null next=null match=null group=null text="a b"
+rx442 f1=4 idx=4 next=5 match="" group=null text="a.\n"
+rx442 f2=0 idx=4 next=null match="" group=null text="a.\n"
+rx442 f3=4 idx=4 next=5 match="" group=null text="a.\n"
+rx442 f4=0 idx=4 next=null match="" group=null text="a.\n"
+rx443 f1=1 idx=1 next=2 match="" group=null text=".\n"
+rx443 f2=3 idx=3 next=4 match="" group=null text=".\n"
+rx443 f3=0 idx=3 next=null match="" group=null text=".\n"
+rx443 f4=1 idx=1 next=2 match="" group=null text=".\n"
+rx444 f1=1 idx=1 next=2 match="" group=null text="\n."
+rx444 f2=3 idx=3 next=4 match="" group=null text="\n."
+rx444 f3=0 idx=3 next=null match="" group=null text="\n."
+rx444 f4=1 idx=1 next=2 match="" group=null text="\n."
+rx445 f1=1 idx=1 next=2 match="" group=null text=" \n "
+rx445 f2=4 idx=4 next=5 match="" group=null text=" \n "
+rx445 f3=0 idx=4 next=null match="" group=null text=" \n "
+rx445 f4=1 idx=1 next=2 match="" group=null text=" \n "
+rx446 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx446 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx446 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx446 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx447 f1=0 idx=null next=null match=null group=null text="x.y"
+rx447 f2=0 idx=null next=null match=null group=null text="x.y"
+rx447 f3=0 idx=null next=null match=null group=null text="x.y"
+rx447 f4=0 idx=null next=null match=null group=null text="x.y"
+rx448 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx448 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx448 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx448 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx449 f1=1 idx=1 next=2 match="" group=null text="\n\n"
+rx449 f2=3 idx=3 next=4 match="" group=null text="\n\n"
+rx449 f3=0 idx=3 next=null match="" group=null text="\n\n"
+rx449 f4=1 idx=1 next=2 match="" group=null text="\n\n"
+rx450 f1=2 idx=2 next=3 match="" group=null text="ab"
+rx450 f2=0 idx=2 next=null match="" group=null text="ab"
+rx450 f3=2 idx=2 next=3 match="" group=null text="ab"
+rx450 f4=0 idx=2 next=null match="" group=null text="ab"
+rx451 f1=1 idx=1 next=2 match="a" group=null text="a\n"
+rx451 f2=0 idx=1 next=null match="a" group=null text="a\n"
+rx451 f3=1 idx=1 next=2 match="a" group=null text="a\n"
+rx451 f4=0 idx=1 next=null match="a" group=null text="a\n"
+rx452 f1=1 idx=1 next=2 match="a" group=null text="a b"
+rx452 f2=2 idx=2 next=3 match=" " group=null text="a b"
+rx452 f3=3 idx=3 next=4 match="b" group=null text="a b"
+rx452 f4=0 idx=3 next=null match="b" group=null text="a b"
+rx453 f1=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx453 f2=2 idx=2 next=3 match="." group=null text="a.\n"
+rx453 f3=0 idx=2 next=null match="." group=null text="a.\n"
+rx453 f4=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx454 f1=1 idx=1 next=2 match="." group=null text=".\n"
+rx454 f2=0 idx=1 next=null match="." group=null text=".\n"
+rx454 f3=1 idx=1 next=2 match="." group=null text=".\n"
+rx454 f4=0 idx=1 next=null match="." group=null text=".\n"
+rx455 f1=0 idx=null next=null match=null group=null text="\n."
+rx455 f2=0 idx=null next=null match=null group=null text="\n."
+rx455 f3=0 idx=null next=null match=null group=null text="\n."
+rx455 f4=0 idx=null next=null match=null group=null text="\n."
+rx456 f1=1 idx=1 next=2 match=" " group=null text=" \n "
+rx456 f2=0 idx=1 next=null match=" " group=null text=" \n "
+rx456 f3=1 idx=1 next=2 match=" " group=null text=" \n "
+rx456 f4=0 idx=1 next=null match=" " group=null text=" \n "
+rx457 f1=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx457 f2=4 idx=4 next=5 match="b" group=null text="a\r\nb"
+rx457 f3=0 idx=4 next=null match="b" group=null text="a\r\nb"
+rx457 f4=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx458 f1=1 idx=1 next=2 match="x" group=null text="x.y"
+rx458 f2=2 idx=2 next=3 match="." group=null text="x.y"
+rx458 f3=3 idx=3 next=4 match="y" group=null text="x.y"
+rx458 f4=0 idx=3 next=null match="y" group=null text="x.y"
+rx459 f1=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx459 f2=3 idx=3 next=4 match="b" group=null text="a\rb"
+rx459 f3=0 idx=3 next=null match="b" group=null text="a\rb"
+rx459 f4=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx460 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx460 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx460 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx460 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx461 f1=2 idx=2 next=3 match="b" group=null text="ab"
+rx461 f2=0 idx=2 next=null match="b" group=null text="ab"
+rx461 f3=2 idx=2 next=3 match="b" group=null text="ab"
+rx461 f4=0 idx=2 next=null match="b" group=null text="ab"
+rx462 f1=1 idx=1 next=2 match="a" group=null text="a\n"
+rx462 f2=0 idx=1 next=null match="a" group=null text="a\n"
+rx462 f3=1 idx=1 next=2 match="a" group=null text="a\n"
+rx462 f4=0 idx=1 next=null match="a" group=null text="a\n"
+rx463 f1=1 idx=1 next=2 match="a" group=null text="a b"
+rx463 f2=2 idx=2 next=3 match=" " group=null text="a b"
+rx463 f3=3 idx=3 next=4 match="b" group=null text="a b"
+rx463 f4=0 idx=3 next=null match="b" group=null text="a b"
+rx464 f1=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx464 f2=2 idx=2 next=3 match="." group=null text="a.\n"
+rx464 f3=0 idx=2 next=null match="." group=null text="a.\n"
+rx464 f4=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx465 f1=0 idx=null next=null match=null group=null text=".\n"
+rx465 f2=0 idx=null next=null match=null group=null text=".\n"
+rx465 f3=0 idx=null next=null match=null group=null text=".\n"
+rx465 f4=0 idx=null next=null match=null group=null text=".\n"
+rx466 f1=2 idx=2 next=3 match="." group=null text="\n."
+rx466 f2=0 idx=2 next=null match="." group=null text="\n."
+rx466 f3=2 idx=2 next=3 match="." group=null text="\n."
+rx466 f4=0 idx=2 next=null match="." group=null text="\n."
+rx467 f1=3 idx=3 next=4 match=" " group=null text=" \n "
+rx467 f2=0 idx=3 next=null match=" " group=null text=" \n "
+rx467 f3=3 idx=3 next=4 match=" " group=null text=" \n "
+rx467 f4=0 idx=3 next=null match=" " group=null text=" \n "
+rx468 f1=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx468 f2=4 idx=4 next=5 match="b" group=null text="a\r\nb"
+rx468 f3=0 idx=4 next=null match="b" group=null text="a\r\nb"
+rx468 f4=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx469 f1=1 idx=1 next=2 match="x" group=null text="x.y"
+rx469 f2=2 idx=2 next=3 match="." group=null text="x.y"
+rx469 f3=3 idx=3 next=4 match="y" group=null text="x.y"
+rx469 f4=0 idx=3 next=null match="y" group=null text="x.y"
+rx470 f1=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx470 f2=3 idx=3 next=4 match="b" group=null text="a\rb"
+rx470 f3=0 idx=3 next=null match="b" group=null text="a\rb"
+rx470 f4=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx471 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx471 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx471 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx471 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx472 f1=1 idx=1 next=2 match="a" group=null text="ab"
+rx472 f2=0 idx=1 next=null match="a" group=null text="ab"
+rx472 f3=1 idx=1 next=2 match="a" group=null text="ab"
+rx472 f4=0 idx=1 next=null match="a" group=null text="ab"
+rx473 f1=0 idx=null next=null match=null group=null text="a\n"
+rx473 f2=0 idx=null next=null match=null group=null text="a\n"
+rx473 f3=0 idx=null next=null match=null group=null text="a\n"
+rx473 f4=0 idx=null next=null match=null group=null text="a\n"
+rx474 f1=2 idx=2 next=3 match=" " group=null text="a b"
+rx474 f2=0 idx=2 next=null match=" " group=null text="a b"
+rx474 f3=2 idx=2 next=3 match=" " group=null text="a b"
+rx474 f4=0 idx=2 next=null match=" " group=null text="a b"
+rx475 f1=2 idx=2 next=3 match="." group=null text="a.\n"
+rx475 f2=0 idx=2 next=null match="." group=null text="a.\n"
+rx475 f3=2 idx=2 next=3 match="." group=null text="a.\n"
+rx475 f4=0 idx=2 next=null match="." group=null text="a.\n"
+rx476 f1=1 idx=1 next=2 match="." group=null text=".\n"
+rx476 f2=0 idx=1 next=null match="." group=null text=".\n"
+rx476 f3=1 idx=1 next=2 match="." group=null text=".\n"
+rx476 f4=0 idx=1 next=null match="." group=null text=".\n"
+rx477 f1=0 idx=null next=null match=null group=null text="\n."
+rx477 f2=0 idx=null next=null match=null group=null text="\n."
+rx477 f3=0 idx=null next=null match=null group=null text="\n."
+rx477 f4=0 idx=null next=null match=null group=null text="\n."
+rx478 f1=1 idx=1 next=2 match=" " group=null text=" \n "
+rx478 f2=0 idx=1 next=null match=" " group=null text=" \n "
+rx478 f3=1 idx=1 next=2 match=" " group=null text=" \n "
+rx478 f4=0 idx=1 next=null match=" " group=null text=" \n "
+rx479 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx479 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx479 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx479 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx480 f1=2 idx=2 next=3 match="." group=null text="x.y"
+rx480 f2=0 idx=2 next=null match="." group=null text="x.y"
+rx480 f3=2 idx=2 next=3 match="." group=null text="x.y"
+rx480 f4=0 idx=2 next=null match="." group=null text="x.y"
+rx481 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx481 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx481 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx481 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx482 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx482 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx482 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx482 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx483 f1=0 idx=null next=null match=null group=null text="ab"
+rx483 f2=0 idx=null next=null match=null group=null text="ab"
+rx483 f3=0 idx=null next=null match=null group=null text="ab"
+rx483 f4=0 idx=null next=null match=null group=null text="ab"
+rx484 f1=1 idx=1 next=2 match="a" group=null text="a\n"
+rx484 f2=0 idx=1 next=null match="a" group=null text="a\n"
+rx484 f3=1 idx=1 next=2 match="a" group=null text="a\n"
+rx484 f4=0 idx=1 next=null match="a" group=null text="a\n"
+rx485 f1=1 idx=1 next=2 match="a" group=null text="a b"
+rx485 f2=3 idx=3 next=4 match="b" group=null text="a b"
+rx485 f3=0 idx=3 next=null match="b" group=null text="a b"
+rx485 f4=1 idx=1 next=2 match="a" group=null text="a b"
+rx486 f1=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx486 f2=2 idx=2 next=3 match="." group=null text="a.\n"
+rx486 f3=0 idx=2 next=null match="." group=null text="a.\n"
+rx486 f4=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx487 f1=1 idx=1 next=2 match="." group=null text=".\n"
+rx487 f2=0 idx=1 next=null match="." group=null text=".\n"
+rx487 f3=1 idx=1 next=2 match="." group=null text=".\n"
+rx487 f4=0 idx=1 next=null match="." group=null text=".\n"
+rx488 f1=0 idx=null next=null match=null group=null text="\n."
+rx488 f2=0 idx=null next=null match=null group=null text="\n."
+rx488 f3=0 idx=null next=null match=null group=null text="\n."
+rx488 f4=0 idx=null next=null match=null group=null text="\n."
+rx489 f1=0 idx=null next=null match=null group=null text=" \n "
+rx489 f2=0 idx=null next=null match=null group=null text=" \n "
+rx489 f3=0 idx=null next=null match=null group=null text=" \n "
+rx489 f4=0 idx=null next=null match=null group=null text=" \n "
+rx490 f1=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx490 f2=4 idx=4 next=5 match="b" group=null text="a\r\nb"
+rx490 f3=0 idx=4 next=null match="b" group=null text="a\r\nb"
+rx490 f4=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx491 f1=1 idx=1 next=2 match="x" group=null text="x.y"
+rx491 f2=2 idx=2 next=3 match="." group=null text="x.y"
+rx491 f3=3 idx=3 next=4 match="y" group=null text="x.y"
+rx491 f4=0 idx=3 next=null match="y" group=null text="x.y"
+rx492 f1=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx492 f2=3 idx=3 next=4 match="b" group=null text="a\rb"
+rx492 f3=0 idx=3 next=null match="b" group=null text="a\rb"
+rx492 f4=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx493 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx493 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx493 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx493 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx494 f1=2 idx=2 next=3 match="b" group=null text="ab"
+rx494 f2=0 idx=2 next=null match="b" group=null text="ab"
+rx494 f3=2 idx=2 next=3 match="b" group=null text="ab"
+rx494 f4=0 idx=2 next=null match="b" group=null text="ab"
+rx495 f1=0 idx=null next=null match=null group=null text="a\n"
+rx495 f2=0 idx=null next=null match=null group=null text="a\n"
+rx495 f3=0 idx=null next=null match=null group=null text="a\n"
+rx495 f4=0 idx=null next=null match=null group=null text="a\n"
+rx496 f1=2 idx=2 next=3 match=" " group=null text="a b"
+rx496 f2=0 idx=2 next=null match=" " group=null text="a b"
+rx496 f3=2 idx=2 next=3 match=" " group=null text="a b"
+rx496 f4=0 idx=2 next=null match=" " group=null text="a b"
+rx497 f1=2 idx=2 next=3 match="." group=null text="a.\n"
+rx497 f2=0 idx=2 next=null match="." group=null text="a.\n"
+rx497 f3=2 idx=2 next=3 match="." group=null text="a.\n"
+rx497 f4=0 idx=2 next=null match="." group=null text="a.\n"
+rx498 f1=1 idx=1 next=2 match="." group=null text=".\n"
+rx498 f2=0 idx=1 next=null match="." group=null text=".\n"
+rx498 f3=1 idx=1 next=2 match="." group=null text=".\n"
+rx498 f4=0 idx=1 next=null match="." group=null text=".\n"
+rx499 f1=0 idx=null next=null match=null group=null text="\n."
+rx499 f2=0 idx=null next=null match=null group=null text="\n."
+rx499 f3=0 idx=null next=null match=null group=null text="\n."
+rx499 f4=0 idx=null next=null match=null group=null text="\n."
+rx500 f1=1 idx=1 next=2 match=" " group=null text=" \n "
+rx500 f2=0 idx=1 next=null match=" " group=null text=" \n "
+rx500 f3=1 idx=1 next=2 match=" " group=null text=" \n "
+rx500 f4=0 idx=1 next=null match=" " group=null text=" \n "
+rx501 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx501 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx501 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx501 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx502 f1=2 idx=2 next=3 match="." group=null text="x.y"
+rx502 f2=0 idx=2 next=null match="." group=null text="x.y"
+rx502 f3=2 idx=2 next=3 match="." group=null text="x.y"
+rx502 f4=0 idx=2 next=null match="." group=null text="x.y"
+rx503 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx503 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx503 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx503 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx504 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx504 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx504 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx504 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx505 f1=0 idx=null next=null match=null group=null text="ab"
+rx505 f2=0 idx=null next=null match=null group=null text="ab"
+rx505 f3=0 idx=null next=null match=null group=null text="ab"
+rx505 f4=0 idx=null next=null match=null group=null text="ab"
+rx506 f1=0 idx=null next=null match=null group=null text="a\n"
+rx506 f2=0 idx=null next=null match=null group=null text="a\n"
+rx506 f3=0 idx=null next=null match=null group=null text="a\n"
+rx506 f4=0 idx=null next=null match=null group=null text="a\n"
+rx507 f1=0 idx=null next=null match=null group=null text="a b"
+rx507 f2=0 idx=null next=null match=null group=null text="a b"
+rx507 f3=0 idx=null next=null match=null group=null text="a b"
+rx507 f4=0 idx=null next=null match=null group=null text="a b"
+rx508 f1=0 idx=null next=null match=null group=null text="a.\n"
+rx508 f2=0 idx=null next=null match=null group=null text="a.\n"
+rx508 f3=0 idx=null next=null match=null group=null text="a.\n"
+rx508 f4=0 idx=null next=null match=null group=null text="a.\n"
+rx509 f1=0 idx=null next=null match=null group=null text=".\n"
+rx509 f2=0 idx=null next=null match=null group=null text=".\n"
+rx509 f3=0 idx=null next=null match=null group=null text=".\n"
+rx509 f4=0 idx=null next=null match=null group=null text=".\n"
+rx510 f1=0 idx=null next=null match=null group=null text="\n."
+rx510 f2=0 idx=null next=null match=null group=null text="\n."
+rx510 f3=0 idx=null next=null match=null group=null text="\n."
+rx510 f4=0 idx=null next=null match=null group=null text="\n."
+rx511 f1=0 idx=null next=null match=null group=null text=" \n "
+rx511 f2=0 idx=null next=null match=null group=null text=" \n "
+rx511 f3=0 idx=null next=null match=null group=null text=" \n "
+rx511 f4=0 idx=null next=null match=null group=null text=" \n "
+rx512 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx512 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx512 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx512 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx513 f1=0 idx=null next=null match=null group=null text="x.y"
+rx513 f2=0 idx=null next=null match=null group=null text="x.y"
+rx513 f3=0 idx=null next=null match=null group=null text="x.y"
+rx513 f4=0 idx=null next=null match=null group=null text="x.y"
+rx514 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx514 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx514 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx514 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx515 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx515 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx515 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx515 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx516 f1=1 idx=1 next=2 match="a" group=null text="ab"
+rx516 f2=0 idx=1 next=null match="a" group=null text="ab"
+rx516 f3=1 idx=1 next=2 match="a" group=null text="ab"
+rx516 f4=0 idx=1 next=null match="a" group=null text="ab"
+rx517 f1=0 idx=null next=null match=null group=null text="a\n"
+rx517 f2=0 idx=null next=null match=null group=null text="a\n"
+rx517 f3=0 idx=null next=null match=null group=null text="a\n"
+rx517 f4=0 idx=null next=null match=null group=null text="a\n"
+rx518 f1=2 idx=2 next=3 match=" " group=null text="a b"
+rx518 f2=0 idx=2 next=null match=" " group=null text="a b"
+rx518 f3=2 idx=2 next=3 match=" " group=null text="a b"
+rx518 f4=0 idx=2 next=null match=" " group=null text="a b"
+rx519 f1=0 idx=null next=null match=null group=null text="a.\n"
+rx519 f2=0 idx=null next=null match=null group=null text="a.\n"
+rx519 f3=0 idx=null next=null match=null group=null text="a.\n"
+rx519 f4=0 idx=null next=null match=null group=null text="a.\n"
+rx520 f1=0 idx=null next=null match=null group=null text=".\n"
+rx520 f2=0 idx=null next=null match=null group=null text=".\n"
+rx520 f3=0 idx=null next=null match=null group=null text=".\n"
+rx520 f4=0 idx=null next=null match=null group=null text=".\n"
+rx521 f1=0 idx=null next=null match=null group=null text="\n."
+rx521 f2=0 idx=null next=null match=null group=null text="\n."
+rx521 f3=0 idx=null next=null match=null group=null text="\n."
+rx521 f4=0 idx=null next=null match=null group=null text="\n."
+rx522 f1=1 idx=1 next=2 match=" " group=null text=" \n "
+rx522 f2=0 idx=1 next=null match=" " group=null text=" \n "
+rx522 f3=1 idx=1 next=2 match=" " group=null text=" \n "
+rx522 f4=0 idx=1 next=null match=" " group=null text=" \n "
+rx523 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx523 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx523 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx523 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx524 f1=0 idx=null next=null match=null group=null text="x.y"
+rx524 f2=0 idx=null next=null match=null group=null text="x.y"
+rx524 f3=0 idx=null next=null match=null group=null text="x.y"
+rx524 f4=0 idx=null next=null match=null group=null text="x.y"
+rx525 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx525 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx525 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx525 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx526 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx526 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx526 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx526 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx527 f1=0 idx=null next=null match=null group=null text="ab"
+rx527 f2=0 idx=null next=null match=null group=null text="ab"
+rx527 f3=0 idx=null next=null match=null group=null text="ab"
+rx527 f4=0 idx=null next=null match=null group=null text="ab"
+rx528 f1=1 idx=1 next=2 match="a" group=null text="a\n"
+rx528 f2=0 idx=1 next=null match="a" group=null text="a\n"
+rx528 f3=1 idx=1 next=2 match="a" group=null text="a\n"
+rx528 f4=0 idx=1 next=null match="a" group=null text="a\n"
+rx529 f1=1 idx=1 next=2 match="a" group=null text="a b"
+rx529 f2=2 idx=2 next=3 match=" " group=null text="a b"
+rx529 f3=3 idx=3 next=4 match="b" group=null text="a b"
+rx529 f4=0 idx=3 next=null match="b" group=null text="a b"
+rx530 f1=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx530 f2=2 idx=2 next=3 match="." group=null text="a.\n"
+rx530 f3=0 idx=2 next=null match="." group=null text="a.\n"
+rx530 f4=1 idx=1 next=2 match="a" group=null text="a.\n"
+rx531 f1=1 idx=1 next=2 match="." group=null text=".\n"
+rx531 f2=0 idx=1 next=null match="." group=null text=".\n"
+rx531 f3=1 idx=1 next=2 match="." group=null text=".\n"
+rx531 f4=0 idx=1 next=null match="." group=null text=".\n"
+rx532 f1=0 idx=null next=null match=null group=null text="\n."
+rx532 f2=0 idx=null next=null match=null group=null text="\n."
+rx532 f3=0 idx=null next=null match=null group=null text="\n."
+rx532 f4=0 idx=null next=null match=null group=null text="\n."
+rx533 f1=1 idx=1 next=2 match=" " group=null text=" \n "
+rx533 f2=0 idx=1 next=null match=" " group=null text=" \n "
+rx533 f3=1 idx=1 next=2 match=" " group=null text=" \n "
+rx533 f4=0 idx=1 next=null match=" " group=null text=" \n "
+rx534 f1=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx534 f2=4 idx=4 next=5 match="b" group=null text="a\r\nb"
+rx534 f3=0 idx=4 next=null match="b" group=null text="a\r\nb"
+rx534 f4=1 idx=1 next=2 match="a" group=null text="a\r\nb"
+rx535 f1=1 idx=1 next=2 match="x" group=null text="x.y"
+rx535 f2=2 idx=2 next=3 match="." group=null text="x.y"
+rx535 f3=3 idx=3 next=4 match="y" group=null text="x.y"
+rx535 f4=0 idx=3 next=null match="y" group=null text="x.y"
+rx536 f1=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx536 f2=3 idx=3 next=4 match="b" group=null text="a\rb"
+rx536 f3=0 idx=3 next=null match="b" group=null text="a\rb"
+rx536 f4=1 idx=1 next=2 match="a" group=null text="a\rb"
+rx537 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx537 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx537 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx537 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx538 f1=2 idx=2 next=3 match="b" group=null text="ab"
+rx538 f2=0 idx=2 next=null match="b" group=null text="ab"
+rx538 f3=2 idx=2 next=3 match="b" group=null text="ab"
+rx538 f4=0 idx=2 next=null match="b" group=null text="ab"
+rx539 f1=0 idx=null next=null match=null group=null text="a\n"
+rx539 f2=0 idx=null next=null match=null group=null text="a\n"
+rx539 f3=0 idx=null next=null match=null group=null text="a\n"
+rx539 f4=0 idx=null next=null match=null group=null text="a\n"
+rx540 f1=2 idx=2 next=3 match=" " group=null text="a b"
+rx540 f2=3 idx=3 next=4 match="b" group=null text="a b"
+rx540 f3=0 idx=3 next=null match="b" group=null text="a b"
+rx540 f4=2 idx=2 next=3 match=" " group=null text="a b"
+rx541 f1=2 idx=2 next=3 match="." group=null text="a.\n"
+rx541 f2=0 idx=2 next=null match="." group=null text="a.\n"
+rx541 f3=2 idx=2 next=3 match="." group=null text="a.\n"
+rx541 f4=0 idx=2 next=null match="." group=null text="a.\n"
+rx542 f1=1 idx=1 next=2 match="." group=null text=".\n"
+rx542 f2=0 idx=1 next=null match="." group=null text=".\n"
+rx542 f3=1 idx=1 next=2 match="." group=null text=".\n"
+rx542 f4=0 idx=1 next=null match="." group=null text=".\n"
+rx543 f1=0 idx=null next=null match=null group=null text="\n."
+rx543 f2=0 idx=null next=null match=null group=null text="\n."
+rx543 f3=0 idx=null next=null match=null group=null text="\n."
+rx543 f4=0 idx=null next=null match=null group=null text="\n."
+rx544 f1=1 idx=1 next=2 match=" " group=null text=" \n "
+rx544 f2=0 idx=1 next=null match=" " group=null text=" \n "
+rx544 f3=1 idx=1 next=2 match=" " group=null text=" \n "
+rx544 f4=0 idx=1 next=null match=" " group=null text=" \n "
+rx545 f1=4 idx=4 next=5 match="b" group=null text="a\r\nb"
+rx545 f2=0 idx=4 next=null match="b" group=null text="a\r\nb"
+rx545 f3=4 idx=4 next=5 match="b" group=null text="a\r\nb"
+rx545 f4=0 idx=4 next=null match="b" group=null text="a\r\nb"
+rx546 f1=1 idx=1 next=2 match="x" group=null text="x.y"
+rx546 f2=2 idx=2 next=3 match="." group=null text="x.y"
+rx546 f3=3 idx=3 next=4 match="y" group=null text="x.y"
+rx546 f4=0 idx=3 next=null match="y" group=null text="x.y"
+rx547 f1=3 idx=3 next=4 match="b" group=null text="a\rb"
+rx547 f2=0 idx=3 next=null match="b" group=null text="a\rb"
+rx547 f3=3 idx=3 next=4 match="b" group=null text="a\rb"
+rx547 f4=0 idx=3 next=null match="b" group=null text="a\rb"
+rx548 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx548 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx548 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx548 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx549 f1=2 idx=2 next=3 match="b" group=null text="ab"
+rx549 f2=0 idx=2 next=null match="b" group=null text="ab"
+rx549 f3=2 idx=2 next=3 match="b" group=null text="ab"
+rx549 f4=0 idx=2 next=null match="b" group=null text="ab"
+rx550 f1=0 idx=null next=null match=null group=null text="a\n"
+rx550 f2=0 idx=null next=null match=null group=null text="a\n"
+rx550 f3=0 idx=null next=null match=null group=null text="a\n"
+rx550 f4=0 idx=null next=null match=null group=null text="a\n"
+rx551 f1=0 idx=null next=null match=null group=null text="a b"
+rx551 f2=0 idx=null next=null match=null group=null text="a b"
+rx551 f3=0 idx=null next=null match=null group=null text="a b"
+rx551 f4=0 idx=null next=null match=null group=null text="a b"
+rx552 f1=0 idx=null next=null match=null group=null text="a.\n"
+rx552 f2=0 idx=null next=null match=null group=null text="a.\n"
+rx552 f3=0 idx=null next=null match=null group=null text="a.\n"
+rx552 f4=0 idx=null next=null match=null group=null text="a.\n"
+rx553 f1=0 idx=null next=null match=null group=null text=".\n"
+rx553 f2=0 idx=null next=null match=null group=null text=".\n"
+rx553 f3=0 idx=null next=null match=null group=null text=".\n"
+rx553 f4=0 idx=null next=null match=null group=null text=".\n"
+rx554 f1=2 idx=2 next=3 match="." group=null text="\n."
+rx554 f2=0 idx=2 next=null match="." group=null text="\n."
+rx554 f3=2 idx=2 next=3 match="." group=null text="\n."
+rx554 f4=0 idx=2 next=null match="." group=null text="\n."
+rx555 f1=3 idx=3 next=4 match=" " group=null text=" \n "
+rx555 f2=0 idx=3 next=null match=" " group=null text=" \n "
+rx555 f3=3 idx=3 next=4 match=" " group=null text=" \n "
+rx555 f4=0 idx=3 next=null match=" " group=null text=" \n "
+rx556 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx556 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx556 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx556 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx557 f1=0 idx=null next=null match=null group=null text="x.y"
+rx557 f2=0 idx=null next=null match=null group=null text="x.y"
+rx557 f3=0 idx=null next=null match=null group=null text="x.y"
+rx557 f4=0 idx=null next=null match=null group=null text="x.y"
+rx558 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx558 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx558 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx558 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx559 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx559 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx559 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx559 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx560 f1=1 idx=1 next=2 match="a" group=null text="ab"
+rx560 f2=0 idx=1 next=null match="a" group=null text="ab"
+rx560 f3=1 idx=1 next=2 match="a" group=null text="ab"
+rx560 f4=0 idx=1 next=null match="a" group=null text="ab"
+rx561 f1=0 idx=null next=null match=null group=null text="a\n"
+rx561 f2=0 idx=null next=null match=null group=null text="a\n"
+rx561 f3=0 idx=null next=null match=null group=null text="a\n"
+rx561 f4=0 idx=null next=null match=null group=null text="a\n"
+rx562 f1=0 idx=null next=null match=null group=null text="a b"
+rx562 f2=0 idx=null next=null match=null group=null text="a b"
+rx562 f3=0 idx=null next=null match=null group=null text="a b"
+rx562 f4=0 idx=null next=null match=null group=null text="a b"
+rx563 f1=0 idx=null next=null match=null group=null text="a.\n"
+rx563 f2=0 idx=null next=null match=null group=null text="a.\n"
+rx563 f3=0 idx=null next=null match=null group=null text="a.\n"
+rx563 f4=0 idx=null next=null match=null group=null text="a.\n"
+rx564 f1=1 idx=1 next=2 match="." group=null text=".\n"
+rx564 f2=0 idx=1 next=null match="." group=null text=".\n"
+rx564 f3=1 idx=1 next=2 match="." group=null text=".\n"
+rx564 f4=0 idx=1 next=null match="." group=null text=".\n"
+rx565 f1=0 idx=null next=null match=null group=null text="\n."
+rx565 f2=0 idx=null next=null match=null group=null text="\n."
+rx565 f3=0 idx=null next=null match=null group=null text="\n."
+rx565 f4=0 idx=null next=null match=null group=null text="\n."
+rx566 f1=1 idx=1 next=2 match=" " group=null text=" \n "
+rx566 f2=0 idx=1 next=null match=" " group=null text=" \n "
+rx566 f3=1 idx=1 next=2 match=" " group=null text=" \n "
+rx566 f4=0 idx=1 next=null match=" " group=null text=" \n "
+rx567 f1=0 idx=null next=null match=null group=null text="a\r\nb"
+rx567 f2=0 idx=null next=null match=null group=null text="a\r\nb"
+rx567 f3=0 idx=null next=null match=null group=null text="a\r\nb"
+rx567 f4=0 idx=null next=null match=null group=null text="a\r\nb"
+rx568 f1=0 idx=null next=null match=null group=null text="x.y"
+rx568 f2=0 idx=null next=null match=null group=null text="x.y"
+rx568 f3=0 idx=null next=null match=null group=null text="x.y"
+rx568 f4=0 idx=null next=null match=null group=null text="x.y"
+rx569 f1=0 idx=null next=null match=null group=null text="a\rb"
+rx569 f2=0 idx=null next=null match=null group=null text="a\rb"
+rx569 f3=0 idx=null next=null match=null group=null text="a\rb"
+rx569 f4=0 idx=null next=null match=null group=null text="a\rb"
+rx570 f1=0 idx=null next=null match=null group=null text="\n\n"
+rx570 f2=0 idx=null next=null match=null group=null text="\n\n"
+rx570 f3=0 idx=null next=null match=null group=null text="\n\n"
+rx570 f4=0 idx=null next=null match=null group=null text="\n\n"
+rx571 f1=2 idx=2 next=3 match="b" group=null text="ab"
+rx571 f2=0 idx=2 next=null match="b" group=null text="ab"
+rx571 f3=2 idx=2 next=3 match="b" group=null text="ab"
+rx571 f4=0 idx=2 next=null match="b" group=null text="ab"
+end

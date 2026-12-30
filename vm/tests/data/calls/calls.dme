@@ -1,0 +1,63 @@
+/proc/say(t)
+	world.log << "[t]"
+
+/proc/argtest(a, b = 7, c)
+	say("a=[a] b=[b] c=[c] argc=[args.len]")
+	return a + b
+
+/datum/animal
+	var/sound
+	var/legs
+
+/datum/animal/proc/speak()
+	say("[type] speaks")
+	return 1
+
+/datum/animal/proc/stroll(n)
+	say("walks [n]")
+	return n * 2
+
+/datum/animal/New(legs)
+	src.legs = legs
+	say("New [type] legs=[src.legs]")
+
+/datum/animal/dog/speak()
+	say("woof")
+	return ..() + 10
+
+/datum/animal/dog/puppy/speak()
+	say("yip")
+	return ..() + 100
+
+/datum/counter
+	var/n
+
+/datum/counter/proc/bump()
+	n++
+	return n
+
+/proc/chain()
+	var/datum/counter/c = new
+	c.bump()
+	c.bump()
+	c.n += 10
+	return c.n
+
+/proc/early(x)
+	if(x)
+		return "early"
+	return
+
+/world/New()
+	say("r=[argtest(1)]")
+	say("r=[argtest(1, 2)]")
+	say("r=[argtest(1, 2, 3)]")
+	var/datum/animal/a = new(4)
+	var/datum/animal/dog/d = new(4)
+	var/datum/animal/dog/puppy/p = new(4)
+	say("a.speak=[a.speak()] d.speak=[d.speak()] p.speak=[p.speak()]")
+	say("walk=[p.stroll(4)]")
+	say("chain=[chain()]")
+	say("early=[early(1)] none=[early(0)]")
+	say("istype=[istype(p, /datum/animal)] [istype(a, /datum/animal/dog)] [istype(null, /datum)]")
+	del(src)

@@ -1,0 +1,119 @@
+runtime error: bad icon operation
+proc name: Blend (/icon/proc/Blend)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Blend(5, null, 1, 1)
+world: New()
+BLEND-NUM 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080;
+runtime error: bad icon operation
+proc name: Blend (/icon/proc/Blend)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Blend("garbage", null, 1, 1)
+world: New()
+BLEND-TEXT 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080;
+runtime error: bad icon operation
+proc name: Blend (/icon/proc/Blend)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Blend(/list (/list), null, 1, 1)
+world: New()
+BLEND-LIST 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080;
+runtime error: bad icon operation
+proc name: Blend (/icon/proc/Blend)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Blend("nosuch.dmi", null, 1, 1)
+world: New()
+BLEND-MISSING 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080;
+runtime error: bad icon operation
+proc name: DrawBox (/icon/proc/DrawBox)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): DrawBox("garbage", 1, 1, 5, 5)
+world: New()
+DRAWBOX-BADCOLOR 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080;
+runtime error: bad icon operation
+proc name: SwapColor (/icon/proc/SwapColor)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): SwapColor("garbage", "#3080c0")
+world: New()
+SWAP-BAD 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080;
+SHIFT-NULLDIR 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080;
+runtime error: bad icon operation
+proc name: New (/icon/New)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): New("nosuch.dmi", null, null, null, null)
+world: New()
+MISSING-FILE x null px=
+NULL-FILE 0x0 []
+runtime error: bad icon operation
+proc name: New (/icon/New)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): New(5, null, null, null, null)
+world: New()
+NUM-FILE x null
+GETPIXEL-OOR     #08e840
+GETPIXEL-STATE   
+CROP-FLOAT 20x24 #48a840;#485840;;#98a84080;#98584080;;;;;
+SCALE-FLOAT 20x10 #750940;;;#f5094080;;;;;;
+runtime error: bad icon operation
+proc name: Turn (/icon/proc/Turn)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Turn("garbage", null)
+world: New()
+TURN-TEXT 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080;
+runtime error: bad icon operation
+proc name: Flip (/icon/proc/Flip)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Flip("garbage")
+world: New()
+FLIP-TEXT 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080;
+runtime error: bad icon operation
+proc name: arith1 (/proc/arith1)
+  usr: (src)
+  src: null
+  call stack:
+arith1()
+world: New()
+runtime error: bad icon operation
+proc name: arith2 (/proc/arith2)
+  usr: (src)
+  src: null
+  call stack:
+arith2()
+world: New()
+MUL-NEG 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080;
+runtime error: Division by zero
+proc name: arith4 (/proc/arith4)
+  usr: (src)
+  src: null
+  call stack:
+arith4()
+world: New()
+INSERT-BADTEXT 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080; {"":null}
+runtime error: bad icon operation
+proc name: Insert (/icon/proc/Insert)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Insert(5, null, null, null, null, null)
+world: New()
+INSERT-NUM 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080;
+ISICON 1 1 0 0 0
+TEXT two.dmi /icon

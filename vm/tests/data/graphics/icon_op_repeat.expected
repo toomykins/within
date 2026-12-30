@@ -1,0 +1,30 @@
+add #ff0000 1 #ffff00 #ffff00 #ffff00 w=32 same=0
+mul #ff0000 1 #000000 #000000 #000000 w=32 sub 1 #00ff00 #00ff00 #00ff00 w=32 or 1 #ffff00 #ffff00 #ffff00 w=32 and 1 #ffff00 #ffff00 #ffff00 w=32
+chain 1 #ff0000 #ff0000 #ff0000 w=32 1 #ff0000 #ff0000 #ff0000 w=32
+add #00ff0080 1 #00ff0080 #00ff0080 #00ff0080 w=32 same=0
+mul #00ff0080 1 #00ff0080 #00ff0080 #00ff0080 w=32 sub 1 #00000080 #00000080 #00000080 w=32 or 1 #00ff00 #00ff00 #00ff00 w=32 and 1 #00ff0080 #00ff0080 #00ff0080 w=32
+chain 1 #00ff0040 #00ff0040 #00ff0040 w=32 1 #00ff0020 #00ff0020 #00ff0020 w=32
+add #ff0000 1 #ffff00 #ffff00 #ffff00 w=32 same=0
+mul #ff0000 1 #000000 #000000 #000000 w=32 sub 1 #00ff00 #00ff00 #00ff00 w=32 or 1 #ffff00 #ffff00 #ffff00 w=32 and 1 #ffff00 #ffff00 #ffff00 w=32
+chain 1 #ff0000 #ff0000 #ff0000 w=32 1 #ff0000 #ff0000 #ff0000 w=32
+add #123456 1 #12ff56 #12ff56 #12ff56 w=32 same=0
+mul #123456 1 #003400 #003400 #003400 w=32 sub 1 #00cb00 #00cb00 #00cb00 w=32 or 1 #12ff56 #12ff56 #12ff56 w=32 and 1 #12ff56 #12ff56 #12ff56 w=32
+chain 1 #01341d #01341d #01341d w=32 1 #136873 #136873 #136873 w=32
+add #00ff0080 1 #00ff0080 #00ff0080 #00ff0080 w=32 same=0
+mul #00ff0080 1 #00ff0080 #00ff0080 #00ff0080 w=32 sub 1 #00000080 #00000080 #00000080 w=32 or 1 #00ff00 #00ff00 #00ff00 w=32 and 1 #00ff0080 #00ff0080 #00ff0080 w=32
+chain 1 #00ff0040 #00ff0040 #00ff0040 w=32 1 #00ff0020 #00ff0020 #00ff0020 w=32
+scale 2 1 #00ff00 #00ff00 #00ff00 w=32 div 1 #008000 #008000 #008000 w=32
+chain 1 #008000 #008000 #008000 w=32
+scale 0.5 1 #008000 #008000 #008000 w=32 div 1 #00ff00 #00ff00 #00ff00 w=32
+chain 1 #00ff00 #00ff00 #00ff00 w=32
+scale 2 1 #00ff00 #00ff00 #00ff00 w=32 div 1 #008000 #008000 #008000 w=32
+chain 1 #008000 #008000 #008000 w=32
+scale 3 1 #00ff00 #00ff00 #00ff00 w=32 div 1 #005500 #005500 #005500 w=32
+chain 1 #005500 #005500 #005500 w=32
+image 1 #ffff00 #ffff00 #ffff00 w=32
+image 1 #ffff0080 #ffff0080 #ffff0080 w=32
+image 1 #ffff0080 #ffff0080 #ffff0080 w=32
+image 1 #ffff5680 #ffff5680 #ffff5680 w=32
+image 1 #ffff5640 #ffff5640 #ffff5640 w=32
+icon operand 1 #00ffff #00ffff #00ffff w=32 1 #00ffff #00ffff #00ffff w=32
+file operand 1 #00ff00 #00ff00 #00ff00 w=32 1 #00ff00 #00ff00 #00ff00 w=32 1 #00ff00 #00ff00 #00ff00 w=32

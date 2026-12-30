@@ -1,0 +1,182 @@
+// Built-ins at their edges: values of the wrong kind, vectors, quarter turns, styled text, odd bytes in files; and a
+// world with a script, a status, a version, a hub and its password, each of which moves or fills the world record.
+/mob/lobby
+/client/script="<style>.x{}</style>"
+/world
+	name="Edges"
+	status="open"
+	version=7
+	hub="none.none"
+	hub_password="pw"
+	view=9
+	fps=25
+	mob=/mob/lobby
+/obj/k/proc/p()
+	return 1
+/obj/The_k/name="The k"
+/proc/D(t)
+	if(isnull(t)) return "null"
+	if(isnum(t)) return "n[num2text(t,9)]"
+	if(islist(t)) return "L[json_encode(t)]"
+	if(!istext(t)) return "?[t]"
+	. = "[length(t)]:"
+	for(var/i in 1 to length(t)) . += " [text2ascii(t,i)]"
+var/n=0
+/proc/L(v)
+	n++
+	world.log << "[n] [D(v)]"
+/proc/T(code,a)
+	n++
+	var/r
+	try
+		r=D(call(code)(a))
+	catch(var/exception/e)
+		r="E [e.name]"
+	world.log << "[n] [r]"
+/proc/lo(a)
+	return lowertext(a)
+/proc/up(a)
+	return uppertext(a)
+/proc/tr(a)
+	return trimtext(a)
+/proc/hd(a)
+	return html_decode(a)
+/proc/he(a)
+	return html_encode(a)
+/proc/ck(a)
+	return ckey(a)
+/proc/cx(a)
+	return ckeyEx(a)
+/proc/a2(a)
+	return ascii2text(a)
+/proc/lc(a)
+	return length_char(a)
+/proc/ue(a)
+	return url_encode(a)
+/proc/ud(a)
+	return url_decode(a)
+/proc/r1(a)
+	return round(a)
+/proc/fl(a)
+	return floor(a)
+/proc/ce(a)
+	return ceil(a)
+/proc/tu(a)
+	return trunc(a)
+/proc/fr(a)
+	return fract(a)
+/proc/si(a)
+	return sign(a)
+/proc/sn(a)
+	return sin(a)
+/proc/co(a)
+	return cos(a)
+/proc/ta(a)
+	return tan(a)
+/proc/at(a)
+	return arctan(a)
+/proc/r2(a)
+	return rgb2num(a)
+/proc/is(a)
+	return icon_states(a)
+/proc/fe(a)
+	return fexists(a)
+/proc/f2(a)
+	return file2text(a)
+/proc/mi(a)
+	return min(a)
+/proc/ma(a)
+	return max(a)
+/proc/le(a)
+	return length(a)
+/proc/l2(a)
+	return list2params(a)
+/proc/jd(a)
+	return json_encode(a)
+/proc/ty(a)
+	return "[a:type]"
+/proc/nm(a)
+	return "[a:name]"
+/proc/ab(a)
+	return abs(a)
+/proc/vr(a)
+	return round(a,2)
+/proc/vc(a)
+	return clamp(a,vector(0,0),vector(1,1))
+/proc/vd(a)
+	return clamp(a,0,1)
+/proc/hsv(a)
+	return rgb2num(a,COLORSPACE_HSV)
+/proc/hsl(a)
+	return rgb2num(a,COLORSPACE_HSL)
+/proc/hcy(a)
+	return rgb2num(a,COLORSPACE_HCY)
+/proc/logged()
+	world.log << "\red x\blue y [n]"
+	T(/proc/vr,vector(1.5,-2.5))
+	T(/proc/vc,vector(1.5,-2.5))
+	T(/proc/vd,vector(1.5,-2.5))
+	for(var/x in list(null,"#112233","#11223344","transparent","Red","gold"))
+		T(/proc/hsv,x)
+		T(/proc/hsl,x)
+		T(/proc/hcy,x)
+world/New()
+	var/R="\red A b"
+	for(var/c in list(/proc/lo,/proc/up,/proc/tr,/proc/hd,/proc/he,/proc/ck,/proc/cx,/proc/lc,/proc/ue,/proc/ud,/proc/jd))
+		T(c,R)
+		T(c,"\improper Bc")
+		T(c,"\proper Y")
+	for(var/x in list("!!!"," ","A-_@.","\improper"))
+		T(/proc/ck,x)
+		T(/proc/cx,x)
+	for(var/x in list(-1,0,1e30,-1e30,65536,1114112,1114111,55296,65533,128,2147483648,1.9,null,"5"))
+		T(/proc/a2,x)
+	for(var/x in list(vector(1.5,-2.5),vector(1.5,-2.5,3.7)))
+		for(var/c in list(/proc/r1,/proc/fl,/proc/ce,/proc/tu,/proc/fr,/proc/si,/proc/sn,/proc/co,/proc/ta,/proc/at,/proc/ab,/proc/lc,/proc/le))
+			T(c,x)
+	for(var/x in list(-1.5,-0.2,2.7,"3.5",'stdlibedges.dmi'))
+		T(/proc/tu,x)
+		T(/proc/fr,x)
+	for(var/x in list(1e30,1e10,-1e10,123456,16777216,3e9,720,360,90,450))
+		T(/proc/sn,x)
+		T(/proc/co,x)
+		T(/proc/ta,x)
+	for(var/x in list(null,"",0,1,"red","#12","#1234567",list(1),file("a")))
+		T(/proc/r2,x)
+	for(var/x in list(null,"",0,"nope.dmi","stdlibedges_none.dmi",file("nope.dmi"),list(1),/obj/k,new/obj/k,"test"))
+		T(/proc/is,x)
+	for(var/x in list(null,1,list(),"","stdlibedges_none.dmi",new/obj/k,/obj/k))
+		T(/proc/fe,x)
+		T(/proc/f2,x)
+	for(var/x in list(null,1,list(),list(3,2),"a",new/obj/k,/obj/k,list(null)))
+		T(/proc/mi,x)
+		T(/proc/ma,x)
+	var/obj/k/O=new
+	var/obj/The_k/Q=new
+	for(var/x in list(O,Q,/obj/k))
+		for(var/c in list(/proc/he,/proc/ue,/proc/hd,/proc/ud,/proc/jd,/proc/ty,/proc/nm))
+			T(c,x)
+		T(/proc/l2,list(x))
+		T(/proc/l2,list((x)=1))
+	T(/proc/l2,O)
+	T(/proc/l2,"a")
+	logged()
+	T(/proc/jd,list(world,world.log))
+	L("[world]")
+	L("[world.log]")
+	L(file2text('stdlibedges_crlf.txt'))
+	L(file2text('stdlibedges_nul.txt'))
+	L(file2text('stdlibedges_latin.txt'))
+	L(world.version)
+	L(world.status)
+	L(world.hub)
+	L(world.name)
+	L(world.view)
+	L(world.fps)
+	L("[world.mob]")
+	var/icon/I=new('stdlibedges.dmi',"wall")
+	I.Blend("#ff0000",ICON_MULTIPLY)
+	L(isfile(fcopy_rsc(I)))
+	L(isfile(I.icon))
+	L(isfile(fcopy_rsc('stdlibedges.dmi')))
+	del(world)

@@ -1,0 +1,292 @@
+start
+rx0 f1=2 idx=2 next=null match="a" group=null text=null
+rx1 f1=2 idx=2 next=3 match="a" group=null text="banana"
+rx1 f2=4 idx=4 next=5 match="a" group=null text="banana"
+rx1 f3=6 idx=6 next=7 match="a" group=null text="banana"
+rx1 f4=0 idx=6 next=null match="a" group=null text="banana"
+rx1 f5=2 idx=2 next=3 match="a" group=null text="banana"
+rx2 f1=2 idx=2 next=4 match="an" group=null text="banana"
+rx2 f2=4 idx=4 next=6 match="an" group=null text="banana"
+rx2 f3=0 idx=4 next=null match="an" group=null text="banana"
+rx3 f1=2 idx=2 next=4 match="an" group=["a","n"] text="banana"
+rx3 f2=4 idx=4 next=6 match="an" group=["a","n"] text="banana"
+rx3 f3=6 idx=6 next=7 match="a" group=["a",null] text="banana"
+rx3 f4=0 idx=6 next=null match="a" group=["a",null] text="banana"
+rx4 f1=1 idx=1 next=null match="a" group=["a"] text=null
+rx5 f1=1 idx=1 next=2 match="a" group=["a"] text="abcabc"
+rx5 f2=2 idx=2 next=3 match="b" group=["b"] text="abcabc"
+rx5 f3=4 idx=4 next=5 match="a" group=["a"] text="abcabc"
+rx5 f4=5 idx=5 next=6 match="b" group=["b"] text="abcabc"
+rx5 f5=0 idx=5 next=null match="b" group=["b"] text="abcabc"
+rx6 f1=1 idx=1 next=2 match="" group=null text="ab"
+rx6 f2=2 idx=2 next=3 match="" group=null text="ab"
+rx6 f3=3 idx=3 next=4 match="" group=null text="ab"
+rx6 f4=0 idx=3 next=null match="" group=null text="ab"
+rx7 f1=1 idx=1 next=2 match="" group=null text="\u00e9b"
+rx7 f2=2 idx=2 next=3 match="" group=null text="\u00e9b"
+rx7 f3=3 idx=3 next=4 match="" group=null text="\u00e9b"
+rx7 f4=4 idx=4 next=5 match="" group=null text="\u00e9b"
+rx7 f5=0 idx=4 next=null match="" group=null text="\u00e9b"
+rx8 f1=1 idx=1 next=2 match="" group=null text="ab"
+rx8 f2=2 idx=2 next=3 match="" group=null text="ab"
+rx8 f3=3 idx=3 next=4 match="" group=null text="ab"
+rx8 f4=0 idx=3 next=null match="" group=null text="ab"
+rx9 f1=3 idx=3 next=4 match="" group=null text="ab"
+rx9 f2=0 idx=3 next=null match="" group=null text="ab"
+rx9 f3=3 idx=3 next=4 match="" group=null text="ab"
+rx10 f1=1 idx=1 next=2 match="" group=null text="ab"
+rx10 f2=0 idx=1 next=null match="" group=null text="ab"
+rx10 f3=1 idx=1 next=2 match="" group=null text="ab"
+rx11 f1=3 idx=3 next=null match="b" group=null text=null
+rx12 f1=0 idx=null next=null match=null group=null text=null
+rx13 f1=1 idx=1 next=null match="a" group=null text=null
+rx14 f1=0 idx=null next=null match=null group=null text=null
+rx15 f1=0 idx=null next=null match=null group=null text=null
+rx16 f1=3 idx=3 next=null match="b" group=null text=null
+rx17 f1=0 idx=null next=null match=null group=null text=null
+rx18 f1=3 idx=3 next=null match="b" group=null text=null
+rx19 f1=2 idx=2 next=null match="a" group=null text=null
+rx20 f1=1 idx=1 next=null match="\u00e9" group=null text=null
+rx21 f1=2 idx=2 next=null match="ABC" group=null text=null
+rx22 f1=0 idx=null next=null match=null group=null text=null
+rx23 f1=1 idx=1 next=null match="ab" group=null text=null
+rx24 f1=0 idx=null next=null match=null group=null text=null
+rx25 f1=0 idx=null next=null match=null group=null text=null
+rx26 f1=0 idx=null next=null match=null group=null text=null
+rx27 f1=1 idx=1 next=null match="\n" group=null text=null
+rx28 f1=2 idx=2 next=3 match="1" group=null text="a1b22c333"
+rx28 f2=4 idx=4 next=6 match="22" group=null text="a1b22c333"
+rx28 f3=7 idx=7 next=10 match="333" group=null text="a1b22c333"
+rx28 f4=0 idx=7 next=null match="333" group=null text="a1b22c333"
+rx29 f1=1 idx=1 next=8 match="foo_bar" group=null text="foo_bar-baz 9"
+rx29 f2=9 idx=9 next=12 match="baz" group=null text="foo_bar-baz 9"
+rx29 f3=13 idx=13 next=14 match="9" group=null text="foo_bar-baz 9"
+rx29 f4=0 idx=13 next=null match="9" group=null text="foo_bar-baz 9"
+rx30 f1=2 idx=2 next=3 match="-" group=null text="a-b c"
+rx30 f2=4 idx=4 next=5 match=" " group=null text="a-b c"
+rx30 f3=0 idx=4 next=null match=" " group=null text="a-b c"
+rx31 f1=1 idx=1 next=null match="aZ" group=null text=null
+rx32 f1=1 idx=1 next=null match="aZ" group=null text=null
+rx33 f1=3 idx=3 next=null match="9 _" group=null text=null
+rx34 f1=1 idx=1 next=4 match="foo" group=null text="foo foobar foo"
+rx34 f2=12 idx=12 next=15 match="foo" group=null text="foo foobar foo"
+rx34 f3=0 idx=12 next=null match="foo" group=null text="foo foobar foo"
+rx35 f1=2 idx=2 next=3 match="o" group=null text="foo"
+rx35 f2=3 idx=3 next=4 match="o" group=null text="foo"
+rx35 f3=0 idx=3 next=null match="o" group=null text="foo"
+rx36 f1=1 idx=1 next=null match="foo" group=null text=null
+rx37 f1=4 idx=4 next=null match="foo" group=null text=null
+rx38 f1=1 idx=1 next=null match="az" group=null text=null
+rx39 f1=2 idx=2 next=null match="\n" group=null text=null
+rx40 f1=2 idx=2 next=null match="\t" group=null text=null
+rx41 f1=2 idx=2 next=null match="A" group=null text=null
+rx42 f1=2 idx=2 next=null match="A" group=null text=null
+rx43 ERR Regex fail: bad character U000000
+rx44 f1=1 idx=1 next=null match="aa" group=null text=null
+rx45 f1=1 idx=1 next=null match="aaaa" group=null text=null
+rx46 f1=1 idx=1 next=4 match="aaa" group=null text="aaaaaaa"
+rx46 f2=4 idx=4 next=7 match="aaa" group=null text="aaaaaaa"
+rx46 f3=0 idx=4 next=null match="aaa" group=null text="aaaaaaa"
+rx47 f1=1 idx=1 next=null match="aa" group=null text=null
+rx48 f1=1 idx=1 next=null match="" group=null text=null
+rx49 f1=1 idx=1 next=null match="a" group=null text=null
+rx50 f1=1 idx=1 next=null match="" group=null text=null
+rx51 f1=1 idx=1 next=null match="a" group=null text=null
+rx52 f1=1 idx=1 next=null match="" group=null text=null
+rx53 f1=1 idx=1 next=null match="b" group=[null,"b"] text=null
+rx54 f1=1 idx=1 next=null match="ac" group=["a",null,"c"] text=null
+rx55 f1=3 idx=3 next=null match="cat" group=[null,"cat"] text=null
+rx56 f1=2 idx=2 next=null match="abab" group=["ab"] text=null
+rx57 f1=1 idx=1 next=null match="abba" group=["a","b"] text=null
+rx58 f1=1 idx=1 next=null match="aA" group=["a"] text=null
+rx59 f1=1 idx=1 next=null match="ababab" group=null text=null
+rx60 f1=1 idx=1 next=null match="abcd" group=null text=null
+rx61 f1=1 idx=1 next=null match="abcd" group=["a","bcd"] text=null
+rx62 f1=1 idx=1 next=5 match="aabb" group=["aa","bb"] text="aabbab"
+rx62 f2=5 idx=5 next=7 match="ab" group=["a","b"] text="aabbab"
+rx62 f3=0 idx=5 next=null match="ab" group=["a","b"] text="aabbab"
+rx62 f4=1 idx=1 next=5 match="aabb" group=["aa","bb"] text="aabbab"
+rx63 f1=1 idx=1 next=2 match="a" group=null text="ab ac ab"
+rx63 f2=7 idx=7 next=8 match="a" group=null text="ab ac ab"
+rx63 f3=0 idx=7 next=null match="a" group=null text="ab ac ab"
+rx64 f1=4 idx=4 next=5 match="a" group=null text="ab ac ab"
+rx64 f2=0 idx=4 next=null match="a" group=null text="ab ac ab"
+rx64 f3=4 idx=4 next=5 match="a" group=null text="ab ac ab"
+rx65 f1=2 idx=2 next=3 match="b" group=null text="ab cb ab"
+rx65 f2=8 idx=8 next=9 match="b" group=null text="ab cb ab"
+rx65 f3=0 idx=8 next=null match="b" group=null text="ab cb ab"
+rx66 f1=5 idx=5 next=6 match="b" group=null text="ab cb ab"
+rx66 f2=0 idx=5 next=null match="b" group=null text="ab cb ab"
+rx66 f3=5 idx=5 next=6 match="b" group=null text="ab cb ab"
+rx67 f1=3 idx=3 next=null match="c" group=null text=null
+rx68 ERR Regex fail: illegal lookbehind (non-constant length)
+rx69 f1=2 idx=2 next=3 match="" group=null text="aa"
+rx69 f2=3 idx=3 next=4 match="" group=null text="aa"
+rx69 f3=0 idx=3 next=null match="" group=null text="aa"
+rx70 f1=1 idx=1 next=null match="" group=["a"] text=null
+rx71 f1=1 idx=1 next=null match="b" group=[null] text=null
+rx72 f1=2 idx=2 next=null match="b" group=["a"] text=null
+rx73 ERR Regex fail: illegal lookbehind (non-constant length)
+rx74 f1=3 idx=3 next=null match="b" group=null text=null
+rx75 f1=2 idx=2 next=null match="a" group=null text=null
+rx76 f1=1 idx=1 next=2 match="a" group=null text="abcd"
+rx76 f2=2 idx=2 next=3 match="b" group=null text="abcd"
+rx76 f3=3 idx=3 next=4 match="c" group=null text="abcd"
+rx76 f4=0 idx=3 next=null match="c" group=null text="abcd"
+rx77 f1=4 idx=4 next=5 match="d" group=null text="abcd"
+rx77 f2=0 idx=4 next=null match="d" group=null text="abcd"
+rx78 f1=1 idx=1 next=null match="]" group=null text=null
+rx79 f1=2 idx=2 next=null match="b" group=null text=null
+rx80 f1=1 idx=1 next=2 match="a" group=null text="a-b"
+rx80 f2=2 idx=2 next=3 match="-" group=null text="a-b"
+rx80 f3=0 idx=2 next=null match="-" group=null text="a-b"
+rx81 f1=1 idx=1 next=2 match="a" group=null text="a-b"
+rx81 f2=2 idx=2 next=3 match="-" group=null text="a-b"
+rx81 f3=0 idx=2 next=null match="-" group=null text="a-b"
+rx82 f1=1 idx=1 next=null match="1-z" group=null text=null
+rx83 f1=1 idx=1 next=null match="a -" group=null text=null
+rx84 f1=2 idx=2 next=null match="|" group=null text=null
+rx85 f1=2 idx=2 next=null match="[" group=null text=null
+rx86 f1=2 idx=2 next=null match="ABC" group=null text=null
+rx87 f1=0 idx=null next=null match=null group=null text=null
+rx88 f1=2 idx=2 next=null match="." group=null text=null
+rx89 f1=2 idx=2 next=3 match="$" group=null text="a$b^"
+rx89 f2=4 idx=4 next=5 match="^" group=null text="a$b^"
+rx89 f3=0 idx=4 next=null match="^" group=null text="a$b^"
+rx90 f1=2 idx=2 next=null match="\u00e9" group=null text=null
+rx91 f1=2 idx=2 next=null match="\u00c9\u00e9" group=null text=null
+rx92 f1=1 idx=1 next=3 match="\u00e9" group=null text="\u00e9\u4e2d"
+rx92 f2=3 idx=3 next=6 match="\u4e2d" group=null text="\u00e9\u4e2d"
+rx92 f3=0 idx=3 next=null match="\u4e2d" group=null text="\u00e9\u4e2d"
+rx93 f1=1 idx=1 next=2 match="a" group=["a",null] text="ab"
+rx93 f2=2 idx=2 next=3 match="b" group=[null,"b"] text="ab"
+rx93 f3=0 idx=2 next=null match="b" group=[null,"b"] text="ab"
+rx94 f1=1 idx=1 next=null match="b" group=[null] text=null
+rx95 f1=1 idx=1 next=null match="" group=[null] text=null
+rx96 f1=1 idx=1 next=null match="" group=[null] text=null
+rx97 f1=1 idx=1 next=null match="a" group=null text=null
+rx98 f1=1 idx=1 next=null match="ab" group=null text=null
+rx99 f1=1 idx=1 next=null match="" group=null text=null
+rx100 f1=1 idx=1 next=null match="" group=null text=null
+rx101 f1=1 idx=1 next=null match="" group=[null] text=null
+rx102 f1=1 idx=1 next=null match="aaa" group=["a","a","a",null,null,null,null,null,null] text=null
+rx103 f1=1 idx=1 next=null match="aaaaaaaaa" group=["a","a","a","a","a","a","a","a","a"] text=null
+rx104 f1=2 idx=2 next=3 match="." group=null text="a.b.c"
+rx104 f2=4 idx=4 next=5 match="." group=null text="a.b.c"
+rx104 f3=0 idx=4 next=null match="." group=null text="a.b.c"
+rx105 f1=2 idx=2 next=null match="\\" group=null text=null
+rx106 f1=2 idx=2 next=null match="/" group=null text=null
+rx107 f1=2 idx=2 next=null match="-" group=null text=null
+rx108 f1=1 idx=1 next=null match="e" group=null text=null
+rx109 f1=1 idx=1 next=null match="f" group=null text=null
+rx110 f1=1 idx=1 next=null match="c" group=[null,null,"c"] text=null
+rx111 f1=1 idx=1 next=null match="ab" group=["a"] text=null
+rx112 f1=1 idx=1 next=null match="ab" group=["a","b"] text=null
+rx113 f1=1 idx=1 next=null match="aaab" group=["aaa"] text=null
+rx114 ERR Regex fail: * + {} operand could be empty
+rx115 f1=1 idx=1 next=null match="abababc" group=["b"] text=null
+rx116 f1=1 idx=1 next=null match="abc" group=null text=null
+rx117 f1=1 idx=1 next=null match="abcabc" group=null text=null
+rx118 f1=1 idx=1 next=null match="abc" group=null text=null
+rx119 f1=1 idx=1 next=null match="<a><b>" group=null text=null
+rx120 f1=1 idx=1 next=4 match="<a>" group=null text="<a><b>"
+rx120 f2=4 idx=4 next=7 match="<b>" group=null text="<a><b>"
+rx120 f3=0 idx=4 next=null match="<b>" group=null text="<a><b>"
+rx121 f1=2 idx=2 next=5 match="[a]" group=null text="x[a]y[b]"
+rx121 f2=6 idx=6 next=9 match="[b]" group=null text="x[a]y[b]"
+rx121 f3=0 idx=6 next=null match="[b]" group=null text="x[a]y[b]"
+rx122 f1=1 idx=1 next=3 match="  " group=null text="  ab  "
+rx122 f2=5 idx=5 next=7 match="  " group=null text="  ab  "
+rx122 f3=0 idx=5 next=null match="  " group=null text="  ab  "
+rx123 f1=1 idx=1 next=3 match="bb" group=null text="bbabb"
+rx123 f2=3 idx=3 next=4 match="" group=null text="bbabb"
+rx123 f3=4 idx=4 next=6 match="bb" group=null text="bbabb"
+rx123 f4=6 idx=6 next=7 match="" group=null text="bbabb"
+rx124 f1=1 idx=1 next=2 match="" group=null text="aa"
+rx124 f2=2 idx=2 next=3 match="" group=null text="aa"
+rx124 f3=0 idx=2 next=null match="" group=null text="aa"
+rx125 f1=1 idx=1 next=2 match="" group=null text="ba"
+rx125 f2=3 idx=3 next=4 match="" group=null text="ba"
+rx125 f3=0 idx=3 next=null match="" group=null text="ba"
+rx126 f1=1 idx=1 next=null match="" group=null text=null
+rx127 f1=1 idx=1 next=null match="b" group=[null] text=null
+rx128 f1=1 idx=1 next=null match="b" group=[null] text=null
+rx129 f1=1 idx=1 next=null match="aab" group=["a"] text=null
+rx130 f1=1 idx=1 next=null match="aaa" group=["a"] text=null
+rx131 f1=1 idx=1 next=null match="aa" group=["a"] text=null
+rx132 f1=1 idx=1 next=null match="aa" group=["a"] text=null
+rx133 f1=1 idx=1 next=null match="abab" group=["ab"] text=null
+rx134 f1=6 idx=6 next=null match="555-1234" group=null text=null
+rx135 f1=1 idx=1 next=null match="abcdefghi" group=["a","b","c","d","e","f","g","h","i"] text=null
+rx136 f1=1 idx=1 next=null match="\u00dc" group=null text=null
+rx137 f1=1 idx=1 next=null match="\u00c0\u00e9" group=null text=null
+rx138 f1=0 idx=null next=null match=null group=null text=null
+rx139 f1=0 idx=null next=null match=null group=null text=null
+rx140 f1=0 idx=null next=null match=null group=null text=null
+rx141 f1=0 idx=null next=null match=null group=null text=null
+rx142 f1=0 idx=null next=null match=null group=null text=null
+rx143 f1=1 idx=1 next=null match="A" group=null text=null
+rx143 f2=1 idx=1 next=null match="A" group=null text=null
+rx144 f1=0 idx=null next=null match=null group=null text=null
+rx145 f1=1 idx=1 next=null match="a" group=null text=null
+rx146 f1=0 idx=null next=null match=null group=null text=null
+rx147 f1=1 idx=1 next=null match="A" group=null text=null
+rx148 f1=1 idx=1 next=null match="a" group=null text=null
+rx149 f1=1 idx=1 next=null match="a\u0308" group=null text=null
+rx150 f1=1 idx=1 next=null match="x" group=null text=null
+rx151 f1=0 idx=null next=null match=null group=null text=null
+rx152 f1=1 idx=1 next=null match="" group=null text=null
+rx153 f1=1 idx=1 next=null match="" group=null text=null
+rx154 f1=3 idx=3 next=null match="" group=null text=null
+rx155 f1=2 idx=2 next=null match="" group=null text=null
+rx155 f2=2 idx=2 next=null match="" group=null text=null
+rx155 f3=2 idx=2 next=null match="" group=null text=null
+rx156 f1=1 idx=1 next=2 match="" group=null text="a\nb\n"
+rx156 f2=3 idx=3 next=4 match="" group=null text="a\nb\n"
+rx156 f3=5 idx=5 next=6 match="" group=null text="a\nb\n"
+rx156 f4=0 idx=5 next=null match="" group=null text="a\nb\n"
+rx157 f1=3 idx=3 next=4 match="" group=null text="ab"
+rx157 f2=0 idx=3 next=null match="" group=null text="ab"
+rx157 f3=3 idx=3 next=4 match="" group=null text="ab"
+rx158 f1=1 idx=1 next=2 match="" group=null text="ab"
+rx158 f2=2 idx=2 next=3 match="b" group=null text="ab"
+rx158 f3=3 idx=3 next=4 match="" group=null text="ab"
+rx158 f4=0 idx=3 next=null match="" group=null text="ab"
+rx159 f1=1 idx=1 next=2 match="" group=null text="abcabc"
+rx159 f2=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx159 f3=3 idx=3 next=4 match="" group=null text="abcabc"
+rx159 f4=4 idx=4 next=5 match="" group=null text="abcabc"
+rx159 f5=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx159 f6=6 idx=6 next=7 match="" group=null text="abcabc"
+rx159 f7=7 idx=7 next=8 match="" group=null text="abcabc"
+rx159 f8=0 idx=7 next=null match="" group=null text="abcabc"
+rx160 f1=1 idx=1 next=3 match="aa" group=null text="aab"
+rx160 f2=3 idx=3 next=4 match="" group=null text="aab"
+rx160 f3=4 idx=4 next=5 match="" group=null text="aab"
+rx160 f4=0 idx=4 next=null match="" group=null text="aab"
+rx161 f1=1 idx=1 next=3 match="12" group=null text="12a"
+rx161 f2=3 idx=3 next=4 match="" group=null text="12a"
+rx161 f3=4 idx=4 next=5 match="" group=null text="12a"
+rx161 f4=0 idx=4 next=null match="" group=null text="12a"
+rx162 f1=1 idx=1 next=2 match="" group=null text="ab cd"
+rx162 f2=3 idx=3 next=4 match="" group=null text="ab cd"
+rx162 f3=4 idx=4 next=5 match="" group=null text="ab cd"
+rx162 f4=6 idx=6 next=7 match="" group=null text="ab cd"
+rx162 f5=0 idx=6 next=null match="" group=null text="ab cd"
+rx163 f1=2 idx=2 next=3 match="" group=null text="ab"
+rx163 f2=0 idx=2 next=null match="" group=null text="ab"
+rx163 f3=2 idx=2 next=3 match="" group=null text="ab"
+rx163 f4=0 idx=2 next=null match="" group=null text="ab"
+rx164 f1=1 idx=1 next=5 match="\u00e9\u00e9" group=null text="\u00e9\u00e9b"
+rx164 f2=5 idx=5 next=6 match="" group=null text="\u00e9\u00e9b"
+rx164 f3=6 idx=6 next=7 match="" group=null text="\u00e9\u00e9b"
+rx164 f4=0 idx=6 next=null match="" group=null text="\u00e9\u00e9b"
+rx165 f1=1 idx=1 next=3 match="\u00ff" group=null text="\u00ff\u00fe"
+rx165 f2=3 idx=3 next=5 match="\u00fe" group=null text="\u00ff\u00fe"
+rx165 f3=0 idx=3 next=null match="\u00fe" group=null text="\u00ff\u00fe"
+rx166 f1=1 idx=1 next=3 match="\u00e9" group=null text="\u00e9"
+rx166 f2=0 idx=1 next=null match="\u00e9" group=null text="\u00e9"
+rx166 f3=1 idx=1 next=3 match="\u00e9" group=null text="\u00e9"
+rx167 f1=1 idx=1 next=null match="e\u00e9e" group=null text=null
+rx168 f1=1 idx=1 next=null match="\u00e9\u00e9" group=null text=null
+end

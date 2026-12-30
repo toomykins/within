@@ -1,0 +1,74 @@
+/proc/say(t)
+	world.log << "[t]"
+
+/datum/box
+	var/inner
+
+/datum/box/proc/risky(n)
+	return 10 / n
+
+/proc/level3(n)
+	var/datum/box/b = new
+	return b.risky(n)
+
+/proc/level2(n)
+	return level3(n) + 1
+
+/proc/level1(n)
+	var/r = level2(n)
+	return "level1 got [r]"
+
+/proc/nullderef()
+	var/datum/box/b
+	return b.inner
+
+/proc/nullcall()
+	var/datum/box/b
+	b.risky(1)
+	return "not reached"
+
+/proc/badindex()
+	var/list/L = list(1, 2)
+	L[5] = 1
+	return "not reached"
+
+/proc/mismatch()
+	var/x = "abc"
+	return x - 1
+
+/proc/trythis(n)
+	try
+		var/r = 10 / n
+		return "ok [r]"
+	catch(var/exception/e)
+		return "caught [e.name]"
+
+/proc/throwit()
+	try
+		throw "boom"
+	catch(var/e)
+		return "caught [e]"
+
+/proc/deepcatch()
+	try
+		return level2(0)
+	catch(var/exception/e)
+		return "deep [e.name]"
+
+/proc/uncaught()
+	throw "nobody"
+	return 1
+
+/world/New()
+	say("A [level1(2)]")
+	say("B [level1(0)]")
+	say("C [nullderef()]")
+	say("D [nullcall()]")
+	say("E [badindex()]")
+	say("F [mismatch()]")
+	say("G [trythis(5)] / [trythis(0)]")
+	say("H [throwit()]")
+	say("I [deepcatch()]")
+	say("J [uncaught()]")
+	say("K after")
+	del(src)

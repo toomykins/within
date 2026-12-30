@@ -1,0 +1,14 @@
+len 2
+after =0: 0
+len 1
+after =null: 0
+after =list: 3
+held copy 0 now 0
+after =text: 0
+under 1
+image 1
+after =5: 0
+empty 0
+step_size 8 32 0
+defaults 32 32 32 0
+mob 32 32

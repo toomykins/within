@@ -1,0 +1,39 @@
+runtime error: Safety violation: tried to access 'W/fo/a.txt' outside of current directory.
+proc name: basic (/proc/basic)
+  usr: (src)
+  src: null
+  call stack:
+basic()
+world: New()
+runtime error: Safety violation: tried to access 'W/fo/k.txt' outside of current directory.
+proc name: kinds (/proc/kinds)
+  usr: (src)
+  src: null
+  call stack:
+kinds()
+world: New()
+runtime error: Safety violation: tried to access 'W/fo/deep/er/n.txt' outside of current directory.
+proc name: nodir (/proc/nodir)
+  usr: (src)
+  src: null
+  call stack:
+nodir()
+world: New()
+no name
+5
+
+4.5
+runtime error: Safety violation: tried to access 'W/fo/w.log' outside of current directory.
+proc name: relog (/proc/relog)
+  usr: (src)
+  src: null
+  call stack:
+relog()
+world: New()
+runtime error: Safety violation: tried to access 'W/' outside of current directory.
+proc name: back (/proc/back)
+  usr: (src)
+  src: null
+  call stack:
+back()
+world: New()

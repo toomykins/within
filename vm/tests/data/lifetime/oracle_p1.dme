@@ -1,0 +1,169 @@
+var/global/datum/log_d/gh
+/proc/log_(t)
+	world.log << "[world.time] [t]"
+/datum/log_d
+	var/name = "?"
+	var/datum/log_d/other
+	var/list/stuff
+	New(n)
+		name = n
+	Del()
+		log_("Del [name] refcount(src)=[refcount(src)]")
+		..()
+		log_("Del after-..() [name]")
+/datum/log_d/slept
+	Del()
+		log_("Del-sleep start [name]")
+		sleep(2)
+		log_("Del-sleep end [name]")
+		..()
+/datum/log_d/revive
+	Del()
+		log_("Del-revive [name]")
+		gh = src
+/datum/log_d/nosuper
+	Del()
+		log_("Del-nosuper [name]")
+/proc/drop_local()
+	var/datum/log_d/d = new("local")
+	log_("A1 made refcount=[refcount(d)]")
+	d = null
+	log_("A2 after-null")
+/proc/drop_scope()
+	var/datum/log_d/d = new("scope")
+	log_("B1 made [d.name]")
+	return 1
+/proc/temp_stmt()
+	new /datum/log_d("temp")
+	log_("C after-temp-statement")
+/proc/retval()
+	var/datum/log_d/d = new("ret")
+	return d
+/proc/cycle()
+	var/datum/log_d/a = new("cycA")
+	var/datum/log_d/b = new("cycB")
+	a.other = b
+	b.other = a
+	log_("D1 cycle made rc a=[refcount(a)]")
+	return 1
+/proc/selfcycle()
+	var/datum/log_d/a = new("selfcyc")
+	a.other = a
+/proc/listcycle()
+	var/list/L = list()
+	L += L
+	var/datum/log_d/a = new("in-listcycle")
+	L += a
+/proc/inlist()
+	var/list/L = list(new /datum/log_d("el1"), new /datum/log_d("el2"), new /datum/log_d("el3"))
+	log_("E1 list made")
+	L = null
+	log_("E2 list dropped")
+/proc/varchain()
+	var/datum/log_d/a = new("outer")
+	a.other = new /datum/log_d("inner")
+	a = null
+	log_("F2 outer dropped")
+/proc/del_during_expr()
+	log_("G [drop_inner()] after call")
+/proc/drop_inner()
+	var/datum/log_d/d = new("expr")
+	d = null
+	return "ret"
+/proc/slept()
+	var/datum/log_d/slept/s = new("sl")
+	s = null
+	log_("H after-null (Del sleeping)")
+/proc/revive()
+	var/datum/log_d/revive/r = new("rv")
+	r = null
+	log_("I after-null gh=[gh] rc=[refcount(gh)]")
+	var/datum/log_d/g2 = gh
+	gh = null
+	log_("I2 gh dropped")
+	g2 = null
+	log_("I3 g2 dropped")
+/proc/nosuper()
+	var/datum/log_d/nosuper/r = new("ns")
+	r = null
+	log_("J after-null")
+	var/datum/log_d/nosuper/q = new("ns2")
+	del q
+	log_("J2 after-del q=[q]")
+	var/datum/log_d/nosuper/z = new("ns3")
+	gh = z
+	del z
+	log_("J3 after-del z=[z] gh=[gh] rc=[refcount(gh)]")
+	gh = null
+	log_("J4 gh null")
+/proc/tagged()
+	var/datum/log_d/t = new("tagged")
+	t.tag = "mytag"
+	t = null
+	log_("K after-null tagged locate=[locate("mytag")]")
+/proc/argtemp(datum/log_d/x)
+	log_("L in callee rc=[refcount(x)]")
+/proc/argdrop()
+	argtemp(new /datum/log_d("argtmp"))
+	log_("L after call")
+/proc/lifo_order()
+	var/datum/log_d/a = new("order-first")
+	var/datum/log_d/b = new("order-second")
+	var/datum/log_d/c = new("order-third")
+	log_("M scope end [a.name][b.name][c.name]")
+/obj/log_o
+	Del()
+		log_("Del obj [name]")
+		..()
+/mob/log_m
+	Del()
+		log_("Del mob [name]")
+		..()
+/proc/atoms()
+	var/obj/log_o/o = new()
+	o.name = "free-obj"
+	o = null
+	log_("N1 obj dropped (no loc)")
+	var/mob/log_m/m = new()
+	m.name = "free-mob"
+	m = null
+	log_("N2 mob dropped (no loc)")
+/proc/strings()
+	var/a = "x[world.time]y"
+	var/b = "x[world.time]y"
+	log_("O ref-equal? [a == b] \ref[a] \ref[b]")
+	var/c = "zzz[world.time]"
+	var/r = "\ref[c]"
+	log_("O2 string ref [r]")
+/world/New()
+	log_("boot")
+	drop_local()
+	log_("B0")
+	drop_scope()
+	log_("B2 after scope")
+	temp_stmt()
+	log_("C2")
+	retval()
+	log_("C3 retval discarded")
+	cycle()
+	log_("D2 cycle returned")
+	selfcycle()
+	log_("D3 self")
+	listcycle()
+	log_("D4 listcycle")
+	inlist()
+	varchain()
+	del_during_expr()
+	slept()
+	log_("H2")
+	sleep(5)
+	log_("H3")
+	revive()
+	nosuper()
+	tagged()
+	argdrop()
+	lifo_order()
+	atoms()
+	strings()
+	log_("end")
+	del(world)

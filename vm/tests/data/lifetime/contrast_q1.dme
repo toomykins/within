@@ -1,0 +1,125 @@
+/proc/log_(t)
+	world.log << "[t]"
+/datum/x
+	var/name = "?"
+	New(n)
+		name = n
+	Del()
+		log_("Del [name]")
+		..()
+/datum/A
+	var/a
+	var/b
+	var/c
+	var/d
+/datum/B
+	var/v1
+	var/v2
+	var/v3
+/datum/C
+	var/name = "?"
+	var/v1
+	var/v2
+	var/v3
+	New(n)
+		name = n
+/datum/D
+	var/v1
+	var/v2
+	var/v3
+	Del()
+		log_("Del D")
+		..()
+/datum/E
+	var/name = "?"
+	var/v1
+	var/v2
+	var/v3
+	Del()
+		log_("Del E")
+		..()
+/datum/F
+	var/v1
+	var/v2
+	var/v3
+	var/v4
+	var/v5
+	var/v6
+/proc/t1()
+	var/datum/A/h = new
+	h.c = new /datum/x("c")
+	h.a = new /datum/x("a")
+	h.d = new /datum/x("d")
+	h.b = new /datum/x("b")
+	h = null
+	log_("end t1 (A: c a d b)")
+/proc/t2()
+	var/datum/B/h = new
+	h.v3 = new /datum/x("v3")
+	h.v1 = new /datum/x("v1")
+	h.v2 = new /datum/x("v2")
+	h = null
+	log_("end t2 (B: v3 v1 v2)")
+/proc/t3()
+	var/datum/B/h = new
+	h.v1 = new /datum/x("v1")
+	h.v2 = new /datum/x("v2")
+	h.v3 = new /datum/x("v3")
+	h = null
+	log_("end t3 (B: v1 v2 v3)")
+/proc/t4()
+	var/datum/B/h = new
+	h.v2 = new /datum/x("v2")
+	h.v3 = new /datum/x("v3")
+	h.v1 = new /datum/x("v1")
+	h = null
+	log_("end t4 (B: v2 v3 v1)")
+/proc/t5()
+	var/datum/C/h = new("h")
+	h.v3 = new /datum/x("v3")
+	h.v1 = new /datum/x("v1")
+	h.v2 = new /datum/x("v2")
+	h = null
+	log_("end t5 (C name-in-New: v3 v1 v2)")
+/proc/t6()
+	var/datum/D/h = new
+	h.v3 = new /datum/x("v3")
+	h.v1 = new /datum/x("v1")
+	h.v2 = new /datum/x("v2")
+	h = null
+	log_("end t6 (D Del: v3 v1 v2)")
+/proc/t7()
+	var/datum/E/h = new
+	h.v3 = new /datum/x("v3")
+	h.v1 = new /datum/x("v1")
+	h.v2 = new /datum/x("v2")
+	h = null
+	log_("end t7 (E name+Del: v3 v1 v2)")
+/proc/t8()
+	var/datum/F/h = new
+	h.v5 = new /datum/x("v5")
+	h.v2 = new /datum/x("v2")
+	h.v6 = new /datum/x("v6")
+	h.v1 = new /datum/x("v1")
+	h.v4 = new /datum/x("v4")
+	h.v3 = new /datum/x("v3")
+	h = null
+	log_("end t8 (F: v5 v2 v6 v1 v4 v3)")
+/proc/t9()
+	var/datum/B/h = new
+	h.v3 = new /datum/x("v3")
+	h.v1 = new /datum/x("v1")
+	h.v2 = new /datum/x("v2")
+	del h
+	log_("end t9 (B del: v3 v1 v2)")
+/world/New()
+	t1()
+	t2()
+	t3()
+	t4()
+	t5()
+	t6()
+	t7()
+	t8()
+	t9()
+	del(world)

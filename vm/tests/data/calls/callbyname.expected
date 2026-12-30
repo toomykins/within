@@ -1,0 +1,60 @@
+hascall do_thing=1
+ran do_thing
+hascall Fancy Name=1
+ran do_thing
+hascall Fancy_Name=0
+call Fancy_Name err: undefined proc or verb /obj/thing/Fancy_Name().
+hascall fancy name=0
+call fancy name err: undefined proc or verb /obj/thing/fancy name().
+hascall plainverb=1
+ran plainverb
+hascall under_score=1
+ran under_score
+hascall under score=1
+ran under_score
+hascall my_proc=1
+ran verb vdup2
+hascall my proc=1
+ran my_proc
+hascall named_proc=1
+ran named_proc
+hascall Proc Display=1
+ran named_proc
+hascall Proc_Display=0
+call Proc_Display err: undefined proc or verb /obj/thing/Proc_Display().
+hascall a b=0
+call a b err: undefined proc or verb /obj/thing/a b().
+hascall a_b=1
+ran a_b
+hascall Shown=1
+ran a_b
+hascall dup=1
+ran verb vdup
+hascall vdup=1
+ran verb vdup
+hascall vdup2=1
+ran verb vdup2
+hascall Do_thing=0
+call Do_thing err: undefined proc or verb /obj/thing/Do_thing().
+hascall early=1
+ran verb vfirst
+hascall lx=1
+ran verb lx
+hascall ly=1
+ran verb ly
+hascall lz=1
+ran proc lz
+hascall qz=1
+ran proc qq
+hascall vv=1
+ran verb va
+hascall wv=1
+ran verb wa
+hascall early=1
+ran verb vfirst
+hascall Fancy Name=1
+ran do_thing
+hascall do_thing=1
+ran do_thing
+hascall subonly=1
+ran sub proc subonly

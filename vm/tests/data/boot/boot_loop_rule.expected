@@ -1,0 +1,297 @@
+start loop_checks=1
+filled 1100000 800000
+BEGIN f_while
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f while (/proc/f_while)
+  usr: (src)
+  src: null
+  call stack:
+f while()
+runit("f_while")
+world: New()
+  observer f_while gn=1048575
+END f_while gn=1200000
+BEGIN f_forto
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f forto (/proc/f_forto)
+  usr: (src)
+  src: null
+  call stack:
+f forto()
+runit("f_forto")
+world: New()
+  observer f_forto gn=1048575
+END f_forto gn=1200000
+BEGIN f_forsemi
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f forsemi (/proc/f_forsemi)
+  usr: (src)
+  src: null
+  call stack:
+f forsemi()
+runit("f_forsemi")
+world: New()
+  observer f_forsemi gn=1048575
+END f_forsemi gn=1200000
+BEGIN f_dowhile
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f dowhile (/proc/f_dowhile)
+  usr: (src)
+  src: null
+  call stack:
+f dowhile()
+runit("f_dowhile")
+world: New()
+  observer f_dowhile gn=1048575
+END f_dowhile gn=1200000
+BEGIN f_forever_break
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f forever break (/proc/f_forever_break)
+  usr: (src)
+  src: null
+  call stack:
+f forever break()
+runit("f_forever_break")
+world: New()
+  observer f_forever_break gn=1048575
+END f_forever_break gn=1200000
+BEGIN f_continue
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f continue (/proc/f_continue)
+  usr: (src)
+  src: null
+  call stack:
+f continue()
+runit("f_continue")
+world: New()
+  observer f_continue gn=1048575
+END f_continue gn=1200000
+BEGIN f_forlist
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f forlist (/proc/f_forlist)
+  usr: (src)
+  src: null
+  call stack:
+f forlist()
+runit("f_forlist")
+world: New()
+  observer f_forlist gn=1048575
+END f_forlist gn=1100000
+BEGIN f_forlist_typed
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f forlist typed (/proc/f_forlist_typed)
+  usr: (src)
+  src: null
+  call stack:
+f forlist typed()
+runit("f_forlist_typed")
+world: New()
+  observer f_forlist_typed gn=349525
+END f_forlist_typed gn=400000
+BEGIN f_forlist_all_typed
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f forlist all typed (/proc/f_forlist_all_typed)
+  usr: (src)
+  src: null
+  call stack:
+f forlist all typed()
+runit("f_forlist_all_typed")
+world: New()
+  observer f_forlist_all_typed gn=524287
+END f_forlist_all_typed gn=600000
+BEGIN f_forlist_none_typed
+END f_forlist_none_typed gn=700000
+  observer f_forlist_none_typed gn=700000
+BEGIN f_forworld
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f forworld (/proc/f_forworld)
+  usr: (src)
+  src: null
+  call stack:
+f forworld()
+runit("f_forworld")
+world: New()
+  observer f_forworld gn=524025
+END f_forworld gn=1200000
+BEGIN f_call_in_loop
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f call in loop (/proc/f_call_in_loop)
+  usr: (src)
+  src: null
+  call stack:
+f call in loop()
+runit("f_call_in_loop")
+world: New()
+  observer f_call_in_loop gn=1048575
+END f_call_in_loop gn=1200000
+BEGIN f_callee_loop
+END f_callee_loop gn=0
+  observer f_callee_loop gn=0
+BEGIN f_two_600k
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f two 600k (/proc/f_two_600k)
+  usr: (src)
+  src: null
+  call stack:
+f two 600k()
+runit("f_two_600k")
+world: New()
+  observer f_two_600k gn=0
+  two loops done
+END f_two_600k gn=0
+BEGIN f_sleep0
+  observer f_sleep0 gn=1000
+END f_sleep0 gn=1200000
+BEGIN f_sleep1
+  observer f_sleep1 gn=100000
+END f_sleep1 gn=1200000
+BEGIN f_callee_sleep
+  observer f_callee_sleep gn=1000
+END f_callee_sleep gn=1200000
+BEGIN f_tickusage
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f tickusage (/proc/f_tickusage)
+  usr: (src)
+  src: null
+  call stack:
+f tickusage()
+runit("f_tickusage")
+world: New()
+  observer f_tickusage gn=1048575
+END f_tickusage gn=1200000
+BEGIN f_ticksleep
+  observer f_ticksleep gn=1000
+END f_ticksleep gn=1200000
+BEGIN f_spawn_in_loop
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f spawn in loop (/proc/f_spawn_in_loop)
+  usr: (src)
+  src: null
+  call stack:
+f spawn in loop()
+runit("f_spawn_in_loop")
+world: New()
+  observer f_spawn_in_loop gn=1048575
+END f_spawn_in_loop gn=1200000
+BEGIN f_bg1
+END f_bg1 gn=1200000
+BEGIN f_bg0
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f bg0 (/proc/f_bg0)
+  usr: (src)
+  src: null
+  call stack:
+f bg0()
+runit("f_bg0")
+world: New()
+  observer f_bg0 gn=1048575
+END f_bg0 gn=1200000
+BEGIN f_bg_parent
+END f_bg_parent gn=1200000
+BEGIN f_bg_child_inherits
+END f_bg_child_inherits gn=1200000
+BEGIN f_bg_child_sets
+END f_bg_child_sets gn=1200000
+BEGIN f_bg_parent_plain
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: plain (/datum/bgtest/proc/plain)
+  usr: null
+  src: /datum/bgtest (/datum/bgtest)
+  call stack:
+/datum/bgtest (/datum/bgtest): plain()
+f bg parent plain()
+runit("f_bg_parent_plain")
+world: New()
+  observer f_bg_parent_plain gn=1048575
+END f_bg_parent_plain gn=1200000
+BEGIN f_latch
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f latch (/proc/f_latch)
+  usr: (src)
+  src: null
+  call stack:
+f latch()
+runit("f_latch")
+world: New()
+  observer f_latch gn=1048575
+END f_latch gn=2300000
+BEGIN f_after_yield_budget
+  observer f_after_yield_budget gn=0
+END f_after_yield_budget gn=0
+BEGIN f_yield_then_trip
+  observer f_yield_then_trip gn=0
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f yield then trip (/proc/f_yield_then_trip)
+  usr: (src)
+  src: null
+  call stack:
+f yield then trip()
+runit("f_yield_then_trip")
+world: New()
+END f_yield_then_trip gn=1100001
+BEGIN f_ifelse_body
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f ifelse body (/proc/f_ifelse_body)
+  usr: (src)
+  src: null
+  call stack:
+f ifelse body()
+runit("f_ifelse_body")
+world: New()
+  observer f_ifelse_body gn=1048575
+END f_ifelse_body gn=1200000
+BEGIN f_text_in_loop
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f text in loop (/proc/f_text_in_loop)
+  usr: (src)
+  src: null
+  call stack:
+f text in loop()
+runit("f_text_in_loop")
+world: New()
+  observer f_text_in_loop gn=1048575
+END f_text_in_loop gn=1200000
+BEGIN f_lc0
+runtime error: Cannot write to world.loop_checks.
+proc name: f lc0 (/proc/f_lc0)
+  usr: (src)
+  src: null
+  call stack:
+f lc0()
+runit("f_lc0")
+world: New()
+END f_lc0 gn=0
+  observer f_lc0 gn=0
+BEGIN f_lc_back_on
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: f lc back on (/proc/f_lc_back_on)
+  usr: (src)
+  src: null
+  call stack:
+f lc back on()
+runit("f_lc_back_on")
+world: New()
+  observer f_lc_back_on gn=1048575
+END f_lc_back_on gn=1200000
+ALL DONE

@@ -1,0 +1,22 @@
+none 0:
+a 1:A,
+ac 2:A,C,
+touch B 0
+acb 3:A,B,C,
+dup 3:A,B,C, 1
+minus a 2:B,C,
+back a 3:A,B,C,
+assign 3:A,B,C, Y 1:A, T 1:A,
+cut c 2:A,B,
+turf holder 3:T,A,B, Y 2:A,D,
+same list 1 2:T,A,
+del b 2:T,A,
+del y 2:T,A,
+loop 1 3:T,A,C,
+loop 1 2:T,A,
+loop 2 3:T,A,C,
+loop 2 2:T,A,
+loop 3 3:T,A,C,
+loop 3 2:T,A,
+del a 1:T, T 0:
+new e 2:T,E,

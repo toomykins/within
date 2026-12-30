@@ -1,0 +1,44 @@
+/proc/gf()
+	var/f = 'two.dmi'
+	return f
+var/global/gh = 0.5
+
+/proc/nine()
+	var/icon/A = icon(gf(), "a")
+	A.MapColors(0,gh,0, 0,0,gh, gh,0,0)
+	world.log << "MC9 [A.GetPixel(5,5)]"
+
+/proc/twelve()
+	var/icon/B = icon(gf(), "a")
+	B.MapColors(0,gh,0, 0,0,gh, gh,0,0, 0.25,0.25,0.25)
+	world.log << "MC12 [B.GetPixel(5,5)]"
+
+/proc/sixteen()
+	var/icon/C = icon(gf(), "a")
+	C.MapColors(gh,0,0,0, 0,gh,0,0, 0,0,gh,0, 0,0,0,1)
+	world.log << "MC16 [C.GetPixel(5,5)]"
+
+/proc/twenty()
+	var/icon/D = icon(gf(), "a")
+	D.MapColors(gh,0,0,0, 0,gh,0,0, 0,0,gh,0, 0,0,0,1, 0,0,0,0)
+	world.log << "MC20 [D.GetPixel(5,5)]"
+
+/proc/cols()
+	var/icon/E = icon(gf(), "a")
+	E.MapColors("#4d4d4d","#969696","#1c1c1c","#000000")
+	world.log << "MCCOL [E.GetPixel(5,5)]"
+
+/proc/six()
+	var/icon/F = icon(gf(), "a")
+	F.GetPixel(5,5,"a",2,1,0)
+	world.log << "SIX ok"
+
+/world/New()
+	nine()
+	twelve()
+	sixteen()
+	twenty()
+	cols()
+	six()
+	world.log << "DONE"
+	del(world)

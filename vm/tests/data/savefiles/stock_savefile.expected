@@ -1,0 +1,95 @@
+/file eof 1
+/mob eof 1
+/matrix eof 1
+/num eof 1
+/null eof 1
+/path eof 1
+/big eof 1
+/neg eof 1
+/txt eof 1
+/empty eof 1
+/ppath eof 1
+/list eof 1
+/cyc eof 1
+/deep eof 1
+/deep/er eof 0
+/deep/er/still eof 1
+/Case eof 1
+/two eof 1
+/sub eof 1
+/sub/k1 eof 1
+/sub/k2 eof 1
+/long eof 1
+/many eof 1
+/many/1 eof 1
+/many/2 eof 1
+/many/3 eof 1
+/many/4 eof 1
+/many/5 eof 1
+/many/6 eof 1
+/many/7 eof 1
+/many/8 eof 1
+/many/9 eof 1
+/many/10 eof 1
+/many/11 eof 1
+/many/12 eof 1
+/many/13 eof 1
+/many/14 eof 1
+/many/15 eof 1
+/many/16 eof 1
+/many/17 eof 1
+/many/18 eof 1
+/many/19 eof 1
+/many/20 eof 1
+/many/21 eof 1
+/many/22 eof 1
+/many/23 eof 1
+/many/24 eof 1
+/many/25 eof 1
+/many/26 eof 1
+/many/27 eof 1
+/many/28 eof 1
+/many/29 eof 1
+/many/30 eof 1
+/many/31 eof 1
+/many/32 eof 1
+/many/33 eof 1
+/many/34 eof 1
+/many/35 eof 1
+/many/36 eof 1
+/many/37 eof 1
+/many/38 eof 1
+/many/39 eof 1
+/many/40 eof 1
+num: 1.5
+big: 1.00000002e+30
+neg: -0.100000001
+txt: 'hello "q" 
+ line {x} \ é ü €'
+empty: ''
+null: null
+path: path /obj/it
+Warning: type read from file (/mob/pl/Read) is not defined
+ppath: null
+list: (1, 'a'=2, 'b'=(3, null, 'c', ), path /obj/it=5, null, )
+cyc: thing{a 1 b 'bee' l (thing{a null b null l null o thing{a 1 b 'bee' l list.. o thing.. f null t 5} f file x.txt t 5}, thing{a 1 b 'bee' l (thing.., thing.., 'z'=thing.., ) o thing{a null b null l null o thing.. f file x.txt t 5} f null t 5}, 'z'=thing{a null b null l null o thing{a 1 b 'bee' l list.. o thing.. f null t 5} f file x.txt t 5}, ) o thing{a null b null l null o thing{a 1 b 'bee' l (thing.., thing.., 'z'=thing.., ) o thing{a null b null l null o thing.. f file x.txt t 5} f null t 5} f file x.txt t 5} f null t 5}
+file: file x.txt
+matrix: (1, 2, 3, 4, 5, 6, )
+  read extra x33
+mob: mob{Bob /mob/pl hp 33 inv (obj{it /obj/it ddd}, 'x'=obj{it /obj/it ddd}, ) dir 4 loc  c 1 ov 0 is st col #ff0000}
+deep/er/still: 'down'
+deep: 4
+sub/k1: 1
+sub/k2: 2
+gone: null
+case: null
+Case: 1
+nothing: null
+many/40: 40
+eof 1
+runtime error: Cannot read "third".other
+proc name: New (/world/New)
+  usr: null
+  src: world
+  call stack:
+world: New()

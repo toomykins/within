@@ -1,0 +1,70 @@
+1 n=1 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767)
+2 n=1 (other st='' ic=null l=-1 d=2 nm=null pl=-32767)
+3 n=1 (null)
+4 n=1 (null)
+5 n=1 (other st=null ic=looks.dmi l=-1 d=2 nm=null pl=-32767)
+6 n=1 (other st=null ic=looks.dmi l=3 d=4 nm=di pl=0)
+7 n=1 (other st=null ic= l=-1 d=2 nm=null pl=-32767)
+8 n=1 (null)
+9 n=1 (other st=null ic=looks.dmi l=-1 d=2 nm=null pl=-32767)
+10 n=1 (null)
+11 n=4 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767) (null) (other st=null ic=looks.dmi l=-1 d=2 nm=null pl=-32767) (null)
+12 n=2 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767) (other st='b' ic=null l=-1 d=2 nm=null pl=-32767)
+13 n=0
+14 n=0
+15 n=0
+16 n=0
+17 n=0
+18 n=1 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767)
+19 n=0
+20 n=0
+21 n=0
+22 n=1 (other st=null ic=null l=2 d=2 nm=turf pl=0)
+23 n=1 (null)
+24 n=1 (other st=null ic=null l=3 d=2 nm=obj pl=0)
+25 n=1 (other st='b' ic=null l=-1 d=2 nm=null pl=-32767)
+runtime error: swap not allowed for this list
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(26)
+world: New()
+27 n=3 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767) (other st='b' ic=null l=-1 d=2 nm=null pl=-32767) (other st='c' ic=null l=-1 d=2 nm=null pl=-32767)
+28 n=2 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767) (other st='a' ic=null l=-1 d=2 nm=null pl=-32767)
+29 n=1 (other st='obj' ic=looks.dmi l=3 d=2 nm=w pl=0)
+runtime error: cannot write to indexed value in this type of list
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(30)
+world: New()
+31 n=1 (other st='obj' ic=looks.dmi l=-1 d=2 nm=null pl=-32767)
+32 n=0
+33 2 other
+33 n=2 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767) (other st='b' ic=null l=-1 d=2 nm=null pl=-32767)
+34 0 0 0
+34 n=1 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767)
+35 1
+35 n=2 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767) (other st='a' ic=null l=-1 d=2 nm=null pl=-32767)
+36 1
+36 n=1 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767)
+runtime error: Static appearances are not modifiable. (Attempted to assign appearance.icon_state.)
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(37)
+world: New()
+38  | 
+38 n=1 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767)
+39 n=2 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767) (other st='b' ic=null l=-1 d=2 nm=null pl=-32767)
+40 n=1 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767)
+41p n=1 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767)
+41 n=1 (other st='a' ic=null l=-1 d=2 nm=null pl=-32767)
+42 n=0
+43 n=0
+44 n=0
+45 n=0
+46 n=0

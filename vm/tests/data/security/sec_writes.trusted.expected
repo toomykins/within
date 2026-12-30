@@ -1,0 +1,18 @@
+text2file 'w1.txt' -> 1
+text2file 'newdir/w2.txt' -> 1
+text2file '../wsx/w3.txt' -> 1
+text2file 'sub/../../w4.txt' -> 1
+text2file 'link/w5.txt' -> 1
+text2file 'sub/' -> 0
+fcopy to 'w1.txt' -> 1
+fcopy to 'newdir/w2.txt' -> 1
+fcopy to '../wsx/w3.txt' -> 1
+fcopy to 'sub/../../w4.txt' -> 1
+fcopy to 'link/w5.txt' -> 1
+fcopy to 'sub/' -> 0
+fdel 'w1.txt' -> 1
+fdel 'newdir/w2.txt' -> 1
+fdel '../wsx/w3.txt' -> 1
+fdel 'sub/../../w4.txt' -> 1
+fdel 'link/w5.txt' -> 1
+fdel 'sub/' -> 1

@@ -1,0 +1,30 @@
+t1 start loc=tt xyz=1,1,1
+Exited mm at 1,1 to tt
+Entered mm at 2,1 from tt
+t1 move r=32 xyz=2,1,1
+Exited mm at 2,1 to tt
+Entered mm at 3,1 from tt
+t1 move into dense r=32 xyz=3,1,1
+t1 coord assign xyz=1,2,1 loc=tt
+t1 off map loc=null xyz=0,0,0
+Exited mm at 1,2 to tt
+Entered mm at 2,2 from tt
+Crossed oo by mm
+t2 onto obj r=32
+Bump uu
+t2 onto solid r=0
+t2 contents: 2 1
+t2 inside xyz=0,0,0 loc=mm
+runtime error: Cannot write to atom.x.
+proc name: t2 (/proc/t2)
+  usr: (src)
+  src: null
+  call stack:
+t2()
+world: New()
+t3 block 4
+t3 range 11
+t3 orange 8
+t3 area contents 5
+t3 get_dist 2 get_dir 5
+t3 get_step 2,1

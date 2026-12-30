@@ -1,0 +1,139 @@
+1 case 0
+2 E cannot append to list
+3 case 1
+4 E special list may not be cut
+5 case 2
+6 E special list may not be cut
+7 case 3
+8 E cannot append to list
+9 case 4
+10 E swap not allowed for this list
+11 case 5
+12 E special list may not be cut
+13 case 6
+14 E cannot append to list
+15 case 7
+16 E special list may not be cut
+17 case 8
+18 E cannot remove from list
+19 case 9
+20 aa,ll,tt
+21 case 10
+22 E cannot append to list
+23 case 11
+24 case 12
+25 E cannot remove from list
+26 case 13
+27 E cannot remove from list
+28 case 14
+29 6
+30 case 15
+31 2
+32 case 16
+33 y
+34 case 17
+35 E list index out of bounds
+36 case 18
+37 E list index out of bounds
+38 case 19
+39 E bad index
+40 case 20
+41 E bad index
+42 case 21
+43 E cannot write to indexed value in this type of list
+44 case 22
+45 E bad index
+46 case 23
+47 /list
+48 case 24
+49 0
+50 case 25
+51 0
+52 case 26
+53 1
+54 case 27
+55 1
+56 77
+57 case 28
+58 E Cannot write to datum.vars.
+59 case 29
+60 0
+61 case 30
+62 E Cannot write to datum.parent_type.
+63 case 31
+64 E Cannot write to atom.locs.
+65 case 32
+66 0
+67 case 33
+68 0
+69 case 34
+70 0
+71 case 35
+72 0
+73 case 36
+74 2
+75 case 37
+76 {"aa":1,"ll":[1,2],"tt":3}
+77 case 38
+78 5
+79 case 39
+80 6
+81 8
+82 case 40
+83 0
+84 case 41
+85 E bad index
+86 case 42
+87 78
+88 case 43
+89 1
+90 case 44
+91 1
+92 case 45
+93 1
+94 case 46
+95 0
+96 case 47
+97 3
+98 0
+99 case 48
+100 aa
+101 case 49
+102 77
+103 77
+104 case 50
+105 1
+106 case 51
+107 /list
+108 0
+109 case 52
+110 E Cannot write to mob.group.
+111 case 53
+112 E Cannot write to mob.group.
+113 case 54
+114 0
+115 0
+116 case 55
+117 114
+118 null
+119 case 56
+120 pixloc(1,1,1)
+121 case 57
+122 E undefined variable /turf/var/bounds
+123 case 58
+124 E undefined variable /turf/var/pixel_step_size
+125 case 59
+126 E undefined variable /turf/var/locs
+127 case 60
+128 1
+129 1
+130 case 61
+131 null
+132 0
+133 0
+134 4
+135 case 62
+136 the k
+137 0
+138 0
+139 /list

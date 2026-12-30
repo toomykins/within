@@ -1,0 +1,15 @@
+MC9 #20106c
+MC12 #6050ac
+runtime error: list index out of bounds
+proc name: MapColors (/icon/proc/MapColors)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): MapColors(0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 1)
+sixteen()
+world: New()
+MC16 #20d840
+MC20 #106c20
+MCCOL #909090
+SIX ok
+DONE

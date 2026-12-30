@@ -1,0 +1,193 @@
+-- 0
+New 7: icons/an.dmi The thing state 5 4 null null | before st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 py=0
+ named icons/an.dmi The thing state 5 4 null null src /image
+= st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 0
+Del
+New 9: null null state null null null null null null | before st=state icon=null loc=null layer=-1 dir=2 px=0 py=0
+ named null null state null null null null src /image
+= st=state icon=null loc=null layer=-1 dir=2 px=0 0
+Del
+New 9: null null state null null 3 null null null | before st=state icon=null loc=null layer=-1 dir=2 px=3 py=0
+ named null null state null null 3 null src /image
+= st=state icon=null loc=null layer=-1 dir=2 px=3 0
+Del
+New 7: The thing null null null null null null | before st=null icon=null loc=null layer=3 dir=2 px=0 py=0
+ named The thing null null null null null null src /image
+= st=null icon=null loc=null layer=3 dir=2 px=0 0
+Del
+New 7: icons/an.dmi The thing state 5 4 null null | before st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 py=0
+ named icons/an.dmi The thing state 5 4 null null src /image
+= st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 0
+Del
+New 9: null null state null null null 3 null null | before st=state icon=null loc=null layer=-1 dir=2 px=0 py=3
+ named null null state null null null 3 src /image
+= st=state icon=null loc=null layer=-1 dir=2 px=0 0
+Del
+-- 1
+New 7: icons/an.dmi The thing state 5 4 null null | before st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 py=0
+ named icons/an.dmi The thing state 5 4 null null src /image
+= st=mine icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 0
+Del
+New 9: null null state null null null null null null | before st=state icon=null loc=null layer=-1 dir=2 px=0 py=0
+ named null null state null null null null src /image
+= st=mine icon=null loc=null layer=-1 dir=2 px=0 0
+Del
+New 9: null null state null null 3 null null null | before st=state icon=null loc=null layer=-1 dir=2 px=3 py=0
+ named null null state null null 3 null src /image
+= st=mine icon=null loc=null layer=-1 dir=2 px=3 0
+Del
+New 7: The thing null null null null null null | before st=null icon=null loc=null layer=3 dir=2 px=0 py=0
+ named The thing null null null null null null src /image
+= st=mine icon=null loc=null layer=3 dir=2 px=0 0
+Del
+New 7: icons/an.dmi The thing state 5 4 null null | before st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 py=0
+ named icons/an.dmi The thing state 5 4 null null src /image
+= st=mine icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 0
+Del
+New 9: null null state null null null 3 null null | before st=state icon=null loc=null layer=-1 dir=2 px=0 py=3
+ named null null state null null null 3 src /image
+= st=mine icon=null loc=null layer=-1 dir=2 px=0 0
+Del
+-- 2
+New 7: icons/an.dmi The thing state 5 4 null null | before st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 py=0
+ named icons/an.dmi The thing state 5 4 null null src /image
+after ..() st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0
+= st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 0
+Del
+New 9: null null state null null null null null null | before st=state icon=null loc=null layer=-1 dir=2 px=0 py=0
+ named null null state null null null null src /image
+after ..() st=state icon=null loc=null layer=-1 dir=2 px=0
+= st=state icon=null loc=null layer=-1 dir=2 px=0 0
+Del
+New 9: null null state null null 3 null null null | before st=state icon=null loc=null layer=-1 dir=2 px=3 py=0
+ named null null state null null 3 null src /image
+after ..() st=state icon=null loc=null layer=-1 dir=2 px=3
+= st=state icon=null loc=null layer=-1 dir=2 px=3 0
+Del
+New 7: The thing null null null null null null | before st=null icon=null loc=null layer=3 dir=2 px=0 py=0
+ named The thing null null null null null null src /image
+after ..() st=null icon=null loc=null layer=3 dir=2 px=0
+= st=null icon=null loc=null layer=3 dir=2 px=0 0
+Del
+New 7: icons/an.dmi The thing state 5 4 null null | before st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 py=0
+ named icons/an.dmi The thing state 5 4 null null src /image
+after ..() st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0
+= st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 0
+Del
+New 9: null null state null null null 3 null null | before st=state icon=null loc=null layer=-1 dir=2 px=0 py=3
+ named null null state null null null 3 src /image
+after ..() st=state icon=null loc=null layer=-1 dir=2 px=0
+= st=state icon=null loc=null layer=-1 dir=2 px=0 0
+Del
+-- 4
+New 7: icons/an.dmi The thing state 5 4 null null | before st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 py=0
+ named icons/an.dmi The thing state 5 4 null null src /image
+= st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 0
+Del
+New 9: null null state null null null null null null | before st=state icon=null loc=null layer=-1 dir=2 px=0 py=0
+ named null null state null null null null src /image
+= st=state icon=null loc=null layer=-1 dir=2 px=0 0
+Del
+New 9: null null state null null 3 null null null | before st=state icon=null loc=null layer=-1 dir=2 px=3 py=0
+ named null null state null null 3 null src /image
+= st=state icon=null loc=null layer=-1 dir=2 px=3 0
+Del
+New 7: The thing null null null null null null | before st=null icon=null loc=null layer=3 dir=2 px=0 py=0
+ named The thing null null null null null null src /image
+= st=null icon=null loc=null layer=3 dir=2 px=0 0
+Del
+New 7: icons/an.dmi The thing state 5 4 null null | before st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 py=0
+ named icons/an.dmi The thing state 5 4 null null src /image
+= st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 0
+Del
+New 9: null null state null null null 3 null null | before st=state icon=null loc=null layer=-1 dir=2 px=0 py=3
+ named null null state null null null 3 src /image
+= st=state icon=null loc=null layer=-1 dir=2 px=0 0
+Del
+-- 5
+New 7: icons/an.dmi The thing state 5 4 null null | before st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 py=0
+ named icons/an.dmi The thing state 5 4 null null src /image
+= st=state icon=icons/an.dmi loc=The thing layer=5 dir=4 px=0 0
+New 9: null null state null null null null null null | before st=state icon=null loc=null layer=-1 dir=2 px=0 py=0
+ named null null state null null null null src /image
+= st=state icon=null loc=null layer=-1 dir=2 px=0 0
+New 9: null null state null null 3 null null null | before st=state icon=null loc=null layer=-1 dir=2 px=3 py=0
+ named null null state null null 3 null src /image
+= st=state icon=null loc=null layer=-1 dir=2 px=3 0
+New 7: The thing null null null null null null | before st=null icon=null loc=null layer=3 dir=2 px=0 py=0
+ named The thing null null null null null null src /image
+= st=null icon=null loc=null layer=3 dir=2 px=0 0
+-- others
+New 7: icons/an.dmi icons/an.dmi state null null null null | before st=state icon=icons/an.dmi loc=null layer=-1 dir=2 px=0 py=0
+ named icons/an.dmi icons/an.dmi state null null null null src /image
+= st=state icon=icons/an.dmi loc=null layer=-1 dir=2 px=0 0
+Del
+New 9: icons/an.dmi The thing null 3 null null null null null | before st=null icon=icons/an.dmi loc=The thing layer=3 dir=2 px=0 py=0
+ named icons/an.dmi The thing null 3 null null null src /image
+= st=null icon=icons/an.dmi loc=The thing layer=3 dir=2 px=0 0
+Del
+New 9: icons/an.dmi The thing state null null null null null null | before st=state icon=icons/an.dmi loc=The thing layer=-1 dir=2 px=0 py=0
+ named icons/an.dmi The thing state null null null null src /image
+= st=state icon=icons/an.dmi loc=The thing layer=-1 dir=2 px=0 0
+Del
+New 9: icons/an.dmi The thing null null 8 null null null null | before st=null icon=icons/an.dmi loc=The thing layer=-1 dir=8 px=0 py=0
+ named icons/an.dmi The thing null null 8 null null src /image
+= st=null icon=icons/an.dmi loc=The thing layer=-1 dir=8 px=0 0
+Del
+New 7: icons/an.dmi icons/an.dmi state null null null null | before st=state icon=icons/an.dmi loc=null layer=-1 dir=2 px=0 py=0
+ named icons/an.dmi icons/an.dmi state null null null null src /image
+Del
+New 7: icons/an.dmi null null null null null null | before st=null icon=icons/an.dmi loc=null layer=-1 dir=2 px=0 py=0
+ named icons/an.dmi null null null null null null src /mutable_appearance
+ma icons/an.dmi -32767
+New 7: state null null null null null null | before st=state icon=null loc=null layer=-1 dir=2 px=0 py=0
+ named state null null null null null null src /mutable_appearance
+Del
+ma text state -32767
+New 7: icons/an.dmi The thing null null null null null | before st=null icon=null loc=The thing layer=3 dir=2 px=0 py=0
+ named icons/an.dmi The thing null null null null null src /mutable_appearance
+Del
+ma two  thing 0
+-- 1
+error bad arg name 'foo'
+ = 1 null null 
+-- 2
+error bad arg name 'foo'
+ = 1 null null 
+-- 3
+ sub.New 9: icons/an.dmi The obj 7 null null null null null null | icon=icons/an.dmi loc=The obj foo=7 src 7 f0
+ = 0 7 icons/an.dmi 0
+Del
+-- 4
+ sub.New 3: icons/an.dmi icons/an.dmi 7 | icon=icons/an.dmi loc=icons/an.dmi foo=7 src 7 f0
+ = 0 7 icons/an.dmi 0
+Del
+-- 5
+ sub.New 3: null null null | icon=null loc=null foo=null src null f0
+ = 0 null null 0
+Del
+-- 6
+ sub.New 3: icons/an.dmi null null | icon=icons/an.dmi loc=null foo=null src null f0
+ = 0 null icons/an.dmi 0
+Del
+-- 7
+ sub.New 9: icons/an.dmi The obj null null null null null null null | icon=icons/an.dmi loc=The obj foo=null src null f0
+ = 0 null icons/an.dmi 0
+Del
+-- 8
+error bad arg name 'foo'
+ = 1 null null 
+-- 9
+ = 1 null null 
+-- 10
+ = 1 null null 
+-- 11
+ sub.New 10: 1 2 3 4 5 6 7 8 9 10 | icon=1 loc=2 foo=3 src null f0
+ = 0 null null 9
+Del
+-- 12
+ sub.New 9: null null null null 4 null null 2 7 | icon=null loc=null foo=null src null f0
+ = 0 null null 7
+Del
+END
+Del

@@ -1,0 +1,83 @@
+A1 src=thing usr=
+A2 body src=thing usr=
+A3 after
+B1
+B2 body x=1
+B3 body set x=5
+B4 caller x=1
+C1
+C2 outer
+C3 inner
+C5 outer after inner
+C7 caller
+G1
+G3
+G4 -10 body
+G5
+D1
+D2 body
+D4 caller
+D5 body2
+D6 body2 after sleep-1
+D7 caller
+E1
+E-blk start
+E3 caller
+F1
+F2
+runtime error: Cannot read null.name
+proc name: errs inner (/proc/errs_inner)
+  usr: (src)
+  src: null
+  call stack:
+errs inner()
+errs inner()
+errs outer()
+world: New()
+F4 caller continues
+H2 body
+H3 caller dot=7
+H4 got 7
+WN before sleep
+G2 half body
+D-s0 queued before
+D3 body after sleep0
+C4 inner woke
+C6 outer woke
+E-blk end
+E2 body got 3
+--- thresholds
+caller -0.1
+caller -0.49
+caller -0.5
+caller -0.51
+caller -0.99
+body -1
+caller -1
+body -1.5
+caller -1.5
+body -2
+caller -2
+--- tick_lag 0.5
+caller -0.1
+caller -0.49
+body -0.5
+caller -0.5
+body -0.51
+caller -0.51
+body -0.99
+caller -0.99
+body -1
+caller -1
+body -1.5
+caller -1.5
+body -2
+caller -2
+body -0.1
+body -0.49
+body -0.5
+body -0.51
+body -0.99
+body -0.1
+body -0.49
+WN end

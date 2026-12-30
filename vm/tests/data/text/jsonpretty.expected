@@ -1,0 +1,44 @@
+plain: {"a":1,"b":[1,2,"x"],"c":null,"d":[]}
+pretty: {
+	"a": 1, 
+	"b": [
+		1, 
+		2, 
+		"x"
+	], 
+	"c": null, 
+	"d": []
+}
+pretty-const: {
+	"a": 1, 
+	"b": [
+		1, 
+		2, 
+		"x"
+	], 
+	"c": null, 
+	"d": []
+}
+flag0: {"a":1,"b":[1,2,"x"],"c":null,"d":[]}
+scalar-pretty: "hi"
+empty-pretty: []
+nested-pretty: [
+	{
+		"a": [
+			1
+		]
+	}, 
+	"z"
+]
+flag2: {"a":1,"b":[1,2,"x"],"c":null,"d":[]}
+flag4: {"a":1,"b":[1,2,"x"],"c":null,"d":[]}
+flag3: {
+	"a": 1, 
+	"b": [
+		1, 
+		2, 
+		"x"
+	], 
+	"c": null, 
+	"d": []
+}

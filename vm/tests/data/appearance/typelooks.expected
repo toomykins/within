@@ -1,0 +1,60 @@
+T plane=32671/-32865 color=null/null alpha=255/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=2/2 luminosity=0/0 dot=32671/-32865
+T plane=5/-32865 color=null/null alpha=255/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=2/2 luminosity=0/0 dot=5/-32865
+T plane=32671/-32865 color=null/null alpha=255/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=2/2 luminosity=0/0 dot=32671/-32865
+T plane=32671/-32865 color=null/null alpha=255/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=2/2 luminosity=0/0 dot=32671/-32865
+/turf/far/near plane=-98/-98 color=null/null alpha=255/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=2/2 luminosity=0/0 dot=-98/-98
+/turf/far/same plane=32671/-32865 color=null/null alpha=255/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=2/2 luminosity=0/0 dot=32671/-32865
+/turf/far/other plane=-25536/40000 color=null/null alpha=255/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=2/2 luminosity=0/0 dot=-25536/40000
+/turf/plain plane=0/0 color=null/null alpha=255/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=2/2 luminosity=0/0 dot=0/0
+/turf/start plane=32671/32671 color=null/null alpha=255/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=2/2 luminosity=0/0 dot=32671/32671
+/turf/far plane=32671/-32865 color=null/null alpha=255/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=2/2 luminosity=0/0 dot=32671/-32865
+/obj/wide plane=32765/-32771 color=null/null alpha=200/200 invisibility=50/50 pixel_x=32767/40000 maptext_width=32/32 blend_mode=2/2 layer=3/3 luminosity=2/2 glide_size=0/0 dot=32765/-32771
+thing /obj/wide image 32765 null 200 50 ma 32765 null 200
+reset /obj/wide plane=32765/-32771 color=null/null alpha=255/200 invisibility=50/50 pixel_x=32767/40000 maptext_width=32/32 blend_mode=2/2 layer=3/3 luminosity=2/2 glide_size=0/0 dot=32765/-32771
+/obj/wide/sub plane=3/3 color=null/null alpha=7/7 invisibility=50/50 pixel_x=1/1 maptext_width=32/32 blend_mode=2/2 layer=3/3 luminosity=2/2 glide_size=0/0 dot=3/3
+thing /obj/wide/sub image 3 null 7 50 ma 3 null 7
+reset /obj/wide/sub plane=3/3 color=null/null alpha=255/7 invisibility=50/50 pixel_x=1/1 maptext_width=32/32 blend_mode=2/2 layer=3/3 luminosity=2/2 glide_size=0/0 dot=3/3
+/obj/wide/sub/back plane=32765/-32771 color=null/null alpha=200/200 invisibility=50/50 pixel_x=1/1 maptext_width=32/32 blend_mode=2/2 layer=3/3 luminosity=2/2 glide_size=0/0 dot=32765/-32771
+thing /obj/wide/sub/back image 32765 null 200 50 ma 32765 null 200
+reset /obj/wide/sub/back plane=32765/-32771 color=null/null alpha=255/200 invisibility=50/50 pixel_x=1/1 maptext_width=32/32 blend_mode=2/2 layer=3/3 luminosity=2/2 glide_size=0/0 dot=32765/-32771
+/obj/tint plane=0/0 color=#ff0000/#ff000080 alpha=128/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=3/3 luminosity=0/0 glide_size=0/0 dot=0/0
+thing /obj/tint image 0 #ff0000 128 0 ma 0 #ff0000 128
+reset /obj/tint plane=0/0 color=#ff0000/#ff000080 alpha=128/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=3/3 luminosity=0/0 glide_size=0/0 dot=0/0
+/obj/tint/sub plane=0/0 color=#00ff00/#00ff00 alpha=128/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=3/3 luminosity=0/0 glide_size=0/0 dot=0/0
+thing /obj/tint/sub image 0 #00ff00 128 0 ma 0 #00ff00 128
+reset /obj/tint/sub plane=0/0 color=#00ff00/#00ff00 alpha=255/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=3/3 luminosity=0/0 glide_size=0/0 dot=0/0
+/obj/tint/clear plane=0/0 color=#ff0000/#ff000080 alpha=20/20 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=3/3 luminosity=0/0 glide_size=0/0 dot=0/0
+thing /obj/tint/clear image 0 #ff0000 20 0 ma 0 #ff0000 20
+reset /obj/tint/clear plane=0/0 color=#ff0000/#ff000080 alpha=128/20 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=3/3 luminosity=0/0 glide_size=0/0 dot=0/0
+/obj/tint/both plane=0/0 color=#0000ff/#0000ff40 alpha=90/90 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=3/3 luminosity=0/0 glide_size=0/0 dot=0/0
+thing /obj/tint/both image 0 #0000ff 90 0 ma 0 #0000ff 90
+reset /obj/tint/both plane=0/0 color=#0000ff/#0000ff40 alpha=64/90 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=3/3 luminosity=0/0 glide_size=0/0 dot=0/0
+/obj/mat plane=0/0 color=list20:0/list20:0 alpha=255/128 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=3/3 luminosity=0/0 glide_size=0/0 dot=0/0
+thing /obj/mat image 0 list20:0 255 0 ma 0 list20:0 255
+reset /obj/mat plane=0/0 color=list20:0/list20:0 alpha=255/128 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=3/3 luminosity=0/0 glide_size=0/0 dot=0/0
+/obj/mat/none plane=0/0 color=null/null alpha=128/128 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=3/3 luminosity=0/0 glide_size=0/0 dot=0/0
+thing /obj/mat/none image 0 null 128 0 ma 0 null 128
+reset /obj/mat/none plane=0/0 color=null/null alpha=255/128 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=3/3 luminosity=0/0 glide_size=0/0 dot=0/0
+far: 
+o = object(".0")
+	.0
+		type = /obj/far
+		plane = 32671
+
+far: 
+o = object(".0")
+	.0
+		type = /obj/far
+		plane = 32671
+
+far: 
+o = object(".0")
+	.0
+		type = /obj/far
+		plane = 4
+
+thing far image 32671 null 255 0 ma 32671 null 255
+T plane=32671/-32865 color=null/null alpha=255/255 invisibility=0/0 pixel_x=0/0 maptext_width=32/32 blend_mode=0/0 layer=2/2 luminosity=0/0 dot=32671/-32865
+same 1
+typed -32865
+typed -32771 200 50 40000

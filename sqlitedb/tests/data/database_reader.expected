@@ -1,0 +1,12 @@
+R:read_exec=n:1
+R:read_row=l[t:<id>=n:1,t:<name>=t:<foo>,t:<pts>=n:1.5,t:<b>,t:<n>=n:1,t:<u>=t:<u1>,]
+R:read_ins=n:11
+R:read_ins=n:12
+R:read_ins=n:100
+R:read_ins=n:500
+R:read_ins=n:501
+R:read_ins=n:600
+R:read_ins=n:601
+R:write_back=n:1
+R:write_back: err=n:0 msg=t:<>
+R:DONE

@@ -1,0 +1,15 @@
+1 pull_down: /obj/lever pulled, 3, bare: /obj/lever pulled, 0
+1 let_go_: /obj/lever let go, 3, bare: /obj/lever let go, 0
+has: 1 0 0
+1 pull_down: rusty: /obj/lever/rusty pulled, 3, bare: rusty: /obj/lever/rusty pulled, 0
+1 let_go_: /obj/lever/rusty let go, 3, bare: /obj/lever/rusty let go, 0
+has: 1 0 0
+bell 3
+bells 6
+runtime error: Cannot read null.type
+proc name: pull down (/obj/lever/proc/pull_down)
+  usr: (src)
+  src: null
+  call stack:
+pull down(3)
+world: New()

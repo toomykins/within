@@ -1,0 +1,20 @@
+tag: [0x2 [0x2 [0x3 [0xf
+datum: found /datum/app
+datum in L: found /datum/app
+datum in L is a: same
+datum not in L: null
+datum alone: found /datum/app
+datum alone is b: same
+obj: found /obj/o
+obj in L: found /obj/o
+mob in L: found /mob/m
+mob not in L2: null
+image: found /image
+list: 1
+bracketed: found /datum/app
+datum in empty: null
+datum in obj: null
+junk: null
+typed in L: found /datum/app
+freed: null
+deleted obj: null

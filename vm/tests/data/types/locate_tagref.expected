@@ -1,0 +1,6 @@
+plain=1 bracketed=1 open=0 close=0
+space plain=1 enc=0 bracketed=1
+own brackets=0 double=0
+hexlike plain=1 bracketed=0
+ref_has_tag=0 ref_hex=[0x
+deleted= 

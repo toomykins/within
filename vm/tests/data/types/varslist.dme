@@ -1,0 +1,52 @@
+world
+	maxx=2
+	maxy=2
+var/n=0
+/datum/foo
+	var/zz=1
+proc/show(nm,D)
+	var/list/L=list()
+	try
+		for(var/v in D:vars) L+="[v]"
+	catch(var/exception/e)
+		world.log << "[++n] [nm] E [e.name]"
+		return
+	var/s=""
+	for(var/v in L) s+=" [v]"
+	world.log << "[++n] [nm] [L.len][s]"
+world/New()
+	var/turf/TT=locate(1,1,1)
+	var/A=TT.loc
+	show("datum",new/datum)
+	show("foo",new/datum/foo)
+	show("obj",new/obj(locate(1,1,1)))
+	show("mob",new/mob(locate(1,1,1)))
+	show("turf",locate(1,1,1))
+	show("area",A)
+	show("movable",new/atom/movable(locate(1,1,1)))
+	show("image",image(null))
+	show("ma",new/mutable_appearance)
+	show("icon",new/icon)
+	show("matrix",matrix())
+	show("exception",new/exception)
+	show("generator",generator("num",1,2))
+	show("savefile",new/savefile)
+	show("world",world)
+	show("k",new/obj/k)
+	show("j",new/obj/k/j)
+	show("app",(new/obj).appearance)
+	show("vector",vector(1,2))
+	show("database",new/database)
+	show("query",new/database/query)
+
+	del(world)
+/obj/k
+	var/aa=1
+	var/bb=2
+	var/static/ss=3
+	var/tmp/tt=4
+	var/const/cc=5
+/obj/k/j
+	var/dd=6
+	name="x"
+	bb=7

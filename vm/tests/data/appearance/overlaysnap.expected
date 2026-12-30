@@ -1,0 +1,20 @@
+1 S after I changed: len=1 1=floor/5/#ff0000
+1 S after I added again: len=2 1=floor/5/#ff0000 2=player/9/#0000ff
+1 I still: player/9/#0000ff
+2 P1: len=1 1=floor/-1/#ff0000
+2 P2: len=1 1=floor/-1/#0000ff
+2 P3: len=1 1=floor/-1/#ff0000
+3 U after I changed: len=1 1=player/9/#0000ff
+4 A after MA changed: len=1 1=floor/5/
+4 B after MA changed: len=1 1=floor/9/
+4 entry read back: 9
+4 B2 after both changed: len=2 1=other/9/#0000ff 2=floor/9/
+5 Y after X changed: len=1 1=player/3/
+5 Y after X deleted: len=1 1=player/3/
+6 N after Outer and Inner changed: len=1 1=floor/-1/
+6 nested len: 1
+6 nested layer: 5
+7 Own after Child changed: len=1 1=player/9/
+8 R after -= RI: len=0
+8 R after -= recoloured RI: len=1 1=floor/9/
+9 Q2: len=1 1=floor/5/

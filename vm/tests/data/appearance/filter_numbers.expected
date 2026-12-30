@@ -1,0 +1,30 @@
+three: [1 2 3 ] handles 1 2 3
+first out: [2 3 ] handles x 2 3
+one in: [2 3 4 ] handles x 2 3
+one in: [2 3 4 5 ] handles x 2 3 4
+two out: [4 5 ] handles x x x 4 5
+one in: [4 5 6 ] handles x x x 4 5 6
+null: [] handles x x x x x x
+one in: [7 ] handles 7 x x x x x
+one in: [7 8 ] handles 7 8 x x x x
+set 1: [9 8 ] handles x 8 9 x x x
+list: [10 11 12 ] handles 10 11 12 x x x
+mixed: [1 2 3 4 ] handles 1 2 3 4
+one in: [5 ] handles x x x x
+a in: [5 6 ] handles 6 6 x x
+one in: [5 6 7 ] handles 6 6 x x
+another's: [5 20 ] handles 5 20
+one in: [21 ] handles 21 x
+loose twice: [1 30 30 ] handles 1 30 30 30
+write: [1 30 30 ] handles 1 30 30 31
+loose write: [1 30 30 ] handles 1 30 30 32
+eq 0 0 0 rc 1 1 name 0 ref 0 0
+in loop 0 2
+in loop 0 2
+key  
+across 0
+after 0 2
+last out, one in: [1 2 4 ] handles 1 2 4
+firsts out: [4 ] handles x x 4
+all out, one in: [5 ] handles 5 x x
+END

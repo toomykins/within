@@ -1,0 +1,52 @@
+// icon_states() lists a name once, however often the file repeats it or has it moving and not; the moving
+// argument of icon(), GetPixel() and Insert() picks a movement or a non-movement state.
+// mv_dup.dmi: a, b, a, m, m(moving), mv(moving), "", b(moving). mv_first.dmi: m(moving), m, x(moving), y.
+/proc/show(list/L)
+	var/t = ""
+	for(var/k in L)
+		t += "\[[k]\]"
+	return "[length(L)]: [t]"
+
+/proc/px(icon/I)
+	if(!I)
+		return "null"
+	return "[I.GetPixel(1,1)] w[I.Width()] [show(icon_states(I))]"
+
+/world/New()
+	..()
+	world.log << "rsc   [show(icon_states('mv_dup.dmi'))]"
+	world.log << "rsc1  [show(icon_states('mv_dup.dmi', 1))]"
+	var/icon/I = icon('mv_dup.dmi')
+	world.log << "icon  [show(icon_states(I))]"
+	world.log << "IS    [show(I.IconStates())]"
+	world.log << "pick a [I.GetPixel(1,1,"a")] b [I.GetPixel(1,1,"b")] m [I.GetPixel(1,1,"m")] mv [I.GetPixel(1,1,"mv")]"
+	var/icon/M = icon('mv_dup.dmi', "m", moving=1)
+	world.log << "dup m mv1 [px(M)]"
+	var/icon/J = icon('mv_dup.dmi', "b")
+	I.Insert(J, "a")
+	world.log << "ins a [show(icon_states(I))] pa [I.GetPixel(1,1,"a")]"
+	world.log << "first [show(icon_states('mv_first.dmi'))]"
+	world.log << "m        [px(icon('mv_first.dmi', "m"))]"
+	world.log << "m mv=0   [px(icon('mv_first.dmi', "m", moving=0))]"
+	world.log << "m mv=1   [px(icon('mv_first.dmi', "m", moving=1))]"
+	world.log << "x        [px(icon('mv_first.dmi', "x"))]"
+	world.log << "x mv=0   [px(icon('mv_first.dmi', "x", moving=0))]"
+	world.log << "x mv=1   [px(icon('mv_first.dmi', "x", moving=1))]"
+	world.log << "y mv=1   [px(icon('mv_first.dmi', "y", moving=1))]"
+	world.log << "zz mv=0  [px(icon('mv_first.dmi', "zz", moving=0))]"
+	world.log << "m mv0 d2 [px(icon('mv_first.dmi', "m", SOUTH, 1, 0))]"
+	var/n = 1
+	world.log << "m mv=var [px(icon('mv_first.dmi', "m", moving=n))]"
+	var/icon/F = icon('mv_first.dmi')
+	world.log << "gp m [F.GetPixel(1,1,"m")] m0 [F.GetPixel(1,1,"m",moving=0)] m1 [F.GetPixel(1,1,"m",moving=1)] x0 [F.GetPixel(1,1,"x",moving=0)]"
+	var/icon/S = icon('mv_first.dmi', "m", moving=0)
+	var/icon/K = icon('mv_first.dmi')
+	K.Insert(S, "x")
+	world.log << "ins x [show(icon_states(K))] [K.GetPixel(1,1,"x")] [K.GetPixel(1,1,"x",moving=1)] [K.GetPixel(1,1,"x",moving=0)]"
+	var/icon/L = icon('mv_first.dmi')
+	L.Insert(S, "x", moving=1)
+	world.log << "ins x mv1 [show(icon_states(L))] [L.GetPixel(1,1,"x",moving=1)] [L.GetPixel(1,1,"x",moving=0)]"
+	var/icon/Y = icon('mv_first.dmi')
+	Y.Insert(S, "y", moving=1)
+	world.log << "ins y mv1 [show(icon_states(Y))] [Y.GetPixel(1,1,"y",moving=1)] [Y.GetPixel(1,1,"y",moving=0)]"
+	shutdown()

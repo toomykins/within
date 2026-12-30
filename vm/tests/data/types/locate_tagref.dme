@@ -1,0 +1,35 @@
+// locate() of text: a tag is found with or without the square brackets REF() wraps around it, and a REF()ed tag
+// is url-encoded.
+/mob/m
+/world/New()
+	..()
+	var/n = 1 + length(world.name) * 0
+	var/mob/m/M = new
+	M.tag = "mob_[n]"
+	var/o1 = locate("mob_[n]")
+	var/o2 = locate("\[mob_[n]\]")
+	var/o3 = locate("\[mob_[n]")
+	var/o4 = locate("mob_[n]\]")
+	world.log << "plain=[o1 == M] bracketed=[o2 == M] open=[o3 == M] close=[o4 == M]"
+	var/mob/m/P = new
+	P.tag = "a b[n]"
+	var/p1 = locate("a b[n]")
+	var/p2 = locate("\[a%20b[n]\]")
+	var/p3 = locate("\[a b[n]\]")
+	world.log << "space plain=[p1 == P] enc=[p2 == P] bracketed=[p3 == P]"
+	var/mob/m/Q = new
+	Q.tag = "\[q[n]\]"
+	var/q1 = locate("\[q[n]\]")
+	var/q2 = locate("\[\[q[n]\]\]")
+	world.log << "own brackets=[q1 == Q] double=[q2 == Q]"
+	var/mob/m/R = new
+	R.tag = "0x1000000"
+	var/r1 = locate("0x1000000")
+	var/r2 = locate("\[0x1000000\]")
+	world.log << "hexlike plain=[r1 == R] bracketed=[r2 == R]"
+	var/s = "[M.tag]"
+	var/r = "\ref[M]"
+	world.log << "ref_has_tag=[r == "\[[s]\]"] ref_hex=[copytext(r, 1, 4)]"
+	del(M)
+	world.log << "deleted=[locate("mob_[n]")] [locate("\[mob_[n]\]")]"
+	shutdown()

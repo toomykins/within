@@ -1,0 +1,10 @@
+a/proc (3): /a/proc/p1 /a/proc/p2 /a/proc/zz 
+b/proc (1): /b/proc/p3 
+a/verb (1): /a/verb/v1 
+a (2): /a /b 
+c/proc (1): /c/proc/pc 
+str a/proc (3): /a/proc/p1 /a/proc/p2 /a/proc/zz 
+multi (2): /b/proc/p3 /a/verb/v1 
+str b/proc (1): /b/proc/p3 
+b type (1): /b 
+p is /a/proc/p2

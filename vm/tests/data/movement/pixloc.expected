@@ -1,0 +1,290 @@
+1 case 0
+2 pixloc(17,40,1)
+3 case 1
+4 pixloc(1,1,1)
+5 case 2
+6 pixloc(17.5,2.25,1)
+7 case 3
+8 pixloc(0,0,1)
+9 case 4
+10 pixloc(-5,3,1)
+11 case 5
+12 pixloc(97,3,1)
+13 case 6
+14 pixloc(96,96,1)
+15 case 7
+16 pixloc(96.9,3,1)
+17 case 8
+18 E z=0 is out of bounds in pixloc()
+19 case 9
+20 pixloc(3,3,2)
+21 case 10
+22 E z=3 is out of bounds in pixloc()
+23 case 11
+24 E pixloc(x,y,z) requires 3 numbers
+25 case 12
+26 E pixloc(x,y,z) requires 3 numbers
+27 case 13
+28 E unexpected argument in pixloc(): null
+29 case 14
+30 pixloc(1,1,1)
+31 case 15
+32 pixloc(4,5,1)
+33 case 16
+34 E bad argument in pixloc(): 3
+35 case 17
+36 pixloc(1,1,1)
+37 case 18
+38 pixloc(4,5,1)
+39 case 19
+40 pixloc(1,1,1)
+41 case 20
+42 pixloc(1,1,1)
+43 case 21
+44 pixloc(17,40,1)
+45 case 22
+46 pixloc(20,44,1)
+47 case 23
+48 E unexpected argument in pixloc(): vector(20,-3)
+49 case 24
+50 E unexpected argument in pixloc(): vector(20,-3)
+51 case 25
+52 E unexpected argument in pixloc(): "a"
+53 case 26
+54 E bad argument in pixloc(): "a"
+55 case 27
+56 pixloc(41,41,1)
+57 case 28
+58 pixloc(-2,1,1)
+59 case 29
+60 17
+61 case 30
+62 40
+63 case 31
+64 1
+65 case 32
+66 the turf
+67 case 33
+68 16
+69 case 34
+70 7
+71 case 35
+72 /pixloc
+73 case 36
+74 1
+75 case 37
+76 1
+77 case 38
+78 0
+79 case 39
+80 0
+81 case 40
+82 0
+83 case 41
+84 0
+85 case 42
+86 0
+87 case 43
+88 "pixloc(17,40,1)"
+89 case 44
+90 ["pixloc(17,40,1)"]
+91 case 45
+92 pixloc(17,40,1)
+93 case 46
+94 0
+95 case 47
+96 1
+97 case 48
+98 1
+99 case 49
+100 1
+101 case 50
+102 pixloc(37,37,1)
+103 case 51
+104 pixloc(37,37,1)
+105 case 52
+106 pixloc(-3,43,1)
+107 case 53
+108 vector(16,39)
+109 case 54
+110 vector(16,39)
+111 case 55
+112 E type mismatch: pixloc(17,40,1) + pixloc(17,40,1)
+113 case 56
+114 E Undefined operation: pixloc(17,40,1) * 2
+115 case 57
+116 0
+117 case 58
+118 E type mismatch: pixloc(17,40,1) + 3
+119 case 59
+120 E type mismatch: pixloc(17,40,1) - 3
+121 case 60
+122 E type mismatch: pixloc(17,40,1) + null
+123 case 61
+124 0
+125 case 62
+126 0
+127 case 63
+128 1
+129 case 64
+130 E undefined variable pixloc/var/vars
+131 case 65
+132 0
+133 case 66
+134 0
+135 case 67
+136 pixloc(1,1,1)
+137 case 68
+138 pixloc(1,1,1)
+139 case 69
+140 pixloc(1,1,1)
+141 case 70
+142 pixloc(1,1,1)
+143 case 71
+144 pixloc(17,17,1)
+145 case 72
+146 pixloc(17,33,1)
+147 case 73
+148 pixloc(33,33,1)
+149 case 74
+150 pixloc(1,1,1)
+151 case 75
+152 pixloc(3,4,1)
+153 case 76
+154 null
+155 case 77
+156 x
+157 case 78
+158 /pixloc
+159 case 79
+160 /pixloc
+161 case 80
+162 0
+163 case 81
+164 2
+165 case 82
+166 0
+167 case 83
+168 0
+169 case 84
+170 the turf
+171 case 85
+172 vector(17,40,1)
+173 case 86
+174 E argument 1 in vector() is non-numeric: pixloc(17,40,1)
+175 case 87
+176 x
+177 case 88
+178 E bad index
+179 case 89
+180 E cannot read from list
+181 case 90
+182 0
+183 case 91
+184 null
+185 case 92
+186 0
+187 case 93
+188 0
+189 case 94
+190 0
+191 case 95
+192 0
+193 case 96
+194 /list
+195 case 97
+196 null
+197 case 98
+198 0
+199 case 99
+200 0
+201 case 100
+202 cc
+203 case 101
+204 "vector(20,-3)"
+205 case 102
+206 pixloc(5,40,1)
+207 case 103
+208 pixloc(17,70,1)
+209 the turf
+210 case 104
+211 pixloc(17,40,2)
+212 case 105
+213 E turf out of bounds
+214 case 106
+215 pixloc(-1,40,1)
+216 case 107
+217 pixloc(500,40,1)
+218 case 108
+219 pixloc(0,40,1)
+220 case 109
+221 pixloc(17,8,1)
+222 case 110
+223 E bad turf
+224 case 111
+225 E bad turf
+226 case 112
+227 pixloc(4,40,1)
+228 case 113
+229 pixloc(5,40,1)
+230 pixloc(5,40,1)
+231 case 114
+232 pixloc(37,37,1)
+233 case 115
+234 pixloc(-3,43,1)
+235 case 116
+236 pixloc(37,37,1)
+237 pixloc(37,37,1)
+238 case 117
+239 the turf
+240 16
+241 7
+242 pixloc(17,40,1)
+243 case 118
+244 null
+245 case 119
+246 the turf
+247 case 120
+248 null
+249 case 121
+250 the turf
+251 20
+252 case 122
+253 0
+254 case 123
+255 pixloc(6,1,1)
+256 case 124
+257 pixloc(8,1,1)
+258 14
+259 the turf
+260 case 125
+261 cc
+262 case 126
+263 the turf
+264 16
+265 case 127
+266 1
+267 the turf
+268 16
+269 case 128
+270 1
+271 case 129
+272 case 130
+273 cc
+274 case 131
+275 cc
+276 case 132
+277 cc
+278 case 133
+279 pixloc(6,4,1)
+280 case 134
+281 1
+282 pixloc(33,1,1)
+283 case 135
+284 case 136
+285 the turf
+286 16
+287 7
+288 case 137
+289 the turf
+290 16

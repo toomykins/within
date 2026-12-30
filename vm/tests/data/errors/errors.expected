@@ -1,0 +1,50 @@
+A level1 got 6
+runtime error: Division by zero
+proc name: risky (/datum/box/proc/risky)
+  usr: null
+  src: /datum/box (/datum/box)
+  call stack:
+/datum/box (/datum/box): risky(0)
+level3(0)
+level2(0)
+level1(0)
+world: New()
+B level1 got 1
+runtime error: Cannot read null.inner
+proc name: nullderef (/proc/nullderef)
+  usr: (src)
+  src: null
+  call stack:
+nullderef()
+world: New()
+C 
+runtime error: Cannot execute null.risky().
+proc name: nullcall (/proc/nullcall)
+  usr: (src)
+  src: null
+  call stack:
+nullcall()
+world: New()
+D 
+runtime error: list index out of bounds
+proc name: badindex (/proc/badindex)
+  usr: (src)
+  src: null
+  call stack:
+badindex()
+world: New()
+E 
+runtime error: type mismatch: "abc" - 1
+proc name: mismatch (/proc/mismatch)
+  usr: (src)
+  src: null
+  call stack:
+mismatch()
+world: New()
+F 
+G ok 2 / caught Division by zero
+H caught boom
+I deep Division by zero
+runtime error: 
+J 
+K after

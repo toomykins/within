@@ -1,0 +1,11 @@
+start
+BUG: Maximum number of user types exceeded (16777215)!
+runtime error: Cannot execute null.New().
+proc name: fill (/proc/fill)
+  usr: (src)
+  src: null
+  call stack:
+fill()
+world: New()
+alive after, kept many
+end

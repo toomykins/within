@@ -1,0 +1,7 @@
+tag=mob_1 px=4
+tag=mob_1 found=1
+caught bad arg name 'name'
+name=orig py=0
+state=x layer=5 alpha=100 dir=4 lum=2 inv=3 suf=s
+otag=ot
+filter ok

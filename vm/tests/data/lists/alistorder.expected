@@ -1,0 +1,4 @@
+strings: a,b,c,B,
+numbers: -2,0,3.5,5,
+mixed: text:a,text:s,path,obj,obj,num:2,num:7,
+find: 1 1 0 1 0

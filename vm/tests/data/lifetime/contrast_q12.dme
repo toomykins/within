@@ -1,0 +1,27 @@
+/proc/log_(t)
+	world.log << "[t]"
+/proc/other()
+	sleep(2)
+/world/New()
+	var/a = "x[world.time]"
+	log_("a \ref[a]")
+	sleep(0)
+	var/b = "y[world.time]"
+	log_("b \ref[b]")
+	sleep(1)
+	var/c = "z[world.time]"
+	log_("c \ref[c]")
+	sleep(1)
+	var/d = "w[world.time]"
+	log_("d \ref[d]")
+	other()
+	var/e = "v[world.time]"
+	log_("e \ref[e]")
+	spawn(1)
+		log_("s")
+	var/f = "u[world.time]"
+	log_("f \ref[f]")
+	sleep(3)
+	var/g = "t[world.time]"
+	log_("g \ref[g]")
+	del(world)

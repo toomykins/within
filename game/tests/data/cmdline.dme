@@ -1,0 +1,7 @@
+// Says what the command line gave it.
+/world/New()
+	..()
+	world.log << "params [json_encode(world.params)]"
+	spawn(1)
+		world.log << "visibility [world.visibility]"
+		world.log << "marker [fexists("marker.txt")]"

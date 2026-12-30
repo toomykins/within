@@ -1,0 +1,45 @@
+x:both /mob/a: ap
+ma.both /mob/a: ap
+ob.both /mob/a: null
+oc.both /mob/a: ap
+ob:both /mob/a: null
+x:only_p /mob/a: ao
+x:only_v /mob/a: ! undefined proc or verb /mob/a/only v().
+
+ob.only_v /mob/a: null
+oc.only_v /mob/a: ! undefined proc or verb /mob/a/only v().
+
+x:n_v /mob/a: null
+ob.n_v /mob/a: null
+has /mob/a: 100
+x:both /obj/b: ! undefined proc or verb /obj/b/both one().
+
+ma.both /obj/b: ! undefined proc or verb /obj/b/both one().
+
+ob.both /obj/b: bv
+oc.both /obj/b: ! undefined proc or verb /obj/b/both one().
+
+ob:both /obj/b: bv
+x:only_p /obj/b: ! undefined proc or verb /obj/b/only p().
+
+x:only_v /obj/b: ! undefined proc or verb /obj/b/only v().
+
+ob.only_v /obj/b: bo
+oc.only_v /obj/b: ! undefined proc or verb /obj/b/only v().
+
+x:n_v /obj/b: bn
+ob.n_v /obj/b: bn
+has /obj/b: 111
+x:both /obj/c: cp
+ma.both /obj/c: cp
+ob.both /obj/c: null
+oc.both /obj/c: cp
+ob:both /obj/c: null
+x:only_p /obj/c: ! undefined proc or verb /obj/c/only p().
+
+x:only_v /obj/c: cv
+ob.only_v /obj/c: null
+oc.only_v /obj/c: cv
+x:n_v /obj/c: null
+ob.n_v /obj/c: null
+has /obj/c: 110

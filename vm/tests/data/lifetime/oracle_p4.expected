@@ -1,0 +1,18 @@
+a1 len=2: z b a= z= b=2
+a1b len=2: z b a= z=9
+a2 len=3: a b a a=1
+a2 after -= len=2: a b a= in=1
+a2 after 2nd -= len=1: b a= in=0
+Del v
+a3 replaced key; value alive?
+a3 list dropped
+Del key
+a4 k2= len=1:  nullv=
+a5 0 a=
+a5 readd a=
+a6 len=3: c b a a=1 c=3
+a6 len=4: n c b a a=1 c=3
+a7 json assoc {"a":1}
+a7 json plain ["a"]
+a7 json null-assoc {"a":null}
+a7 json part {"a":null,"b":1}

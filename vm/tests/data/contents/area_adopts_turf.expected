@@ -1,0 +1,13 @@
+start /area:area:7 /area/three:edited:2 /area/two:two:1 /area/two:edited:2 
+two /area:area:6 /area/three:edited:2 /area/two:two:2 /area/two:edited:2 
+three /area:area:6 /area/three:edited:3 /area/two:two:1 /area/two:edited:2 
+/area/four New 0 four
+four /area:area:6 /area/three:edited:2 /area/two:two:1 /area/two:edited:2 /area/four:renamed:1 
+/area/four New 2 mod
+four mod /area:area:6 /area/three:edited:1 /area/two:two:1 /area/two:edited:2 /area/four:mod:2 
+/area/four New 2 mod
+four mod2 /area:area:6 /area/three:edited:1 /area/two:two:1 /area/two:edited:2 /area/four:mod:2 
+/area/five New 1 mod
+/area/five New 0 five
+five /area:area:6 /area/three:edited:0 /area/two:two:1 /area/two:edited:2 /area/four:mod:1 /area/five:mod:2 /area/five:five:0 
+done

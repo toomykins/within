@@ -1,0 +1,49 @@
+R:q.Execute() ! Bad database
+R:q.Execute(null) ! Bad database
+R:q.Execute(5) ! Bad database
+R:q.Execute(a) = 1
+R:q.Execute() = 0
+R:rows err 1 table t already exists n 0
+R:q.Execute() = 1
+R:rows err 0  n 1
+R:q.Execute() = 1
+R:rows err 0  n 1
+R:q.Execute(null) = 1
+R:rows err 0  n 1
+R:q.Execute() = 1
+R:rows {"c":6} err 0  n 1
+R:q.Execute(b) = 0
+R:rows err 1 no such table: t n 0
+R:q.Execute() = 0
+R:rows err 1 no such table: t n 0
+R:q.Execute(a) = 1
+R:rows {"c":6} err 0 no such table: t n 1
+R:q.Execute() = 0
+R:rows err 21 out of memory n 0
+R:q.Execute() = 1
+R:rows {"c":6} err 0 out of memory n 0
+R:q.Execute() = 0
+R:rows err 1 no such table: t n 0
+R:q.Execute(a) = 1
+R:rows {"c":6} err 0 no such table: t n 0
+R:q.Execute() ! Bad database
+R:rows err 0 no such table: t n 0
+R:p.Execute("c.db") = 1
+R:rows err 1 table u already exists n 0
+R:p.Execute() = 1
+R:rows err 0  n 2
+R:p.Execute() = 1
+R:rows {"n":1} {"n":"x"} {"n":1} {"n":"x"} err 0  n 2
+R:p.Execute("a.db") = 0
+R:rows err 1 no such table: u n 0
+R:p.Execute() = 0
+R:rows err 1 no such table: u n 0
+R:p.Execute() = 0
+R:rows err 0  n 0
+R:p.Execute() = 1
+R:rows {"a":1} err 0  n 0
+R:p.Execute() = 1
+R:rows {"a":1} err 0  n 0
+R:p.Execute() = 1
+R:rows {"a":2} err 0  n 0
+R:rows {"a":2} err 0  n 0

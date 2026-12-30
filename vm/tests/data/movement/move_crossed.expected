@@ -1,0 +1,78 @@
+-- to 2
+t Uncrossed 1 the m the t n=2 usr=m
+t Crossed 2 the m the t n=2 usr=m
+o Crossed the m usr=m
+-- to 3
+t Uncrossed 2 the m the v n=2 usr=m
+o Uncrossed the m usr=m
+v Entered the m the t usr=m
+v Crossed the m usr=m
+v Entered ret null usr=m
+-- to 4
+v Exited the m the w usr=m
+v Uncrossed the m usr=m
+v Exited ret null usr=m
+area1 Uncrossed the m the w usr=m
+w Entered the m the v usr=m
+area2 Entered the m usr=m
+area2 Crossed the m usr=m
+-- to 5
+w Exited the m the v usr=m
+v Entered the m the w usr=m
+v Crossed the m usr=m
+v Entered ret null usr=m
+-- back 1
+v Exited the m the w usr=m
+v Uncrossed the m usr=m
+v Exited ret null usr=m
+w Entered the m the v usr=m
+-- back 2
+w Exited the m the v usr=m
+area2 Exited the m usr=m
+area2 Uncrossed the m usr=m
+v Entered the m the w usr=m
+v Crossed the m usr=m
+v Entered ret null usr=m
+area1 Crossed the m the w usr=m
+-- back 3
+v Exited the m the t usr=m
+v Uncrossed the m usr=m
+v Exited ret null usr=m
+t Crossed 2 the m the v n=2 usr=m
+o Crossed the m usr=m
+-- back 4
+t Uncrossed 2 the m the t n=2 usr=m
+o Uncrossed the m usr=m
+t Crossed 1 the m the t n=2 usr=m
+-- into obj
+t Uncrossed 1 the m the o n=2 usr=m
+area1 Uncrossed the m the o usr=m
+v Entered the m the o usr=m
+v Crossed the m usr=m
+v Entered ret null usr=m
+area1 Crossed the m the o usr=m
+-- obj into mob
+t Uncrossed 2 the o the m n=2 usr=U
+area1 Uncrossed the o the m usr=U
+m Entered the o usr=U
+v Entered the o the m usr=U
+v Crossed the o usr=U
+v Entered ret null usr=U
+m Crossed the o usr=U
+area1 Crossed the o the m usr=U
+-- direct
+t Crossed 1 the m the o n=2 usr=U
+t Uncrossed 1 the m the o n=2 usr=U
+t Crossed 1 the m  n=2 usr=U
+m Entered the o usr=U
+area1 Crossed the m  usr=U
+area1 Uncrossed the m  usr=U
+t Crossed 1   n=2 usr=U
+t Crossed 1   n=2 usr=U
+-- big
+t Uncrossed 1 the big the t n=2 usr=null
+t Crossed 3 the big the t n=2 usr=null
+t Uncrossed 2 the big the t n=2 usr=null
+t Crossed 4 the big the t n=2 usr=null
+-- loc
+done

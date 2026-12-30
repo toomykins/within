@@ -1,0 +1,11 @@
+name within_savefile_probe.sav cd / first no
+dir len=9: num neg str nul lst alst obj deep sub
+read 5 -2.5 hi there 1 len=3: 1 two 3 len=2: k=1 j=v 42 1
+note New anon 1
+obj /datum/note me 7 1
+sub /sub 7 len=1: inner
+dir len=10: num neg str nul lst alst obj nosuch deep sub
+export "\nnum = 5\nneg = -2.5\nstr = \"hi there\"\nnul = null\nlst = list(1,\"two\",3)\nalst = list(\"k\" = 1,\"j\" = \"v\")\ndeep\n\ter\n\t\tleaf = 42\nobj = object(\".0\")\n\t.0\n\t\ttype = /datum/note\n\t\twho = \"me\"\n\t\tn = 7\nsub\n\tinner = 7\nnosuch\n"
+export-num ". = 5\n"
+export-deep "\ner\n\tleaf = 42\n"
+export-none ""

@@ -1,0 +1,111 @@
+var/n=0
+var/list/pages = list(1)
+world/maxx=3
+world/maxy=3
+world/maxz=1
+/area
+	var/light=1
+/datum/book
+	var
+		list/pages = list()
+		list/notes = list()
+var/global/datum/book/BOOK = new
+/obj/lamp
+	name = "Tall Lamp"
+	var/area/room
+	var/image/shade
+	proc/relight()
+		return 1
+	proc/dim()
+		room.light = 0
+		room.relight()
+	proc/glow()
+		room.light = dir * 2
+	proc/refresh()
+		room.relight()
+	proc/tint()
+		shade.icon_state = 1
+	proc/tinted()
+		return shade.icon_state
+/obj/The_box/name="The box"
+/obj/bookcase
+	proc/f(var/a,var/b)
+		CRASH("x")
+/area/attic/relight()
+/mob/m
+	proc/f(var/a)
+		CRASH("y")
+/area/proc/relight()
+	return
+/image/var/disposed=0
+/image/Del()
+	world.log << "[n] image Del [icon_state]"
+	disposed=1
+	..()
+/proc/hash(var/image/I)
+	return "[I.icon_state]"
+/proc/try_(o,p,a)
+	n++
+	call(o,p)(a)
+/obj/lamp/New()
+	..()
+	n++
+	dim()
+/proc/f(a)
+	CRASH("z")
+world/New()
+	..()
+	var/obj/lamp/A=locate(/obj/lamp) in world
+	if(!A)
+		A=new(locate(2,2,1))
+	for(var/v in list(null,0,1,"a",list(1)))
+		n++
+		world.log << "[n] value"
+		A.room=v
+		spawn(0) A.dim()
+		spawn(0) A.glow()
+		spawn(0) A.refresh()
+		sleep(1)
+	for(var/v in list(null,0,1,"a",list(1),list("icon_state"=2),A,/obj/lamp,new/datum,world,image('memberaccess.dmi',"wall")))
+		n++
+		world.log << "[n] value2"
+		A.shade=v
+		spawn(0) A.tint()
+		spawn(0) world.log << "r [json_encode(A.tinted())]"
+		spawn(0) world.log << "h [hash(v)]"
+		sleep(1)
+	world.log << "len [length(BOOK.pages)] [length(BOOK.notes)]"
+	var/obj/bookcase/B=new(locate(1,2,1))
+	var/obj/bookcase/C=new(B)
+	var/obj/The_box/T=new(locate(1,1,1))
+	var/obj/bookcase/D=new
+	var/mob/m/M=new(locate(1,2,1))
+	spawn(0) B.f(C,T)
+	spawn(0) C.f(M,locate(1,1,1))
+	spawn(0) D.f(M.loc.loc,null)
+	spawn(0) M.f(D)
+	usr=M
+	spawn(0) B.f(C,T)
+	spawn(0) f(B)
+	usr=T
+	spawn(0) M.f(D)
+	usr=null
+	sleep(1)
+	world.log << "images"
+	var/image/I=image('memberaccess.dmi',"wall")
+	B.overlays+=I
+	I=null
+	world.log << "after overlay add"
+	B.overlays.Cut()
+	world.log << "after cut"
+	var/J=B.appearance
+	J=null
+	B.overlays+=image('memberaccess.dmi',"floor")
+	J=B.overlays[1]
+	B.overlays.Cut()
+	J=null
+	world.log << "after 2"
+	var/mutable_appearance/MA=new('memberaccess.dmi')
+	MA=null
+	world.log << "end"
+	del(world)

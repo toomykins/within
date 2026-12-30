@@ -1,0 +1,57 @@
+// Files in a BLOB column: what is written for one, and what comes back.
+/proc/kind(v)
+	if(isnull(v)) return "null"
+	return "[isfile(v) ? "file" : istext(v) ? "text" : isnum(v) ? "num" : "other"] icon=[isicon(v)] len=[length(v)]"
+
+/proc/ask(db, sql)
+	var/database/query/q = new(sql)
+	q.Execute(db)
+	q.NextRow()
+	return q
+
+/world/New()
+	..()
+	var/database/db = new("blob.db")
+	var/database/query/q = new("CREATE TABLE b (id INTEGER PRIMARY KEY, raw)")
+	q.Execute(db)
+	text2file("hello", "t.txt")
+	text2file("again", "u.txt")
+	var/list/items = list("copy" = fcopy_rsc(file("t.txt")), "file" = file("u.txt"), "missing" = file("nope.txt"), "null" = null, "datum" = new /datum, "list" = list(1), "type" = /datum, "number" = 5, "text" = "it's")
+	var/id = 0
+	for(var/k in items)
+		q = new("INSERT INTO b (id, raw) VALUES (?, ?)", ++id, items[k])
+		world.log << "R:insert [k] [q.Execute(db)] [q.Error()]"
+	q = new("SELECT id, typeof(raw), length(raw), raw, hex(raw) FROM b ORDER BY id")
+	q.Execute(db)
+	while(q.NextRow())
+		var/list/row = q.GetRowData()
+		world.log << "R:[q.GetColumn(1)] [q.GetColumn(2)] [q.GetColumn(3)] [kind(q.GetColumn(4))] row [kind(row["raw"])] same=[q.GetColumn(4) == row["raw"]] [q.GetColumn(5)]"
+	q = ask(db, "SELECT raw FROM b WHERE id = 1")
+	var/F = q.GetColumn(1)
+	fdel("t.txt")
+	world.log << "R:text=[file2text(F) == "hello\n"] copy=[fcopy(F, "c.txt")] [file2text("c.txt") == "hello\n"]"
+	q = ask(db, "SELECT x'e541fab70ab1ffff00ff41', x'e541fab70ab1ffff00ff42', x'000000000ab1ffff00ff41', x'e541fab70ab1ffff00ff', x'65650000ffffffff00ff', x'414243', x'', zeroblob(20)")
+	for(var/i in 1 to 8)
+		world.log << "R:literal [i] [kind(q.GetColumn(i))] [isfile(q.GetColumn(i)) ? file2text(q.GetColumn(i)) : ""]"
+	q = ask(db, "SELECT x'7638D461FDE8C54B03FF89504E470D0A1A0A0000000D494844520000000200000002080600000072B60D240000001549444154789C05C101010000008010FF4F174012C122EF03FD4A301B6D0000000049454E44AE426082'")
+	var/P = q.GetColumn(1)
+	var/icon/I = icon(P)
+	world.log << "R:picture [kind(P)] [I.Width()]x[I.Height()] [I.GetPixel(1, 1)] [I.GetPixel(2, 2)] [isnull(I.GetPixel(1, 2))]"
+	var/obj/O = new
+	O.icon = P
+	world.log << "R:worn [O.icon == P] [isicon(O.icon)]"
+	q = new("INSERT INTO b (id, raw) VALUES (20, ?)", P)
+	q.Execute(db)
+	q = ask(db, "SELECT hex(raw) FROM b WHERE id = 20")
+	world.log << "R:written [q.GetColumn(1)]"
+	I = new(P)
+	I.Scale(4, 4)
+	q = new("INSERT INTO b (id, raw) VALUES (21, ?)", I)
+	q.Execute(db)
+	q = ask(db, "SELECT typeof(raw), raw FROM b WHERE id = 21")
+	I = icon(q.GetColumn(2))
+	world.log << "R:icon [q.GetColumn(1)] [isfile(q.GetColumn(2))] [I.Width()] [I.GetPixel(1, 1)]"
+	del(q)
+	del(db)
+	del(O)
+	shutdown()

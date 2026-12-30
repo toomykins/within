@@ -1,0 +1,47 @@
+// What a savefile holds of an icon the world drew.
+var/savefile/S = new("icon_saved.sav")
+var/seed = 1
+
+/world
+	loop_checks = 0
+
+/proc/pick_num(n)
+	seed = (seed * 137 + 41) % 10007
+	return seed % n
+
+/proc/show(tag, icon/I)
+	S["k"] << I
+	var/t = S.ExportText("k")
+	var/at = findtext(t, "length=")
+	world.log << "[tag] [copytext(t, at, findtext(t, ";encoding", at))] [md5(t)]"
+
+/proc/canvas(size)
+	var/icon/I = icon('icon_saved.dmi')
+	if(size != 32)
+		I.Scale(size, size)
+	return I
+
+/world/New()
+	for(var/state in icon_states('icon_saved_states.dmi'))
+		show(state, icon('icon_saved_states.dmi', state))
+	for(var/size in list(1, 7, 32, 48, 64))
+		var/icon/I = canvas(size)
+		for(var/x = 1 to size)
+			for(var/y = 1 to size)
+				I.DrawBox(rgb(x * 4 % 256, y * 4 % 256, (x + y) * 2 % 256, 128 + x), x, y)
+		show("a slope of [size]", I)
+	for(var/kinds in list(3, 9, 256))  // long enough for several blocks, and to go past the window
+		var/icon/I = canvas(140)
+		for(var/x = 1 to 140)
+			for(var/y = 1 to 140)
+				I.DrawBox(rgb(pick_num(kinds), pick_num(kinds) * 3 % 256, y, 100 + pick_num(kinds) % 100), x, y)
+		show("noise of [kinds]", I)
+	var/icon/B = canvas(140)
+	for(var/x = 1 to 140)
+		B.DrawBox(rgb(x, 255 - x, x * 3 % 256, 200), x, 1, x, 140)
+	show("stripes", B)
+	show("the file", icon('icon_saved.dmi'))
+	show("the file by a state it does not have", icon('icon_saved.dmi', "none"))
+	S = null
+	fdel("icon_saved.sav")
+	del(world)

@@ -1,0 +1,16 @@
+typeloop: ["a"]
+  a = null
+parents: ["a"]
+  a = 1
+sizes: ["a","b","c","d","e"]
+  a = null
+  b = null
+  c = null
+  d = null
+BUG: Missing data in savefile: /
+  e = null
+twice: ["a","far"]
+  a = 1
+  far = 2
+BYOND Error: failed to parse savefile text at line 0 (reading 'list'): 
+deep 12006

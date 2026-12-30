@@ -1,0 +1,441 @@
+/proc/say(x)
+	world.log << x
+
+/proc/j(x)
+	return json_encode(x)
+
+/proc/show(regex/R)
+	return "idx=[j(R.index)] next=[j(R.next)] match=[j(R.match)] group=[j(R.group)] text=[j(R.text)]"
+
+// construct only: groups materialise on a match, so report the construction outcome and nothing else
+/proc/cc(id, pat, flags)
+	try
+		var/regex/R = new /regex(pat, flags)
+		say("[id] ok name=[j(R.name)] flags=[j(R.flags)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+// Find up to n times (the g walk), whole-string window
+/proc/cf(id, pat, flags, text, n)
+	try
+		var/regex/R = new /regex(pat, flags)
+		for(var/k in 1 to n)
+			var/r = R.Find(text)
+			say("[id] f[k]=[r] [show(R)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+// Find with a Start/End window
+/proc/cw(id, pat, flags, text, start, end)
+	try
+		var/regex/R = new /regex(pat, flags)
+		var/r = R.Find(text, start, end)
+		say("[id] w=[r] [show(R)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+// Replace
+/proc/cr(id, pat, flags, text, rep, start, end)
+	try
+		var/regex/R = new /regex(pat, flags)
+		var/r = R.Replace(text, rep, start, end)
+		say("[id] r=[j(r)] [show(R)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+// the builtins that take a regex needle
+/proc/ct(id, pat, flags, text, rep)
+	try
+		var/regex/R = new /regex(pat, flags)
+		var/a = findtext(text, R)
+		var/b = replacetext(text, R, rep)
+		var/c = splittext(text, R)
+		var/d = findtext_char(text, R)
+		var/e2 = replacetext_char(text, R, rep)
+		say("[id] ft=[a] rt=[j(b)] sp=[j(c)] ftc=[d] rtc=[j(e2)] [show(R)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+var/gA
+var/gB
+/proc/cm(id, a, b)
+	gA = a
+	gB = b
+	try
+		var/m = gA % gB
+		var/f = 0
+		var/mm = gA %% gB
+		say("[id] [a] % [b] = [m] fmod=[f] %%=[mm]")
+	catch(var/exception/e)
+		say("[id] [a] % [b] ERR [e.name]")
+
+/proc/cb(id, a, b, c, n)
+	var/pa = a
+	var/pc = c
+	var/p = ""
+	for(var/i in 1 to n)
+		p += pa
+	p += b
+	for(var/i in 1 to n)
+		p += pc
+	try
+		var/regex/R = new /regex(p)
+		say("[id] ok len=[length(p)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/cs(id, pat, flags, text, start, end, inc)
+	try
+		var/regex/R = new /regex(pat, flags)
+		var/c = splittext(text, R, start, end, inc)
+		var/a = findtext(text, R, start, end)
+		var/f = findtextEx(text, R, start, end)
+		say("[id] sp=[j(c)] ft=[a] fx=[f] [show(R)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/cq(id, pat, flags, text)
+	try
+		var/regex/R = new /regex(pat, flags)
+		for(var/k in 1 to 3)
+			var/r = R.Find_char(text)
+			say("[id] fc[k]=[r] [show(R)]")
+		var/r2 = R.Replace_char(text, "<$0>", 2)
+		say("[id] rc=[j(r2)] [show(R)]")
+		var/r3 = R.Replace_char(text, "-", 1, 3)
+		say("[id] rc2=[j(r3)] [show(R)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/cx(id, pat, flags)
+	try
+		var/regex/R = new /regex(pat, flags)
+		var/n = 5
+		var/l = list(1,2)
+		say("[id] num=[findtext(n, R)] null=[findtext(null, R)] list=[findtext(l, R)] rnum=[j(replacetext(n, R, "z"))] rnull=[j(replacetext(null, R, "z"))] snum=[j(splittext(n, R))] [show(R)]")
+		say("[id] rep-null=[j(replacetext("abc", R, null))] rep-num=[j(replacetext("abc", R, 7))]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+// regex(a, b[, c]) as a proc: a numeric last argument selects an operation (REGEX_QUOTE is regex(a, 1))
+/proc/cqt(id, a, b)
+	try
+		var/r = regex(a, b)
+		say("[id] [rshow(r)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/cqt3(id, a, b, c)
+	try
+		var/r = regex(a, b, c)
+		say("[id] [rshow(r)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/cqt0(id)
+	try
+		var/r = regex()
+		say("[id] [rshow(r)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/cqt1(id, a)
+	try
+		var/r = regex(a)
+		say("[id] [rshow(r)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+// a result in the form a JSON encoder shows it: byte-exact even where the text is not valid UTF-8
+/proc/hexs(s)
+	return json_encode(s)
+
+/proc/cb2(id, pat, flags, text)
+	try
+		var/regex/R = new /regex(pat, flags)
+		var/r = R.Replace(text, "<$0|$1>")
+		say("[id] r=[hexs(r)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/cnw0(id)
+	try
+		var/regex/R = new /regex()
+		say("[id] [rshow(R)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/cnw1(id, a)
+	try
+		var/regex/R = new /regex(a)
+		say("[id] [rshow(R)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/cnw3(id, a, b, c)
+	try
+		var/regex/R = new /regex(a, b, c)
+		say("[id] [rshow(R)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/rshow(r)
+	if(istype(r, /regex))
+		var/regex/R = r
+		return "obj name=[j(R.name)] flags=[j(R.flags)]"
+	return "val [j(r)] text=[istext(r)] null=[isnull(r)]"
+
+/proc/cbk(m, g1, g2, g3)
+	return "<[length(args)]:[j(m)]|[j(g1)]|[j(g2)]|[j(g3)]>"
+
+/proc/ccb(id, pat, flags, text)
+	try
+		var/regex/R = new /regex(pat, flags)
+		var/r = replacetext(text, R, /proc/cbk)
+		var/r2 = R.Replace(text, /proc/cbk)
+		say("[id] cb=[j(r)] cb2=[j(r2)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/cwc(id, pat, flags, text, start, end)
+	try
+		var/regex/R = new /regex(pat, flags)
+		var/r = R.Find_char(text, start, end)
+		var/a = findtext_char(text, R, start, end)
+		say("[id] fc=[r] ftc=[a] [show(R)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/cn2(id, pat, unit, n)
+	try
+		var/regex/R = new /regex(pat)
+		var/text = rep2(unit, 2 ** n) + "!"
+		var/r = R.Find(text)
+		say("[id] n=[n] len=[length(text)] r=[r] m=[length(R.match)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/rep2(s, n)
+	var/o = s
+	while(length(o) < n)
+		o += o
+	return copytext(o, 1, n + 1)
+
+/proc/cn(id, pat, unit, n)
+	try
+		var/regex/R = new /regex(pat)
+		var/text = rep2(unit, n)
+		var/r = R.Find(text)
+		say("[id] n=[n] r=[r] len=[length(R.match)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/cbm(id, a, b, c, n)
+	var/p = a
+	for(var/i in 1 to n)
+		p += b
+	p += c
+	try
+		var/regex/R = new /regex(p)
+		say("[id] ok n=[n]")
+	catch(var/exception/e)
+		say("[id] n=[n] ERR [e.name]")
+
+/proc/cp(id, pat, flags, text, rep)
+	try
+		var/regex/R = new /regex(pat, flags)
+		var/r = replacetext(text, R, rep)
+		say("[id] rt=[j(r)] [show(R)]")
+	catch(var/exception/e)
+		say("[id] ERR [e.name]")
+
+/proc/part0()
+	cqt("rx0", "a.b", 0)
+	cqt("rx1", "a.b", 1)
+	cqt("rx2", "a.b", 2)
+	cqt("rx3", "a.b", 3)
+	cqt("rx4", "a.b", -1)
+	cqt("rx5", "a.b", 1.5)
+	cqt("rx6", "a.b", 2.9)
+	cqt("rx7", "a.b", 0.5)
+	cqt("rx8", "a$b", 0)
+	cqt("rx9", "a$b", 1)
+	cqt("rx10", "a$b", 2)
+	cqt("rx11", "a$b", 3)
+	cqt("rx12", "a$b", -1)
+	cqt("rx13", "a$b", 1.5)
+	cqt("rx14", "a$b", 2.9)
+	cqt("rx15", "a$b", 0.5)
+	cqt("rx16", "a\\b", 0)
+	cqt("rx17", "a\\b", 1)
+	cqt("rx18", "a\\b", 2)
+	cqt("rx19", "a\\b", 3)
+	cqt("rx20", "a\\b", -1)
+	cqt("rx21", "a\\b", 1.5)
+	cqt("rx22", "a\\b", 2.9)
+	cqt("rx23", "a\\b", 0.5)
+	cqt("rx24", "", 0)
+	cqt("rx25", "", 1)
+	cqt("rx26", "", 2)
+	cqt("rx27", "", 3)
+	cqt("rx28", "", -1)
+	cqt("rx29", "", 1.5)
+	cqt("rx30", "", 2.9)
+	cqt("rx31", "", 0.5)
+	cqt("rx32", "plain", 0)
+	cqt("rx33", "plain", 1)
+	cqt("rx34", "plain", 2)
+	cqt("rx35", "plain", 3)
+	cqt("rx36", "plain", -1)
+	cqt("rx37", "plain", 1.5)
+	cqt("rx38", "plain", 2.9)
+	cqt("rx39", "plain", 0.5)
+	cqt("rx40", "\\^$*+?.()|{}\[]-/", 0)
+	cqt("rx41", "\\^$*+?.()|{}\[]-/", 1)
+	cqt("rx42", "\\^$*+?.()|{}\[]-/", 2)
+	cqt("rx43", "\\^$*+?.()|{}\[]-/", 3)
+	cqt("rx44", "\\^$*+?.()|{}\[]-/", -1)
+	cqt("rx45", "\\^$*+?.()|{}\[]-/", 1.5)
+	cqt("rx46", "\\^$*+?.()|{}\[]-/", 2.9)
+	cqt("rx47", "\\^$*+?.()|{}\[]-/", 0.5)
+	cqt("rx48", "a\tb\nc[ascii2text(13)]d", 0)
+	cqt("rx49", "a\tb\nc[ascii2text(13)]d", 1)
+/proc/part1()
+	cqt("rx50", "a\tb\nc[ascii2text(13)]d", 2)
+	cqt("rx51", "a\tb\nc[ascii2text(13)]d", 3)
+	cqt("rx52", "a\tb\nc[ascii2text(13)]d", -1)
+	cqt("rx53", "a\tb\nc[ascii2text(13)]d", 1.5)
+	cqt("rx54", "a\tb\nc[ascii2text(13)]d", 2.9)
+	cqt("rx55", "a\tb\nc[ascii2text(13)]d", 0.5)
+	cqt("rx56", "café 中", 0)
+	cqt("rx57", "café 中", 1)
+	cqt("rx58", "café 中", 2)
+	cqt("rx59", "café 中", 3)
+	cqt("rx60", "café 中", -1)
+	cqt("rx61", "café 中", 1.5)
+	cqt("rx62", "café 中", 2.9)
+	cqt("rx63", "café 中", 0.5)
+	cqt("rx64", "\"quoted\" 'q'", 0)
+	cqt("rx65", "\"quoted\" 'q'", 1)
+	cqt("rx66", "\"quoted\" 'q'", 2)
+	cqt("rx67", "\"quoted\" 'q'", 3)
+	cqt("rx68", "\"quoted\" 'q'", -1)
+	cqt("rx69", "\"quoted\" 'q'", 1.5)
+	cqt("rx70", "\"quoted\" 'q'", 2.9)
+	cqt("rx71", "\"quoted\" 'q'", 0.5)
+	cqt("rx72", "#<>&;:!~@%=,", 0)
+	cqt("rx73", "#<>&;:!~@%=,", 1)
+	cqt("rx74", "#<>&;:!~@%=,", 2)
+	cqt("rx75", "#<>&;:!~@%=,", 3)
+	cqt("rx76", "#<>&;:!~@%=,", -1)
+	cqt("rx77", "#<>&;:!~@%=,", 1.5)
+	cqt("rx78", "#<>&;:!~@%=,", 2.9)
+	cqt("rx79", "#<>&;:!~@%=,", 0.5)
+	cqt("rx80", " x ", 0)
+	cqt("rx81", " x ", 1)
+	cqt("rx82", " x ", 2)
+	cqt("rx83", " x ", 3)
+	cqt("rx84", " x ", -1)
+	cqt("rx85", " x ", 1.5)
+	cqt("rx86", " x ", 2.9)
+	cqt("rx87", " x ", 0.5)
+	cqt("rx88", "$1 $$ \\1", 0)
+	cqt("rx89", "$1 $$ \\1", 1)
+	cqt("rx90", "$1 $$ \\1", 2)
+	cqt("rx91", "$1 $$ \\1", 3)
+	cqt("rx92", "$1 $$ \\1", -1)
+	cqt("rx93", "$1 $$ \\1", 1.5)
+	cqt("rx94", "$1 $$ \\1", 2.9)
+	cqt("rx95", "$1 $$ \\1", 0.5)
+	cqt("rx96", "a.b", "i")
+	cqt("rx97", "a.b", "g")
+	cqt("rx98", "a.b", "")
+	cqt("rx99", "a.b", null)
+/proc/part2()
+	cqt("rx100", "a.b", "1")
+	cqt("rx101", 5, 0)
+	cqt("rx102", 5, 1)
+	cqt("rx103", 5, 2)
+	cqt("rx104", 5, 3)
+	cqt("rx105", null, 0)
+	cqt("rx106", null, 1)
+	cqt("rx107", null, 2)
+	cqt("rx108", null, 3)
+	cc("rx109", 5, null)
+	cc("rx110", null, null)
+	cc("rx111", null, "i")
+	cc("rx112", 5, "i")
+	cc("rx113", "a", 1)
+	cc("rx114", "a", 0)
+	cc("rx115", "a", 2.5)
+	cc("rx116", "", null)
+	cc("rx117", "", "g")
+	cc("rx118", "a", "")
+	cc("rx119", "a", null)
+	cqt3("rx120", "a.b", 1, 0)
+	cqt3("rx121", "a.b", 2, 0)
+	cqt3("rx122", "a.b", 0, 0)
+	cqt3("rx123", "a.b", 3, 0)
+	cqt3("rx124", "a.b", 0, 1)
+	cqt3("rx125", "a.b", -1, 0)
+	cnw0("rx126")
+	cnw1("rx127", "a.b")
+	cnw1("rx128", 5)
+	cnw1("rx129", null)
+	cnw1("rx130", 0)
+	cnw1("rx131", 1)
+	cnw1("rx132", 1.5)
+	cnw3("rx133", "a.b", "i", 1)
+	cnw3("rx134", "a.b", "i", 0)
+	cnw3("rx135", "a.b", "i", "g")
+	cnw3("rx136", "a.b", 1, 0)
+	cnw3("rx137", 5, "i", 0)
+	cnw3("rx138", "a.b", null, null)
+	cqt1("rx139", "a.b")
+	cqt1("rx140", 5)
+	cqt1("rx141", null)
+	cqt0("rx142")
+	cqt1("rx143", 0)
+	cqt1("rx144", 1)
+	cqt1("rx145", 2)
+	cqt1("rx146", 3)
+	cqt1("rx147", -1)
+	cqt1("rx148", 1.5)
+	cqt1("rx149", 0.5)
+/proc/part3()
+	cqt("rx150", 5, "i")
+	cqt("rx151", null, "i")
+	cqt("rx152", 5, null)
+	cqt("rx153", null, null)
+	cqt3("rx154", "a.b", "i", 3)
+	cqt3("rx155", "a.b", "i", -1)
+	cqt3("rx156", "a.b", 1, 3)
+	cqt3("rx157", "a.b", "i", 1.5)
+	cqt3("rx158", "a.b", "i", 0.5)
+	cqt3("rx159", "a.b", 3, 1)
+	cqt3("rx160", "a.b", null, 0)
+	cqt3("rx161", "a.b", null, 2)
+	cqt3("rx162", 5, "i", 1)
+	cqt3("rx163", 5, "i", 2)
+	cqt3("rx164", 5, "i", 0)
+	cqt3("rx165", null, "i", 1)
+	cqt3("rx166", null, 1, 1)
+	cqt3("rx167", 5, 1, 1)
+	cqt3("rx168", "a.b", "i", 1)
+	cqt3("rx169", "a.b", "i", 2)
+	cqt3("rx170", "a.b", "i", 0)
+	cqt3("rx171", "a.b", 1, 1)
+	cqt3("rx172", "a.b", 2, 1)
+	cqt3("rx173", "a.b", "i", "g")
+	cqt3("rx174", "a.b", null, 1)
+	cqt3("rx175", "a.b", 1, "i")
+	cqt3("rx176", "a.b", 2, "i")
+	cqt3("rx177", "a.b", 0, 1)
+/world/New()
+	say("start")
+	part0()
+	part1()
+	part2()
+	part3()
+	say("end")
+	del(world)

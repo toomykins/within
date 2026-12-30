@@ -1,0 +1,45 @@
+a=9 b=s c=3 st=5 gl=7
+a=42 b=z2 c=5 st=5 gl=7
+l=2
+a=2 b=z2 c=5 st=5 gl=7
+a=3 b=z2 c=5 st=5 gl=7
+a=13 b=z2 c=5 st=5 gl=7
+runtime error: undefined variable /datum/d/var/c
+proc name: rep2 (/proc/rep2)
+  usr: (src)
+  src: null
+  call stack:
+rep2()
+rep(/datum/d (/datum/d))
+world: New()
+F.vars st=102 gl=202
+a=13 b=z2 c=5 st=102 gl=77
+vars len 10 9
+ok 1
+type=/datum/d/e
+keys 10
+O bob2 1 4
+O dir 4
+runtime error: Undefined variable /datum/d/var/type
+
+proc name: p2 (/proc/p2)
+  usr: (src)
+  src: null
+  call stack:
+p2()
+world: New()
+runtime error: Undefined variable /datum/d/var/nope
+
+proc name: p3 (/proc/p3)
+  usr: (src)
+  src: null
+  call stack:
+p3()
+world: New()
+runtime error: undefined variable /datum/d/var/nope
+proc name: p4 (/proc/p4)
+  usr: (src)
+  src: null
+  call stack:
+p4()
+world: New()

@@ -1,0 +1,20 @@
+twice: len=2 1=floor/5 2=floor/5
+after one -=: len=1 1=floor/5
+after -= appearance of a copy: len=0
+after -= one that differs: len=1 1=floor/5
+after -= own: len=0
+Remove copy: 0
+after Remove: len=0
+RemoveAll live copy: 2
+after RemoveAll: len=0
+Remove text: 0
+after Remove text: len=1 1=floor/5
+-= live copy: len=0
+-= an atom: len=1 1=floor/5
+-= own appearance: len=0
+underlays: 0
+U after -=: len=2 1=floor/5 2=player/9
+U2 after -=: len=2 1=floor/5 2=player/9
+nested equal: len=0
+nested differs: len=1 1=floor/5
+transform differs: len=1 1=floor/5

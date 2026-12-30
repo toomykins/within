@@ -1,0 +1,9 @@
+"a" = (/turf/t,/area/one)
+"b" = (/turf/v,/area/one)
+"c" = (/turf/w,/area/two)
+"d" = (/turf/v,/area/two)
+
+(1,1,1) = {"
+aaaaa
+aabcd
+"}

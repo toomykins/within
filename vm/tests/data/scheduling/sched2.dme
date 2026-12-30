@@ -1,0 +1,61 @@
+// What happens to a caller when a callee sleeps.
+/proc/say(t)
+	world.log << "[world.time] [t]"
+
+/datum/slow
+	var/tag2
+
+/datum/slow/New(n)
+	tag2 = n
+	say("New [n] start")
+	sleep(2)
+	say("New [n] end")
+
+/datum/slow/Del()
+	say("Del [tag2] start")
+	sleep(2)
+	say("Del [tag2] end")
+	..()
+
+/proc/plain()
+	say("plain start")
+	sleep(2)
+	say("plain end")
+	return 7
+
+/proc/nowait()
+	set waitfor = 0
+	say("nowait start")
+	sleep(2)
+	say("nowait end")
+	return 9
+
+/proc/quick()
+	set waitfor = 0
+	say("quick")
+	return 3
+
+/proc/chain(n)
+	if(n == 0)
+		sleep(1)
+		return "bottom"
+	return "[n]>[chain(n - 1)]"
+
+/world/New()
+	say("begin")
+	var/a = plain()
+	say("plain returned [a]")
+	var/b = nowait()
+	say("nowait returned [b]")
+	var/q = quick()
+	say("quick returned [q]")
+	var/datum/slow/s = new(1)
+	say("new returned [s ? "object" : "null"]")
+	del(s)
+	say("del returned")
+	say(chain(3))
+	spawn(3)
+		say("spawned at 3")
+	sleep(10)
+	say("done")
+	del(src)

@@ -1,0 +1,32 @@
+// animate()'s `tag` names the animation and is never the target's tag var; a name that is neither an animation
+// parameter nor an animatable var (of an atom; a filter takes its own) is the runtime error `bad arg name`, which stops the call before it changes anything.
+/mob/m
+	var/zz = 1
+/world/New()
+	..()
+	var/mob/m/M = new
+	M.tag = "mob_1"
+	M.name = "orig"
+	animate(M, tag = "spin", time = 5, pixel_x = 4)
+	world.log << "tag=[M.tag] px=[M.pixel_x]"
+	animate(M, tag = null, time = 1)
+	world.log << "tag=[M.tag] found=[locate("mob_1") == M]"
+	try
+		animate(M, pixel_y = 9, name = "renamed", time = 1)
+	catch(var/e)
+		world.log << "caught [e:name]"
+	world.log << "name=[M.name] py=[M.pixel_y]"
+	animate(M, icon_state = "x", layer = 5, alpha = 100, dir = 4, luminosity = 2, invisibility = 3, suffix = "s", time = 1)
+	world.log << "state=[M.icon_state] layer=[M.layer] alpha=[M.alpha] dir=[M.dir] lum=[M.luminosity] inv=[M.invisibility] suf=[M.suffix]"
+	var/obj/o = new
+	o.tag = "ot"
+	animate(o, tag = "t2", time = 1)
+	world.log << "otag=[o.tag]"
+	M.filters = filter(type = "wave", x = 1, y = 2, size = 3, offset = 0)
+	var/f = M.filters[1]
+	try
+		animate(f, x = 0, y = 5, size = 7, offset = 1, time = 1)
+		world.log << "filter ok"
+	catch(var/e2)
+		world.log << "filter caught [e2:name]"
+	shutdown()

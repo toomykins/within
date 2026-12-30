@@ -1,0 +1,39 @@
+/proc/say(t)
+	world.log << "[world.time] [t]"
+
+/proc/napper(name, n)
+	say("[name] start")
+	sleep(n)
+	say("[name] woke")
+	return name
+
+/proc/bg()
+	set waitfor = 0
+	say("bg start")
+	sleep(2)
+	say("bg done")
+	return 5
+
+/proc/zero()
+	say("zero a")
+	sleep(0)
+	say("zero b")
+
+/world/New()
+	say("begin")
+	spawn(1)
+		say("spawn1")
+	spawn(0)
+		say("spawn0")
+	var/r = napper("A", 3)
+	say("got [r]")
+	var/x = bg()
+	say("bg returned [x]")
+	spawn()
+		zero()
+	say("before sleep")
+	sleep(1)
+	say("after sleep 1")
+	sleep(5)
+	say("end")
+	del(src)

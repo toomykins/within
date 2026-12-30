@@ -1,0 +1,75 @@
+var/n=0
+world/maxx=3
+world/maxy=3
+world/maxz=1
+/obj/The_box/name="The box"
+/obj/Prop/name="\proper pip"
+/obj/Imp/name="\improper Imp"
+/obj/bookcase
+	proc/f(var/a,var/b)
+		CRASH("x")
+/obj/bookcase/verb/some_verb()
+	CRASH("v")
+/turf/New()
+	..()
+/turf/proc/tp()
+	CRASH("t")
+/area/proc/ap()
+	CRASH("a")
+/mob/m
+	proc/f(var/a)
+		CRASH("y")
+/obj/The_box/proc/f(a)
+	CRASH("y")
+/obj/Prop/proc/f(a)
+	CRASH("y")
+/obj/Imp/proc/f(a)
+	CRASH("y")
+/proc/f(a)
+	CRASH("z")
+/proc/h(a)
+	CRASH("h[a]")
+world/New()
+	..()
+	var/obj/bookcase/B=new(locate(1,2,1))
+	var/obj/bookcase/C=new(B)
+	var/obj/The_box/T=new(locate(1,1,1))
+	var/obj/Prop/P=new(locate(1,1,1))
+	var/obj/Imp/I=new(locate(1,1,1))
+	var/obj/bookcase/D=new
+	var/mob/m/M=new(locate(1,2,1))
+	var/turf/U=locate(3,3,1)
+	var/area/A=U.loc
+	spawn(0) B.f(C,T)
+	spawn(0) C.f(M,locate(1,1,1))
+	spawn(0) D.f(A,null)
+	spawn(0) M.f(D)
+	spawn(0) T.f(T)
+	spawn(0) P.f(P)
+	spawn(0) I.f(I)
+	spawn(0) U.tp()
+	spawn(0) A.ap()
+	usr=M
+	spawn(0) B.f(C,T)
+	spawn(0) C.f(C,T)
+	spawn(0) f(B)
+	spawn(0) M.f(B)
+	usr=T
+	spawn(0) M.f(D)
+	usr=C
+	spawn(0) C.f(world,world.log)
+	usr=D
+	spawn(0) D.f(world,world.log)
+	spawn(0) B.some_verb()
+	usr=null
+	sleep(1)
+	for(var/i in 1 to 30)
+		spawn(0) h(i)
+	sleep(10)
+	for(var/i in 31 to 34)
+		spawn(0) h(i)
+	sleep(30)
+	for(var/i in 41 to 44)
+		spawn(0) h(i)
+	sleep(1)
+	del(world)

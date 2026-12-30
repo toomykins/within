@@ -1,0 +1,24 @@
+sum: 9
+sum-plain: 0
+sum-mixed: 3.5
+sum-empty: 0
+product: 15
+product-plain: 1
+product-mixed: 2.5
+product-empty: 1
+dot-self: 35
+dot-short: 0
+dot-mixed: 7.25
+dot-plain: 0
+ret-under: 1
+cut-under: len=2 b=3,c=5,
+cut-under-inc: len=1 c=5,
+ret-over: 1
+cut-over: len=2 a=1,b=3,
+ret-over-inc: 2
+cut-over-inc: len=1 a=1,
+cut-under-mixed: len=2 a=1,d=2.5,
+ret-null-bound: 0
+ret-null-bound-over: 3
+cut-over-null: len=0 
+ret-none-removed: 0

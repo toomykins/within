@@ -1,0 +1,18 @@
+recip4: 0.25
+recip0: inf
+runtime error: type mismatch: "x" ** -1
+proc name: f1 (/proc/f1)
+  usr: (src)
+  src: null
+  call stack:
+f1("x")
+world: New()
+recip-str: null
+recip-null: inf
+recip-neg: -0.125
+log-recip: 0.721348
+pow: 0.25
+sqrt: 2
+sq: 64
+cube: -512
+pow-2neg: 0.0625

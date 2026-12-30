@@ -1,0 +1,19 @@
+var/global/cnt = 0
+/proc/log_(t)
+	world.log << "[t]"
+/proc/s1()
+	var/a = "abc[cnt]"
+	log_("s1 \ref[a]")
+/world/New()
+	var/a = "first[cnt]"
+	var/r = "\ref[a]"
+	world.log << r
+	var/b = "second[cnt]"
+	var/r2 = "\ref[b]"
+	world.log << r2
+	var/c = "third[cnt]x"
+	var/r3 = "\ref[c]"
+	world.log << r3
+	log_("n [r3] [length(r3)]")
+	s1()
+	del(world)

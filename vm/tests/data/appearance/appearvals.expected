@@ -1,0 +1,41 @@
+color1: #ffaa00
+color2: #ffaa0b
+color3: #ff0000
+color4: #aabbcc
+color5: #ffaa00
+color notacolor: null
+color empty: null
+color #12: null
+color #12345: null
+color RED: #ff0000
+color #FFAA00FF: #ffaa00
+color #ffaa00cc: #ffaa00
+color Navy Blue: null
+color #GGGGGG: null
+color null: null
+pixel_z 40000: 32767
+pixel_w -40000: -32767
+pixel_x 12.6: 12
+plane -32771: 32765
+plane 40000: -25536
+plane 32768: -32768
+plane -32768: -32768
+plane -32767: -32767
+plane 3.7: 3
+plane += -32771: 32765
+pixel_x 40000: 32767
+pixel_x -40000: -32767
+pixel_y 12.6: 12
+alpha 300: 255
+alpha -5: 0
+alpha 100.6: 100
+layer 3.5: 3.5
+layer 1e6: 1000000
+image plane -32771: 32765
+image color: #ffaa00
+ma plane -32771: 32765
+ma color: #ffaa00
+default plane: 32765
+default color: #ffaa00
+sub plane: -25536
+sub color: #ff0000

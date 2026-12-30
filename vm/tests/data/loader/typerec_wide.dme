@@ -1,0 +1,2 @@
+#include "typerec.dm"
+#include "typerec_pad.dm"

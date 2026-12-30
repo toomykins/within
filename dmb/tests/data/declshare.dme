@@ -1,0 +1,39 @@
+/datum/t0
+	var/x = 1
+	var/y = 2
+/datum/t1
+	var/x = 1
+	var/y = 2
+/datum/t2
+	var/x = 1
+	var/y = 2
+/datum/t3
+	var/x = 1
+	var/y = 2
+/datum/t4
+	var/x = 1
+	var/y = 2
+/datum/t5
+	var/x = 1
+	var/y = 2
+/datum/t6
+	var/x = 1
+	var/y = 2
+/datum/t7
+	var/x = 1
+	var/y = 2
+/datum/t8
+	var/x = 1
+	var/y = 2
+/datum/t9
+	var/x = 1
+	var/y = 2
+/datum/oddA
+	var/p = 10
+	var/tmp/q = 20
+	var/const/r = 30
+/datum/oddB
+	var/z = "zed"
+/world/New()
+	world.log << "hi"
+	del(world)

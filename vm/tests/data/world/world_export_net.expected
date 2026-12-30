@@ -1,0 +1,45 @@
+/hit -> len=7 {Content-Length=11} {Content-Type=text/plain} {STATUS=200 (null)} {X-Test=abc} CONTENT=file:hit.txt 11 'hello world'
+/empty -> len=5 {Content-Length=0} {STATUS=200 (null)} CONTENT=null
+/404 -> len=5 {Content-Length=9} {STATUS=404 (null)} CONTENT=file: 9 'nope body'
+/500 -> len=5 {Content-Length=4} {STATUS=500 (null)} CONTENT=file: 4 'boom'
+/204 -> len=5 {Content-Length=0} {STATUS=204 (null)} CONTENT=null
+/redir -> len=11 {Content-Length=11} {Content-Length322=5} {Content-Type=text/plain} {Location=/hit} {STATUS=200 (null)} {X-Test=abc} CONTENT=file:hit.txt 11 'hello world'
+/redir3 -> len=21 {Content-Length=11} {Content-Length322=5} {Content-Length323=5} {Content-Length324=2} {Content-Type=text/plain} {Location=/hit} {Location322=/redir} {Location323=/redir2} {Set-Cookie=b=2} {Set-Cookie322=a=1} {STATUS=200 (null)} {X-Test=abc} CONTENT=file:hit.txt 11 'hello world'
+/dup -> len=9 {Content-Length=1} {Set-Cookie=b=2} {Set-Cookie322=a=1} {STATUS=200 (null)} {x-a=2} {X-A=1} CONTENT=file:dup 1 'd'
+/html -> len=6 {Content-Length=8} {Content-Type=text/html} {STATUS=200 (null)} CONTENT=file:html.html 8 '<b>x</b>'
+/json -> len=6 {Content-Length=2} {Content-Type=application/json} {STATUS=200 (null)} CONTENT=file:json.json 2 '{}'
+/css -> len=6 {Content-Length=3} {Content-Type=text/css} {STATUS=200 (null)} CONTENT=file:css.css 3 'a{}'
+/x.png -> len=6 {Content-Length=4} {Content-Type=image/png} {STATUS=200 (null)} CONTENT=file:x.png 4 'PNGX'
+/t.dat -> len=6 {Content-Length=2} {Content-Type=text/plain} {STATUS=200 (null)} CONTENT=file:t.txt 2 'td'
+/file.txt -> len=5 {Content-Length=2} {STATUS=200 (null)} CONTENT=file:file.txt 2 'ft'
+/trail/ -> len=5 {Content-Length=2} {STATUS=200 (null)} CONTENT=file: 2 'tr'
+/hit?a=b&c=d -> len=7 {Content-Length=11} {Content-Type=text/plain} {STATUS=200 (null)} {X-Test=abc} CONTENT=file:hit.txt 11 'hello world'
+/hit?x=1#frag -> len=7 {Content-Length=11} {Content-Type=text/plain} {STATUS=200 (null)} {X-Test=abc} CONTENT=file:hit.txt 11 'hello world'
+/loop -> len=2 {STATUS=0 (null)} CONTENT=null
+/echo -> len=5 {Content-Length=56} {STATUS=200 (null)} CONTENT=file:echo 56 'm=GET ua=libbyond/516.1684 accept=*/* auth=None len=None'
+upper -> len=7 {Content-Length=11} {Content-Type=text/plain} {STATUS=200 (null)} {X-Test=abc} CONTENT=file:hit.txt 11 'hello world'
+userinfo -> len=5 {Content-Length=70} {STATUS=200 (null)} CONTENT=file:echo 70 'm=GET ua=libbyond/516.1684 accept=*/* auth=Basic dXNlcjpwdw== len=None'
+second arg -> len=5 {Content-Length=56} {STATUS=200 (null)} CONTENT=file:echo 56 'm=GET ua=libbyond/516.1684 accept=*/* auth=None len=None'
+blank in url -> len=2 {STATUS=0 (null)} CONTENT=null
+refused -> len=2 {STATUS=0 (null)} CONTENT=null
+tls to plain -> len=2 {STATUS=0 (null)} CONTENT=null
+no host -> len=2 {STATUS=0 (null)} CONTENT=null
+topic str -> hello text
+topic num -> 42 num
+topic float -> 3.5 num
+topic list -> null
+topic null -> null
+topic with space -> echo:with space text
+topic a=1&b=2 -> echo:a=1&b=2 text
+topic %41%20x -> echo:%41%20x text
+topic big -> x text
+topic  -> echo: text
+topic no query -> echo: text
+topic slash -> echo:/?str text
+host:port -> echo: text
+refused -> null
+bad port -> null
+
+no port -> null
+localhost -> hello text
+DONE

@@ -1,0 +1,19 @@
+"a" = (/obj/crate,/obj/crate,/obj/crate/big,/mob/guard,/turf/ground,/area/inside)
+"b" = (/obj/crate{n = 4; name = "marked"},/obj/crate{kind = /obj/crate/big; items = list("p" = 1, "q" = list(7, 8), "r")},/mob/guard{dir = 4; route = list(1, 2)},/turf/ground{depth = 6; name = "pit"},/area/inside)
+"c" = (/thing,/thing{n = 50},/tile,/zone)
+"d" = (/obj/crate{kind = null; n = -1.5; items = null},/obj/crate{kind = /mob/guard; n = 300},/obj/crate{kind = 'a1.dmi'; name = null},/obj/crate{kind = /obj/crate/proc/open; icon = 'a1.dmi'},/turf/ground,/turf/ground/wet,/area/inside{label = "cellar"; name = "Cellar"})
+"e" = (/turf/ground/wet,/area/inside)
+"f" = (/mob/guard,/mob/guard{n = 9},/thing,/obj/crate/big{name = "last"},/tile{depth = 3},/zone{label = "far"})
+
+(1,1,1) = {"
+ab
+ca
+"}
+(1,1,2) = {"
+de
+ee
+"}
+(1,1,3) = {"
+fa
+bf
+"}

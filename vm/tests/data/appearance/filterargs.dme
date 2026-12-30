@@ -1,0 +1,3840 @@
+var/n=0
+proc/s(v)
+	if(isnull(v)) return "null"
+	if(istext(v)) return "\"[v]\""
+	if(isnum(v)) return num2text(v,9)
+	return "J[json_encode(v)] [istype(v,/list)] [istype(v,/matrix)]"
+proc/t_alpha()
+	var/F=filter(type="alpha")
+	world.log << "[++n] alpha [json_encode(F)]"
+	try
+		world.log << "[++n] alpha.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] alpha.type E:[e_type.name]"
+	try
+		world.log << "[++n] alpha.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] alpha.name E:[e_name.name]"
+	try
+		world.log << "[++n] alpha.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] alpha.size E:[e_size.name]"
+	try
+		world.log << "[++n] alpha.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] alpha.x E:[e_x.name]"
+	try
+		world.log << "[++n] alpha.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] alpha.y E:[e_y.name]"
+	try
+		world.log << "[++n] alpha.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] alpha.color E:[e_color.name]"
+	try
+		world.log << "[++n] alpha.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] alpha.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] alpha.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] alpha.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] alpha.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] alpha.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] alpha.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] alpha.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] alpha.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] alpha.space E:[e_space.name]"
+	try
+		world.log << "[++n] alpha.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] alpha.density E:[e_density.name]"
+	try
+		world.log << "[++n] alpha.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] alpha.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] alpha.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] alpha.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] alpha.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] alpha.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] alpha.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] alpha.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] alpha.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] alpha.blend_mode E:[e_blend_mode.name]"
+proc/t_angular_blur()
+	var/F=filter(type="angular_blur")
+	world.log << "[++n] angular_blur [json_encode(F)]"
+	try
+		world.log << "[++n] angular_blur.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] angular_blur.type E:[e_type.name]"
+	try
+		world.log << "[++n] angular_blur.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] angular_blur.name E:[e_name.name]"
+	try
+		world.log << "[++n] angular_blur.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] angular_blur.size E:[e_size.name]"
+	try
+		world.log << "[++n] angular_blur.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] angular_blur.x E:[e_x.name]"
+	try
+		world.log << "[++n] angular_blur.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] angular_blur.y E:[e_y.name]"
+	try
+		world.log << "[++n] angular_blur.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] angular_blur.color E:[e_color.name]"
+	try
+		world.log << "[++n] angular_blur.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] angular_blur.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] angular_blur.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] angular_blur.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] angular_blur.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] angular_blur.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] angular_blur.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] angular_blur.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] angular_blur.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] angular_blur.space E:[e_space.name]"
+	try
+		world.log << "[++n] angular_blur.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] angular_blur.density E:[e_density.name]"
+	try
+		world.log << "[++n] angular_blur.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] angular_blur.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] angular_blur.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] angular_blur.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] angular_blur.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] angular_blur.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] angular_blur.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] angular_blur.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] angular_blur.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] angular_blur.blend_mode E:[e_blend_mode.name]"
+proc/t_bloom()
+	var/F=filter(type="bloom")
+	world.log << "[++n] bloom [json_encode(F)]"
+	try
+		world.log << "[++n] bloom.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] bloom.type E:[e_type.name]"
+	try
+		world.log << "[++n] bloom.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] bloom.name E:[e_name.name]"
+	try
+		world.log << "[++n] bloom.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] bloom.size E:[e_size.name]"
+	try
+		world.log << "[++n] bloom.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] bloom.x E:[e_x.name]"
+	try
+		world.log << "[++n] bloom.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] bloom.y E:[e_y.name]"
+	try
+		world.log << "[++n] bloom.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] bloom.color E:[e_color.name]"
+	try
+		world.log << "[++n] bloom.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] bloom.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] bloom.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] bloom.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] bloom.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] bloom.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] bloom.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] bloom.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] bloom.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] bloom.space E:[e_space.name]"
+	try
+		world.log << "[++n] bloom.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] bloom.density E:[e_density.name]"
+	try
+		world.log << "[++n] bloom.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] bloom.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] bloom.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] bloom.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] bloom.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] bloom.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] bloom.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] bloom.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] bloom.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] bloom.blend_mode E:[e_blend_mode.name]"
+proc/t_blur()
+	var/F=filter(type="blur")
+	world.log << "[++n] blur [json_encode(F)]"
+	try
+		world.log << "[++n] blur.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] blur.type E:[e_type.name]"
+	try
+		world.log << "[++n] blur.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] blur.name E:[e_name.name]"
+	try
+		world.log << "[++n] blur.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] blur.size E:[e_size.name]"
+	try
+		world.log << "[++n] blur.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] blur.x E:[e_x.name]"
+	try
+		world.log << "[++n] blur.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] blur.y E:[e_y.name]"
+	try
+		world.log << "[++n] blur.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] blur.color E:[e_color.name]"
+	try
+		world.log << "[++n] blur.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] blur.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] blur.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] blur.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] blur.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] blur.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] blur.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] blur.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] blur.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] blur.space E:[e_space.name]"
+	try
+		world.log << "[++n] blur.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] blur.density E:[e_density.name]"
+	try
+		world.log << "[++n] blur.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] blur.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] blur.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] blur.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] blur.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] blur.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] blur.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] blur.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] blur.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] blur.blend_mode E:[e_blend_mode.name]"
+proc/t_color()
+	var/F=filter(type="color")
+	world.log << "[++n] color [json_encode(F)]"
+	try
+		world.log << "[++n] color.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] color.type E:[e_type.name]"
+	try
+		world.log << "[++n] color.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] color.name E:[e_name.name]"
+	try
+		world.log << "[++n] color.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] color.size E:[e_size.name]"
+	try
+		world.log << "[++n] color.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] color.x E:[e_x.name]"
+	try
+		world.log << "[++n] color.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] color.y E:[e_y.name]"
+	try
+		world.log << "[++n] color.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] color.color E:[e_color.name]"
+	try
+		world.log << "[++n] color.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] color.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] color.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] color.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] color.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] color.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] color.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] color.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] color.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] color.space E:[e_space.name]"
+	try
+		world.log << "[++n] color.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] color.density E:[e_density.name]"
+	try
+		world.log << "[++n] color.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] color.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] color.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] color.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] color.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] color.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] color.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] color.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] color.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] color.blend_mode E:[e_blend_mode.name]"
+proc/t_displace()
+	var/F=filter(type="displace")
+	world.log << "[++n] displace [json_encode(F)]"
+	try
+		world.log << "[++n] displace.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] displace.type E:[e_type.name]"
+	try
+		world.log << "[++n] displace.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] displace.name E:[e_name.name]"
+	try
+		world.log << "[++n] displace.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] displace.size E:[e_size.name]"
+	try
+		world.log << "[++n] displace.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] displace.x E:[e_x.name]"
+	try
+		world.log << "[++n] displace.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] displace.y E:[e_y.name]"
+	try
+		world.log << "[++n] displace.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] displace.color E:[e_color.name]"
+	try
+		world.log << "[++n] displace.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] displace.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] displace.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] displace.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] displace.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] displace.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] displace.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] displace.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] displace.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] displace.space E:[e_space.name]"
+	try
+		world.log << "[++n] displace.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] displace.density E:[e_density.name]"
+	try
+		world.log << "[++n] displace.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] displace.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] displace.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] displace.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] displace.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] displace.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] displace.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] displace.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] displace.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] displace.blend_mode E:[e_blend_mode.name]"
+proc/t_drop_shadow()
+	var/F=filter(type="drop_shadow")
+	world.log << "[++n] drop_shadow [json_encode(F)]"
+	try
+		world.log << "[++n] drop_shadow.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] drop_shadow.type E:[e_type.name]"
+	try
+		world.log << "[++n] drop_shadow.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] drop_shadow.name E:[e_name.name]"
+	try
+		world.log << "[++n] drop_shadow.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] drop_shadow.size E:[e_size.name]"
+	try
+		world.log << "[++n] drop_shadow.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] drop_shadow.x E:[e_x.name]"
+	try
+		world.log << "[++n] drop_shadow.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] drop_shadow.y E:[e_y.name]"
+	try
+		world.log << "[++n] drop_shadow.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] drop_shadow.color E:[e_color.name]"
+	try
+		world.log << "[++n] drop_shadow.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] drop_shadow.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] drop_shadow.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] drop_shadow.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] drop_shadow.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] drop_shadow.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] drop_shadow.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] drop_shadow.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] drop_shadow.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] drop_shadow.space E:[e_space.name]"
+	try
+		world.log << "[++n] drop_shadow.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] drop_shadow.density E:[e_density.name]"
+	try
+		world.log << "[++n] drop_shadow.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] drop_shadow.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] drop_shadow.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] drop_shadow.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] drop_shadow.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] drop_shadow.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] drop_shadow.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] drop_shadow.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] drop_shadow.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] drop_shadow.blend_mode E:[e_blend_mode.name]"
+proc/t_layer()
+	var/F=filter(type="layer")
+	world.log << "[++n] layer [json_encode(F)]"
+	try
+		world.log << "[++n] layer.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] layer.type E:[e_type.name]"
+	try
+		world.log << "[++n] layer.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] layer.name E:[e_name.name]"
+	try
+		world.log << "[++n] layer.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] layer.size E:[e_size.name]"
+	try
+		world.log << "[++n] layer.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] layer.x E:[e_x.name]"
+	try
+		world.log << "[++n] layer.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] layer.y E:[e_y.name]"
+	try
+		world.log << "[++n] layer.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] layer.color E:[e_color.name]"
+	try
+		world.log << "[++n] layer.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] layer.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] layer.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] layer.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] layer.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] layer.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] layer.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] layer.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] layer.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] layer.space E:[e_space.name]"
+	try
+		world.log << "[++n] layer.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] layer.density E:[e_density.name]"
+	try
+		world.log << "[++n] layer.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] layer.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] layer.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] layer.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] layer.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] layer.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] layer.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] layer.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] layer.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] layer.blend_mode E:[e_blend_mode.name]"
+proc/t_motion_blur()
+	var/F=filter(type="motion_blur")
+	world.log << "[++n] motion_blur [json_encode(F)]"
+	try
+		world.log << "[++n] motion_blur.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] motion_blur.type E:[e_type.name]"
+	try
+		world.log << "[++n] motion_blur.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] motion_blur.name E:[e_name.name]"
+	try
+		world.log << "[++n] motion_blur.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] motion_blur.size E:[e_size.name]"
+	try
+		world.log << "[++n] motion_blur.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] motion_blur.x E:[e_x.name]"
+	try
+		world.log << "[++n] motion_blur.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] motion_blur.y E:[e_y.name]"
+	try
+		world.log << "[++n] motion_blur.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] motion_blur.color E:[e_color.name]"
+	try
+		world.log << "[++n] motion_blur.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] motion_blur.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] motion_blur.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] motion_blur.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] motion_blur.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] motion_blur.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] motion_blur.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] motion_blur.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] motion_blur.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] motion_blur.space E:[e_space.name]"
+	try
+		world.log << "[++n] motion_blur.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] motion_blur.density E:[e_density.name]"
+	try
+		world.log << "[++n] motion_blur.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] motion_blur.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] motion_blur.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] motion_blur.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] motion_blur.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] motion_blur.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] motion_blur.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] motion_blur.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] motion_blur.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] motion_blur.blend_mode E:[e_blend_mode.name]"
+proc/t_outline()
+	var/F=filter(type="outline")
+	world.log << "[++n] outline [json_encode(F)]"
+	try
+		world.log << "[++n] outline.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] outline.type E:[e_type.name]"
+	try
+		world.log << "[++n] outline.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] outline.name E:[e_name.name]"
+	try
+		world.log << "[++n] outline.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] outline.size E:[e_size.name]"
+	try
+		world.log << "[++n] outline.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] outline.x E:[e_x.name]"
+	try
+		world.log << "[++n] outline.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] outline.y E:[e_y.name]"
+	try
+		world.log << "[++n] outline.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] outline.color E:[e_color.name]"
+	try
+		world.log << "[++n] outline.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] outline.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] outline.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] outline.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] outline.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] outline.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] outline.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] outline.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] outline.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] outline.space E:[e_space.name]"
+	try
+		world.log << "[++n] outline.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] outline.density E:[e_density.name]"
+	try
+		world.log << "[++n] outline.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] outline.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] outline.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] outline.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] outline.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] outline.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] outline.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] outline.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] outline.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] outline.blend_mode E:[e_blend_mode.name]"
+proc/t_radial_blur()
+	var/F=filter(type="radial_blur")
+	world.log << "[++n] radial_blur [json_encode(F)]"
+	try
+		world.log << "[++n] radial_blur.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] radial_blur.type E:[e_type.name]"
+	try
+		world.log << "[++n] radial_blur.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] radial_blur.name E:[e_name.name]"
+	try
+		world.log << "[++n] radial_blur.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] radial_blur.size E:[e_size.name]"
+	try
+		world.log << "[++n] radial_blur.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] radial_blur.x E:[e_x.name]"
+	try
+		world.log << "[++n] radial_blur.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] radial_blur.y E:[e_y.name]"
+	try
+		world.log << "[++n] radial_blur.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] radial_blur.color E:[e_color.name]"
+	try
+		world.log << "[++n] radial_blur.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] radial_blur.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] radial_blur.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] radial_blur.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] radial_blur.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] radial_blur.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] radial_blur.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] radial_blur.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] radial_blur.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] radial_blur.space E:[e_space.name]"
+	try
+		world.log << "[++n] radial_blur.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] radial_blur.density E:[e_density.name]"
+	try
+		world.log << "[++n] radial_blur.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] radial_blur.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] radial_blur.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] radial_blur.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] radial_blur.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] radial_blur.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] radial_blur.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] radial_blur.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] radial_blur.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] radial_blur.blend_mode E:[e_blend_mode.name]"
+proc/t_rays()
+	var/F=filter(type="rays")
+	world.log << "[++n] rays [json_encode(F)]"
+	try
+		world.log << "[++n] rays.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] rays.type E:[e_type.name]"
+	try
+		world.log << "[++n] rays.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] rays.name E:[e_name.name]"
+	try
+		world.log << "[++n] rays.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] rays.size E:[e_size.name]"
+	try
+		world.log << "[++n] rays.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] rays.x E:[e_x.name]"
+	try
+		world.log << "[++n] rays.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] rays.y E:[e_y.name]"
+	try
+		world.log << "[++n] rays.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] rays.color E:[e_color.name]"
+	try
+		world.log << "[++n] rays.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] rays.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] rays.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] rays.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] rays.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] rays.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] rays.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] rays.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] rays.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] rays.space E:[e_space.name]"
+	try
+		world.log << "[++n] rays.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] rays.density E:[e_density.name]"
+	try
+		world.log << "[++n] rays.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] rays.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] rays.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] rays.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] rays.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] rays.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] rays.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] rays.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] rays.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] rays.blend_mode E:[e_blend_mode.name]"
+proc/t_ripple()
+	var/F=filter(type="ripple")
+	world.log << "[++n] ripple [json_encode(F)]"
+	try
+		world.log << "[++n] ripple.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] ripple.type E:[e_type.name]"
+	try
+		world.log << "[++n] ripple.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] ripple.name E:[e_name.name]"
+	try
+		world.log << "[++n] ripple.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] ripple.size E:[e_size.name]"
+	try
+		world.log << "[++n] ripple.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] ripple.x E:[e_x.name]"
+	try
+		world.log << "[++n] ripple.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] ripple.y E:[e_y.name]"
+	try
+		world.log << "[++n] ripple.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] ripple.color E:[e_color.name]"
+	try
+		world.log << "[++n] ripple.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] ripple.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] ripple.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] ripple.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] ripple.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] ripple.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] ripple.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] ripple.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] ripple.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] ripple.space E:[e_space.name]"
+	try
+		world.log << "[++n] ripple.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] ripple.density E:[e_density.name]"
+	try
+		world.log << "[++n] ripple.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] ripple.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] ripple.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] ripple.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] ripple.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] ripple.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] ripple.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] ripple.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] ripple.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] ripple.blend_mode E:[e_blend_mode.name]"
+proc/t_wave()
+	var/F=filter(type="wave")
+	world.log << "[++n] wave [json_encode(F)]"
+	try
+		world.log << "[++n] wave.type [s(F:type)]"
+	catch(var/exception/e_type)
+		world.log << "[n] wave.type E:[e_type.name]"
+	try
+		world.log << "[++n] wave.name [s(F:name)]"
+	catch(var/exception/e_name)
+		world.log << "[n] wave.name E:[e_name.name]"
+	try
+		world.log << "[++n] wave.size [s(F:size)]"
+	catch(var/exception/e_size)
+		world.log << "[n] wave.size E:[e_size.name]"
+	try
+		world.log << "[++n] wave.x [s(F:x)]"
+	catch(var/exception/e_x)
+		world.log << "[n] wave.x E:[e_x.name]"
+	try
+		world.log << "[++n] wave.y [s(F:y)]"
+	catch(var/exception/e_y)
+		world.log << "[n] wave.y E:[e_y.name]"
+	try
+		world.log << "[++n] wave.color [s(F:color)]"
+	catch(var/exception/e_color)
+		world.log << "[n] wave.color E:[e_color.name]"
+	try
+		world.log << "[++n] wave.offset [s(F:offset)]"
+	catch(var/exception/e_offset)
+		world.log << "[n] wave.offset E:[e_offset.name]"
+	try
+		world.log << "[++n] wave.flags [s(F:flags)]"
+	catch(var/exception/e_flags)
+		world.log << "[n] wave.flags E:[e_flags.name]"
+	try
+		world.log << "[++n] wave.icon [s(F:icon)]"
+	catch(var/exception/e_icon)
+		world.log << "[n] wave.icon E:[e_icon.name]"
+	try
+		world.log << "[++n] wave.render_source [s(F:render_source)]"
+	catch(var/exception/e_render_source)
+		world.log << "[n] wave.render_source E:[e_render_source.name]"
+	try
+		world.log << "[++n] wave.space [s(F:space)]"
+	catch(var/exception/e_space)
+		world.log << "[n] wave.space E:[e_space.name]"
+	try
+		world.log << "[++n] wave.density [s(F:density)]"
+	catch(var/exception/e_density)
+		world.log << "[n] wave.density E:[e_density.name]"
+	try
+		world.log << "[++n] wave.repeat [s(F:repeat)]"
+	catch(var/exception/e_repeat)
+		world.log << "[n] wave.repeat E:[e_repeat.name]"
+	try
+		world.log << "[++n] wave.radius [s(F:radius)]"
+	catch(var/exception/e_radius)
+		world.log << "[n] wave.radius E:[e_radius.name]"
+	try
+		world.log << "[++n] wave.falloff [s(F:falloff)]"
+	catch(var/exception/e_falloff)
+		world.log << "[n] wave.falloff E:[e_falloff.name]"
+	try
+		world.log << "[++n] wave.transform [s(F:transform)]"
+	catch(var/exception/e_transform)
+		world.log << "[n] wave.transform E:[e_transform.name]"
+	try
+		world.log << "[++n] wave.blend_mode [s(F:blend_mode)]"
+	catch(var/exception/e_blend_mode)
+		world.log << "[n] wave.blend_mode E:[e_blend_mode.name]"
+proc/w(nm,F,list/A)
+	world.log << "[++n] [nm] [json_encode(F)]"
+proc/a_0()
+	var/F
+	try
+		F=filter(type="blur")
+		F:size=5
+		world.log << "[++n] set blur.size=0 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set blur.size=0 E:[e0.name]"
+	try
+		F=filter(type="blur",size=5)
+		world.log << "[++n] new blur.size=0 [s(F:size)]"
+	catch(var/exception/f0)
+		world.log << "[n] new blur.size=0 E:[f0.name]"
+	try
+		F=filter(type="blur")
+		F:size=-3
+		world.log << "[++n] set blur.size=1 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set blur.size=1 E:[e1.name]"
+	try
+		F=filter(type="blur",size=-3)
+		world.log << "[++n] new blur.size=1 [s(F:size)]"
+	catch(var/exception/f1)
+		world.log << "[n] new blur.size=1 E:[f1.name]"
+	try
+		F=filter(type="blur")
+		F:size=2.5
+		world.log << "[++n] set blur.size=2 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set blur.size=2 E:[e2.name]"
+	try
+		F=filter(type="blur",size=2.5)
+		world.log << "[++n] new blur.size=2 [s(F:size)]"
+	catch(var/exception/f2)
+		world.log << "[n] new blur.size=2 E:[f2.name]"
+	try
+		F=filter(type="blur")
+		F:size=300
+		world.log << "[++n] set blur.size=3 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set blur.size=3 E:[e3.name]"
+	try
+		F=filter(type="blur",size=300)
+		world.log << "[++n] new blur.size=3 [s(F:size)]"
+	catch(var/exception/f3)
+		world.log << "[n] new blur.size=3 E:[f3.name]"
+	try
+		F=filter(type="blur")
+		F:size=null
+		world.log << "[++n] set blur.size=4 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set blur.size=4 E:[e4.name]"
+	try
+		F=filter(type="blur",size=null)
+		world.log << "[++n] new blur.size=4 [s(F:size)]"
+	catch(var/exception/f4)
+		world.log << "[n] new blur.size=4 E:[f4.name]"
+	try
+		F=filter(type="blur")
+		F:size="abc"
+		world.log << "[++n] set blur.size=5 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set blur.size=5 E:[e5.name]"
+	try
+		F=filter(type="blur",size="abc")
+		world.log << "[++n] new blur.size=5 [s(F:size)]"
+	catch(var/exception/f5)
+		world.log << "[n] new blur.size=5 E:[f5.name]"
+	try
+		F=filter(type="blur")
+		F:size="#f00"
+		world.log << "[++n] set blur.size=6 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set blur.size=6 E:[e6.name]"
+	try
+		F=filter(type="blur",size="#f00")
+		world.log << "[++n] new blur.size=6 [s(F:size)]"
+	catch(var/exception/f6)
+		world.log << "[n] new blur.size=6 E:[f6.name]"
+	try
+		F=filter(type="blur")
+		F:size="#12345678"
+		world.log << "[++n] set blur.size=7 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set blur.size=7 E:[e7.name]"
+	try
+		F=filter(type="blur",size="#12345678")
+		world.log << "[++n] new blur.size=7 [s(F:size)]"
+	catch(var/exception/f7)
+		world.log << "[n] new blur.size=7 E:[f7.name]"
+	try
+		F=filter(type="blur")
+		F:size=list(1,2)
+		world.log << "[++n] set blur.size=8 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set blur.size=8 E:[e8.name]"
+	try
+		F=filter(type="blur",size=list(1,2))
+		world.log << "[++n] new blur.size=8 [s(F:size)]"
+	catch(var/exception/f8)
+		world.log << "[n] new blur.size=8 E:[f8.name]"
+	try
+		F=filter(type="blur")
+		F:size=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set blur.size=9 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set blur.size=9 E:[e9.name]"
+	try
+		F=filter(type="blur",size=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new blur.size=9 [s(F:size)]"
+	catch(var/exception/f9)
+		world.log << "[n] new blur.size=9 E:[f9.name]"
+	try
+		F=filter(type="blur")
+		F:size='looks.dmi'
+		world.log << "[++n] set blur.size=10 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set blur.size=10 E:[e10.name]"
+	try
+		F=filter(type="blur",size='looks.dmi')
+		world.log << "[++n] new blur.size=10 [s(F:size)]"
+	catch(var/exception/f10)
+		world.log << "[n] new blur.size=10 E:[f10.name]"
+	try
+		F=filter(type="blur")
+		F:size=1e6
+		world.log << "[++n] set blur.size=11 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set blur.size=11 E:[e11.name]"
+	try
+		F=filter(type="blur",size=1e6)
+		world.log << "[++n] new blur.size=11 [s(F:size)]"
+	catch(var/exception/f11)
+		world.log << "[n] new blur.size=11 E:[f11.name]"
+	try
+		F=filter(type="blur")
+		F:size=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set blur.size=12 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set blur.size=12 E:[e12.name]"
+	try
+		F=filter(type="blur",size=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new blur.size=12 [s(F:size)]"
+	catch(var/exception/f12)
+		world.log << "[n] new blur.size=12 E:[f12.name]"
+proc/a_1()
+	var/F
+	try
+		F=filter(type="outline")
+		F:color=5
+		world.log << "[++n] set outline.color=0 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set outline.color=0 E:[e0.name]"
+	try
+		F=filter(type="outline",color=5)
+		world.log << "[++n] new outline.color=0 [s(F:color)]"
+	catch(var/exception/f0)
+		world.log << "[n] new outline.color=0 E:[f0.name]"
+	try
+		F=filter(type="outline")
+		F:color=-3
+		world.log << "[++n] set outline.color=1 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set outline.color=1 E:[e1.name]"
+	try
+		F=filter(type="outline",color=-3)
+		world.log << "[++n] new outline.color=1 [s(F:color)]"
+	catch(var/exception/f1)
+		world.log << "[n] new outline.color=1 E:[f1.name]"
+	try
+		F=filter(type="outline")
+		F:color=2.5
+		world.log << "[++n] set outline.color=2 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set outline.color=2 E:[e2.name]"
+	try
+		F=filter(type="outline",color=2.5)
+		world.log << "[++n] new outline.color=2 [s(F:color)]"
+	catch(var/exception/f2)
+		world.log << "[n] new outline.color=2 E:[f2.name]"
+	try
+		F=filter(type="outline")
+		F:color=300
+		world.log << "[++n] set outline.color=3 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set outline.color=3 E:[e3.name]"
+	try
+		F=filter(type="outline",color=300)
+		world.log << "[++n] new outline.color=3 [s(F:color)]"
+	catch(var/exception/f3)
+		world.log << "[n] new outline.color=3 E:[f3.name]"
+	try
+		F=filter(type="outline")
+		F:color=null
+		world.log << "[++n] set outline.color=4 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set outline.color=4 E:[e4.name]"
+	try
+		F=filter(type="outline",color=null)
+		world.log << "[++n] new outline.color=4 [s(F:color)]"
+	catch(var/exception/f4)
+		world.log << "[n] new outline.color=4 E:[f4.name]"
+	try
+		F=filter(type="outline")
+		F:color="abc"
+		world.log << "[++n] set outline.color=5 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set outline.color=5 E:[e5.name]"
+	try
+		F=filter(type="outline",color="abc")
+		world.log << "[++n] new outline.color=5 [s(F:color)]"
+	catch(var/exception/f5)
+		world.log << "[n] new outline.color=5 E:[f5.name]"
+	try
+		F=filter(type="outline")
+		F:color="#f00"
+		world.log << "[++n] set outline.color=6 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set outline.color=6 E:[e6.name]"
+	try
+		F=filter(type="outline",color="#f00")
+		world.log << "[++n] new outline.color=6 [s(F:color)]"
+	catch(var/exception/f6)
+		world.log << "[n] new outline.color=6 E:[f6.name]"
+	try
+		F=filter(type="outline")
+		F:color="#12345678"
+		world.log << "[++n] set outline.color=7 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set outline.color=7 E:[e7.name]"
+	try
+		F=filter(type="outline",color="#12345678")
+		world.log << "[++n] new outline.color=7 [s(F:color)]"
+	catch(var/exception/f7)
+		world.log << "[n] new outline.color=7 E:[f7.name]"
+	try
+		F=filter(type="outline")
+		F:color=list(1,2)
+		world.log << "[++n] set outline.color=8 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set outline.color=8 E:[e8.name]"
+	try
+		F=filter(type="outline",color=list(1,2))
+		world.log << "[++n] new outline.color=8 [s(F:color)]"
+	catch(var/exception/f8)
+		world.log << "[n] new outline.color=8 E:[f8.name]"
+	try
+		F=filter(type="outline")
+		F:color=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set outline.color=9 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set outline.color=9 E:[e9.name]"
+	try
+		F=filter(type="outline",color=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new outline.color=9 [s(F:color)]"
+	catch(var/exception/f9)
+		world.log << "[n] new outline.color=9 E:[f9.name]"
+	try
+		F=filter(type="outline")
+		F:color='looks.dmi'
+		world.log << "[++n] set outline.color=10 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set outline.color=10 E:[e10.name]"
+	try
+		F=filter(type="outline",color='looks.dmi')
+		world.log << "[++n] new outline.color=10 [s(F:color)]"
+	catch(var/exception/f10)
+		world.log << "[n] new outline.color=10 E:[f10.name]"
+	try
+		F=filter(type="outline")
+		F:color=1e6
+		world.log << "[++n] set outline.color=11 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set outline.color=11 E:[e11.name]"
+	try
+		F=filter(type="outline",color=1e6)
+		world.log << "[++n] new outline.color=11 [s(F:color)]"
+	catch(var/exception/f11)
+		world.log << "[n] new outline.color=11 E:[f11.name]"
+	try
+		F=filter(type="outline")
+		F:color=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set outline.color=12 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set outline.color=12 E:[e12.name]"
+	try
+		F=filter(type="outline",color=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new outline.color=12 [s(F:color)]"
+	catch(var/exception/f12)
+		world.log << "[n] new outline.color=12 E:[f12.name]"
+proc/a_2()
+	var/F
+	try
+		F=filter(type="outline")
+		F:flags=5
+		world.log << "[++n] set outline.flags=0 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set outline.flags=0 E:[e0.name]"
+	try
+		F=filter(type="outline",flags=5)
+		world.log << "[++n] new outline.flags=0 [s(F:flags)]"
+	catch(var/exception/f0)
+		world.log << "[n] new outline.flags=0 E:[f0.name]"
+	try
+		F=filter(type="outline")
+		F:flags=-3
+		world.log << "[++n] set outline.flags=1 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set outline.flags=1 E:[e1.name]"
+	try
+		F=filter(type="outline",flags=-3)
+		world.log << "[++n] new outline.flags=1 [s(F:flags)]"
+	catch(var/exception/f1)
+		world.log << "[n] new outline.flags=1 E:[f1.name]"
+	try
+		F=filter(type="outline")
+		F:flags=2.5
+		world.log << "[++n] set outline.flags=2 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set outline.flags=2 E:[e2.name]"
+	try
+		F=filter(type="outline",flags=2.5)
+		world.log << "[++n] new outline.flags=2 [s(F:flags)]"
+	catch(var/exception/f2)
+		world.log << "[n] new outline.flags=2 E:[f2.name]"
+	try
+		F=filter(type="outline")
+		F:flags=300
+		world.log << "[++n] set outline.flags=3 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set outline.flags=3 E:[e3.name]"
+	try
+		F=filter(type="outline",flags=300)
+		world.log << "[++n] new outline.flags=3 [s(F:flags)]"
+	catch(var/exception/f3)
+		world.log << "[n] new outline.flags=3 E:[f3.name]"
+	try
+		F=filter(type="outline")
+		F:flags=null
+		world.log << "[++n] set outline.flags=4 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set outline.flags=4 E:[e4.name]"
+	try
+		F=filter(type="outline",flags=null)
+		world.log << "[++n] new outline.flags=4 [s(F:flags)]"
+	catch(var/exception/f4)
+		world.log << "[n] new outline.flags=4 E:[f4.name]"
+	try
+		F=filter(type="outline")
+		F:flags="abc"
+		world.log << "[++n] set outline.flags=5 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set outline.flags=5 E:[e5.name]"
+	try
+		F=filter(type="outline",flags="abc")
+		world.log << "[++n] new outline.flags=5 [s(F:flags)]"
+	catch(var/exception/f5)
+		world.log << "[n] new outline.flags=5 E:[f5.name]"
+	try
+		F=filter(type="outline")
+		F:flags="#f00"
+		world.log << "[++n] set outline.flags=6 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set outline.flags=6 E:[e6.name]"
+	try
+		F=filter(type="outline",flags="#f00")
+		world.log << "[++n] new outline.flags=6 [s(F:flags)]"
+	catch(var/exception/f6)
+		world.log << "[n] new outline.flags=6 E:[f6.name]"
+	try
+		F=filter(type="outline")
+		F:flags="#12345678"
+		world.log << "[++n] set outline.flags=7 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set outline.flags=7 E:[e7.name]"
+	try
+		F=filter(type="outline",flags="#12345678")
+		world.log << "[++n] new outline.flags=7 [s(F:flags)]"
+	catch(var/exception/f7)
+		world.log << "[n] new outline.flags=7 E:[f7.name]"
+	try
+		F=filter(type="outline")
+		F:flags=list(1,2)
+		world.log << "[++n] set outline.flags=8 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set outline.flags=8 E:[e8.name]"
+	try
+		F=filter(type="outline",flags=list(1,2))
+		world.log << "[++n] new outline.flags=8 [s(F:flags)]"
+	catch(var/exception/f8)
+		world.log << "[n] new outline.flags=8 E:[f8.name]"
+	try
+		F=filter(type="outline")
+		F:flags=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set outline.flags=9 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set outline.flags=9 E:[e9.name]"
+	try
+		F=filter(type="outline",flags=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new outline.flags=9 [s(F:flags)]"
+	catch(var/exception/f9)
+		world.log << "[n] new outline.flags=9 E:[f9.name]"
+	try
+		F=filter(type="outline")
+		F:flags='looks.dmi'
+		world.log << "[++n] set outline.flags=10 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set outline.flags=10 E:[e10.name]"
+	try
+		F=filter(type="outline",flags='looks.dmi')
+		world.log << "[++n] new outline.flags=10 [s(F:flags)]"
+	catch(var/exception/f10)
+		world.log << "[n] new outline.flags=10 E:[f10.name]"
+	try
+		F=filter(type="outline")
+		F:flags=1e6
+		world.log << "[++n] set outline.flags=11 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set outline.flags=11 E:[e11.name]"
+	try
+		F=filter(type="outline",flags=1e6)
+		world.log << "[++n] new outline.flags=11 [s(F:flags)]"
+	catch(var/exception/f11)
+		world.log << "[n] new outline.flags=11 E:[f11.name]"
+	try
+		F=filter(type="outline")
+		F:flags=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set outline.flags=12 [s(F:flags)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set outline.flags=12 E:[e12.name]"
+	try
+		F=filter(type="outline",flags=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new outline.flags=12 [s(F:flags)]"
+	catch(var/exception/f12)
+		world.log << "[n] new outline.flags=12 E:[f12.name]"
+proc/a_3()
+	var/F
+	try
+		F=filter(type="drop_shadow")
+		F:color=5
+		world.log << "[++n] set drop_shadow.color=0 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set drop_shadow.color=0 E:[e0.name]"
+	try
+		F=filter(type="drop_shadow",color=5)
+		world.log << "[++n] new drop_shadow.color=0 [s(F:color)]"
+	catch(var/exception/f0)
+		world.log << "[n] new drop_shadow.color=0 E:[f0.name]"
+	try
+		F=filter(type="drop_shadow")
+		F:color=-3
+		world.log << "[++n] set drop_shadow.color=1 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set drop_shadow.color=1 E:[e1.name]"
+	try
+		F=filter(type="drop_shadow",color=-3)
+		world.log << "[++n] new drop_shadow.color=1 [s(F:color)]"
+	catch(var/exception/f1)
+		world.log << "[n] new drop_shadow.color=1 E:[f1.name]"
+	try
+		F=filter(type="drop_shadow")
+		F:color=2.5
+		world.log << "[++n] set drop_shadow.color=2 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set drop_shadow.color=2 E:[e2.name]"
+	try
+		F=filter(type="drop_shadow",color=2.5)
+		world.log << "[++n] new drop_shadow.color=2 [s(F:color)]"
+	catch(var/exception/f2)
+		world.log << "[n] new drop_shadow.color=2 E:[f2.name]"
+	try
+		F=filter(type="drop_shadow")
+		F:color=300
+		world.log << "[++n] set drop_shadow.color=3 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set drop_shadow.color=3 E:[e3.name]"
+	try
+		F=filter(type="drop_shadow",color=300)
+		world.log << "[++n] new drop_shadow.color=3 [s(F:color)]"
+	catch(var/exception/f3)
+		world.log << "[n] new drop_shadow.color=3 E:[f3.name]"
+	try
+		F=filter(type="drop_shadow")
+		F:color=null
+		world.log << "[++n] set drop_shadow.color=4 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set drop_shadow.color=4 E:[e4.name]"
+	try
+		F=filter(type="drop_shadow",color=null)
+		world.log << "[++n] new drop_shadow.color=4 [s(F:color)]"
+	catch(var/exception/f4)
+		world.log << "[n] new drop_shadow.color=4 E:[f4.name]"
+	try
+		F=filter(type="drop_shadow")
+		F:color="abc"
+		world.log << "[++n] set drop_shadow.color=5 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set drop_shadow.color=5 E:[e5.name]"
+	try
+		F=filter(type="drop_shadow",color="abc")
+		world.log << "[++n] new drop_shadow.color=5 [s(F:color)]"
+	catch(var/exception/f5)
+		world.log << "[n] new drop_shadow.color=5 E:[f5.name]"
+	try
+		F=filter(type="drop_shadow")
+		F:color="#f00"
+		world.log << "[++n] set drop_shadow.color=6 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set drop_shadow.color=6 E:[e6.name]"
+	try
+		F=filter(type="drop_shadow",color="#f00")
+		world.log << "[++n] new drop_shadow.color=6 [s(F:color)]"
+	catch(var/exception/f6)
+		world.log << "[n] new drop_shadow.color=6 E:[f6.name]"
+	try
+		F=filter(type="drop_shadow")
+		F:color="#12345678"
+		world.log << "[++n] set drop_shadow.color=7 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set drop_shadow.color=7 E:[e7.name]"
+	try
+		F=filter(type="drop_shadow",color="#12345678")
+		world.log << "[++n] new drop_shadow.color=7 [s(F:color)]"
+	catch(var/exception/f7)
+		world.log << "[n] new drop_shadow.color=7 E:[f7.name]"
+	try
+		F=filter(type="drop_shadow")
+		F:color=list(1,2)
+		world.log << "[++n] set drop_shadow.color=8 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set drop_shadow.color=8 E:[e8.name]"
+	try
+		F=filter(type="drop_shadow",color=list(1,2))
+		world.log << "[++n] new drop_shadow.color=8 [s(F:color)]"
+	catch(var/exception/f8)
+		world.log << "[n] new drop_shadow.color=8 E:[f8.name]"
+	try
+		F=filter(type="drop_shadow")
+		F:color=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set drop_shadow.color=9 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set drop_shadow.color=9 E:[e9.name]"
+	try
+		F=filter(type="drop_shadow",color=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new drop_shadow.color=9 [s(F:color)]"
+	catch(var/exception/f9)
+		world.log << "[n] new drop_shadow.color=9 E:[f9.name]"
+	try
+		F=filter(type="drop_shadow")
+		F:color='looks.dmi'
+		world.log << "[++n] set drop_shadow.color=10 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set drop_shadow.color=10 E:[e10.name]"
+	try
+		F=filter(type="drop_shadow",color='looks.dmi')
+		world.log << "[++n] new drop_shadow.color=10 [s(F:color)]"
+	catch(var/exception/f10)
+		world.log << "[n] new drop_shadow.color=10 E:[f10.name]"
+	try
+		F=filter(type="drop_shadow")
+		F:color=1e6
+		world.log << "[++n] set drop_shadow.color=11 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set drop_shadow.color=11 E:[e11.name]"
+	try
+		F=filter(type="drop_shadow",color=1e6)
+		world.log << "[++n] new drop_shadow.color=11 [s(F:color)]"
+	catch(var/exception/f11)
+		world.log << "[n] new drop_shadow.color=11 E:[f11.name]"
+	try
+		F=filter(type="drop_shadow")
+		F:color=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set drop_shadow.color=12 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set drop_shadow.color=12 E:[e12.name]"
+	try
+		F=filter(type="drop_shadow",color=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new drop_shadow.color=12 [s(F:color)]"
+	catch(var/exception/f12)
+		world.log << "[n] new drop_shadow.color=12 E:[f12.name]"
+proc/a_4()
+	var/F
+	try
+		F=filter(type="alpha")
+		F:icon=5
+		world.log << "[++n] set alpha.icon=0 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set alpha.icon=0 E:[e0.name]"
+	try
+		F=filter(type="alpha",icon=5)
+		world.log << "[++n] new alpha.icon=0 [s(F:icon)]"
+	catch(var/exception/f0)
+		world.log << "[n] new alpha.icon=0 E:[f0.name]"
+	try
+		F=filter(type="alpha")
+		F:icon=-3
+		world.log << "[++n] set alpha.icon=1 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set alpha.icon=1 E:[e1.name]"
+	try
+		F=filter(type="alpha",icon=-3)
+		world.log << "[++n] new alpha.icon=1 [s(F:icon)]"
+	catch(var/exception/f1)
+		world.log << "[n] new alpha.icon=1 E:[f1.name]"
+	try
+		F=filter(type="alpha")
+		F:icon=2.5
+		world.log << "[++n] set alpha.icon=2 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set alpha.icon=2 E:[e2.name]"
+	try
+		F=filter(type="alpha",icon=2.5)
+		world.log << "[++n] new alpha.icon=2 [s(F:icon)]"
+	catch(var/exception/f2)
+		world.log << "[n] new alpha.icon=2 E:[f2.name]"
+	try
+		F=filter(type="alpha")
+		F:icon=300
+		world.log << "[++n] set alpha.icon=3 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set alpha.icon=3 E:[e3.name]"
+	try
+		F=filter(type="alpha",icon=300)
+		world.log << "[++n] new alpha.icon=3 [s(F:icon)]"
+	catch(var/exception/f3)
+		world.log << "[n] new alpha.icon=3 E:[f3.name]"
+	try
+		F=filter(type="alpha")
+		F:icon=null
+		world.log << "[++n] set alpha.icon=4 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set alpha.icon=4 E:[e4.name]"
+	try
+		F=filter(type="alpha",icon=null)
+		world.log << "[++n] new alpha.icon=4 [s(F:icon)]"
+	catch(var/exception/f4)
+		world.log << "[n] new alpha.icon=4 E:[f4.name]"
+	try
+		F=filter(type="alpha")
+		F:icon="abc"
+		world.log << "[++n] set alpha.icon=5 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set alpha.icon=5 E:[e5.name]"
+	try
+		F=filter(type="alpha",icon="abc")
+		world.log << "[++n] new alpha.icon=5 [s(F:icon)]"
+	catch(var/exception/f5)
+		world.log << "[n] new alpha.icon=5 E:[f5.name]"
+	try
+		F=filter(type="alpha")
+		F:icon="#f00"
+		world.log << "[++n] set alpha.icon=6 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set alpha.icon=6 E:[e6.name]"
+	try
+		F=filter(type="alpha",icon="#f00")
+		world.log << "[++n] new alpha.icon=6 [s(F:icon)]"
+	catch(var/exception/f6)
+		world.log << "[n] new alpha.icon=6 E:[f6.name]"
+	try
+		F=filter(type="alpha")
+		F:icon="#12345678"
+		world.log << "[++n] set alpha.icon=7 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set alpha.icon=7 E:[e7.name]"
+	try
+		F=filter(type="alpha",icon="#12345678")
+		world.log << "[++n] new alpha.icon=7 [s(F:icon)]"
+	catch(var/exception/f7)
+		world.log << "[n] new alpha.icon=7 E:[f7.name]"
+	try
+		F=filter(type="alpha")
+		F:icon=list(1,2)
+		world.log << "[++n] set alpha.icon=8 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set alpha.icon=8 E:[e8.name]"
+	try
+		F=filter(type="alpha",icon=list(1,2))
+		world.log << "[++n] new alpha.icon=8 [s(F:icon)]"
+	catch(var/exception/f8)
+		world.log << "[n] new alpha.icon=8 E:[f8.name]"
+	try
+		F=filter(type="alpha")
+		F:icon=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set alpha.icon=9 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set alpha.icon=9 E:[e9.name]"
+	try
+		F=filter(type="alpha",icon=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new alpha.icon=9 [s(F:icon)]"
+	catch(var/exception/f9)
+		world.log << "[n] new alpha.icon=9 E:[f9.name]"
+	try
+		F=filter(type="alpha")
+		F:icon='looks.dmi'
+		world.log << "[++n] set alpha.icon=10 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set alpha.icon=10 E:[e10.name]"
+	try
+		F=filter(type="alpha",icon='looks.dmi')
+		world.log << "[++n] new alpha.icon=10 [s(F:icon)]"
+	catch(var/exception/f10)
+		world.log << "[n] new alpha.icon=10 E:[f10.name]"
+	try
+		F=filter(type="alpha")
+		F:icon=1e6
+		world.log << "[++n] set alpha.icon=11 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set alpha.icon=11 E:[e11.name]"
+	try
+		F=filter(type="alpha",icon=1e6)
+		world.log << "[++n] new alpha.icon=11 [s(F:icon)]"
+	catch(var/exception/f11)
+		world.log << "[n] new alpha.icon=11 E:[f11.name]"
+	try
+		F=filter(type="alpha")
+		F:icon=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set alpha.icon=12 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set alpha.icon=12 E:[e12.name]"
+	try
+		F=filter(type="alpha",icon=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new alpha.icon=12 [s(F:icon)]"
+	catch(var/exception/f12)
+		world.log << "[n] new alpha.icon=12 E:[f12.name]"
+proc/a_5()
+	var/F
+	try
+		F=filter(type="alpha")
+		F:x=5
+		world.log << "[++n] set alpha.x=0 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set alpha.x=0 E:[e0.name]"
+	try
+		F=filter(type="alpha",x=5)
+		world.log << "[++n] new alpha.x=0 [s(F:x)]"
+	catch(var/exception/f0)
+		world.log << "[n] new alpha.x=0 E:[f0.name]"
+	try
+		F=filter(type="alpha")
+		F:x=-3
+		world.log << "[++n] set alpha.x=1 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set alpha.x=1 E:[e1.name]"
+	try
+		F=filter(type="alpha",x=-3)
+		world.log << "[++n] new alpha.x=1 [s(F:x)]"
+	catch(var/exception/f1)
+		world.log << "[n] new alpha.x=1 E:[f1.name]"
+	try
+		F=filter(type="alpha")
+		F:x=2.5
+		world.log << "[++n] set alpha.x=2 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set alpha.x=2 E:[e2.name]"
+	try
+		F=filter(type="alpha",x=2.5)
+		world.log << "[++n] new alpha.x=2 [s(F:x)]"
+	catch(var/exception/f2)
+		world.log << "[n] new alpha.x=2 E:[f2.name]"
+	try
+		F=filter(type="alpha")
+		F:x=300
+		world.log << "[++n] set alpha.x=3 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set alpha.x=3 E:[e3.name]"
+	try
+		F=filter(type="alpha",x=300)
+		world.log << "[++n] new alpha.x=3 [s(F:x)]"
+	catch(var/exception/f3)
+		world.log << "[n] new alpha.x=3 E:[f3.name]"
+	try
+		F=filter(type="alpha")
+		F:x=null
+		world.log << "[++n] set alpha.x=4 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set alpha.x=4 E:[e4.name]"
+	try
+		F=filter(type="alpha",x=null)
+		world.log << "[++n] new alpha.x=4 [s(F:x)]"
+	catch(var/exception/f4)
+		world.log << "[n] new alpha.x=4 E:[f4.name]"
+	try
+		F=filter(type="alpha")
+		F:x="abc"
+		world.log << "[++n] set alpha.x=5 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set alpha.x=5 E:[e5.name]"
+	try
+		F=filter(type="alpha",x="abc")
+		world.log << "[++n] new alpha.x=5 [s(F:x)]"
+	catch(var/exception/f5)
+		world.log << "[n] new alpha.x=5 E:[f5.name]"
+	try
+		F=filter(type="alpha")
+		F:x="#f00"
+		world.log << "[++n] set alpha.x=6 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set alpha.x=6 E:[e6.name]"
+	try
+		F=filter(type="alpha",x="#f00")
+		world.log << "[++n] new alpha.x=6 [s(F:x)]"
+	catch(var/exception/f6)
+		world.log << "[n] new alpha.x=6 E:[f6.name]"
+	try
+		F=filter(type="alpha")
+		F:x="#12345678"
+		world.log << "[++n] set alpha.x=7 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set alpha.x=7 E:[e7.name]"
+	try
+		F=filter(type="alpha",x="#12345678")
+		world.log << "[++n] new alpha.x=7 [s(F:x)]"
+	catch(var/exception/f7)
+		world.log << "[n] new alpha.x=7 E:[f7.name]"
+	try
+		F=filter(type="alpha")
+		F:x=list(1,2)
+		world.log << "[++n] set alpha.x=8 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set alpha.x=8 E:[e8.name]"
+	try
+		F=filter(type="alpha",x=list(1,2))
+		world.log << "[++n] new alpha.x=8 [s(F:x)]"
+	catch(var/exception/f8)
+		world.log << "[n] new alpha.x=8 E:[f8.name]"
+	try
+		F=filter(type="alpha")
+		F:x=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set alpha.x=9 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set alpha.x=9 E:[e9.name]"
+	try
+		F=filter(type="alpha",x=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new alpha.x=9 [s(F:x)]"
+	catch(var/exception/f9)
+		world.log << "[n] new alpha.x=9 E:[f9.name]"
+	try
+		F=filter(type="alpha")
+		F:x='looks.dmi'
+		world.log << "[++n] set alpha.x=10 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set alpha.x=10 E:[e10.name]"
+	try
+		F=filter(type="alpha",x='looks.dmi')
+		world.log << "[++n] new alpha.x=10 [s(F:x)]"
+	catch(var/exception/f10)
+		world.log << "[n] new alpha.x=10 E:[f10.name]"
+	try
+		F=filter(type="alpha")
+		F:x=1e6
+		world.log << "[++n] set alpha.x=11 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set alpha.x=11 E:[e11.name]"
+	try
+		F=filter(type="alpha",x=1e6)
+		world.log << "[++n] new alpha.x=11 [s(F:x)]"
+	catch(var/exception/f11)
+		world.log << "[n] new alpha.x=11 E:[f11.name]"
+	try
+		F=filter(type="alpha")
+		F:x=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set alpha.x=12 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set alpha.x=12 E:[e12.name]"
+	try
+		F=filter(type="alpha",x=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new alpha.x=12 [s(F:x)]"
+	catch(var/exception/f12)
+		world.log << "[n] new alpha.x=12 E:[f12.name]"
+proc/a_6()
+	var/F
+	try
+		F=filter(type="alpha")
+		F:render_source=5
+		world.log << "[++n] set alpha.render_source=0 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set alpha.render_source=0 E:[e0.name]"
+	try
+		F=filter(type="alpha",render_source=5)
+		world.log << "[++n] new alpha.render_source=0 [s(F:render_source)]"
+	catch(var/exception/f0)
+		world.log << "[n] new alpha.render_source=0 E:[f0.name]"
+	try
+		F=filter(type="alpha")
+		F:render_source=-3
+		world.log << "[++n] set alpha.render_source=1 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set alpha.render_source=1 E:[e1.name]"
+	try
+		F=filter(type="alpha",render_source=-3)
+		world.log << "[++n] new alpha.render_source=1 [s(F:render_source)]"
+	catch(var/exception/f1)
+		world.log << "[n] new alpha.render_source=1 E:[f1.name]"
+	try
+		F=filter(type="alpha")
+		F:render_source=2.5
+		world.log << "[++n] set alpha.render_source=2 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set alpha.render_source=2 E:[e2.name]"
+	try
+		F=filter(type="alpha",render_source=2.5)
+		world.log << "[++n] new alpha.render_source=2 [s(F:render_source)]"
+	catch(var/exception/f2)
+		world.log << "[n] new alpha.render_source=2 E:[f2.name]"
+	try
+		F=filter(type="alpha")
+		F:render_source=300
+		world.log << "[++n] set alpha.render_source=3 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set alpha.render_source=3 E:[e3.name]"
+	try
+		F=filter(type="alpha",render_source=300)
+		world.log << "[++n] new alpha.render_source=3 [s(F:render_source)]"
+	catch(var/exception/f3)
+		world.log << "[n] new alpha.render_source=3 E:[f3.name]"
+	try
+		F=filter(type="alpha")
+		F:render_source=null
+		world.log << "[++n] set alpha.render_source=4 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set alpha.render_source=4 E:[e4.name]"
+	try
+		F=filter(type="alpha",render_source=null)
+		world.log << "[++n] new alpha.render_source=4 [s(F:render_source)]"
+	catch(var/exception/f4)
+		world.log << "[n] new alpha.render_source=4 E:[f4.name]"
+	try
+		F=filter(type="alpha")
+		F:render_source="abc"
+		world.log << "[++n] set alpha.render_source=5 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set alpha.render_source=5 E:[e5.name]"
+	try
+		F=filter(type="alpha",render_source="abc")
+		world.log << "[++n] new alpha.render_source=5 [s(F:render_source)]"
+	catch(var/exception/f5)
+		world.log << "[n] new alpha.render_source=5 E:[f5.name]"
+	try
+		F=filter(type="alpha")
+		F:render_source="#f00"
+		world.log << "[++n] set alpha.render_source=6 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set alpha.render_source=6 E:[e6.name]"
+	try
+		F=filter(type="alpha",render_source="#f00")
+		world.log << "[++n] new alpha.render_source=6 [s(F:render_source)]"
+	catch(var/exception/f6)
+		world.log << "[n] new alpha.render_source=6 E:[f6.name]"
+	try
+		F=filter(type="alpha")
+		F:render_source="#12345678"
+		world.log << "[++n] set alpha.render_source=7 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set alpha.render_source=7 E:[e7.name]"
+	try
+		F=filter(type="alpha",render_source="#12345678")
+		world.log << "[++n] new alpha.render_source=7 [s(F:render_source)]"
+	catch(var/exception/f7)
+		world.log << "[n] new alpha.render_source=7 E:[f7.name]"
+	try
+		F=filter(type="alpha")
+		F:render_source=list(1,2)
+		world.log << "[++n] set alpha.render_source=8 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set alpha.render_source=8 E:[e8.name]"
+	try
+		F=filter(type="alpha",render_source=list(1,2))
+		world.log << "[++n] new alpha.render_source=8 [s(F:render_source)]"
+	catch(var/exception/f8)
+		world.log << "[n] new alpha.render_source=8 E:[f8.name]"
+	try
+		F=filter(type="alpha")
+		F:render_source=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set alpha.render_source=9 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set alpha.render_source=9 E:[e9.name]"
+	try
+		F=filter(type="alpha",render_source=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new alpha.render_source=9 [s(F:render_source)]"
+	catch(var/exception/f9)
+		world.log << "[n] new alpha.render_source=9 E:[f9.name]"
+	try
+		F=filter(type="alpha")
+		F:render_source='looks.dmi'
+		world.log << "[++n] set alpha.render_source=10 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set alpha.render_source=10 E:[e10.name]"
+	try
+		F=filter(type="alpha",render_source='looks.dmi')
+		world.log << "[++n] new alpha.render_source=10 [s(F:render_source)]"
+	catch(var/exception/f10)
+		world.log << "[n] new alpha.render_source=10 E:[f10.name]"
+	try
+		F=filter(type="alpha")
+		F:render_source=1e6
+		world.log << "[++n] set alpha.render_source=11 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set alpha.render_source=11 E:[e11.name]"
+	try
+		F=filter(type="alpha",render_source=1e6)
+		world.log << "[++n] new alpha.render_source=11 [s(F:render_source)]"
+	catch(var/exception/f11)
+		world.log << "[n] new alpha.render_source=11 E:[f11.name]"
+	try
+		F=filter(type="alpha")
+		F:render_source=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set alpha.render_source=12 [s(F:render_source)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set alpha.render_source=12 E:[e12.name]"
+	try
+		F=filter(type="alpha",render_source=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new alpha.render_source=12 [s(F:render_source)]"
+	catch(var/exception/f12)
+		world.log << "[n] new alpha.render_source=12 E:[f12.name]"
+proc/a_7()
+	var/F
+	try
+		F=filter(type="color")
+		F:color=5
+		world.log << "[++n] set color.color=0 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set color.color=0 E:[e0.name]"
+	try
+		F=filter(type="color",color=5)
+		world.log << "[++n] new color.color=0 [s(F:color)]"
+	catch(var/exception/f0)
+		world.log << "[n] new color.color=0 E:[f0.name]"
+	try
+		F=filter(type="color")
+		F:color=-3
+		world.log << "[++n] set color.color=1 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set color.color=1 E:[e1.name]"
+	try
+		F=filter(type="color",color=-3)
+		world.log << "[++n] new color.color=1 [s(F:color)]"
+	catch(var/exception/f1)
+		world.log << "[n] new color.color=1 E:[f1.name]"
+	try
+		F=filter(type="color")
+		F:color=2.5
+		world.log << "[++n] set color.color=2 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set color.color=2 E:[e2.name]"
+	try
+		F=filter(type="color",color=2.5)
+		world.log << "[++n] new color.color=2 [s(F:color)]"
+	catch(var/exception/f2)
+		world.log << "[n] new color.color=2 E:[f2.name]"
+	try
+		F=filter(type="color")
+		F:color=300
+		world.log << "[++n] set color.color=3 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set color.color=3 E:[e3.name]"
+	try
+		F=filter(type="color",color=300)
+		world.log << "[++n] new color.color=3 [s(F:color)]"
+	catch(var/exception/f3)
+		world.log << "[n] new color.color=3 E:[f3.name]"
+	try
+		F=filter(type="color")
+		F:color=null
+		world.log << "[++n] set color.color=4 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set color.color=4 E:[e4.name]"
+	try
+		F=filter(type="color",color=null)
+		world.log << "[++n] new color.color=4 [s(F:color)]"
+	catch(var/exception/f4)
+		world.log << "[n] new color.color=4 E:[f4.name]"
+	try
+		F=filter(type="color")
+		F:color="abc"
+		world.log << "[++n] set color.color=5 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set color.color=5 E:[e5.name]"
+	try
+		F=filter(type="color",color="abc")
+		world.log << "[++n] new color.color=5 [s(F:color)]"
+	catch(var/exception/f5)
+		world.log << "[n] new color.color=5 E:[f5.name]"
+	try
+		F=filter(type="color")
+		F:color="#f00"
+		world.log << "[++n] set color.color=6 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set color.color=6 E:[e6.name]"
+	try
+		F=filter(type="color",color="#f00")
+		world.log << "[++n] new color.color=6 [s(F:color)]"
+	catch(var/exception/f6)
+		world.log << "[n] new color.color=6 E:[f6.name]"
+	try
+		F=filter(type="color")
+		F:color="#12345678"
+		world.log << "[++n] set color.color=7 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set color.color=7 E:[e7.name]"
+	try
+		F=filter(type="color",color="#12345678")
+		world.log << "[++n] new color.color=7 [s(F:color)]"
+	catch(var/exception/f7)
+		world.log << "[n] new color.color=7 E:[f7.name]"
+	try
+		F=filter(type="color")
+		F:color=list(1,2)
+		world.log << "[++n] set color.color=8 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set color.color=8 E:[e8.name]"
+	try
+		F=filter(type="color",color=list(1,2))
+		world.log << "[++n] new color.color=8 [s(F:color)]"
+	catch(var/exception/f8)
+		world.log << "[n] new color.color=8 E:[f8.name]"
+	try
+		F=filter(type="color")
+		F:color=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set color.color=9 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set color.color=9 E:[e9.name]"
+	try
+		F=filter(type="color",color=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new color.color=9 [s(F:color)]"
+	catch(var/exception/f9)
+		world.log << "[n] new color.color=9 E:[f9.name]"
+	try
+		F=filter(type="color")
+		F:color='looks.dmi'
+		world.log << "[++n] set color.color=10 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set color.color=10 E:[e10.name]"
+	try
+		F=filter(type="color",color='looks.dmi')
+		world.log << "[++n] new color.color=10 [s(F:color)]"
+	catch(var/exception/f10)
+		world.log << "[n] new color.color=10 E:[f10.name]"
+	try
+		F=filter(type="color")
+		F:color=1e6
+		world.log << "[++n] set color.color=11 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set color.color=11 E:[e11.name]"
+	try
+		F=filter(type="color",color=1e6)
+		world.log << "[++n] new color.color=11 [s(F:color)]"
+	catch(var/exception/f11)
+		world.log << "[n] new color.color=11 E:[f11.name]"
+	try
+		F=filter(type="color")
+		F:color=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set color.color=12 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set color.color=12 E:[e12.name]"
+	try
+		F=filter(type="color",color=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new color.color=12 [s(F:color)]"
+	catch(var/exception/f12)
+		world.log << "[n] new color.color=12 E:[f12.name]"
+proc/a_8()
+	var/F
+	try
+		F=filter(type="color")
+		F:space=5
+		world.log << "[++n] set color.space=0 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set color.space=0 E:[e0.name]"
+	try
+		F=filter(type="color",space=5)
+		world.log << "[++n] new color.space=0 [s(F:space)]"
+	catch(var/exception/f0)
+		world.log << "[n] new color.space=0 E:[f0.name]"
+	try
+		F=filter(type="color")
+		F:space=-3
+		world.log << "[++n] set color.space=1 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set color.space=1 E:[e1.name]"
+	try
+		F=filter(type="color",space=-3)
+		world.log << "[++n] new color.space=1 [s(F:space)]"
+	catch(var/exception/f1)
+		world.log << "[n] new color.space=1 E:[f1.name]"
+	try
+		F=filter(type="color")
+		F:space=2.5
+		world.log << "[++n] set color.space=2 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set color.space=2 E:[e2.name]"
+	try
+		F=filter(type="color",space=2.5)
+		world.log << "[++n] new color.space=2 [s(F:space)]"
+	catch(var/exception/f2)
+		world.log << "[n] new color.space=2 E:[f2.name]"
+	try
+		F=filter(type="color")
+		F:space=300
+		world.log << "[++n] set color.space=3 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set color.space=3 E:[e3.name]"
+	try
+		F=filter(type="color",space=300)
+		world.log << "[++n] new color.space=3 [s(F:space)]"
+	catch(var/exception/f3)
+		world.log << "[n] new color.space=3 E:[f3.name]"
+	try
+		F=filter(type="color")
+		F:space=null
+		world.log << "[++n] set color.space=4 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set color.space=4 E:[e4.name]"
+	try
+		F=filter(type="color",space=null)
+		world.log << "[++n] new color.space=4 [s(F:space)]"
+	catch(var/exception/f4)
+		world.log << "[n] new color.space=4 E:[f4.name]"
+	try
+		F=filter(type="color")
+		F:space="abc"
+		world.log << "[++n] set color.space=5 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set color.space=5 E:[e5.name]"
+	try
+		F=filter(type="color",space="abc")
+		world.log << "[++n] new color.space=5 [s(F:space)]"
+	catch(var/exception/f5)
+		world.log << "[n] new color.space=5 E:[f5.name]"
+	try
+		F=filter(type="color")
+		F:space="#f00"
+		world.log << "[++n] set color.space=6 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set color.space=6 E:[e6.name]"
+	try
+		F=filter(type="color",space="#f00")
+		world.log << "[++n] new color.space=6 [s(F:space)]"
+	catch(var/exception/f6)
+		world.log << "[n] new color.space=6 E:[f6.name]"
+	try
+		F=filter(type="color")
+		F:space="#12345678"
+		world.log << "[++n] set color.space=7 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set color.space=7 E:[e7.name]"
+	try
+		F=filter(type="color",space="#12345678")
+		world.log << "[++n] new color.space=7 [s(F:space)]"
+	catch(var/exception/f7)
+		world.log << "[n] new color.space=7 E:[f7.name]"
+	try
+		F=filter(type="color")
+		F:space=list(1,2)
+		world.log << "[++n] set color.space=8 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set color.space=8 E:[e8.name]"
+	try
+		F=filter(type="color",space=list(1,2))
+		world.log << "[++n] new color.space=8 [s(F:space)]"
+	catch(var/exception/f8)
+		world.log << "[n] new color.space=8 E:[f8.name]"
+	try
+		F=filter(type="color")
+		F:space=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set color.space=9 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set color.space=9 E:[e9.name]"
+	try
+		F=filter(type="color",space=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new color.space=9 [s(F:space)]"
+	catch(var/exception/f9)
+		world.log << "[n] new color.space=9 E:[f9.name]"
+	try
+		F=filter(type="color")
+		F:space='looks.dmi'
+		world.log << "[++n] set color.space=10 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set color.space=10 E:[e10.name]"
+	try
+		F=filter(type="color",space='looks.dmi')
+		world.log << "[++n] new color.space=10 [s(F:space)]"
+	catch(var/exception/f10)
+		world.log << "[n] new color.space=10 E:[f10.name]"
+	try
+		F=filter(type="color")
+		F:space=1e6
+		world.log << "[++n] set color.space=11 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set color.space=11 E:[e11.name]"
+	try
+		F=filter(type="color",space=1e6)
+		world.log << "[++n] new color.space=11 [s(F:space)]"
+	catch(var/exception/f11)
+		world.log << "[n] new color.space=11 E:[f11.name]"
+	try
+		F=filter(type="color")
+		F:space=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set color.space=12 [s(F:space)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set color.space=12 E:[e12.name]"
+	try
+		F=filter(type="color",space=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new color.space=12 [s(F:space)]"
+	catch(var/exception/f12)
+		world.log << "[n] new color.space=12 E:[f12.name]"
+proc/a_9()
+	var/F
+	try
+		F=filter(type="layer")
+		F:transform=5
+		world.log << "[++n] set layer.transform=0 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set layer.transform=0 E:[e0.name]"
+	try
+		F=filter(type="layer",transform=5)
+		world.log << "[++n] new layer.transform=0 [s(F:transform)]"
+	catch(var/exception/f0)
+		world.log << "[n] new layer.transform=0 E:[f0.name]"
+	try
+		F=filter(type="layer")
+		F:transform=-3
+		world.log << "[++n] set layer.transform=1 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set layer.transform=1 E:[e1.name]"
+	try
+		F=filter(type="layer",transform=-3)
+		world.log << "[++n] new layer.transform=1 [s(F:transform)]"
+	catch(var/exception/f1)
+		world.log << "[n] new layer.transform=1 E:[f1.name]"
+	try
+		F=filter(type="layer")
+		F:transform=2.5
+		world.log << "[++n] set layer.transform=2 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set layer.transform=2 E:[e2.name]"
+	try
+		F=filter(type="layer",transform=2.5)
+		world.log << "[++n] new layer.transform=2 [s(F:transform)]"
+	catch(var/exception/f2)
+		world.log << "[n] new layer.transform=2 E:[f2.name]"
+	try
+		F=filter(type="layer")
+		F:transform=300
+		world.log << "[++n] set layer.transform=3 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set layer.transform=3 E:[e3.name]"
+	try
+		F=filter(type="layer",transform=300)
+		world.log << "[++n] new layer.transform=3 [s(F:transform)]"
+	catch(var/exception/f3)
+		world.log << "[n] new layer.transform=3 E:[f3.name]"
+	try
+		F=filter(type="layer")
+		F:transform=null
+		world.log << "[++n] set layer.transform=4 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set layer.transform=4 E:[e4.name]"
+	try
+		F=filter(type="layer",transform=null)
+		world.log << "[++n] new layer.transform=4 [s(F:transform)]"
+	catch(var/exception/f4)
+		world.log << "[n] new layer.transform=4 E:[f4.name]"
+	try
+		F=filter(type="layer")
+		F:transform="abc"
+		world.log << "[++n] set layer.transform=5 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set layer.transform=5 E:[e5.name]"
+	try
+		F=filter(type="layer",transform="abc")
+		world.log << "[++n] new layer.transform=5 [s(F:transform)]"
+	catch(var/exception/f5)
+		world.log << "[n] new layer.transform=5 E:[f5.name]"
+	try
+		F=filter(type="layer")
+		F:transform="#f00"
+		world.log << "[++n] set layer.transform=6 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set layer.transform=6 E:[e6.name]"
+	try
+		F=filter(type="layer",transform="#f00")
+		world.log << "[++n] new layer.transform=6 [s(F:transform)]"
+	catch(var/exception/f6)
+		world.log << "[n] new layer.transform=6 E:[f6.name]"
+	try
+		F=filter(type="layer")
+		F:transform="#12345678"
+		world.log << "[++n] set layer.transform=7 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set layer.transform=7 E:[e7.name]"
+	try
+		F=filter(type="layer",transform="#12345678")
+		world.log << "[++n] new layer.transform=7 [s(F:transform)]"
+	catch(var/exception/f7)
+		world.log << "[n] new layer.transform=7 E:[f7.name]"
+	try
+		F=filter(type="layer")
+		F:transform=list(1,2)
+		world.log << "[++n] set layer.transform=8 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set layer.transform=8 E:[e8.name]"
+	try
+		F=filter(type="layer",transform=list(1,2))
+		world.log << "[++n] new layer.transform=8 [s(F:transform)]"
+	catch(var/exception/f8)
+		world.log << "[n] new layer.transform=8 E:[f8.name]"
+	try
+		F=filter(type="layer")
+		F:transform=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set layer.transform=9 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set layer.transform=9 E:[e9.name]"
+	try
+		F=filter(type="layer",transform=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new layer.transform=9 [s(F:transform)]"
+	catch(var/exception/f9)
+		world.log << "[n] new layer.transform=9 E:[f9.name]"
+	try
+		F=filter(type="layer")
+		F:transform='looks.dmi'
+		world.log << "[++n] set layer.transform=10 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set layer.transform=10 E:[e10.name]"
+	try
+		F=filter(type="layer",transform='looks.dmi')
+		world.log << "[++n] new layer.transform=10 [s(F:transform)]"
+	catch(var/exception/f10)
+		world.log << "[n] new layer.transform=10 E:[f10.name]"
+	try
+		F=filter(type="layer")
+		F:transform=1e6
+		world.log << "[++n] set layer.transform=11 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set layer.transform=11 E:[e11.name]"
+	try
+		F=filter(type="layer",transform=1e6)
+		world.log << "[++n] new layer.transform=11 [s(F:transform)]"
+	catch(var/exception/f11)
+		world.log << "[n] new layer.transform=11 E:[f11.name]"
+	try
+		F=filter(type="layer")
+		F:transform=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set layer.transform=12 [s(F:transform)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set layer.transform=12 E:[e12.name]"
+	try
+		F=filter(type="layer",transform=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new layer.transform=12 [s(F:transform)]"
+	catch(var/exception/f12)
+		world.log << "[n] new layer.transform=12 E:[f12.name]"
+proc/a_10()
+	var/F
+	try
+		F=filter(type="layer")
+		F:blend_mode=5
+		world.log << "[++n] set layer.blend_mode=0 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set layer.blend_mode=0 E:[e0.name]"
+	try
+		F=filter(type="layer",blend_mode=5)
+		world.log << "[++n] new layer.blend_mode=0 [s(F:blend_mode)]"
+	catch(var/exception/f0)
+		world.log << "[n] new layer.blend_mode=0 E:[f0.name]"
+	try
+		F=filter(type="layer")
+		F:blend_mode=-3
+		world.log << "[++n] set layer.blend_mode=1 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set layer.blend_mode=1 E:[e1.name]"
+	try
+		F=filter(type="layer",blend_mode=-3)
+		world.log << "[++n] new layer.blend_mode=1 [s(F:blend_mode)]"
+	catch(var/exception/f1)
+		world.log << "[n] new layer.blend_mode=1 E:[f1.name]"
+	try
+		F=filter(type="layer")
+		F:blend_mode=2.5
+		world.log << "[++n] set layer.blend_mode=2 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set layer.blend_mode=2 E:[e2.name]"
+	try
+		F=filter(type="layer",blend_mode=2.5)
+		world.log << "[++n] new layer.blend_mode=2 [s(F:blend_mode)]"
+	catch(var/exception/f2)
+		world.log << "[n] new layer.blend_mode=2 E:[f2.name]"
+	try
+		F=filter(type="layer")
+		F:blend_mode=300
+		world.log << "[++n] set layer.blend_mode=3 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set layer.blend_mode=3 E:[e3.name]"
+	try
+		F=filter(type="layer",blend_mode=300)
+		world.log << "[++n] new layer.blend_mode=3 [s(F:blend_mode)]"
+	catch(var/exception/f3)
+		world.log << "[n] new layer.blend_mode=3 E:[f3.name]"
+	try
+		F=filter(type="layer")
+		F:blend_mode=null
+		world.log << "[++n] set layer.blend_mode=4 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set layer.blend_mode=4 E:[e4.name]"
+	try
+		F=filter(type="layer",blend_mode=null)
+		world.log << "[++n] new layer.blend_mode=4 [s(F:blend_mode)]"
+	catch(var/exception/f4)
+		world.log << "[n] new layer.blend_mode=4 E:[f4.name]"
+	try
+		F=filter(type="layer")
+		F:blend_mode="abc"
+		world.log << "[++n] set layer.blend_mode=5 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set layer.blend_mode=5 E:[e5.name]"
+	try
+		F=filter(type="layer",blend_mode="abc")
+		world.log << "[++n] new layer.blend_mode=5 [s(F:blend_mode)]"
+	catch(var/exception/f5)
+		world.log << "[n] new layer.blend_mode=5 E:[f5.name]"
+	try
+		F=filter(type="layer")
+		F:blend_mode="#f00"
+		world.log << "[++n] set layer.blend_mode=6 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set layer.blend_mode=6 E:[e6.name]"
+	try
+		F=filter(type="layer",blend_mode="#f00")
+		world.log << "[++n] new layer.blend_mode=6 [s(F:blend_mode)]"
+	catch(var/exception/f6)
+		world.log << "[n] new layer.blend_mode=6 E:[f6.name]"
+	try
+		F=filter(type="layer")
+		F:blend_mode="#12345678"
+		world.log << "[++n] set layer.blend_mode=7 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set layer.blend_mode=7 E:[e7.name]"
+	try
+		F=filter(type="layer",blend_mode="#12345678")
+		world.log << "[++n] new layer.blend_mode=7 [s(F:blend_mode)]"
+	catch(var/exception/f7)
+		world.log << "[n] new layer.blend_mode=7 E:[f7.name]"
+	try
+		F=filter(type="layer")
+		F:blend_mode=list(1,2)
+		world.log << "[++n] set layer.blend_mode=8 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set layer.blend_mode=8 E:[e8.name]"
+	try
+		F=filter(type="layer",blend_mode=list(1,2))
+		world.log << "[++n] new layer.blend_mode=8 [s(F:blend_mode)]"
+	catch(var/exception/f8)
+		world.log << "[n] new layer.blend_mode=8 E:[f8.name]"
+	try
+		F=filter(type="layer")
+		F:blend_mode=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set layer.blend_mode=9 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set layer.blend_mode=9 E:[e9.name]"
+	try
+		F=filter(type="layer",blend_mode=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new layer.blend_mode=9 [s(F:blend_mode)]"
+	catch(var/exception/f9)
+		world.log << "[n] new layer.blend_mode=9 E:[f9.name]"
+	try
+		F=filter(type="layer")
+		F:blend_mode='looks.dmi'
+		world.log << "[++n] set layer.blend_mode=10 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set layer.blend_mode=10 E:[e10.name]"
+	try
+		F=filter(type="layer",blend_mode='looks.dmi')
+		world.log << "[++n] new layer.blend_mode=10 [s(F:blend_mode)]"
+	catch(var/exception/f10)
+		world.log << "[n] new layer.blend_mode=10 E:[f10.name]"
+	try
+		F=filter(type="layer")
+		F:blend_mode=1e6
+		world.log << "[++n] set layer.blend_mode=11 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set layer.blend_mode=11 E:[e11.name]"
+	try
+		F=filter(type="layer",blend_mode=1e6)
+		world.log << "[++n] new layer.blend_mode=11 [s(F:blend_mode)]"
+	catch(var/exception/f11)
+		world.log << "[n] new layer.blend_mode=11 E:[f11.name]"
+	try
+		F=filter(type="layer")
+		F:blend_mode=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set layer.blend_mode=12 [s(F:blend_mode)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set layer.blend_mode=12 E:[e12.name]"
+	try
+		F=filter(type="layer",blend_mode=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new layer.blend_mode=12 [s(F:blend_mode)]"
+	catch(var/exception/f12)
+		world.log << "[n] new layer.blend_mode=12 E:[f12.name]"
+proc/a_11()
+	var/F
+	try
+		F=filter(type="layer")
+		F:color=5
+		world.log << "[++n] set layer.color=0 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set layer.color=0 E:[e0.name]"
+	try
+		F=filter(type="layer",color=5)
+		world.log << "[++n] new layer.color=0 [s(F:color)]"
+	catch(var/exception/f0)
+		world.log << "[n] new layer.color=0 E:[f0.name]"
+	try
+		F=filter(type="layer")
+		F:color=-3
+		world.log << "[++n] set layer.color=1 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set layer.color=1 E:[e1.name]"
+	try
+		F=filter(type="layer",color=-3)
+		world.log << "[++n] new layer.color=1 [s(F:color)]"
+	catch(var/exception/f1)
+		world.log << "[n] new layer.color=1 E:[f1.name]"
+	try
+		F=filter(type="layer")
+		F:color=2.5
+		world.log << "[++n] set layer.color=2 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set layer.color=2 E:[e2.name]"
+	try
+		F=filter(type="layer",color=2.5)
+		world.log << "[++n] new layer.color=2 [s(F:color)]"
+	catch(var/exception/f2)
+		world.log << "[n] new layer.color=2 E:[f2.name]"
+	try
+		F=filter(type="layer")
+		F:color=300
+		world.log << "[++n] set layer.color=3 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set layer.color=3 E:[e3.name]"
+	try
+		F=filter(type="layer",color=300)
+		world.log << "[++n] new layer.color=3 [s(F:color)]"
+	catch(var/exception/f3)
+		world.log << "[n] new layer.color=3 E:[f3.name]"
+	try
+		F=filter(type="layer")
+		F:color=null
+		world.log << "[++n] set layer.color=4 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set layer.color=4 E:[e4.name]"
+	try
+		F=filter(type="layer",color=null)
+		world.log << "[++n] new layer.color=4 [s(F:color)]"
+	catch(var/exception/f4)
+		world.log << "[n] new layer.color=4 E:[f4.name]"
+	try
+		F=filter(type="layer")
+		F:color="abc"
+		world.log << "[++n] set layer.color=5 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set layer.color=5 E:[e5.name]"
+	try
+		F=filter(type="layer",color="abc")
+		world.log << "[++n] new layer.color=5 [s(F:color)]"
+	catch(var/exception/f5)
+		world.log << "[n] new layer.color=5 E:[f5.name]"
+	try
+		F=filter(type="layer")
+		F:color="#f00"
+		world.log << "[++n] set layer.color=6 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set layer.color=6 E:[e6.name]"
+	try
+		F=filter(type="layer",color="#f00")
+		world.log << "[++n] new layer.color=6 [s(F:color)]"
+	catch(var/exception/f6)
+		world.log << "[n] new layer.color=6 E:[f6.name]"
+	try
+		F=filter(type="layer")
+		F:color="#12345678"
+		world.log << "[++n] set layer.color=7 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set layer.color=7 E:[e7.name]"
+	try
+		F=filter(type="layer",color="#12345678")
+		world.log << "[++n] new layer.color=7 [s(F:color)]"
+	catch(var/exception/f7)
+		world.log << "[n] new layer.color=7 E:[f7.name]"
+	try
+		F=filter(type="layer")
+		F:color=list(1,2)
+		world.log << "[++n] set layer.color=8 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set layer.color=8 E:[e8.name]"
+	try
+		F=filter(type="layer",color=list(1,2))
+		world.log << "[++n] new layer.color=8 [s(F:color)]"
+	catch(var/exception/f8)
+		world.log << "[n] new layer.color=8 E:[f8.name]"
+	try
+		F=filter(type="layer")
+		F:color=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set layer.color=9 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set layer.color=9 E:[e9.name]"
+	try
+		F=filter(type="layer",color=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new layer.color=9 [s(F:color)]"
+	catch(var/exception/f9)
+		world.log << "[n] new layer.color=9 E:[f9.name]"
+	try
+		F=filter(type="layer")
+		F:color='looks.dmi'
+		world.log << "[++n] set layer.color=10 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set layer.color=10 E:[e10.name]"
+	try
+		F=filter(type="layer",color='looks.dmi')
+		world.log << "[++n] new layer.color=10 [s(F:color)]"
+	catch(var/exception/f10)
+		world.log << "[n] new layer.color=10 E:[f10.name]"
+	try
+		F=filter(type="layer")
+		F:color=1e6
+		world.log << "[++n] set layer.color=11 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set layer.color=11 E:[e11.name]"
+	try
+		F=filter(type="layer",color=1e6)
+		world.log << "[++n] new layer.color=11 [s(F:color)]"
+	catch(var/exception/f11)
+		world.log << "[n] new layer.color=11 E:[f11.name]"
+	try
+		F=filter(type="layer")
+		F:color=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set layer.color=12 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set layer.color=12 E:[e12.name]"
+	try
+		F=filter(type="layer",color=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new layer.color=12 [s(F:color)]"
+	catch(var/exception/f12)
+		world.log << "[n] new layer.color=12 E:[f12.name]"
+proc/a_12()
+	var/F
+	try
+		F=filter(type="ripple")
+		F:repeat=5
+		world.log << "[++n] set ripple.repeat=0 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set ripple.repeat=0 E:[e0.name]"
+	try
+		F=filter(type="ripple",repeat=5)
+		world.log << "[++n] new ripple.repeat=0 [s(F:repeat)]"
+	catch(var/exception/f0)
+		world.log << "[n] new ripple.repeat=0 E:[f0.name]"
+	try
+		F=filter(type="ripple")
+		F:repeat=-3
+		world.log << "[++n] set ripple.repeat=1 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set ripple.repeat=1 E:[e1.name]"
+	try
+		F=filter(type="ripple",repeat=-3)
+		world.log << "[++n] new ripple.repeat=1 [s(F:repeat)]"
+	catch(var/exception/f1)
+		world.log << "[n] new ripple.repeat=1 E:[f1.name]"
+	try
+		F=filter(type="ripple")
+		F:repeat=2.5
+		world.log << "[++n] set ripple.repeat=2 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set ripple.repeat=2 E:[e2.name]"
+	try
+		F=filter(type="ripple",repeat=2.5)
+		world.log << "[++n] new ripple.repeat=2 [s(F:repeat)]"
+	catch(var/exception/f2)
+		world.log << "[n] new ripple.repeat=2 E:[f2.name]"
+	try
+		F=filter(type="ripple")
+		F:repeat=300
+		world.log << "[++n] set ripple.repeat=3 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set ripple.repeat=3 E:[e3.name]"
+	try
+		F=filter(type="ripple",repeat=300)
+		world.log << "[++n] new ripple.repeat=3 [s(F:repeat)]"
+	catch(var/exception/f3)
+		world.log << "[n] new ripple.repeat=3 E:[f3.name]"
+	try
+		F=filter(type="ripple")
+		F:repeat=null
+		world.log << "[++n] set ripple.repeat=4 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set ripple.repeat=4 E:[e4.name]"
+	try
+		F=filter(type="ripple",repeat=null)
+		world.log << "[++n] new ripple.repeat=4 [s(F:repeat)]"
+	catch(var/exception/f4)
+		world.log << "[n] new ripple.repeat=4 E:[f4.name]"
+	try
+		F=filter(type="ripple")
+		F:repeat="abc"
+		world.log << "[++n] set ripple.repeat=5 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set ripple.repeat=5 E:[e5.name]"
+	try
+		F=filter(type="ripple",repeat="abc")
+		world.log << "[++n] new ripple.repeat=5 [s(F:repeat)]"
+	catch(var/exception/f5)
+		world.log << "[n] new ripple.repeat=5 E:[f5.name]"
+	try
+		F=filter(type="ripple")
+		F:repeat="#f00"
+		world.log << "[++n] set ripple.repeat=6 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set ripple.repeat=6 E:[e6.name]"
+	try
+		F=filter(type="ripple",repeat="#f00")
+		world.log << "[++n] new ripple.repeat=6 [s(F:repeat)]"
+	catch(var/exception/f6)
+		world.log << "[n] new ripple.repeat=6 E:[f6.name]"
+	try
+		F=filter(type="ripple")
+		F:repeat="#12345678"
+		world.log << "[++n] set ripple.repeat=7 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set ripple.repeat=7 E:[e7.name]"
+	try
+		F=filter(type="ripple",repeat="#12345678")
+		world.log << "[++n] new ripple.repeat=7 [s(F:repeat)]"
+	catch(var/exception/f7)
+		world.log << "[n] new ripple.repeat=7 E:[f7.name]"
+	try
+		F=filter(type="ripple")
+		F:repeat=list(1,2)
+		world.log << "[++n] set ripple.repeat=8 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set ripple.repeat=8 E:[e8.name]"
+	try
+		F=filter(type="ripple",repeat=list(1,2))
+		world.log << "[++n] new ripple.repeat=8 [s(F:repeat)]"
+	catch(var/exception/f8)
+		world.log << "[n] new ripple.repeat=8 E:[f8.name]"
+	try
+		F=filter(type="ripple")
+		F:repeat=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set ripple.repeat=9 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set ripple.repeat=9 E:[e9.name]"
+	try
+		F=filter(type="ripple",repeat=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new ripple.repeat=9 [s(F:repeat)]"
+	catch(var/exception/f9)
+		world.log << "[n] new ripple.repeat=9 E:[f9.name]"
+	try
+		F=filter(type="ripple")
+		F:repeat='looks.dmi'
+		world.log << "[++n] set ripple.repeat=10 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set ripple.repeat=10 E:[e10.name]"
+	try
+		F=filter(type="ripple",repeat='looks.dmi')
+		world.log << "[++n] new ripple.repeat=10 [s(F:repeat)]"
+	catch(var/exception/f10)
+		world.log << "[n] new ripple.repeat=10 E:[f10.name]"
+	try
+		F=filter(type="ripple")
+		F:repeat=1e6
+		world.log << "[++n] set ripple.repeat=11 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set ripple.repeat=11 E:[e11.name]"
+	try
+		F=filter(type="ripple",repeat=1e6)
+		world.log << "[++n] new ripple.repeat=11 [s(F:repeat)]"
+	catch(var/exception/f11)
+		world.log << "[n] new ripple.repeat=11 E:[f11.name]"
+	try
+		F=filter(type="ripple")
+		F:repeat=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set ripple.repeat=12 [s(F:repeat)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set ripple.repeat=12 E:[e12.name]"
+	try
+		F=filter(type="ripple",repeat=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new ripple.repeat=12 [s(F:repeat)]"
+	catch(var/exception/f12)
+		world.log << "[n] new ripple.repeat=12 E:[f12.name]"
+proc/a_13()
+	var/F
+	try
+		F=filter(type="rays")
+		F:density=5
+		world.log << "[++n] set rays.density=0 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set rays.density=0 E:[e0.name]"
+	try
+		F=filter(type="rays",density=5)
+		world.log << "[++n] new rays.density=0 [s(F:density)]"
+	catch(var/exception/f0)
+		world.log << "[n] new rays.density=0 E:[f0.name]"
+	try
+		F=filter(type="rays")
+		F:density=-3
+		world.log << "[++n] set rays.density=1 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set rays.density=1 E:[e1.name]"
+	try
+		F=filter(type="rays",density=-3)
+		world.log << "[++n] new rays.density=1 [s(F:density)]"
+	catch(var/exception/f1)
+		world.log << "[n] new rays.density=1 E:[f1.name]"
+	try
+		F=filter(type="rays")
+		F:density=2.5
+		world.log << "[++n] set rays.density=2 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set rays.density=2 E:[e2.name]"
+	try
+		F=filter(type="rays",density=2.5)
+		world.log << "[++n] new rays.density=2 [s(F:density)]"
+	catch(var/exception/f2)
+		world.log << "[n] new rays.density=2 E:[f2.name]"
+	try
+		F=filter(type="rays")
+		F:density=300
+		world.log << "[++n] set rays.density=3 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set rays.density=3 E:[e3.name]"
+	try
+		F=filter(type="rays",density=300)
+		world.log << "[++n] new rays.density=3 [s(F:density)]"
+	catch(var/exception/f3)
+		world.log << "[n] new rays.density=3 E:[f3.name]"
+	try
+		F=filter(type="rays")
+		F:density=null
+		world.log << "[++n] set rays.density=4 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set rays.density=4 E:[e4.name]"
+	try
+		F=filter(type="rays",density=null)
+		world.log << "[++n] new rays.density=4 [s(F:density)]"
+	catch(var/exception/f4)
+		world.log << "[n] new rays.density=4 E:[f4.name]"
+	try
+		F=filter(type="rays")
+		F:density="abc"
+		world.log << "[++n] set rays.density=5 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set rays.density=5 E:[e5.name]"
+	try
+		F=filter(type="rays",density="abc")
+		world.log << "[++n] new rays.density=5 [s(F:density)]"
+	catch(var/exception/f5)
+		world.log << "[n] new rays.density=5 E:[f5.name]"
+	try
+		F=filter(type="rays")
+		F:density="#f00"
+		world.log << "[++n] set rays.density=6 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set rays.density=6 E:[e6.name]"
+	try
+		F=filter(type="rays",density="#f00")
+		world.log << "[++n] new rays.density=6 [s(F:density)]"
+	catch(var/exception/f6)
+		world.log << "[n] new rays.density=6 E:[f6.name]"
+	try
+		F=filter(type="rays")
+		F:density="#12345678"
+		world.log << "[++n] set rays.density=7 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set rays.density=7 E:[e7.name]"
+	try
+		F=filter(type="rays",density="#12345678")
+		world.log << "[++n] new rays.density=7 [s(F:density)]"
+	catch(var/exception/f7)
+		world.log << "[n] new rays.density=7 E:[f7.name]"
+	try
+		F=filter(type="rays")
+		F:density=list(1,2)
+		world.log << "[++n] set rays.density=8 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set rays.density=8 E:[e8.name]"
+	try
+		F=filter(type="rays",density=list(1,2))
+		world.log << "[++n] new rays.density=8 [s(F:density)]"
+	catch(var/exception/f8)
+		world.log << "[n] new rays.density=8 E:[f8.name]"
+	try
+		F=filter(type="rays")
+		F:density=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set rays.density=9 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set rays.density=9 E:[e9.name]"
+	try
+		F=filter(type="rays",density=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new rays.density=9 [s(F:density)]"
+	catch(var/exception/f9)
+		world.log << "[n] new rays.density=9 E:[f9.name]"
+	try
+		F=filter(type="rays")
+		F:density='looks.dmi'
+		world.log << "[++n] set rays.density=10 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set rays.density=10 E:[e10.name]"
+	try
+		F=filter(type="rays",density='looks.dmi')
+		world.log << "[++n] new rays.density=10 [s(F:density)]"
+	catch(var/exception/f10)
+		world.log << "[n] new rays.density=10 E:[f10.name]"
+	try
+		F=filter(type="rays")
+		F:density=1e6
+		world.log << "[++n] set rays.density=11 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set rays.density=11 E:[e11.name]"
+	try
+		F=filter(type="rays",density=1e6)
+		world.log << "[++n] new rays.density=11 [s(F:density)]"
+	catch(var/exception/f11)
+		world.log << "[n] new rays.density=11 E:[f11.name]"
+	try
+		F=filter(type="rays")
+		F:density=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set rays.density=12 [s(F:density)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set rays.density=12 E:[e12.name]"
+	try
+		F=filter(type="rays",density=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new rays.density=12 [s(F:density)]"
+	catch(var/exception/f12)
+		world.log << "[n] new rays.density=12 E:[f12.name]"
+proc/a_14()
+	var/F
+	try
+		F=filter(type="rays")
+		F:color=5
+		world.log << "[++n] set rays.color=0 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set rays.color=0 E:[e0.name]"
+	try
+		F=filter(type="rays",color=5)
+		world.log << "[++n] new rays.color=0 [s(F:color)]"
+	catch(var/exception/f0)
+		world.log << "[n] new rays.color=0 E:[f0.name]"
+	try
+		F=filter(type="rays")
+		F:color=-3
+		world.log << "[++n] set rays.color=1 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set rays.color=1 E:[e1.name]"
+	try
+		F=filter(type="rays",color=-3)
+		world.log << "[++n] new rays.color=1 [s(F:color)]"
+	catch(var/exception/f1)
+		world.log << "[n] new rays.color=1 E:[f1.name]"
+	try
+		F=filter(type="rays")
+		F:color=2.5
+		world.log << "[++n] set rays.color=2 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set rays.color=2 E:[e2.name]"
+	try
+		F=filter(type="rays",color=2.5)
+		world.log << "[++n] new rays.color=2 [s(F:color)]"
+	catch(var/exception/f2)
+		world.log << "[n] new rays.color=2 E:[f2.name]"
+	try
+		F=filter(type="rays")
+		F:color=300
+		world.log << "[++n] set rays.color=3 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set rays.color=3 E:[e3.name]"
+	try
+		F=filter(type="rays",color=300)
+		world.log << "[++n] new rays.color=3 [s(F:color)]"
+	catch(var/exception/f3)
+		world.log << "[n] new rays.color=3 E:[f3.name]"
+	try
+		F=filter(type="rays")
+		F:color=null
+		world.log << "[++n] set rays.color=4 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set rays.color=4 E:[e4.name]"
+	try
+		F=filter(type="rays",color=null)
+		world.log << "[++n] new rays.color=4 [s(F:color)]"
+	catch(var/exception/f4)
+		world.log << "[n] new rays.color=4 E:[f4.name]"
+	try
+		F=filter(type="rays")
+		F:color="abc"
+		world.log << "[++n] set rays.color=5 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set rays.color=5 E:[e5.name]"
+	try
+		F=filter(type="rays",color="abc")
+		world.log << "[++n] new rays.color=5 [s(F:color)]"
+	catch(var/exception/f5)
+		world.log << "[n] new rays.color=5 E:[f5.name]"
+	try
+		F=filter(type="rays")
+		F:color="#f00"
+		world.log << "[++n] set rays.color=6 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set rays.color=6 E:[e6.name]"
+	try
+		F=filter(type="rays",color="#f00")
+		world.log << "[++n] new rays.color=6 [s(F:color)]"
+	catch(var/exception/f6)
+		world.log << "[n] new rays.color=6 E:[f6.name]"
+	try
+		F=filter(type="rays")
+		F:color="#12345678"
+		world.log << "[++n] set rays.color=7 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set rays.color=7 E:[e7.name]"
+	try
+		F=filter(type="rays",color="#12345678")
+		world.log << "[++n] new rays.color=7 [s(F:color)]"
+	catch(var/exception/f7)
+		world.log << "[n] new rays.color=7 E:[f7.name]"
+	try
+		F=filter(type="rays")
+		F:color=list(1,2)
+		world.log << "[++n] set rays.color=8 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set rays.color=8 E:[e8.name]"
+	try
+		F=filter(type="rays",color=list(1,2))
+		world.log << "[++n] new rays.color=8 [s(F:color)]"
+	catch(var/exception/f8)
+		world.log << "[n] new rays.color=8 E:[f8.name]"
+	try
+		F=filter(type="rays")
+		F:color=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set rays.color=9 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set rays.color=9 E:[e9.name]"
+	try
+		F=filter(type="rays",color=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new rays.color=9 [s(F:color)]"
+	catch(var/exception/f9)
+		world.log << "[n] new rays.color=9 E:[f9.name]"
+	try
+		F=filter(type="rays")
+		F:color='looks.dmi'
+		world.log << "[++n] set rays.color=10 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set rays.color=10 E:[e10.name]"
+	try
+		F=filter(type="rays",color='looks.dmi')
+		world.log << "[++n] new rays.color=10 [s(F:color)]"
+	catch(var/exception/f10)
+		world.log << "[n] new rays.color=10 E:[f10.name]"
+	try
+		F=filter(type="rays")
+		F:color=1e6
+		world.log << "[++n] set rays.color=11 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set rays.color=11 E:[e11.name]"
+	try
+		F=filter(type="rays",color=1e6)
+		world.log << "[++n] new rays.color=11 [s(F:color)]"
+	catch(var/exception/f11)
+		world.log << "[n] new rays.color=11 E:[f11.name]"
+	try
+		F=filter(type="rays")
+		F:color=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set rays.color=12 [s(F:color)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set rays.color=12 E:[e12.name]"
+	try
+		F=filter(type="rays",color=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new rays.color=12 [s(F:color)]"
+	catch(var/exception/f12)
+		world.log << "[n] new rays.color=12 E:[f12.name]"
+proc/a_15()
+	var/F
+proc/a_16()
+	var/F
+proc/a_17()
+	var/F
+proc/a_18()
+	var/F
+	try
+		F=filter(type="bloom")
+		F:size=5
+		world.log << "[++n] set bloom.size=0 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set bloom.size=0 E:[e0.name]"
+	try
+		F=filter(type="bloom",size=5)
+		world.log << "[++n] new bloom.size=0 [s(F:size)]"
+	catch(var/exception/f0)
+		world.log << "[n] new bloom.size=0 E:[f0.name]"
+	try
+		F=filter(type="bloom")
+		F:size=-3
+		world.log << "[++n] set bloom.size=1 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set bloom.size=1 E:[e1.name]"
+	try
+		F=filter(type="bloom",size=-3)
+		world.log << "[++n] new bloom.size=1 [s(F:size)]"
+	catch(var/exception/f1)
+		world.log << "[n] new bloom.size=1 E:[f1.name]"
+	try
+		F=filter(type="bloom")
+		F:size=2.5
+		world.log << "[++n] set bloom.size=2 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set bloom.size=2 E:[e2.name]"
+	try
+		F=filter(type="bloom",size=2.5)
+		world.log << "[++n] new bloom.size=2 [s(F:size)]"
+	catch(var/exception/f2)
+		world.log << "[n] new bloom.size=2 E:[f2.name]"
+	try
+		F=filter(type="bloom")
+		F:size=300
+		world.log << "[++n] set bloom.size=3 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set bloom.size=3 E:[e3.name]"
+	try
+		F=filter(type="bloom",size=300)
+		world.log << "[++n] new bloom.size=3 [s(F:size)]"
+	catch(var/exception/f3)
+		world.log << "[n] new bloom.size=3 E:[f3.name]"
+	try
+		F=filter(type="bloom")
+		F:size=null
+		world.log << "[++n] set bloom.size=4 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set bloom.size=4 E:[e4.name]"
+	try
+		F=filter(type="bloom",size=null)
+		world.log << "[++n] new bloom.size=4 [s(F:size)]"
+	catch(var/exception/f4)
+		world.log << "[n] new bloom.size=4 E:[f4.name]"
+	try
+		F=filter(type="bloom")
+		F:size="abc"
+		world.log << "[++n] set bloom.size=5 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set bloom.size=5 E:[e5.name]"
+	try
+		F=filter(type="bloom",size="abc")
+		world.log << "[++n] new bloom.size=5 [s(F:size)]"
+	catch(var/exception/f5)
+		world.log << "[n] new bloom.size=5 E:[f5.name]"
+	try
+		F=filter(type="bloom")
+		F:size="#f00"
+		world.log << "[++n] set bloom.size=6 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set bloom.size=6 E:[e6.name]"
+	try
+		F=filter(type="bloom",size="#f00")
+		world.log << "[++n] new bloom.size=6 [s(F:size)]"
+	catch(var/exception/f6)
+		world.log << "[n] new bloom.size=6 E:[f6.name]"
+	try
+		F=filter(type="bloom")
+		F:size="#12345678"
+		world.log << "[++n] set bloom.size=7 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set bloom.size=7 E:[e7.name]"
+	try
+		F=filter(type="bloom",size="#12345678")
+		world.log << "[++n] new bloom.size=7 [s(F:size)]"
+	catch(var/exception/f7)
+		world.log << "[n] new bloom.size=7 E:[f7.name]"
+	try
+		F=filter(type="bloom")
+		F:size=list(1,2)
+		world.log << "[++n] set bloom.size=8 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set bloom.size=8 E:[e8.name]"
+	try
+		F=filter(type="bloom",size=list(1,2))
+		world.log << "[++n] new bloom.size=8 [s(F:size)]"
+	catch(var/exception/f8)
+		world.log << "[n] new bloom.size=8 E:[f8.name]"
+	try
+		F=filter(type="bloom")
+		F:size=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set bloom.size=9 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set bloom.size=9 E:[e9.name]"
+	try
+		F=filter(type="bloom",size=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new bloom.size=9 [s(F:size)]"
+	catch(var/exception/f9)
+		world.log << "[n] new bloom.size=9 E:[f9.name]"
+	try
+		F=filter(type="bloom")
+		F:size='looks.dmi'
+		world.log << "[++n] set bloom.size=10 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set bloom.size=10 E:[e10.name]"
+	try
+		F=filter(type="bloom",size='looks.dmi')
+		world.log << "[++n] new bloom.size=10 [s(F:size)]"
+	catch(var/exception/f10)
+		world.log << "[n] new bloom.size=10 E:[f10.name]"
+	try
+		F=filter(type="bloom")
+		F:size=1e6
+		world.log << "[++n] set bloom.size=11 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set bloom.size=11 E:[e11.name]"
+	try
+		F=filter(type="bloom",size=1e6)
+		world.log << "[++n] new bloom.size=11 [s(F:size)]"
+	catch(var/exception/f11)
+		world.log << "[n] new bloom.size=11 E:[f11.name]"
+	try
+		F=filter(type="bloom")
+		F:size=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set bloom.size=12 [s(F:size)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set bloom.size=12 E:[e12.name]"
+	try
+		F=filter(type="bloom",size=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new bloom.size=12 [s(F:size)]"
+	catch(var/exception/f12)
+		world.log << "[n] new bloom.size=12 E:[f12.name]"
+proc/a_19()
+	var/F
+	try
+		F=filter(type="blur")
+		F:name=5
+		world.log << "[++n] set blur.name=0 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set blur.name=0 E:[e0.name]"
+	try
+		F=filter(type="blur",name=5)
+		world.log << "[++n] new blur.name=0 [s(F:name)]"
+	catch(var/exception/f0)
+		world.log << "[n] new blur.name=0 E:[f0.name]"
+	try
+		F=filter(type="blur")
+		F:name=-3
+		world.log << "[++n] set blur.name=1 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set blur.name=1 E:[e1.name]"
+	try
+		F=filter(type="blur",name=-3)
+		world.log << "[++n] new blur.name=1 [s(F:name)]"
+	catch(var/exception/f1)
+		world.log << "[n] new blur.name=1 E:[f1.name]"
+	try
+		F=filter(type="blur")
+		F:name=2.5
+		world.log << "[++n] set blur.name=2 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set blur.name=2 E:[e2.name]"
+	try
+		F=filter(type="blur",name=2.5)
+		world.log << "[++n] new blur.name=2 [s(F:name)]"
+	catch(var/exception/f2)
+		world.log << "[n] new blur.name=2 E:[f2.name]"
+	try
+		F=filter(type="blur")
+		F:name=300
+		world.log << "[++n] set blur.name=3 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set blur.name=3 E:[e3.name]"
+	try
+		F=filter(type="blur",name=300)
+		world.log << "[++n] new blur.name=3 [s(F:name)]"
+	catch(var/exception/f3)
+		world.log << "[n] new blur.name=3 E:[f3.name]"
+	try
+		F=filter(type="blur")
+		F:name=null
+		world.log << "[++n] set blur.name=4 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set blur.name=4 E:[e4.name]"
+	try
+		F=filter(type="blur",name=null)
+		world.log << "[++n] new blur.name=4 [s(F:name)]"
+	catch(var/exception/f4)
+		world.log << "[n] new blur.name=4 E:[f4.name]"
+	try
+		F=filter(type="blur")
+		F:name="abc"
+		world.log << "[++n] set blur.name=5 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set blur.name=5 E:[e5.name]"
+	try
+		F=filter(type="blur",name="abc")
+		world.log << "[++n] new blur.name=5 [s(F:name)]"
+	catch(var/exception/f5)
+		world.log << "[n] new blur.name=5 E:[f5.name]"
+	try
+		F=filter(type="blur")
+		F:name="#f00"
+		world.log << "[++n] set blur.name=6 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set blur.name=6 E:[e6.name]"
+	try
+		F=filter(type="blur",name="#f00")
+		world.log << "[++n] new blur.name=6 [s(F:name)]"
+	catch(var/exception/f6)
+		world.log << "[n] new blur.name=6 E:[f6.name]"
+	try
+		F=filter(type="blur")
+		F:name="#12345678"
+		world.log << "[++n] set blur.name=7 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set blur.name=7 E:[e7.name]"
+	try
+		F=filter(type="blur",name="#12345678")
+		world.log << "[++n] new blur.name=7 [s(F:name)]"
+	catch(var/exception/f7)
+		world.log << "[n] new blur.name=7 E:[f7.name]"
+	try
+		F=filter(type="blur")
+		F:name=list(1,2)
+		world.log << "[++n] set blur.name=8 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set blur.name=8 E:[e8.name]"
+	try
+		F=filter(type="blur",name=list(1,2))
+		world.log << "[++n] new blur.name=8 [s(F:name)]"
+	catch(var/exception/f8)
+		world.log << "[n] new blur.name=8 E:[f8.name]"
+	try
+		F=filter(type="blur")
+		F:name=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set blur.name=9 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set blur.name=9 E:[e9.name]"
+	try
+		F=filter(type="blur",name=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new blur.name=9 [s(F:name)]"
+	catch(var/exception/f9)
+		world.log << "[n] new blur.name=9 E:[f9.name]"
+	try
+		F=filter(type="blur")
+		F:name='looks.dmi'
+		world.log << "[++n] set blur.name=10 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set blur.name=10 E:[e10.name]"
+	try
+		F=filter(type="blur",name='looks.dmi')
+		world.log << "[++n] new blur.name=10 [s(F:name)]"
+	catch(var/exception/f10)
+		world.log << "[n] new blur.name=10 E:[f10.name]"
+	try
+		F=filter(type="blur")
+		F:name=1e6
+		world.log << "[++n] set blur.name=11 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set blur.name=11 E:[e11.name]"
+	try
+		F=filter(type="blur",name=1e6)
+		world.log << "[++n] new blur.name=11 [s(F:name)]"
+	catch(var/exception/f11)
+		world.log << "[n] new blur.name=11 E:[f11.name]"
+	try
+		F=filter(type="blur")
+		F:name=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set blur.name=12 [s(F:name)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set blur.name=12 E:[e12.name]"
+	try
+		F=filter(type="blur",name=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new blur.name=12 [s(F:name)]"
+	catch(var/exception/f12)
+		world.log << "[n] new blur.name=12 E:[f12.name]"
+proc/a_20()
+	var/F
+proc/a_21()
+	var/F
+	try
+		F=filter(type="blur")
+		F:x=5
+		world.log << "[++n] set blur.x=0 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set blur.x=0 E:[e0.name]"
+	try
+		F=filter(type="blur",x=5)
+		world.log << "[++n] new blur.x=0 [s(F:x)]"
+	catch(var/exception/f0)
+		world.log << "[n] new blur.x=0 E:[f0.name]"
+	try
+		F=filter(type="blur")
+		F:x=-3
+		world.log << "[++n] set blur.x=1 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set blur.x=1 E:[e1.name]"
+	try
+		F=filter(type="blur",x=-3)
+		world.log << "[++n] new blur.x=1 [s(F:x)]"
+	catch(var/exception/f1)
+		world.log << "[n] new blur.x=1 E:[f1.name]"
+	try
+		F=filter(type="blur")
+		F:x=2.5
+		world.log << "[++n] set blur.x=2 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set blur.x=2 E:[e2.name]"
+	try
+		F=filter(type="blur",x=2.5)
+		world.log << "[++n] new blur.x=2 [s(F:x)]"
+	catch(var/exception/f2)
+		world.log << "[n] new blur.x=2 E:[f2.name]"
+	try
+		F=filter(type="blur")
+		F:x=300
+		world.log << "[++n] set blur.x=3 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set blur.x=3 E:[e3.name]"
+	try
+		F=filter(type="blur",x=300)
+		world.log << "[++n] new blur.x=3 [s(F:x)]"
+	catch(var/exception/f3)
+		world.log << "[n] new blur.x=3 E:[f3.name]"
+	try
+		F=filter(type="blur")
+		F:x=null
+		world.log << "[++n] set blur.x=4 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set blur.x=4 E:[e4.name]"
+	try
+		F=filter(type="blur",x=null)
+		world.log << "[++n] new blur.x=4 [s(F:x)]"
+	catch(var/exception/f4)
+		world.log << "[n] new blur.x=4 E:[f4.name]"
+	try
+		F=filter(type="blur")
+		F:x="abc"
+		world.log << "[++n] set blur.x=5 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set blur.x=5 E:[e5.name]"
+	try
+		F=filter(type="blur",x="abc")
+		world.log << "[++n] new blur.x=5 [s(F:x)]"
+	catch(var/exception/f5)
+		world.log << "[n] new blur.x=5 E:[f5.name]"
+	try
+		F=filter(type="blur")
+		F:x="#f00"
+		world.log << "[++n] set blur.x=6 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set blur.x=6 E:[e6.name]"
+	try
+		F=filter(type="blur",x="#f00")
+		world.log << "[++n] new blur.x=6 [s(F:x)]"
+	catch(var/exception/f6)
+		world.log << "[n] new blur.x=6 E:[f6.name]"
+	try
+		F=filter(type="blur")
+		F:x="#12345678"
+		world.log << "[++n] set blur.x=7 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set blur.x=7 E:[e7.name]"
+	try
+		F=filter(type="blur",x="#12345678")
+		world.log << "[++n] new blur.x=7 [s(F:x)]"
+	catch(var/exception/f7)
+		world.log << "[n] new blur.x=7 E:[f7.name]"
+	try
+		F=filter(type="blur")
+		F:x=list(1,2)
+		world.log << "[++n] set blur.x=8 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set blur.x=8 E:[e8.name]"
+	try
+		F=filter(type="blur",x=list(1,2))
+		world.log << "[++n] new blur.x=8 [s(F:x)]"
+	catch(var/exception/f8)
+		world.log << "[n] new blur.x=8 E:[f8.name]"
+	try
+		F=filter(type="blur")
+		F:x=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set blur.x=9 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set blur.x=9 E:[e9.name]"
+	try
+		F=filter(type="blur",x=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new blur.x=9 [s(F:x)]"
+	catch(var/exception/f9)
+		world.log << "[n] new blur.x=9 E:[f9.name]"
+	try
+		F=filter(type="blur")
+		F:x='looks.dmi'
+		world.log << "[++n] set blur.x=10 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set blur.x=10 E:[e10.name]"
+	try
+		F=filter(type="blur",x='looks.dmi')
+		world.log << "[++n] new blur.x=10 [s(F:x)]"
+	catch(var/exception/f10)
+		world.log << "[n] new blur.x=10 E:[f10.name]"
+	try
+		F=filter(type="blur")
+		F:x=1e6
+		world.log << "[++n] set blur.x=11 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set blur.x=11 E:[e11.name]"
+	try
+		F=filter(type="blur",x=1e6)
+		world.log << "[++n] new blur.x=11 [s(F:x)]"
+	catch(var/exception/f11)
+		world.log << "[n] new blur.x=11 E:[f11.name]"
+	try
+		F=filter(type="blur")
+		F:x=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set blur.x=12 [s(F:x)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set blur.x=12 E:[e12.name]"
+	try
+		F=filter(type="blur",x=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new blur.x=12 [s(F:x)]"
+	catch(var/exception/f12)
+		world.log << "[n] new blur.x=12 E:[f12.name]"
+proc/a_22()
+	var/F
+	try
+		F=filter(type="displace")
+		F:icon=5
+		world.log << "[++n] set displace.icon=0 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e0)
+		world.log << "[n] set displace.icon=0 E:[e0.name]"
+	try
+		F=filter(type="displace",icon=5)
+		world.log << "[++n] new displace.icon=0 [s(F:icon)]"
+	catch(var/exception/f0)
+		world.log << "[n] new displace.icon=0 E:[f0.name]"
+	try
+		F=filter(type="displace")
+		F:icon=-3
+		world.log << "[++n] set displace.icon=1 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e1)
+		world.log << "[n] set displace.icon=1 E:[e1.name]"
+	try
+		F=filter(type="displace",icon=-3)
+		world.log << "[++n] new displace.icon=1 [s(F:icon)]"
+	catch(var/exception/f1)
+		world.log << "[n] new displace.icon=1 E:[f1.name]"
+	try
+		F=filter(type="displace")
+		F:icon=2.5
+		world.log << "[++n] set displace.icon=2 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e2)
+		world.log << "[n] set displace.icon=2 E:[e2.name]"
+	try
+		F=filter(type="displace",icon=2.5)
+		world.log << "[++n] new displace.icon=2 [s(F:icon)]"
+	catch(var/exception/f2)
+		world.log << "[n] new displace.icon=2 E:[f2.name]"
+	try
+		F=filter(type="displace")
+		F:icon=300
+		world.log << "[++n] set displace.icon=3 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e3)
+		world.log << "[n] set displace.icon=3 E:[e3.name]"
+	try
+		F=filter(type="displace",icon=300)
+		world.log << "[++n] new displace.icon=3 [s(F:icon)]"
+	catch(var/exception/f3)
+		world.log << "[n] new displace.icon=3 E:[f3.name]"
+	try
+		F=filter(type="displace")
+		F:icon=null
+		world.log << "[++n] set displace.icon=4 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e4)
+		world.log << "[n] set displace.icon=4 E:[e4.name]"
+	try
+		F=filter(type="displace",icon=null)
+		world.log << "[++n] new displace.icon=4 [s(F:icon)]"
+	catch(var/exception/f4)
+		world.log << "[n] new displace.icon=4 E:[f4.name]"
+	try
+		F=filter(type="displace")
+		F:icon="abc"
+		world.log << "[++n] set displace.icon=5 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e5)
+		world.log << "[n] set displace.icon=5 E:[e5.name]"
+	try
+		F=filter(type="displace",icon="abc")
+		world.log << "[++n] new displace.icon=5 [s(F:icon)]"
+	catch(var/exception/f5)
+		world.log << "[n] new displace.icon=5 E:[f5.name]"
+	try
+		F=filter(type="displace")
+		F:icon="#f00"
+		world.log << "[++n] set displace.icon=6 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e6)
+		world.log << "[n] set displace.icon=6 E:[e6.name]"
+	try
+		F=filter(type="displace",icon="#f00")
+		world.log << "[++n] new displace.icon=6 [s(F:icon)]"
+	catch(var/exception/f6)
+		world.log << "[n] new displace.icon=6 E:[f6.name]"
+	try
+		F=filter(type="displace")
+		F:icon="#12345678"
+		world.log << "[++n] set displace.icon=7 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e7)
+		world.log << "[n] set displace.icon=7 E:[e7.name]"
+	try
+		F=filter(type="displace",icon="#12345678")
+		world.log << "[++n] new displace.icon=7 [s(F:icon)]"
+	catch(var/exception/f7)
+		world.log << "[n] new displace.icon=7 E:[f7.name]"
+	try
+		F=filter(type="displace")
+		F:icon=list(1,2)
+		world.log << "[++n] set displace.icon=8 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e8)
+		world.log << "[n] set displace.icon=8 E:[e8.name]"
+	try
+		F=filter(type="displace",icon=list(1,2))
+		world.log << "[++n] new displace.icon=8 [s(F:icon)]"
+	catch(var/exception/f8)
+		world.log << "[n] new displace.icon=8 E:[f8.name]"
+	try
+		F=filter(type="displace")
+		F:icon=matrix(1,2,3,4,5,6)
+		world.log << "[++n] set displace.icon=9 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e9)
+		world.log << "[n] set displace.icon=9 E:[e9.name]"
+	try
+		F=filter(type="displace",icon=matrix(1,2,3,4,5,6))
+		world.log << "[++n] new displace.icon=9 [s(F:icon)]"
+	catch(var/exception/f9)
+		world.log << "[n] new displace.icon=9 E:[f9.name]"
+	try
+		F=filter(type="displace")
+		F:icon='looks.dmi'
+		world.log << "[++n] set displace.icon=10 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e10)
+		world.log << "[n] set displace.icon=10 E:[e10.name]"
+	try
+		F=filter(type="displace",icon='looks.dmi')
+		world.log << "[++n] new displace.icon=10 [s(F:icon)]"
+	catch(var/exception/f10)
+		world.log << "[n] new displace.icon=10 E:[f10.name]"
+	try
+		F=filter(type="displace")
+		F:icon=1e6
+		world.log << "[++n] set displace.icon=11 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e11)
+		world.log << "[n] set displace.icon=11 E:[e11.name]"
+	try
+		F=filter(type="displace",icon=1e6)
+		world.log << "[++n] new displace.icon=11 [s(F:icon)]"
+	catch(var/exception/f11)
+		world.log << "[n] new displace.icon=11 E:[f11.name]"
+	try
+		F=filter(type="displace")
+		F:icon=list(1,0,0,0,1,0,0,0,1)
+		world.log << "[++n] set displace.icon=12 [s(F:icon)] [json_encode(F)]"
+	catch(var/exception/e12)
+		world.log << "[n] set displace.icon=12 E:[e12.name]"
+	try
+		F=filter(type="displace",icon=list(1,0,0,0,1,0,0,0,1))
+		world.log << "[++n] new displace.icon=12 [s(F:icon)]"
+	catch(var/exception/f12)
+		world.log << "[n] new displace.icon=12 E:[f12.name]"
+proc/z()
+	var/obj/O=new(locate(1,1,1))
+	O.filters+=filter(type="blur",name="zz")
+	var/G=O.filters[1]
+	world.log << "[++n] [G:size] [O.filters["zz"]:size]"
+	G:size=4
+	world.log << "[++n] [G:size] [json_encode(O.filters)]"
+	var/H=G
+	H:size=7
+	world.log << "[++n] [G:size] [O.filters["zz"]:size] [G==H]"
+	O.filters=null
+	try
+		world.log << "[++n] [G:size]"
+	catch(var/exception/e)
+		world.log << "[n] E:[e.name]"
+	var/K=filter(type="blur",size=3)
+	O.filters=K
+	K:size=9
+	world.log << "[++n] [json_encode(O.filters)] [K:size]"
+	try
+		var/B=filter(type="nosuch",size=3)
+		world.log << "[++n] [isnull(B)]"
+	catch(var/exception/e2)
+		world.log << "[n] E:[e2.name]"
+	try
+		var/B2=filter(size=3)
+		world.log << "[++n] [isnull(B2)]"
+	catch(var/exception/e3)
+		world.log << "[n] E:[e3.name]"
+	try
+		var/B3=filter(type="blur",x=3)
+		world.log << "[++n] [json_encode(B3)]"
+	catch(var/exception/e4)
+		world.log << "[n] E:[e4.name]"
+world/New()
+	t_alpha()
+	t_angular_blur()
+	t_bloom()
+	t_blur()
+	t_color()
+	t_displace()
+	t_drop_shadow()
+	t_layer()
+	t_motion_blur()
+	t_outline()
+	t_radial_blur()
+	t_rays()
+	t_ripple()
+	t_wave()
+	a_0()
+	a_1()
+	a_2()
+	a_3()
+	a_4()
+	a_5()
+	a_6()
+	a_7()
+	a_8()
+	a_9()
+	a_10()
+	a_11()
+	a_12()
+	a_13()
+	a_14()
+	a_15()
+	a_16()
+	a_17()
+	a_18()
+	a_19()
+	a_20()
+	a_21()
+	a_22()
+	z()
+	world.log << "end"
+	del(world)

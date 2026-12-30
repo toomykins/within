@@ -1,0 +1,350 @@
+start
+rx0 w=2 idx=2 next=null match="b" group=null text=null
+rx1 r="a<b>cabc" idx=2 next=5 match=null group=null text="a<b>cabc"
+rx2 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx3 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx4 fc=2 ftc=0 idx=2 next=null match="b" group=null text=null
+rx5 w=2 idx=2 next=null match="b" group=null text=null
+rx6 r="a<b>cabc" idx=2 next=5 match=null group=null text="a<b>cabc"
+rx7 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx8 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx9 fc=2 ftc=0 idx=2 next=null match="b" group=null text=null
+rx10 w=2 idx=2 next=null match="b" group=null text=null
+rx11 r="a<b>cabc" idx=2 next=5 match=null group=null text="a<b>cabc"
+rx12 sp=["a","ca","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx13 sp=["a","b","ca","b","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx14 fc=2 ftc=2 idx=2 next=null match="b" group=null text=null
+rx15 w=2 idx=2 next=null match="b" group=null text=null
+rx16 r="a<b>cabc" idx=2 next=5 match=null group=null text="a<b>cabc"
+rx17 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx18 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx19 fc=2 ftc=0 idx=2 next=null match="b" group=null text=null
+rx20 w=2 idx=2 next=null match="b" group=null text=null
+rx21 r="a<b>cabc" idx=2 next=5 match=null group=null text="a<b>cabc"
+rx22 sp=["a","ca","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx23 sp=["a","b","ca","b","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx24 fc=2 ftc=2 idx=2 next=null match="b" group=null text=null
+rx25 w=2 idx=2 next=null match="b" group=null text=null
+rx26 r="a<b>cabc" idx=2 next=5 match=null group=null text="a<b>cabc"
+rx27 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx28 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx29 fc=2 ftc=0 idx=2 next=null match="b" group=null text=null
+rx30 w=5 idx=5 next=null match="b" group=null text=null
+rx31 r="abca<b>c" idx=5 next=8 match=null group=null text="abca<b>c"
+rx32 sp=["abca","c"] ft=5 fx=5 idx=5 next=null match="b" group=null text=null
+rx33 sp=["abca","b","c"] ft=5 fx=5 idx=5 next=null match="b" group=null text=null
+rx34 fc=5 ftc=5 idx=5 next=null match="b" group=null text=null
+rx35 w=0 idx=null next=null match=null group=null text=null
+rx36 r="abcabc" idx=null next=null match=null group=null text="abcabc"
+rx37 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx38 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx39 fc=0 ftc=0 idx=null next=null match=null group=null text=null
+rx40 w=0 idx=null next=null match=null group=null text=null
+rx41 r="abcabc" idx=null next=null match=null group=null text="abcabc"
+rx42 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx43 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx44 fc=0 ftc=0 idx=null next=null match=null group=null text=null
+rx45 w=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx46 r="a<b>ca<b>c" idx=null next=null match=null group=null text=null
+rx47 sp=["abcabc"] ft=0 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx48 sp=["abcabc"] ft=0 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx49 fc=2 ftc=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx50 w=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx51 r="a<b>ca<b>c" idx=null next=null match=null group=null text=null
+rx52 sp=["abcabc"] ft=0 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx53 sp=["abcabc"] ft=0 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx54 fc=2 ftc=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx55 w=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx56 r="a<b>ca<b>c" idx=null next=null match=null group=null text=null
+rx57 sp=["a","ca","c"] ft=2 fx=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx58 sp=["a","b","ca","b","c"] ft=2 fx=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx59 fc=2 ftc=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx60 w=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx61 r="a<b>cabc" idx=null next=null match=null group=null text=null
+rx62 sp=[] ft=0 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx63 sp=[] ft=0 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx64 fc=2 ftc=0 idx=2 next=null match="b" group=null text="abcabc"
+rx65 w=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx66 r="a<b>ca<b>c" idx=null next=null match=null group=null text=null
+rx67 sp=["a","ca","c"] ft=2 fx=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx68 sp=["a","b","ca","b","c"] ft=2 fx=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx69 fc=2 ftc=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx70 w=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx71 r="a<b>cabc" idx=null next=null match=null group=null text=null
+rx72 sp=[] ft=0 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx73 sp=[] ft=0 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx74 fc=2 ftc=0 idx=2 next=null match="b" group=null text="abcabc"
+rx75 w=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx76 r="abca<b>c" idx=null next=null match=null group=null text=null
+rx77 sp=["abca","c"] ft=5 fx=0 idx=5 next=null match="b" group=null text="abcabc"
+rx78 sp=["abca","b","c"] ft=5 fx=0 idx=5 next=null match="b" group=null text="abcabc"
+rx79 fc=5 ftc=0 idx=5 next=null match="b" group=null text="abcabc"
+rx80 w=0 idx=null next=null match=null group=null text="abcabc"
+rx81 r="abcabc" idx=null next=null match=null group=null text=null
+rx82 sp=["abcabc"] ft=0 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx83 sp=["abcabc"] ft=0 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx84 fc=0 ftc=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx85 w=0 idx=null next=null match=null group=null text="abcabc"
+rx86 r="abcabc" idx=null next=null match=null group=null text=null
+rx87 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx88 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx89 fc=0 ftc=0 idx=null next=null match=null group=null text="abcabc"
+rx90 w=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx91 r="<a><b>c<a><b>c" idx=null next=null match=null group=null text=null
+rx92 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx93 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx94 fc=1 ftc=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx95 w=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx96 r="<a><b>c<a><b>c" idx=null next=null match=null group=null text=null
+rx97 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx98 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx99 fc=1 ftc=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx100 w=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx101 r="<a><b>c<a><b>c" idx=null next=null match=null group=null text=null
+rx102 sp=["","","c","","c"] ft=1 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx103 sp=["","a","","b","c","a","","b","c"] ft=1 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx104 fc=1 ftc=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx105 w=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx106 r="<a><b>cabc" idx=null next=null match=null group=null text=null
+rx107 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx108 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx109 fc=1 ftc=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx110 w=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx111 r="a<b>c<a><b>c" idx=null next=null match=null group=null text=null
+rx112 sp=["a","c","","c"] ft=2 fx=4 idx=4 next=5 match="a" group=null text="abcabc"
+rx113 sp=["a","b","c","a","","b","c"] ft=2 fx=4 idx=4 next=5 match="a" group=null text="abcabc"
+rx114 fc=2 ftc=4 idx=4 next=5 match="a" group=null text="abcabc"
+rx115 w=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx116 r="<a><b>c<a>bc" idx=null next=null match=null group=null text=null
+rx117 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx118 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx119 fc=1 ftc=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx120 w=4 idx=4 next=5 match="a" group=null text="abcabc"
+rx121 r="abc<a><b>c" idx=null next=null match=null group=null text=null
+rx122 sp=["abc","","c"] ft=4 fx=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx123 sp=["abc","a","","b","c"] ft=4 fx=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx124 fc=4 ftc=5 idx=5 next=6 match="b" group=null text="abcabc"
+rx125 w=0 idx=null next=null match=null group=null text="abcabc"
+rx126 r="abcabc" idx=null next=null match=null group=null text=null
+rx127 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx128 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx129 fc=0 ftc=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx130 w=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx131 r="<a>bcabc" idx=null next=null match=null group=null text=null
+rx132 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx133 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx134 fc=1 ftc=0 idx=1 next=null match="a" group=null text="abcabc"
+rx135 w=6 idx=6 next=null match="c" group=null text=null
+rx136 r="abcab<c>" idx=6 next=9 match=null group=null text="abcab<c>"
+rx137 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx138 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx139 fc=6 ftc=0 idx=6 next=null match="c" group=null text=null
+rx140 w=6 idx=6 next=null match="c" group=null text=null
+rx141 r="abcab<c>" idx=6 next=9 match=null group=null text="abcab<c>"
+rx142 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx143 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx144 fc=6 ftc=0 idx=6 next=null match="c" group=null text=null
+rx145 w=6 idx=6 next=null match="c" group=null text=null
+rx146 r="abcab<c>" idx=6 next=9 match=null group=null text="abcab<c>"
+rx147 sp=["abcab",""] ft=6 fx=6 idx=6 next=null match="c" group=null text=null
+rx148 sp=["abcab","c",""] ft=6 fx=6 idx=6 next=null match="c" group=null text=null
+rx149 fc=6 ftc=6 idx=6 next=null match="c" group=null text=null
+rx150 w=0 idx=null next=null match=null group=null text=null
+rx151 r="abcabc" idx=null next=null match=null group=null text="abcabc"
+rx152 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx153 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx154 fc=0 ftc=0 idx=null next=null match=null group=null text=null
+rx155 w=6 idx=6 next=null match="c" group=null text=null
+rx156 r="abcab<c>" idx=6 next=9 match=null group=null text="abcab<c>"
+rx157 sp=["abcab",""] ft=6 fx=6 idx=6 next=null match="c" group=null text=null
+rx158 sp=["abcab","c",""] ft=6 fx=6 idx=6 next=null match="c" group=null text=null
+rx159 fc=6 ftc=6 idx=6 next=null match="c" group=null text=null
+rx160 w=0 idx=null next=null match=null group=null text=null
+rx161 r="abcabc" idx=null next=null match=null group=null text="abcabc"
+rx162 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx163 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx164 fc=0 ftc=0 idx=null next=null match=null group=null text=null
+rx165 w=6 idx=6 next=null match="c" group=null text=null
+rx166 r="abcab<c>" idx=6 next=9 match=null group=null text="abcab<c>"
+rx167 sp=["abcab",""] ft=6 fx=6 idx=6 next=null match="c" group=null text=null
+rx168 sp=["abcab","c",""] ft=6 fx=6 idx=6 next=null match="c" group=null text=null
+rx169 fc=6 ftc=6 idx=6 next=null match="c" group=null text=null
+rx170 w=0 idx=null next=null match=null group=null text=null
+rx171 r="abcabc" idx=null next=null match=null group=null text="abcabc"
+rx172 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx173 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx174 fc=0 ftc=0 idx=null next=null match=null group=null text=null
+rx175 w=0 idx=null next=null match=null group=null text=null
+rx176 r="abcabc" idx=null next=null match=null group=null text="abcabc"
+rx177 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx178 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx179 fc=0 ftc=0 idx=null next=null match=null group=null text=null
+rx180 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx181 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx182 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx183 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx184 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx185 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx186 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx187 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx188 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx189 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx190 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx191 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx192 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx193 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx194 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx195 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx196 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx197 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx198 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx199 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx200 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx201 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx202 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx203 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx204 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx205 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx206 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx207 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx208 sp=["a","ca","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx209 sp=["a","b","ca","b","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx210 sp=["a","ca","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx211 sp=["a","b","ca","b","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx212 sp=["a","cabc"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx213 sp=["a","b","cabc"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx214 sp=["a","cabc"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx215 sp=["a","b","cabc"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx216 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx217 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx218 sp=["a","ca","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx219 sp=["a","b","ca","b","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx220 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx221 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx222 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx223 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx224 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx225 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx226 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx227 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx228 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx229 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx230 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx231 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx232 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx233 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx234 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx235 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx236 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx237 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx238 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx239 sp=["abcabc"] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx240 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx241 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx242 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx243 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx244 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx245 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx246 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx247 sp=[] ft=0 fx=1 idx=1 next=2 match="a" group=null text="abcabc"
+rx248 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx249 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx250 sp=["","","c","","c"] ft=1 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx251 sp=["","a","","b","c","a","","b","c"] ft=1 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx252 sp=["","","c","","c"] ft=1 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx253 sp=["","a","","b","c","a","","b","c"] ft=1 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx254 sp=["","","cabc"] ft=1 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx255 sp=["","a","","b","cabc"] ft=1 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx256 sp=["","","c","bc"] ft=1 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx257 sp=["","a","","b","c","a","bc"] ft=1 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx258 sp=["","bcabc"] ft=1 fx=0 idx=1 next=null match="a" group=null text="abcabc"
+rx259 sp=["","a","bcabc"] ft=1 fx=0 idx=1 next=null match="a" group=null text="abcabc"
+rx260 sp=["","","c","","c"] ft=1 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx261 sp=["","a","","b","c","a","","b","c"] ft=1 fx=2 idx=2 next=3 match="b" group=null text="abcabc"
+rx262 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx263 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx264 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx265 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx266 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx267 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx268 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx269 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx270 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx271 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx272 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx273 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx274 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx275 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx276 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx277 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx278 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx279 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx280 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx281 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx282 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx283 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx284 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx285 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx286 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx287 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx288 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx289 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx290 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx291 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx292 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx293 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx294 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx295 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx296 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx297 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx298 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx299 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx300 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx301 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx302 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx303 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx304 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx305 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx306 sp=["a","ca","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx307 sp=["a","cabc"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx308 sp=["a","cabc"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx309 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx310 sp=["a","ca","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx311 sp=["a","ca","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx312 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx313 sp=["a","ca","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx314 sp=["a","cabc"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx315 sp=["a","cabc"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx316 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx317 sp=["a","ca","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx318 sp=["a","ca","c"] ft=2 fx=2 idx=2 next=null match="b" group=null text=null
+rx319 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx320 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx321 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx322 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx323 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx324 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx325 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx326 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx327 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx328 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx329 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx330 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx331 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx332 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx333 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx334 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx335 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx336 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx337 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx338 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx339 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx340 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx341 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx342 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx343 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx344 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx345 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx346 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx347 sp=[] ft=0 fx=0 idx=null next=null match=null group=null text=null
+end

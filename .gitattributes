@@ -1,0 +1,4 @@
+*.dmb binary
+*.rsc binary
+*.dmi binary
+**/tests/data/** -text

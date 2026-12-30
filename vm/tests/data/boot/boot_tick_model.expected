@@ -1,0 +1,14 @@
+boot usage huge: 1
+first tick starts near zero: 1
+spin passes 100, uncapped: 1 rises: 1
+next tick: time +1 1 usage reset 1
+after a 500 percent tick: time +1 1 usage reset 1
+tick_lag write reads back: 1 fps: 20
+half the tick_lag, about twice the usage: 1
+fps write sets tick_lag: 1 fps: 10
+sleep(-1) at 0: witness ran 0 dtime 0
+sleep(0) then runs the witness: 1
+sleep(-1) at 400: witness ran 0 dtime 0
+sleep(0) then runs the witness: 1
+a CHECK_TICK-style loop cut into ticks: 6 cuts, 1 ticks
+cpu sees the load: 1

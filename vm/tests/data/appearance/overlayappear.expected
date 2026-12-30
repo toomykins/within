@@ -1,0 +1,38 @@
+indep same content: eq=0 ref=diff la=1 lb=1
+A vs A (re-read): eq=1 ref=same la=1 lb=1
+held view after A+= : len: 2
+held vs A.overlays: eq=1 ref=same la=2 lb=2
+B len after A+=: 1
+after C.appearance=A.appearance: eq=0 ref=diff la=2 lb=2
+A len after C+=: 2
+C len: 3
+D.overlays = A.overlays: eq=0 ref=diff la=2 lb=2
+A len after D+=: 2
+D len: 3
+image(A): eq=0 ref=diff la=2 lb=2
+A len after I+=: 2
+MA(A): eq=0 ref=diff la=2 lb=2
+A len after M+=: 2
+lb len after B+=: 2
+underlays indep same content: eq=0 ref=diff la=1 lb=1
+underlays after appearance=: eq=0 ref=diff la=1 lb=1
+filters indep: eq=0 ref=diff la=1 lb=1
+filters C=A: eq=0 ref=diff la=1 lb=1
+A filters len after C+=: 1
+ref stable: 1
+lc len vs C.overlays len: 2 2
+lc vs C.overlays: eq=1 ref=same la=2 lb=2
+X1 vs X2: eq=0 ref=diff la=2 lb=2
+X1 vs S: eq=0 ref=diff la=2 lb=2
+X1/X2/X3/S len: 2 3 2 2
+after X3 cut: 2 0 2
+after S cut: 2 1
+hv after assign: 3 1
+empty src: 0
+null assign: 0
+shared then null: 0
+shared then list: 2 3
+underlays from overlays: 3 0
+X2 overlay 0
+X2 overlay 0
+X2 overlay 0

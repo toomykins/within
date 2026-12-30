@@ -1,0 +1,14 @@
+runtime error: Cannot read null.name2
+proc name: bad (/proc/bad)
+  usr: (src)
+  src: null
+  call stack:
+bad(/datum/d (/datum/d), the bob (/obj/o), the m (/mob/m), /list (/list), the turf (1,1,1) (/turf), /obj/o (/obj/o), "str", 5.5)
+world: New()
+runtime error: Cannot read null.name2
+proc name: bad (/proc/bad)
+  usr: (src)
+  src: null
+  call stack:
+bad(, world, null, 1e+09, -3, null, /matrix (/matrix), /datum/d (/datum/d))
+world: New()

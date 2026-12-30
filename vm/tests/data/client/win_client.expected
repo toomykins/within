@@ -1,0 +1,25 @@
+winshow null ERR bad client
+winshow2 null ERR bad client
+winclone null ERR bad client
+winshow mob ERR bad client
+winshow2 mob ERR bad client
+winclone mob ERR bad client
+winshow num ERR bad client
+winshow2 num ERR bad client
+winclone num ERR bad client
+winshow str ERR bad client
+winshow2 str ERR bad client
+winclone str ERR bad client
+winshow list ERR bad client
+winshow2 list ERR bad client
+winclone list ERR bad client
+winshow datum ERR bad client
+winshow2 datum ERR bad client
+winclone datum ERR bad client
+winshow world ERR bad client
+winshow2 world ERR bad client
+winclone world ERR bad client
+win num name ERR bad client
+winclone num ERR bad client
+winclone null ERR bad client
+winshow null ERR bad client

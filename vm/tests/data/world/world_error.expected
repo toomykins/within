@@ -1,0 +1,152 @@
+ERR#1 name=[Cannot read null.v] file=[world_error.dm] line=[29] usr= world=1
+DESC<<proc name: boom (/datum/thing/proc/boom)
+  source file: world_error.dm,29
+  usr: null
+  src: /datum/thing (/datum/thing)
+  call stack:
+/datum/thing (/datum/thing): boom(5)
+/datum/thing (/datum/thing): caller2()
+world: New()
+>>
+caller2 resumed r=
+c2 -> 3
+ERR#2 name=[Cannot read null.v] file=[world_error.dm] line=[29] usr= world=1
+DESC<<proc name: boom (/datum/thing/proc/boom)
+  source file: world_error.dm,29
+  usr: null
+  src: /datum/thing (/datum/thing)
+  call stack:
+/datum/thing (/datum/thing): boom(5)
+/datum/thing (/datum/thing): caller2()
+world: New()
+>>
+calling parent
+runtime error: Cannot read null.v
+proc name: boom (/datum/thing/proc/boom)
+  source file: world_error.dm,29
+  usr: null
+  src: /datum/thing (/datum/thing)
+  call stack:
+/datum/thing (/datum/thing): boom(5)
+/datum/thing (/datum/thing): caller2()
+world: New()
+parent returned 
+caller2 resumed r=
+c2 -> 3
+ERR#3 name=[Cannot read null.v] file=[world_error.dm] line=[29] usr= world=1
+DESC<<proc name: boom (/datum/thing/proc/boom)
+  source file: world_error.dm,29
+  usr: null
+  src: /datum/thing (/datum/thing)
+  call stack:
+/datum/thing (/datum/thing): boom(5)
+/datum/thing (/datum/thing): caller2()
+world: New()
+>>
+runtime error: Cannot execute null.Add().
+proc name: Error (/world/Error)
+  source file: world_error.dm,22
+  usr: null
+  src: world
+  call stack:
+world: Error(Cannot read null.v (/exception))
+/datum/thing (/datum/thing): boom(5)
+/datum/thing (/datum/thing): caller2()
+world: New()
+caller2 resumed r=
+c2 -> 3
+ERR#4 name=[Cannot read null.v] file=[world_error.dm] line=[29] usr= world=1
+DESC<<proc name: boom (/datum/thing/proc/boom)
+  source file: world_error.dm,29
+  usr: null
+  src: /datum/thing (/datum/thing)
+  call stack:
+/datum/thing (/datum/thing): boom(5)
+/datum/thing (/datum/thing): caller2()
+world: New()
+>>
+caller2 resumed r=
+c2 -> 3
+ERR#5 name=[Cannot read "plain".line] file=[world_error.dm] line=[39] usr=Tester world=1
+DESC<<proc name: rd (/proc/rd)
+  source file: world_error.dm,39
+  usr: Tester (/mob/tester)
+  src: null
+  usr.loc: null
+  call stack:
+rd("plain", "text")
+world: New()
+>>
+ERR#6 name=[Cannot read 5.line] file=[world_error.dm] line=[39] usr=Tester world=1
+DESC<<proc name: rd (/proc/rd)
+  source file: world_error.dm,39
+  usr: Tester (/mob/tester)
+  src: null
+  usr.loc: null
+  call stack:
+rd(5, "num")
+world: New()
+>>
+ERR#7 name=[Cannot read 'world_error.dme'.line] file=[world_error.dm] line=[39] usr=Tester world=1
+DESC<<proc name: rd (/proc/rd)
+  source file: world_error.dm,39
+  usr: Tester (/mob/tester)
+  src: null
+  usr.loc: null
+  call stack:
+rd('world_error.dme', "rsc")
+world: New()
+>>
+ERR#8 name=[Cannot read 5.line] file=[world_error.dm] line=[39] usr=Tester world=1
+DESC<<proc name: rd (/proc/rd)
+  source file: world_error.dm,39
+  usr: Tester (/mob/tester)
+  src: null
+  usr.loc: the turf (2,1,1) (/turf)
+  call stack:
+rd(5, "on a turf")
+world: New()
+>>
+ERR#9 name=[Cannot read 5.line] file=[world_error.dm] line=[39] usr=the obj world=1
+DESC<<proc name: rd (/proc/rd)
+  source file: world_error.dm,39
+  usr: the obj (/obj)
+  src: null
+  usr.loc: Tester (/mob/tester)
+  call stack:
+rd(5, "in a mob")
+world: New()
+>>
+ERR#10 name=[Cannot read 5.line] file=[world_error.dm] line=[39] usr=/datum/d world=1
+DESC<<proc name: rd (/proc/rd)
+  source file: world_error.dm,39
+  usr: /datum/d (/datum/d)
+  src: null
+  call stack:
+rd(5, "datum")
+world: New()
+>>
+ERR#11 name=[Cannot read null.v] file=[world_error.dm] line=[29] usr= world=1
+DESC<<proc name: boom (/datum/thing/proc/boom)
+  source file: world_error.dm,29
+  usr: null
+  src: /datum/thing (/datum/thing)
+  call stack:
+/datum/thing (/datum/thing): boom(2)
+later()
+world: New()
+>>
+later resumed usr=
+ERR#12 name=[custom] file=[world_error.dm] line=[71] usr= world=1
+DESC<<>>
+ERR#13 not an exception: plain text usr=
+ERR#14 name=[crashmsg] file=[world_error.dm] line=[75] usr= world=1
+DESC<<proc name: New (/world/New)
+  source file: world_error.dm,75
+  usr: null
+  src: world
+  call stack:
+world: New()
+>>
+caught Cannot read null.v world_error.dm 29
+calls=14

@@ -1,0 +1,7 @@
+unreadable.txt error bad icon operation
+BUG: Unable to read icon 1
+unreadable.png 1 w=0 h=0 states=0 px=1
+unreadable.png scaled 1 w=0 h=0 states=0 px=1
+unreadable.png blended 1 w=0 h=0 states=0 px=1
+unreadable.png new 1 w=0 h=0 states=0 px=1
+not_there.png error bad icon operation

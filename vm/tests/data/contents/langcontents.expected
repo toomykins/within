@@ -1,0 +1,81 @@
+start:
++= i1 boxA:
++= i1 again i1,:
+st: ! cannot append to list
++= list i1,i2,i3,:
+B+= i1 i2,i3, i1,:
+B Add  i1,i2,i3,:
+B-= i1 null i2,i3,:
+B-= other null i2,i3,:
+Remove: 0
+Remove null i3,:
+Remove none: 0
+B= i1,i2, i3 null:
+B= i3 :
+B= null  null:
+st: ! cannot append to list
+B= bad i1,:
+held 2 i2,i3,:
+L += i1 3 i2,i3,i1, :
+L -= i1 2 i2,i3, null:
+same: 1
+plus 3 i2,i3,:
+|= i2,i3,i1,:
+|= i2,i3,i1,boxA,:
+&= i2,i1,:
+^= i2,i3,:
+Cut :
+reset:
+Cut2 i1,i3, null:
+Insert i1,i3,i2,:
+len i1,:
+len: ! list index out of bounds
+len i1,:
+len :
+RemoveAll :
+self :
+cycle  boxB,:
+num: ! cannot append to list
+text: ! cannot append to list
+nul: ! cannot append to list
+turf: ! cannot append to list
+area: ! cannot append to list
+list: ! cannot append to list
+bad :
+refusing i1,:
+T1 += i1,:
+T1 Add i1,i2,:
+T2 += i2, i1,:
+T2 -=  null:
+T2 =  i1,i2,:
+T2 = empty   null:
+AB += T1 T11,:
+AB += T2 i2 T11,i2,T21, T11: T11.Enter(i2)
+AB -= i2 T11,i2,T21, T11:
+AB -= T2 T11,i2, null:
+AB bad: ! cannot append to list
+AB bad: ! cannot append to list
+AB bad: ! cannot append to list
+AB cut  null null T11:
+AB rem  null:
+AB cut  null:
+AB = T11,i2, B:
+world: ! special list may not be cut
+world:
+dropped : Del i5 Del i4
+mob i2,:
+ret: 1
+ret: ! not enough arguments
+ret: 1
+ret: null
+ret: ! list index out of bounds
+ret: ! list index out of bounds
+locs: 1
+locs mob:
+find: 1
+copy: 1
+splice: null
+splice :
+swap: ! swap not allowed for this list
+assoc: ! bad index
+assoc: ! bad index

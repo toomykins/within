@@ -1,0 +1,11 @@
+Ann: gave Bob 3
+Ann: paid 8
+Ann: holds 5 and 8
+Bob: gave Ann 8
+Bob: paid 3
+Bob: holds 5 and 3
+Bob: fined 2, next time 3
+Bob: the bank holds 2
+Bob -2
+Ann 0
+bank 2

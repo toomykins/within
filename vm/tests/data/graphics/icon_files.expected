@@ -1,0 +1,59 @@
+icons/dispt4.gif 1: #ffff00,#102030,#ffffff,#000000, #0000ff,#ffff00,#102030,#ffffff, #00ff00,#0000ff,#ffff00,#102030, -,#00ff00,#0000ff,#ffff00, 
+icons/dispt4.gif 2: #ffff00,#102030,#ffffff,#000000, #0000ff,#000000,#000000,#ffffff, #00ff00,#ffffff,#ffff00,#102030, -,#00ff00,#0000ff,#ffff00, 
+icons/dispt4.gif 3: -,-,-,#804020, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/dispt4.gif 4: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/disp3.gif 1: #ffff00,#102030,#ffffff,#000000, #0000ff,#ffff00,#102030,#ffffff, #00ff00,#0000ff,#ffff00,#102030, #ff0000,#00ff00,#0000ff,#ffff00, 
+icons/disp3.gif 2: #ffff00,#102030,#ffffff,#000000, #0000ff,#000000,#000000,#ffffff, #00ff00,#ffffff,#ffffff,#102030, #ff0000,#00ff00,#0000ff,#ffff00, 
+icons/disp3.gif 3: #ffff00,#102030,#ffffff,#804020, #0000ff,#ffff00,#102030,#ffffff, #00ff00,#0000ff,#ffff00,#102030, #ff0000,#00ff00,#0000ff,#ffff00, 
+icons/disp3.gif 4: #ffff00,#102030,#ffffff,#000000, #0000ff,#ffff00,#102030,#ffffff, #00ff00,#0000ff,#ffff00,#102030, #804020,#00ff00,#0000ff,#ffff00, 
+icons/disp2.gif 1: #ffff00,#102030,#ffffff,#000000, #0000ff,#ffff00,#102030,#ffffff, #00ff00,#0000ff,#ffff00,#102030, #ff0000,#00ff00,#0000ff,#ffff00, 
+icons/disp2.gif 2: #ffff00,#102030,#ffffff,#000000, #0000ff,#000000,#000000,#ffffff, #00ff00,#ffffff,#ffffff,#102030, #ff0000,#00ff00,#0000ff,#ffff00, 
+icons/disp2.gif 3: #ffff00,#102030,#ffffff,#804020, #0000ff,#ffff00,#ffff00,#ffffff, #00ff00,#ffff00,#ffff00,#102030, #ff0000,#00ff00,#0000ff,#ffff00, 
+icons/disp2.gif 4: #ffff00,#102030,#ffffff,#ffff00, #0000ff,#ffff00,#ffff00,#ffffff, #00ff00,#ffff00,#ffff00,#102030, #804020,#00ff00,#0000ff,#ffff00, 
+icons/il.gif 1: #804020,#804020,#804020,#804020, #000000,#000000,#000000,#000000, #ffffff,#ffffff,#ffffff,#ffffff, #102030,#102030,#102030,#102030, 
+icons/il.gif 2: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/il.gif 3: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/il.gif 4: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/local.gif 1: #102030,#ffff00,#0000ff,#00ff00, #ffffff,#102030,#ffff00,#0000ff, #000000,#ffffff,#102030,#ffff00, #804020,#000000,#ffffff,#102030, 
+icons/local.gif 2: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/local.gif 3: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/local.gif 4: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/sub.gif 1: -,-,-,-, -,#0000ff,#ffff00,-, -,#ff0000,#00ff00,-, -,-,-,-, 
+icons/sub.gif 2: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/sub.gif 3: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/sub.gif 4: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/delays.gif 1: #ff0000,#ff0000,#ff0000,#ff0000, #ff0000,#ff0000,#ff0000,#ff0000, #ff0000,#ff0000,#ff0000,#ff0000, #ff0000,#ff0000,#ff0000,#ff0000, 
+icons/delays.gif 2: #00ff00,#00ff00,#00ff00,#00ff00, #00ff00,#00ff00,#00ff00,#00ff00, #00ff00,#00ff00,#00ff00,#00ff00, #00ff00,#00ff00,#00ff00,#00ff00, 
+icons/delays.gif 3: #0000ff,#0000ff,#0000ff,#0000ff, #0000ff,#0000ff,#0000ff,#0000ff, #0000ff,#0000ff,#0000ff,#0000ff, #0000ff,#0000ff,#0000ff,#0000ff, 
+icons/delays.gif 4: #ffff00,#ffff00,#ffff00,#ffff00, #ffff00,#ffff00,#ffff00,#ffff00, #ffff00,#ffff00,#ffff00,#ffff00, #ffff00,#ffff00,#ffff00,#ffff00, 
+icons/87.gif 1: #ffff00,#102030,#ffffff,#000000, #0000ff,#ffff00,#102030,#ffffff, #00ff00,#0000ff,#ffff00,#102030, #ff0000,#00ff00,#0000ff,#ffff00, 
+icons/87.gif 2: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/87.gif 3: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/87.gif 4: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/big.gif 1: #ffffff,#ffffff,#ffffff,#ffffff, #ffffff,#ffffff,#ffffff,#ffffff, #ffffff,#ffffff,#ffffff,#ffffff, #ffffff,#ffffff,#ffffff,#ffffff, 
+icons/big.gif 2: #ffffff,#ffffff,#ffffff,#ffffff, #ffffff,#ffffff,#ffffff,#ffffff, #ffffff,#ffffff,#ffffff,#ffffff, #ffffff,#ffffff,#ffffff,#ffffff, 
+icons/big.gif 3: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+icons/big.gif 4: -,-,-,-, -,-,-,-, -,-,-,-, -,-,-,-, 
+dmi: isicon 1 isfile 1 obj 1 'icons/an.dmi' ma 1 'icons/an.dmi' image 1 'icons/an.dmi' alpha 1 'icons/an.dmi' 0 displace 1 'icons/an.dmi' 0 worn 1 1 0
+gif: isicon 1 isfile 1 obj 1 'icons/a.gif' ma 1 'icons/a.gif' image 1 'icons/a.gif' alpha 1 'icons/a.gif' 0 displace 1 'icons/a.gif' 0 worn 1 1 0
+bmp: isicon 1 isfile 1 obj 1 'icons/a.bmp' ma 1 'icons/a.bmp' image 1 'icons/a.bmp' alpha 1 'icons/a.bmp' 0 displace 1 'icons/a.bmp' 0 worn 1 1 0
+png: isicon 1 isfile 1 obj 1 'icons/a.png' ma 1 'icons/a.png' image 1 'icons/a.png' alpha 1 'icons/a.png' 0 displace 1 'icons/a.png' 0 worn 1 1 0
+jpg: isicon 1 isfile 1 obj 1 'icons/a.jpg' ma 1 'icons/a.jpg' image 1 'icons/a.jpg' alpha 1 'icons/a.jpg' 0 displace 1 'icons/a.jpg' 0 worn 1 1 0
+txt: isicon 0 isfile 1 obj 0 'icons/a.txt' ma 0 'icons/a.txt' image 0 'icons/a.txt' alpha 0 'icons/a.txt' 0 displace 0 'icons/a.txt' 0 worn 0 0 0
+gif named dmi: isicon 1 isfile 1 obj 1 'icons/gif.dmi' ma 1 'icons/gif.dmi' image 1 'icons/gif.dmi' alpha 1 'icons/gif.dmi' 0 displace 1 'icons/gif.dmi' 0 worn 1 1 0
+txt named gif: isicon 0 isfile 1 obj 0 'icons/text.gif' ma 0 'icons/text.gif' image 0 'icons/text.gif' alpha 0 'icons/text.gif' 0 displace 0 'icons/text.gif' 0 worn 0 0 0
+file txt: isicon 0 isfile 1 obj 0 'icons/a.txt' ma 0 'icons/a.txt' image 0 'icons/a.txt' alpha 0 'icons/a.txt' 0 displace 0 'icons/a.txt' 0 worn 0 0 0
+file dmi txt: isicon 0 isfile 1 obj 1 'icons/an.dmi' ma 1 'icons/an.dmi' image 1 'icons/an.dmi' alpha 1 'icons/an.dmi' 0 displace 1 'icons/an.dmi' 0 worn 1 1 0
+file dmi: isicon 0 isfile 1 obj 1 'icons/an.dmi' ma 1 'icons/an.dmi' image 1 'icons/an.dmi' alpha 1 'icons/an.dmi' 0 displace 1 'icons/an.dmi' 0 worn 1 1 0
+file gif: isicon 0 isfile 1 obj 1 'icons/a.gif' ma 1 'icons/a.gif' image 1 'icons/a.gif' alpha 1 'icons/a.gif' 0 displace 1 'icons/a.gif' 0 worn 1 1 0
+file new: isicon 0 isfile 1 obj 1 '' ma 1 '' image 1 '' alpha 1 '' 0 displace 1 '' 0 worn 1 1 0
+no file: isicon 0 isfile 1 obj 0 '' ma 0 '' image 0 '' alpha 0 '' 1 displace 0 '' 1 worn 0 0 1
+icon: isicon 1 isfile 0 obj 1 'icons/an.dmi' ma 1 'icons/an.dmi' image 1 'icons/an.dmi' alpha 1 'icons/an.dmi' 0 displace 1 'icons/an.dmi' 0 worn 1 1 0
+rsc: isicon 1 isfile 1 obj 1 'icons/a.gif' ma 1 'icons/a.gif' image 1 'icons/a.gif' alpha 1 'icons/a.gif' 0 displace 1 'icons/a.gif' 0 worn 1 1 0
+null: isicon 0 isfile 0 obj 0 '' ma 0 '' image 0 '' alpha 0 '' 1 displace 0 '' 1 worn 0 0 1
+text: isicon 0 isfile 0 obj 0 '' ma 0 '' image 0 '' alpha 0 '' 1 displace 0 '' 1 worn 0 0 1
+number: isicon 0 isfile 0 obj 0 '' ma 0 '' image 0 '' alpha 0 '' 1 displace 0 '' 1 worn 0 0 1
+fcopy_rsc gif: isicon 1 isfile 1 obj 1 'icons/a.gif' ma 1 'icons/a.gif' image 1 'icons/a.gif' alpha 1 'icons/a.gif' 0 displace 1 'icons/a.gif' 0 worn 1 1 0
+fcopy_rsc txt: isicon 0 isfile 1 obj 0 'icons/a.txt' ma 0 'icons/a.txt' image 0 'icons/a.txt' alpha 0 'icons/a.txt' 0 displace 0 'icons/a.txt' 0 worn 0 0 0
+fcopy_rsc new: isicon 1 isfile 1 obj 1 '' ma 1 '' image 1 '' alpha 1 '' 0 displace 1 '' 0 worn 1 1 0
+END

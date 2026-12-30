@@ -1,0 +1,28 @@
+temp: 
+istext=0 isnum=0 islist=0 isnull=0 typeof=0
+size=2 name=blur1 type=blur
+len=1
+islist=1 1
+len=0
+got 2
+len-after=0
+len=2
+len=3 n=viaargs
+runtime error: special list may not be cut
+proc name: a4 (/proc/a4)
+  usr: (src)
+  src: null
+  call stack:
+a4(the o (/obj/o), "blur1")
+world: New()
+size-after-write2=11
+len-dup=2
+runtime error: operation not supported by this list
+proc name: a6 (/proc/a6)
+  usr: (src)
+  src: null
+  call stack:
+a6(the o (/obj/o), "blur1")
+world: New()
+bad type ok
+no type ok

@@ -1,0 +1,24 @@
+// Non-square, even world/view ("8x6"). The record stores the two view bytes height first (06 08) and the loader used to
+// reject any even byte, so the whole record was unlocated: no name, fps, mob, turf, area or hub.
+
+world
+	name = "wview"
+	hub = "Test.Hub"
+	fps = 25
+	view = "8x6"
+	turf = /turf/floor
+	mob = /mob/lobby
+
+turf/floor
+
+mob/round
+	var/hp = 100
+
+mob/lobby
+	var/ready = 1
+
+area/room
+
+world/New()
+	..()
+	world.log << "view=[world.view] mob=[world.mob] turf=[world.turf]"

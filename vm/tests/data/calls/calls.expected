@@ -1,0 +1,21 @@
+a=1 b=7 c= argc=3
+r=8
+a=1 b=2 c= argc=3
+r=3
+a=1 b=2 c=3 argc=3
+r=3
+New /datum/animal legs=4
+New /datum/animal/dog legs=4
+New /datum/animal/dog/puppy legs=4
+/datum/animal speaks
+woof
+/datum/animal/dog speaks
+yip
+woof
+/datum/animal/dog/puppy speaks
+a.speak=1 d.speak=11 p.speak=111
+walks 4
+walk=8
+chain=12
+early=early none=
+istype=1 0 0

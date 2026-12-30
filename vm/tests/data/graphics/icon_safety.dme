@@ -1,0 +1,51 @@
+// At -safe: a file() outside the world folder given as an icon is refused everywhere one is taken.
+/world/New()
+	var/obj/o = new
+	for(var/p in list("../none.dmi"))
+		try
+			o.icon = file(p)
+			world.log << "[p] icon [isnull(o.icon)] [isicon(o.icon)]"
+		catch(var/exception/e)
+			world.log << "[p] throw [copytext(e.name, 1, 34)]"
+		try
+			var/f = filter(type = "alpha", icon = file(p))
+			world.log << "[p] filter [isnull(f:icon)]"
+		catch(var/exception/e2)
+			world.log << "[p] filter throw [copytext(e2.name, 1, 34)]"
+		try
+			o.overlays += file(p)
+			world.log << "[p] overlays [length(o.overlays)]"
+		catch(var/exception/e3)
+			world.log << "[p] overlays throw [copytext(e3.name, 1, 34)]"
+		try
+			world.log << "[p] rsc [isnull(fcopy_rsc(file(p)))]"
+		catch(var/exception/e4)
+			world.log << "[p] rsc throw [copytext(e4.name, 1, 34)]"
+		try
+			var/image/I = image(file(p))
+			world.log << "[p] image [isnull(I.icon)]"
+		catch(var/exception/e5)
+			world.log << "[p] image throw [copytext(e5.name, 1, 34)]"
+		try
+			var/image/I = image(icon = file(p))
+			world.log << "[p] image named [isnull(I.icon)]"
+		catch(var/exception/e6)
+			world.log << "[p] image named throw [copytext(e6.name, 1, 34)]"
+		try
+			o.overlays = list(file(p))
+			world.log << "[p] list [length(o.overlays)]"
+		catch(var/exception/e7)
+			world.log << "[p] list throw [copytext(e7.name, 1, 34)]"
+		try
+			o.overlays.Add(file(p))
+			world.log << "[p] Add [length(o.overlays)]"
+		catch(var/exception/e8)
+			world.log << "[p] Add throw [copytext(e8.name, 1, 34)]"
+		try
+			var/f = filter(type = "alpha")
+			f:icon = file(p)
+			world.log << "[p] f.icon [isnull(f:icon)]"
+		catch(var/exception/e9)
+			world.log << "[p] f.icon throw [copytext(e9.name, 1, 34)]"
+	world.log << "END"
+	del(world)

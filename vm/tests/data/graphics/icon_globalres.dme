@@ -1,0 +1,19 @@
+// GLOBAL var defaults, with the resource-literal form next to the shapes that already worked, so a
+// regression cannot be mistaken for "resources are broken generally".
+var/global/gnum = 42
+var/global/gstr = "hi"
+var/global/gicon = 'two.dmi'
+var/global/gicon2 = icon('two.dmi', "b")
+var/global/list/glist = list(1, 2, 3)
+var/global/gfile = file("two.dmi")
+
+/world/New()
+	world.log << "SCALARS n=[gnum] s=[gstr] list=[glist.len]"
+	world.log << "GRES null=[isnull(gicon)] v=[gicon]"
+	world.log << "GICONOBJ null=[isnull(gicon2)] w=[gicon2:Width()]"
+	world.log << "GFILE null=[isnull(gfile)] v=[gfile]"
+	var/icon/K = icon(gicon, "a")
+	world.log << "GRESUSE w=[K.Width()] px=[K.GetPixel(5,5)]"
+	var/local = 'two.dmi'
+	world.log << "LOCALRES null=[isnull(local)] v=[local]"
+	del(world)

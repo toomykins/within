@@ -1,0 +1,55 @@
+// Regression probe for DM 515's `&` address-of / `*` dereference pair (var-ref bases 0xffef/0xffd5).
+//
+// A pointer may be taken in one proc activation and dereferenced much later in a DIFFERENT one, to write through it or
+// to read the value it stands for, long after the proc that took it returned.
+//
+// Two shapes are compiled differently, and both are here: a bare-field pointer off `src` (`&hp` inside a member proc)
+// and an explicit-receiver obj.field pointer (`&O.hp`) — plus write-through and the "pointer survives the field being
+// reassigned by an ordinary write" property that distinguishes a real location from a value snapshot.
+
+
+
+
+/obj/base
+	var/hp = 50
+	var/label = "base"
+
+/obj/base/proc/hpptr()
+	return &hp // bare cached-field pointer (src.hp)
+
+/world/New()
+	var/obj/base/O = new
+
+	// Write-through: *ptr = v must mutate O.hp itself, not a copy.
+	var/p1 = &O.hp
+	*p1 = 99
+	world.log << "A [O.hp]"
+
+	// The pointer stays LIVE: an ordinary write to O.hp (not through the pointer) must be visible on
+	// the next dereference — proves p1 addresses O's storage, not a snapshot taken at &-time.
+	O.hp = 5
+	world.log << "B [*p1]"
+
+	// Bare cached-field form (src.hp inside a member proc), read back through the pointer from a
+	// DIFFERENT proc activation than the one that took the address.
+	var/p2 = O.hpptr()
+	*p2 = 77
+	world.log << "C [O.hp]"
+
+	// Pointer identity: two `&` results naming the SAME location must compare equal, and a pointer must not equal a plain
+	// number/object.
+	var/p3 = &O.hp
+	var/p4 = &O.hp
+	world.log << "D [p3 == p4] [p3 == 5] [p3 == O]"
+
+	// A pointer to a DIFFERENT field must NOT compare equal.
+	var/p5 = &O.label
+	world.log << "E [p3 == p5]"
+
+	// Same VARIABLE compared to itself (no second `&` evaluation) — does a stored pointer at least
+	// compare equal to its own copy?
+	world.log << "F [p3 == p3]"
+	var/p6 = p3
+	world.log << "G [p3 == p6]"
+
+	shutdown()

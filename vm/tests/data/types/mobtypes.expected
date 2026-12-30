@@ -1,0 +1,25 @@
+lobby -> /mob/lobby lobby
+round -> /mob/round round
+other -> /mob/other other
+p -> /mob/p p
+zed -> /mob/zed zed
+child -> /mob/zed/child child
+alpha -> /mob/alpha alpha
+deep -> /mob/alpha/deep deep
+mid -> /mob/mid mid
+mob -> /mob
+placed -> /mob/other 2,2
+typesof /mob
+typesof /mob/round
+typesof /mob/p
+typesof /mob/other
+typesof /mob/zed
+typesof /mob/zed/child
+typesof /mob/alpha
+typesof /mob/alpha/deep
+typesof /mob/mid
+typesof /mob/lobby
+global var -> /mob/other
+istype 1 0
+world.mob /mob/lobby
+world.mob new -> /mob/lobby

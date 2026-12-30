@@ -1,0 +1,120 @@
+runtime error: Safety violation: tried to access 'W/rel.txt' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(1)
+world: New()
+runtime error: Safety violation: tried to access 'W/sub/' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(2)
+world: New()
+runtime error: Safety violation: tried to access 'W/t2f.txt' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(3)
+world: New()
+runtime error: Safety violation: tried to access 'W/cp1.txt' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(4)
+world: New()
+runtime error: Safety violation: tried to access 'W/cp2.txt' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(5)
+world: New()
+runtime error: Safety violation: tried to access 'W/del.txt' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(6)
+world: New()
+runtime error: Safety violation: tried to access 'W/rel.txt' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(7)
+world: New()
+runtime error: Safety violation: tried to access 'W/rel.txt' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(8)
+world: New()
+runtime error: Safety violation: tried to access 'W/fw.txt' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(9)
+world: New()
+runtime error: Safety violation: tried to access 'W/s1.sav' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(10)
+world: New()
+runtime error: Safety violation: tried to access 'W/et.txt' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(11)
+world: New()
+runtime error: Safety violation: tried to access 'W/rel.txt' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(12)
+world: New()
+runtime error: Safety violation: tried to access 'W/d1.db' outside of current directory.
+proc name: Open (/database/proc/Open)
+  usr: null
+  src:  (/database)
+  call stack:
+ (/database): Open("d1.db")
+ (/database): New("d1.db")
+op(13)
+world: New()
+database new -> 1
+runtime error: Safety violation: tried to access 'W/d2.db' outside of current directory.
+proc name: Open (/database/proc/Open)
+  usr: null
+  src:  (/database)
+  call stack:
+ (/database): Open("d2.db")
+op(14)
+world: New()
+database Open -> 1
+runtime error: Safety violation: tried to access 'W/ic.dmi' outside of current directory.
+proc name: New (/icon/New)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): New("ic.dmi", null, null, null, null)
+op(15)
+world: New()
+icon -> /icon
+runtime error: Safety violation: tried to access 'W/wl.log' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(16)
+world: New()
+length -> 2

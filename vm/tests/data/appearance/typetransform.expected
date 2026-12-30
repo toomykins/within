@@ -1,0 +1,124 @@
+New /obj/a 2,0,5,0,3,7
+New /obj/a/b 2,0,5,0,3,7
+New /obj/a 2,0,5,0,3,7
+/obj/a inst: 2,0,5,0,3,7
+/obj/a initial: 2,0,5,0,3,7
+/obj/a init vars: 2,0,5,0,3,7
+/obj/a type initial: 2,0,5,0,3,7
+/obj/a nulled: 1,0,0,0,1,0
+/obj/a back: 2,0,5,0,3,7
+/obj/a ma: 2,0,5,0,3,7
+/obj/a look: 2,0,5,0,3,7
+New /obj/a/b 2,0,5,0,3,7
+/obj/a/b inst: 2,0,5,0,3,7
+/obj/a/b initial: 2,0,5,0,3,7
+/obj/a/b init vars: 2,0,5,0,3,7
+/obj/a/b type initial: 2,0,5,0,3,7
+/obj/a/b nulled: 1,0,0,0,1,0
+/obj/a/b back: 2,0,5,0,3,7
+/obj/a/b ma: 2,0,5,0,3,7
+/obj/a/b look: 2,0,5,0,3,7
+New /obj/a/c 1,1,0,0,1,0
+/obj/a/c inst: 1,1,0,0,1,0
+/obj/a/c initial: 1,1,0,0,1,0
+/obj/a/c init vars: 1,1,0,0,1,0
+/obj/a/c type initial: 1,1,0,0,1,0
+/obj/a/c nulled: 1,0,0,0,1,0
+/obj/a/c back: 1,1,0,0,1,0
+/obj/a/c ma: 1,1,0,0,1,0
+/obj/a/c look: 1,1,0,0,1,0
+New /obj/a/d 1,0,0,0,1,0
+/obj/a/d inst: 1,0,0,0,1,0
+/obj/a/d initial: 1,0,0,0,1,0
+/obj/a/d init vars: 1,0,0,0,1,0
+/obj/a/d type initial: 1,0,0,0,1,0
+/obj/a/d nulled: 1,0,0,0,1,0
+/obj/a/d back: 1,0,0,0,1,0
+/obj/a/d ma: 1,0,0,0,1,0
+/obj/a/d look: 1,0,0,0,1,0
+New /obj/a/e 1,0,0,0,1,0
+/obj/a/e inst: 1,0,0,0,1,0
+/obj/a/e initial: 1,0,0,0,1,0
+/obj/a/e init vars: 1,0,0,0,1,0
+/obj/a/e type initial: 1,0,0,0,1,0
+/obj/a/e nulled: 1,0,0,0,1,0
+/obj/a/e back: 1,0,0,0,1,0
+/obj/a/e ma: 1,0,0,0,1,0
+/obj/a/e look: 1,0,0,0,1,0
+New /obj/a/f 2,0,5,0,3,7
+/obj/a/f inst: 2,0,5,0,3,7
+/obj/a/f initial: 2,0,5,0,3,7
+/obj/a/f init vars: 2,0,5,0,3,7
+/obj/a/f type initial: 2,0,5,0,3,7
+/obj/a/f nulled: 1,0,0,0,1,0
+/obj/a/f back: 2,0,5,0,3,7
+/obj/a/f ma: 2,0,5,0,3,7
+/obj/a/f look: 2,0,5,0,3,7
+/turf/t inst: 1,0,3,0,1,4
+/turf/t initial: 1,0,3,0,1,4
+/turf/t init vars: 1,0,3,0,1,4
+/turf/t type initial: 1,0,3,0,1,4
+/turf/t nulled: 1,0,0,0,1,0
+/turf/t back: 1,0,3,0,1,4
+/turf/t ma: 1,0,3,0,1,4
+/turf/t look: 1,0,3,0,1,4
+/area/q inst: 1,0,3,0,1,9
+/area/q initial: 1,0,3,0,1,9
+/area/q init vars: 1,0,3,0,1,9
+/area/q type initial: 1,0,3,0,1,9
+/area/q nulled: 1,0,0,0,1,0
+/area/q back: 1,0,3,0,1,9
+/area/q ma: 1,0,3,0,1,9
+/area/q look: 1,0,3,0,1,9
+/mob/m inst: 1,0,3,0,1,8
+/mob/m initial: 1,0,3,0,1,8
+/mob/m init vars: 1,0,3,0,1,8
+/mob/m type initial: 1,0,3,0,1,8
+/mob/m nulled: 1,0,0,0,1,0
+/mob/m back: 1,0,3,0,1,8
+/mob/m ma: 1,0,3,0,1,8
+/mob/m look: 1,0,3,0,1,8
+/image/i inst: 1,0,3,0,1,8
+/image/i initial: 1,0,3,0,1,8
+/image/i init vars: 1,0,3,0,1,8
+/image/i type initial: 1,0,3,0,1,8
+/image/i nulled: 1,0,0,0,1,0
+/image/i back: 1,0,3,0,1,8
+/image/i ma: 1,0,3,0,1,8
+/image/i look: 1,0,3,0,1,8
+/mutable_appearance/m inst: 1,0,0,0,1,0
+/mutable_appearance/m initial: 1,0,3,0,1,6
+/mutable_appearance/m init vars: 1,0,3,0,1,6
+/mutable_appearance/m type initial: 1,0,3,0,1,6
+/mutable_appearance/m nulled: 1,0,0,0,1,0
+/mutable_appearance/m back: 1,0,3,0,1,6
+/mutable_appearance/m ma: 1,0,3,0,1,6
+/mutable_appearance/m look: 1,0,3,0,1,6
+own 1,2,3,4,5,6 1,0,0,0,1,0
+/obj/g inst: 1,0,0,0,1,0
+/obj/g initial: 1,0,0,0,1,0
+/obj/g init vars: 1,0,0,0,1,0
+/obj/g type initial: 1,0,0,0,1,0
+/obj/g nulled: 1,0,0,0,1,0
+/obj/g back: 1,0,0,0,1,0
+/obj/g ma: 1,0,0,0,1,0
+/obj/g look: 1,0,0,0,1,0
+map: 2,0,5,0,3,7
+map edited: 2,0,5,0,3,7
+map turf: 1,0,3,0,1,4
+map turf edited: 9,0,0,0,9,0
+map area: 1,0,3,0,1,9
+appearance type: 2,0,5,0,3,7
+overlay type: 2,0,5,0,3,7
+image: 2,0,5,0,3,7
+New /obj/a 2,0,5,0,3,7
+mod: 2,0,5,0,3,7
+mod own: 1,2,3,4,5,6
+New /obj/a 2,0,5,0,3,7
+New /obj/a 2,0,5,0,3,7
+shared: 2,0,5,0,3,7
+self: 2,0,5,0,3,7
+copy: 2,0,5,0,3,7
+eq 0 saved 1
+mul: 4,0,10,0,6,14
+anim: 1,0,0,0,1,0

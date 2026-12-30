@@ -1,0 +1,7 @@
+3x2x1
+1,1 /turf /area 0
+2,1 /turf/a /area/b 0
+3,1 /turf/a /area/b 0
+1,2 /turf/a /area/b 0
+2,2 /turf/a /area/b 0
+3,2 /turf /area 0

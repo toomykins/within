@@ -1,0 +1,6 @@
+while the map loads: /area/one has a bell
+area: T 1 U 0 turf 1 other turf 0 B has M 1 V 0
+turf: T 1 U 0 M 0
+obj: U 1 T 0 mob: V 1
+locate: the thing the bell  the m the thing
+not atoms: 0 0 0 0

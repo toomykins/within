@@ -1,0 +1,131 @@
+// What animate() takes: every var name, an appearance, values by place, and things that cannot be animated.
+/proc/say(t)
+	world.log << t
+/proc/ex(e)
+	var/exception/x = e
+	return istype(x) ? splittext(x.name, " type ")[1] : "[e]"
+/obj/o
+	var/mine = 3
+/proc/st(obj/o)
+	return "a[o.alpha] x[o.pixel_x] y[o.pixel_y] is'[o.icon_state]' n'[o.name]' l[o.layer] d[o.dir] c[o.color] inv[o.invisibility] t[o.tag] mo[o.mouse_opacity] op[o.opacity] de[o.density] mt[o.maptext] pl[o.plane] bm[o.blend_mode] ov[length(o.overlays)] un[length(o.underlays)] fi[length(o.filters)] gs[o.glide_size] ap[o.appearance_flags] rs[o.render_source] rt[o.render_target] vf[o.vis_flags] desc[o.desc] su[o.suffix] gen[o.gender]"
+/world/New()
+	var/list/names = list("alpha","color","dir","icon","icon_state","infra_luminosity","invisibility","layer","luminosity","maptext","maptext_height","maptext_width","maptext_x","maptext_y","pixel_w","pixel_x","pixel_y","pixel_z","suffix","transform","appearance","command","tag","time","loop","easing","flags","delay","name","desc","plane","blend_mode","mouse_opacity","glide_size","appearance_flags","overlays","underlays","filters","vis_flags","render_source","render_target","opacity","density","gender","mine","view","eye","var-list","var_list","object","Object","size","radius","particles","verbs","contents","loc","x","step_x","bound_x","mouse_over_pointer","text","vis_contents","screen_loc")
+	for(var/k = 0 to 1)
+		var/bad = ""
+		var/good = ""
+		for(var/n in names)
+			var/obj/o/o = new
+			var/tg = o
+			if(k)
+				o.filters += filter(type = "blur", size = 1)
+				tg = o.filters[1]
+			var/list/L = list(tg)
+			L[n] = null
+			L["time"] = 1
+			try
+				animate(arglist(L))
+				good += " [n]"
+			catch(var/e)
+				bad += " [n]{[ex(e)]}"
+		say("[k ? "filter" : "obj"] good[good]")
+		say("bad[bad]")
+	var/mutable_appearance/m = new
+	m.icon_state = "s"
+	m.alpha = 90
+	m.name = "nn"
+	m.desc = "dd"
+	m.layer = 7
+	m.plane = 3
+	m.dir = 4
+	m.color = "#ff0000"
+	m.pixel_x = 5
+	m.density = 1
+	m.opacity = 1
+	m.invisibility = 5
+	m.mouse_opacity = 2
+	m.blend_mode = 2
+	m.maptext = "mt"
+	m.glide_size = 4
+	m.appearance_flags = 8
+	m.render_source = "rs"
+	m.render_target = "rt"
+	m.suffix = "suf"
+	m.gender = "male"
+	m.overlays += image(null, "q")
+	m.underlays += image(null, "q")
+	m.filters += filter(type = "blur", size = 2)
+	var/obj/o/o = new
+	o.tag = "tt"
+	say("before [st(o)]")
+	animate(o, appearance = m, time = 5)
+	say("ma [st(o)]")
+	var/obj/o/o2 = new
+	o2.appearance = m
+	say("assigned [st(o2)]")
+	o2 = new
+	animate(o2, appearance = o.appearance, time = 5)
+	say("look [st(o2)]")
+	o2 = new
+	animate(o2, appearance = o, time = 5)
+	say("obj [st(o2)]")
+	o2 = new
+	animate(o2, appearance = o.appearance, alpha = 11, pixel_x = 12, time = 5)
+	say("look, more [st(o2)]")
+	o2 = new
+	animate(o2, alpha = 11, pixel_x = 12, appearance = o.appearance, time = 5)
+	say("more, look [st(o2)]")
+	animate(o2, appearance = null, time = 5)
+	say("null [st(o2)]")
+	o2 = new
+	animate(o2, appearance = o.appearance, time = 5, flags = ANIMATION_RELATIVE)
+	say("relative [st(o2)]")
+	for(var/v in list(5, "text", /obj/o, list(1)))
+		o2 = new
+		try
+			animate(o2, appearance = v, time = 5)
+			say("odd [st(o2)]")
+		catch(var/e)
+			say("odd threw [ex(e)]")
+	// with places instead of names
+	o2 = new
+	animate(o2, pixel_x = 4, time = 2)
+	animate(pixel_x = 8, 2)
+	say("a [o2.pixel_x]")
+	animate(pixel_x = 9, 2, 3, 1, 0)
+	say("b [o2.pixel_x]")
+	animate(2, pixel_x = 10)
+	say("c [o2.pixel_x]")
+	var/image/I = image(null)
+	try
+		animate(I, nonsense = 5, time = 1)
+	catch(var/e3)
+		say("image [ex(e3)]")
+	var/n = 2
+	var/list/tries = list(null, n, "x", 'icons/a.txt', /obj/o, list(o2), new /datum, world, o2.loc, image(null), new /mutable_appearance, o2.appearance, new /particles, o2, turn(matrix(), 5))
+	var/k = 0
+	for(var/v in tries)
+		k++
+		o2 = new
+		animate(o2, alpha = 50, time = 2)
+		try
+			animate(v, pixel_x = 12, time = 1)
+			say("first [k] x[o2.pixel_x]")
+		catch(var/e2)
+			say("first [k] x[o2.pixel_x] threw [ex(e2)]")
+	k = 0
+	for(var/v in tries)
+		k++
+		o2 = new
+		animate(o2, alpha = 50, time = 2)
+		try
+			animate(v)
+			say("alone [k]")
+		catch(var/e2)
+			say("alone [k] threw [ex(e2)]")
+	o2 = new
+	animate(o2, 5, pixel_x = 15)
+	say("h [o2.pixel_x]")
+	animate(o2, "x", null, pixel_x = 16)
+	say("i [o2.pixel_x]")
+	say("END")
+	del(world)

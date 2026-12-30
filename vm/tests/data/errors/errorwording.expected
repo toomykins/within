@@ -1,0 +1,224 @@
+runtime error: x
+proc name: f (/obj/bookcase/proc/f)
+  usr: null
+  src: the bookcase (/obj/bookcase)
+  src.loc: the turf (1,2,1) (/turf)
+  call stack:
+the bookcase (/obj/bookcase): f(the bookcase (/obj/bookcase), The box (/obj/The_box))
+world: New()
+runtime error: x
+proc name: f (/obj/bookcase/proc/f)
+  usr: null
+  src: the bookcase (/obj/bookcase)
+  src.loc: the bookcase (/obj/bookcase)
+  call stack:
+the bookcase (/obj/bookcase): f(the m (/mob/m), the turf (1,1,1) (/turf))
+world: New()
+runtime error: x
+proc name: f (/obj/bookcase/proc/f)
+  usr: null
+  src: the bookcase (/obj/bookcase)
+  src.loc: null
+  call stack:
+the bookcase (/obj/bookcase): f(the area (/area), null)
+world: New()
+runtime error: y
+proc name: f (/mob/m/proc/f)
+  usr: null
+  src: the m (/mob/m)
+  src.loc: the turf (1,2,1) (/turf)
+  call stack:
+the m (/mob/m): f(the bookcase (/obj/bookcase))
+world: New()
+runtime error: y
+proc name: f (/obj/The_box/proc/f)
+  usr: null
+  src: The box (/obj/The_box)
+  src.loc: the turf (1,1,1) (/turf)
+  call stack:
+The box (/obj/The_box): f(The box (/obj/The_box))
+world: New()
+runtime error: y
+proc name: f (/obj/Prop/proc/f)
+  usr: null
+  src: pip (/obj/Prop)
+  src.loc: the turf (1,1,1) (/turf)
+  call stack:
+pip (/obj/Prop): f(pip (/obj/Prop))
+world: New()
+runtime error: y
+proc name: f (/obj/Imp/proc/f)
+  usr: null
+  src: the Imp (/obj/Imp)
+  src.loc: the turf (1,1,1) (/turf)
+  call stack:
+the Imp (/obj/Imp): f(the Imp (/obj/Imp))
+world: New()
+runtime error: t
+proc name: tp (/turf/proc/tp)
+  usr: null
+  src: the turf (3,3,1) (/turf)
+  call stack:
+the turf (3,3,1) (/turf): tp()
+world: New()
+runtime error: a
+proc name: ap (/area/proc/ap)
+  usr: null
+  src: the area (/area)
+  call stack:
+the area (/area): ap()
+world: New()
+runtime error: x
+proc name: f (/obj/bookcase/proc/f)
+  usr: the m (/mob/m)
+  src: the bookcase (/obj/bookcase)
+  usr.loc: the turf (1,2,1) (/turf)
+  src.loc: the turf (1,2,1) (/turf)
+  call stack:
+the bookcase (/obj/bookcase): f(the bookcase (/obj/bookcase), The box (/obj/The_box))
+world: New()
+runtime error: x
+proc name: f (/obj/bookcase/proc/f)
+  usr: the m (/mob/m)
+  src: the bookcase (/obj/bookcase)
+  usr.loc: the turf (1,2,1) (/turf)
+  src.loc: the bookcase (/obj/bookcase)
+  call stack:
+the bookcase (/obj/bookcase): f(the bookcase (/obj/bookcase), The box (/obj/The_box))
+world: New()
+runtime error: z
+proc name: f (/proc/f)
+  usr: the m (/mob/m)
+  src: null
+  usr.loc: the turf (1,2,1) (/turf)
+  call stack:
+f(the bookcase (/obj/bookcase))
+world: New()
+runtime error: y
+proc name: f (/mob/m/proc/f)
+  usr: (src)
+  src: the m (/mob/m)
+  src.loc: the turf (1,2,1) (/turf)
+  call stack:
+the m (/mob/m): f(the bookcase (/obj/bookcase))
+world: New()
+runtime error: y
+proc name: f (/mob/m/proc/f)
+  usr: The box (/obj/The_box)
+  src: the m (/mob/m)
+  usr.loc: the turf (1,1,1) (/turf)
+  src.loc: the turf (1,2,1) (/turf)
+  call stack:
+the m (/mob/m): f(the bookcase (/obj/bookcase))
+world: New()
+runtime error: x
+proc name: f (/obj/bookcase/proc/f)
+  usr: (src)
+  src: the bookcase (/obj/bookcase)
+  src.loc: the bookcase (/obj/bookcase)
+  call stack:
+the bookcase (/obj/bookcase): f(world, )
+world: New()
+runtime error: x
+proc name: f (/obj/bookcase/proc/f)
+  usr: (src)
+  src: the bookcase (/obj/bookcase)
+  src.loc: null
+  call stack:
+the bookcase (/obj/bookcase): f(world, )
+world: New()
+runtime error: v
+verb name: some verb (/obj/bookcase/verb/some_verb)
+  usr: the bookcase (/obj/bookcase)
+  src: the bookcase (/obj/bookcase)
+  usr.loc: null
+  src.loc: the turf (1,2,1) (/turf)
+  call stack:
+the bookcase (/obj/bookcase): some verb()
+world: New()
+runtime error: h1
+proc name: h (/proc/h)
+  usr: (src)
+  src: null
+  call stack:
+h(1)
+world: New()
+runtime error: h2
+proc name: h (/proc/h)
+  usr: (src)
+  src: null
+  call stack:
+h(2)
+world: New()
+runtime error: h3
+proc name: h (/proc/h)
+runtime error: h4
+proc name: h (/proc/h)
+runtime error: h5
+proc name: h (/proc/h)
+runtime error: h6
+proc name: h (/proc/h)
+runtime error: h7
+proc name: h (/proc/h)
+runtime error: h8
+proc name: h (/proc/h)
+runtime error: h9
+proc name: h (/proc/h)
+runtime error: h10
+proc name: h (/proc/h)
+runtime error: h11
+proc name: h (/proc/h)
+runtime error: h12
+proc name: h (/proc/h)
+runtime error: h13
+proc name: h (/proc/h)
+runtime error: h14
+proc name: h (/proc/h)
+runtime error: h15
+proc name: h (/proc/h)
+runtime error: h16
+proc name: h (/proc/h)
+runtime error: h17
+proc name: h (/proc/h)
+runtime error: h18
+proc name: h (/proc/h)
+runtime error: h19
+proc name: h (/proc/h)
+runtime error: h20
+proc name: h (/proc/h)
+runtime error: h21
+proc name: h (/proc/h)
+runtime error: h22
+proc name: h (/proc/h)
+runtime error: h23
+proc name: h (/proc/h)
+runtime error: h24
+proc name: h (/proc/h)
+runtime error: h25
+proc name: h (/proc/h)
+runtime error: h26
+proc name: h (/proc/h)
+runtime error: h27
+proc name: h (/proc/h)
+runtime error: h28
+proc name: h (/proc/h)
+runtime error: h29
+proc name: h (/proc/h)
+runtime error: h30
+proc name: h (/proc/h)
+runtime error: h31
+proc name: h (/proc/h)
+runtime error: h32
+proc name: h (/proc/h)
+runtime error: h33
+proc name: h (/proc/h)
+runtime error: h34
+proc name: h (/proc/h)
+runtime error: h41
+proc name: h (/proc/h)
+runtime error: h42
+proc name: h (/proc/h)
+runtime error: h43
+proc name: h (/proc/h)
+runtime error: h44
+proc name: h (/proc/h)

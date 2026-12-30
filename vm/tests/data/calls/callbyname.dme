@@ -1,0 +1,84 @@
+// call(obj, "name") and hascall(): a name matches a verb or proc's display name (`set name`) or its path leaf,
+// exactly; verbs are searched before procs, and a display name before a leaf.
+/obj/thing
+	verb/do_thing()
+		set name = "Fancy Name"
+		world.log << "ran do_thing"
+	verb/plainverb()
+		world.log << "ran plainverb"
+	verb/under_score()
+		world.log << "ran under_score"
+	proc/my_proc()
+		world.log << "ran my_proc"
+	verb/a_b()
+		set name = "Shown"
+		world.log << "ran a_b"
+	proc/dup()
+		world.log << "ran proc dup"
+	verb/vdup()
+		set name = "dup"
+		world.log << "ran verb vdup"
+	verb/vdup2()
+		set name = "my_proc"
+		world.log << "ran verb vdup2"
+	verb/vfirst()
+		set name = "early"
+		world.log << "ran verb vfirst"
+	proc/early()
+		world.log << "ran proc early"
+	proc/pdisp()
+		set name = "lx"
+		world.log << "ran proc pdisp"
+	verb/lx()
+		set name = "Other LX"
+		world.log << "ran verb lx"
+	verb/ly()
+		set name = "Other LY"
+		world.log << "ran verb ly"
+	proc/pdisp2()
+		set name = "ly"
+		world.log << "ran proc pdisp2"
+	proc/pz()
+		set name = "lz"
+		world.log << "ran proc pz"
+	proc/lz()
+		world.log << "ran proc lz"
+	proc/qz()
+		world.log << "ran proc qz"
+	proc/qq()
+		set name = "qz"
+		world.log << "ran proc qq"
+	verb/va()
+		set name = "vv"
+		world.log << "ran verb va"
+	verb/vv()
+		set name = "Other VV"
+		world.log << "ran verb vv"
+	verb/wv()
+		world.log << "ran verb wv"
+	verb/wa()
+		set name = "wv"
+		world.log << "ran verb wa"
+	proc/named_proc()
+		set name = "Proc Display"
+		world.log << "ran named_proc"
+
+/obj/thing/sub/early()
+	world.log << "ran sub proc early"
+/obj/thing/sub/proc/subonly()
+	set name = "Fancy Name"
+	world.log << "ran sub proc subonly"
+
+/proc/try_all(obj/O, list/names)
+	for(var/n in names)
+		world.log << "hascall [n]=[hascall(O, n)]"
+		try
+			call(O, n)()
+		catch(var/exception/e)
+			world.log << "call [n] err: [copytext(e.name, 1, findtext(e.name, "\n"))]"
+
+/world/New()
+	..()
+	try_all(new /obj/thing, list("do_thing", "Fancy Name", "Fancy_Name", "fancy name", "plainverb", "under_score", "under score", "my_proc", "my proc", "named_proc", "Proc Display", "Proc_Display", "a b", "a_b", "Shown", "dup", "vdup", "vdup2", "Do_thing", "early", "lx", "ly", "lz", "qz", "vv", "wv"))
+	try_all(new /obj/thing/sub, list("early", "Fancy Name", "do_thing", "subonly"))
+	del(src)

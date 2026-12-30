@@ -1,0 +1,7 @@
+no clock yet: 1 1
+/datum/clock/proc/set_hour: a datum 0, a path 0
+/datum/clock/proc/cut_marks: a datum 0, a path 0
+marks 3, 1 before
+/datum/clock/proc/ring: a datum 0, a path 0
+New ends with 111
+hour 4, marks 3, chimes 4

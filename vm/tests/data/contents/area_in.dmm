@@ -1,0 +1,8 @@
+"a" = (/turf/floor,/area/one)
+"b" = (/obj/fixed/bell,/turf/floor,/area/one)
+"c" = (/turf/floor,/area/two)
+"d" = (/obj/early,/turf/floor,/area/one)
+
+(1,1,1) = {"
+abcd
+"}

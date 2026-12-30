@@ -1,0 +1,40 @@
+rb .5: #7f007f
+rb 0: #ff0000
+rb 1: #0000ff
+rb .25: #bf003f
+rb .75: #3f00bf
+rw .5: #ff7f7f
+name: #7f007f
+bad color: #00007f7f
+alpha: #7f007fbf
+null mid: #ff0000
+idx str: ERR missing index
+idx null: ERR missing index
+one stop: #00000000
+rgbw: #3fbf00
+rgbw .5: #007f7f
+pos: #f2000c
+pos 5: #7f007f
+pos loop: #3f00003f
+loop 1.25: #7f007f
+loop 2.5: #0000ff
+list rb: #7f007f
+list rgb: #007f7f
+list hsv: #ff00ff
+list hsl: #ff00ff
+list hcy: #800080
+list hsv g: #00bf00
+list hcy g: #11ff11
+list hsv k: #800000
+list hsl w: #808080
+list empty: ERR bad gradient
+list idx str: ERR missing index
+nested: #7f007f
+named hsv: #ff00ff
+named hsl: #ff00ff
+named hcy: #a9e5a9
+named rgb: #7f007f
+named idx: #7f007f
+named idx str: #ff0000
+last named: ERR missing index
+end: done

@@ -1,0 +1,16 @@
+dropping
+Del a rc=1.87905e+09
+after a
+Del b rc=1.87905e+09
+after reassign
+Del c rc=1.87905e+09
+---
+in scope
+Del scoped rc=1.87905e+09
+---
+Del-quiet q
+after del q: gone
+---
+held by list
+Del kept rc=1.87905e+09
+end

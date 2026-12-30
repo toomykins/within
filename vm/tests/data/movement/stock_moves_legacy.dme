@@ -1,0 +1,2 @@
+#define LEGACY
+#include "stock_moves.dm"

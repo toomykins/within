@@ -1,0 +1,57 @@
+/obj/w
+var/n=0
+proc/p(x)
+	world.log << "[++n] [x]"
+world/New()
+	var/G=generator("num",1,2)
+	p(G)
+	p(json_encode(G))
+	p(G:type)
+	p(istype(G,/generator))
+	p(istype(G,/datum))
+	for(var/T in list("num","vector","box","circle","sphere","square","cube","color"))
+		var/A=T=="color"?"#f00":T=="num"?1:T=="circle"||T=="sphere"?2:list(1,2,3)
+		var/B=T=="color"?"#00f":T=="num"?5:T=="circle"||T=="sphere"?7:list(3,4,5.5)
+		p(generator(T,A,B))
+		p(json_encode(generator(T,A,B,NORMAL_RAND)))
+		p(json_encode(generator(T,A,B,LINEAR_RAND)))
+		p(json_encode(generator(T,A,B,SQUARE_RAND)))
+	var/L=alist("a"=1,"b"=2)
+	p(L)
+	p(L:type)
+	p(istype(L,/alist))
+	p(istype(L,/list))
+	p(istype(L,/datum))
+	p(islist(L))
+	p(istype(list(),/alist))
+	p(/alist)
+	var/K=/alist
+	p(new K)
+	p(istype(new K,/alist))
+	var/alist/M=new
+	p(M)
+	p(M.type)
+	var/obj/w/O=new(locate(1,1,1))
+	p("[O.filters]")
+	O.filters+=filter(type="blur",name="a")
+	p("[O.filters[1]]")
+	p("[O.filters]")
+	O.name="\proper Bob"
+	p("[O.filters[1]]")
+	p("\ref[O.filters]"=="\ref[O.filters]")
+	var/image/I=image(null)
+	I.filters+=filter(type="blur",name="a")
+	p("[I.filters] [I.filters[1]]")
+	var/F=filter(type="blur",size=5)
+	O.filters=null
+	O.filters+=F
+	p(F in list(F))
+	p(F==F)
+	var/list/Q=list(F,1)
+	p(Q.Find(F))
+	Q-=F
+	p(length(Q))
+	p(F?"t":"f")
+	F=null
+	p(length(O.filters))
+	del(world)

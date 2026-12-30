@@ -1,0 +1,25 @@
+p.n: 1
+A.n: 5
+A.v: 7 7
+A.v: 8 8
+p.l2: 2
+p.get: 5/8
+p?.n: 5
+p.type: /datum/a
+vars: 8
+pn.n: ! Cannot read null.n
+pn?.n: ! Cannot read null.n
+pn.n=: ! Cannot modify null.n.
+pn.get: ! Cannot execute null.get().
+pn?.get: ! Cannot execute null.get().
+pn1: ! cannot read from list
+pn1=: ! cannot write to indexed value in this type of list
+call: 5/8
+call: 5/8
+istype: 0 0 1
+in: 0
+pl+=: ! type mismatch: &L += 4
+L: [5,6]
+pl.Copy: [5,6]
+pl.len: 2
+L: [5]

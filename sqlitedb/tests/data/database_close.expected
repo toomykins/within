@@ -1,0 +1,79 @@
+R:A_exec=1
+R:A_next1=1
+R:A_closed: dberr=0 dbmsg=
+R:A_next2=0
+R:A_next2: err=0 msg=
+R:A_row=null
+R:A_reset=0
+R:A_reset: err=0 msg=
+R:A_next3=0
+R:A_rows=0
+R:A_reexec=0
+R:A_reexec: err=21 msg=out of memory
+R:A_reopen_next=0
+R:A_reopen_next: err=21 msg=out of memory
+R:A_reopen_exec=1
+R:A_reopen_next2=1
+R:A_reopen_row=list(a=1,)
+R:B_exec=1
+R:B_ins=1
+R:B_query_alive_exec=1
+R:B_query_alive: err=5 msg=database is locked
+R:B_query_closed_exec=1
+R:B_query_closed: err=5 msg=database is locked
+R:B_query_cleared_exec=1
+R:B_query_cleared: err=5 msg=database is locked
+R:B2_query_dropped_exec=1
+R:B2_query_dropped: err=5 msg=database is locked
+R:C_db_deleted_exec=1
+R:C_db_deleted: err=0 msg=
+R:C_next=0
+R:C_next: err=0 msg=
+R:C_exec_deleted=null
+R:C_query_closed_exec=1
+R:C_query_closed: err=0 msg=
+R:D_closed_exec=1
+R:D_closed: err=0 msg=
+R:D_closed_query_closed_exec=1
+R:D_closed_query_closed: err=0 msg=
+R:D_reopened_exec=1
+R:D_reopened: err=0 msg=
+R:D2_query_closed_exec=1
+R:D2_query_closed: err=5 msg=database is locked
+R:D2_both_closed_exec=1
+R:D2_both_closed: err=0 msg=
+R:E_one_closed_exec=1
+R:E_one_closed: err=5 msg=database is locked
+R:E_both_closed_exec=1
+R:E_both_closed: err=0 msg=
+R:F_query_dropped_db_alive_exec=1
+R:F_query_dropped_db_alive: err=5 msg=database is locked
+R:F_both_dropped_exec=1
+R:F_both_dropped: err=0 msg=
+R:G_db_dropped_query_alive_exec=1
+R:G_db_dropped_query_alive: err=5 msg=database is locked
+R:G_both_dropped_exec=1
+R:G_both_dropped: err=0 msg=
+R:H_query_moved_off_exec=1
+R:H_query_moved_off: err=5 msg=database is locked
+R:H_old_db_dropped_exec=1
+R:H_old_db_dropped: err=0 msg=
+R:A2_exec=1
+R:A2_rows_before=2
+R:A2_rows_after=0
+R:A2_next=0
+R:A2_next: err=0 msg=
+R:A2_cols=null
+R:A2_select_cols=null
+R:A2_select_col1=
+R:I_db_dropped_query_alive_exec=1
+R:I_db_dropped_query_alive: err=5 msg=database is locked
+R:I_query_closed_exec=1
+R:I_query_closed: err=5 msg=database is locked
+R:J_query_cleared_exec=1
+R:J_query_cleared: err=5 msg=database is locked
+R:K_query_added_exec=1
+R:K_query_added: err=5 msg=database is locked
+R:L_query_moved_to_text_path_exec=1
+R:L_query_moved_to_text_path: err=5 msg=database is locked
+R:DONE

@@ -1,0 +1,96 @@
+// /icon pixel-op contrast world.
+/proc/sig(icon/I, n = 4)
+	var/s = ""
+	var/w = I.Width()
+	var/h = I.Height()
+	for(var/i = 1 to n)
+		for(var/j = 1 to n)
+			var/x = round((i - 0.5) * w / n)
+			var/y = round((j - 0.5) * h / n)
+			s += "[I.GetPixel(x, y)];"
+	return "[w]x[h] [s]"
+
+var/global/gx = 5
+var/global/gy = 7
+var/global/gc = "#ff0000"
+
+/world/New()
+	var/fname = 'grid.dmi'
+	var/icon/base = icon(fname, "p")
+	world.log << "BASE [sig(base)]"
+
+	// --- DrawBox: 3-arg (single pixel) and 5-arg (rect). Return value?
+	var/icon/A = icon(fname, "p")
+	var/r = A.DrawBox(gc, gx, gy)
+	world.log << "DRAWBOX1 isnull=[isnull(r)] same=[r == A] [sig(A)] px=[A.GetPixel(gx, gy)]"
+	var/icon/B = icon(fname, "p")
+	var/r2 = B.DrawBox(gc, gx, gy, gx + 3, gy + 2)
+	world.log << "DRAWBOX2 isnull=[isnull(r2)] [sig(B)] a=[B.GetPixel(gx,gy)] b=[B.GetPixel(gx+3,gy+2)] c=[B.GetPixel(gx+4,gy+2)]"
+	// DrawBox(null, ...) erases
+	var/icon/B2 = icon(fname, "p")
+	B2.DrawBox(null, gx, gy, gx + 3, gy + 2)
+	world.log << "DRAWBOXNULL [sig(B2)] a=[B2.GetPixel(gx,gy)]"
+	// reversed coords
+	var/icon/B3 = icon(fname, "p")
+	B3.DrawBox(gc, gx + 3, gy + 2, gx, gy)
+	world.log << "DRAWBOXREV a=[B3.GetPixel(gx,gy)] b=[B3.GetPixel(gx+3,gy+2)]"
+	// out of range
+	var/icon/B4 = icon(fname, "p")
+	B4.DrawBox(gc, 30, 30, 40, 40)
+	world.log << "DRAWBOXOOR [sig(B4)] a=[B4.GetPixel(32,32)]"
+
+	// --- Scale
+	var/icon/C = icon(fname, "p")
+	var/r3 = C.Scale(gx * 3, gy * 2)
+	world.log << "SCALE isnull=[isnull(r3)] [sig(C)]"
+	var/icon/C2 = icon(fname, "p")
+	C2.Scale(64, 64)
+	world.log << "SCALEUP [sig(C2)]"
+
+	// --- Crop
+	var/icon/D = icon(fname, "p")
+	var/r4 = D.Crop(gx, gy, gx + 15, gy + 15)
+	world.log << "CROP isnull=[isnull(r4)] [sig(D)]"
+	var/icon/D2 = icon(fname, "p")
+	D2.Crop(1, 1, 40, 40)
+	world.log << "CROPGROW [sig(D2)]"
+
+	// --- Turn / Flip / Shift
+	var/icon/E = icon(fname, "p")
+	var/r5 = E.Turn(90)
+	world.log << "TURN isnull=[isnull(r5)] [sig(E)]"
+	var/icon/F = icon(fname, "p")
+	var/r6 = F.Flip(NORTH)
+	world.log << "FLIPN isnull=[isnull(r6)] [sig(F)]"
+	var/icon/F2 = icon(fname, "p")
+	F2.Flip(EAST)
+	world.log << "FLIPE [sig(F2)]"
+	var/icon/G = icon(fname, "p")
+	var/r7 = G.Shift(NORTH, gx)
+	world.log << "SHIFTN isnull=[isnull(r7)] [sig(G)]"
+	var/icon/G2 = icon(fname, "p")
+	G2.Shift(EAST, gx, 1)
+	world.log << "SHIFTEWRAP [sig(G2)]"
+
+	// --- SwapColor
+	var/icon/H = icon(fname, "p")
+	var/oldc = H.GetPixel(16, 16)
+	var/r8 = H.SwapColor(oldc, gc)
+	world.log << "SWAP isnull=[isnull(r8)] old=[oldc] [sig(H)]"
+
+	// --- MapColors
+	var/icon/M = icon(fname, "p")
+	var/r9 = M.MapColors(0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,0)
+	world.log << "MAPCOLORS isnull=[isnull(r9)] [sig(M)]"
+
+	// --- Insert
+	var/icon/N = icon(fname, "p")
+	var/icon/src2 = icon(fname, "p")
+	var/r10 = N.Insert(src2)
+	world.log << "INSERT isnull=[isnull(r10)] [sig(N)] states=[json_encode(N.IconStates())]"
+
+	// --- global turn(icon, angle) — does it copy?
+	var/icon/P = icon(fname, "p")
+	var/icon/Q = turn(P, 90)
+	world.log << "GTURN same=[Q == P] p=[sig(P)] q=[sig(Q)]"
+	del(world)

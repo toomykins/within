@@ -1,0 +1,105 @@
+// New() of an /image: image() runs it too, with the arguments in the order of its own.
+/proc/al(list/l)
+	var/t = "[length(l)]:"
+	for(var/i in l)
+		t += " [s(i)]"
+	return t
+/image/sub
+	var/foo = "f0"
+/image/sub/New(icon, loc, foo)
+	world.log << " sub.New [al(args)] | icon=[s(icon)] loc=[s(loc)] foo=[s(foo)] src [s(src.icon_state)] [s(src.foo)]"
+/proc/t(n)
+	world.log << "-- [n]"
+	var/x = 7
+	var/image/i
+	var/obj/o = new
+	try
+		switch(n)
+			if(1)
+				i = new /image/sub(foo = x)
+			if(2)
+				i = new /image/sub('icons/an.dmi', o, foo = x)
+			if(3)
+				i = new /image/sub('icons/an.dmi', o, icon_state = "[x]")
+			if(4)
+				i = new /image/sub('icons/an.dmi', "[x]")
+			if(5)
+				i = new /image/sub()
+			if(6)
+				i = new /image/sub('icons/an.dmi')
+			if(7)
+				var/list/l = list('icons/an.dmi', o)
+				i = new /image/sub(arglist(l))
+			if(8)
+				var/list/l = list("foo" = x)
+				i = new /image/sub(arglist(l))
+			if(11)
+				i = new /image/sub(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+			if(12)
+				i = new /image/sub(pixel_w = x, pixel_z = 2, dir = 4)
+	catch(var/exception/e)
+		world.log << "error [e.name]"
+	world.log << " = [isnull(i)] [s(i?.icon_state)] [s(i?.icon)] [i?.pixel_w]"
+/proc/subs()
+	for(var/n = 1; n <= 12; n++)
+		t(n)
+var/mode = 0
+/proc/s(x)
+	if(istype(x, /list))
+		return "list([length(x)])"
+	return isnull(x) ? "null" : "[x]"
+/image/New(a, b, c, d, e, px, py)
+	var/t = ""
+	for(var/i in args)
+		t += " [s(i)]"
+	world.log << "New [length(args)]:[t] | before st=[s(icon_state)] icon=[s(icon)] loc=[s(loc)] layer=[layer] dir=[dir] px=[pixel_x] py=[pixel_y]"
+	world.log << " named [s(a)] [s(b)] [s(c)] [s(d)] [s(e)] [s(px)] [s(py)] src [type]"
+	if(mode == 1)
+		icon_state = "mine"
+	else if(mode == 2)
+		..()
+		world.log << "after ..() st=[s(icon_state)] icon=[s(icon)] loc=[s(loc)] layer=[layer] dir=[dir] px=[pixel_x]"
+	else if(mode == 4)
+		..(null, null, "other")
+	else if(mode == 5)
+		sleep(1)
+		icon_state = "late"
+/image/Del()
+	world.log << "Del"
+	..()
+/proc/show(image/i)
+	world.log << "= st=[s(i?.icon_state)] icon=[s(i?.icon)] loc=[s(i?.loc)] layer=[i?.layer] dir=[i?.dir] px=[i?.pixel_x] [isnull(i)]"
+/obj/o
+	name = "thing"
+/world/New()
+	var/obj/o/o = new
+	var/st = "state"
+	for(mode in list(0, 1, 2, 4, 5))
+		world.log << "-- [mode]"
+		show(image('icons/an.dmi', o, st, 5, 4))
+		show(image(icon_state = st))
+		show(image(null, icon_state = st, pixel_x = 3))
+		show(image(o))
+		if(mode == 5)
+			continue
+		show(new /image('icons/an.dmi', o, st, 5, 4))
+		show(new /image(icon_state = st, pixel_y = 3))
+	mode = 0
+	world.log << "-- others"
+	show(image('icons/an.dmi', st))
+	show(image('icons/an.dmi', o, layer = 3))
+	var/list/l = list('icons/an.dmi', o, st)
+	show(image(arglist(l)))
+	l = list("icon" = 'icons/an.dmi', "loc" = o, "dir" = 8)
+	show(image(arglist(l)))
+	o.overlays += image('icons/an.dmi', st)
+	o.overlays += st
+	var/mutable_appearance/m = new('icons/an.dmi')
+	world.log << "ma [m.icon] [m.plane]"
+	m = new(st)
+	world.log << "ma text [m.icon_state] [m.plane]"
+	m = new('icons/an.dmi', o)
+	world.log << "ma two [m.icon] [m.name] [m.plane]"
+	subs()
+	world.log << "END"
+	del(world)

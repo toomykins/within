@@ -1,0 +1,48 @@
+/datum/thing
+	var/name = "thingname"
+/proc/T(x)
+	if(isnull(x)) return "null"
+	if(isnum(x)) return (x == 1.#INF || x == -1.#INF) ? "n:[x]" : "n:[num2text(x, 12)]"
+	if(istext(x)) return "t:<[x]>"
+	if(islist(x))
+		var/s = "l\["
+		var/list/L = x
+		for(var/k in L)
+			s += T(k)
+			if(!isnum(k) && !isnull(L[k])) s += "=" + T(L[k])
+			s += ","
+		return s + "]"
+	return "o:[x]"
+/proc/R(n, x)
+	world.log << "R:[n]=[T(x)]"
+/proc/QS(n, database/query/Q)
+	world.log << "R:[n]: err=[T(Q.Error())] msg=[T(Q.ErrorMsg())]"
+/proc/DS(n, database/D)
+	world.log << "R:[n]: dberr=[T(D.Error())] dbmsg=[T(D.ErrorMsg())]"
+/proc/QT(n, database/query/Q)
+	world.log << "R:[n]: text=<[Q]>"
+/proc/count(database/D, tbl)
+	var/database/query/C = new("SELECT count(*) AS n FROM [tbl]")
+	C.Execute(D)
+	C.NextRow()
+	var/list/r = C.GetRowData()
+	return r["n"]
+/proc/tail(p)
+	return copytext(p, findlasttext(p, "/") + 1)
+
+/world/New()
+	..()
+	var/database/D = new("t.db")
+	var/database/query/Q = new("SELECT * FROM t ORDER BY id")
+	R("read_exec", Q.Execute(D))
+	while(Q.NextRow())
+		R("read_row", Q.GetRowData())
+	Q.Add("SELECT x FROM ins ORDER BY x")
+	Q.Execute(D)
+	while(Q.NextRow())
+		R("read_ins", Q.GetColumn(1))
+	Q.Add("INSERT INTO ins VALUES (9000)")
+	R("write_back", Q.Execute(D))
+	QS("write_back", Q)
+	world.log << "R:DONE"
+	del(src)

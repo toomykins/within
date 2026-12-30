@@ -1,0 +1,529 @@
+runtime error: Division by zero
+proc name: d (/proc/d)
+  usr: (src)
+  src: null
+  call stack:
+d(21, 21)
+d(20, 21)
+d(19, 21)
+d(18, 21)
+d(17, 21)
+d(16, 21)
+d(15, 21)
+d(14, 21)
+d(13, 21)
+d(12, 21)
+...
+d(9, 21)
+d(8, 21)
+d(7, 21)
+d(6, 21)
+d(5, 21)
+d(4, 21)
+d(3, 21)
+d(2, 21)
+world: New()
+------
+runtime error: Division by zero
+proc name: d (/proc/d)
+  usr: (src)
+  src: null
+  call stack:
+d(23, 23)
+d(22, 23)
+d(21, 23)
+d(20, 23)
+d(19, 23)
+d(18, 23)
+d(17, 23)
+d(16, 23)
+d(15, 23)
+d(14, 23)
+...
+d(10, 23)
+d(9, 23)
+d(8, 23)
+d(7, 23)
+d(6, 23)
+d(5, 23)
+d(4, 23)
+d(2, 23)
+world: New()
+------
+runtime error: Division by zero
+proc name: d (/proc/d)
+  usr: (src)
+  src: null
+  call stack:
+d(31, 31)
+d(30, 31)
+d(29, 31)
+d(28, 31)
+d(27, 31)
+d(26, 31)
+d(25, 31)
+d(24, 31)
+d(23, 31)
+d(22, 31)
+...
+d(14, 31)
+d(13, 31)
+d(12, 31)
+d(10, 31)
+d(8, 31)
+d(6, 31)
+d(4, 31)
+d(2, 31)
+world: New()
+------
+runtime error: Division by zero
+proc name: d (/proc/d)
+  usr: (src)
+  src: null
+  call stack:
+d(60, 60)
+d(59, 60)
+d(58, 60)
+d(57, 60)
+d(56, 60)
+d(55, 60)
+d(54, 60)
+d(53, 60)
+d(52, 60)
+d(51, 60)
+...
+d(17, 60)
+d(15, 60)
+d(13, 60)
+d(11, 60)
+d(9, 60)
+d(7, 60)
+d(5, 60)
+d(3, 60)
+d(1, 60)
+world: New()
+------
+enter 1
+enter 2
+enter 3
+enter 4
+enter 5
+enter 6
+enter 7
+enter 8
+enter 9
+enter 10
+enter 11
+enter 12
+enter 13
+enter 14
+enter 15
+enter 16
+enter 17
+enter 18
+enter 19
+enter 20
+enter 21
+enter 22
+enter 23
+enter 24
+enter 25
+enter 26
+enter 27
+enter 28
+enter 29
+enter 30
+enter 31
+enter 32
+enter 33
+enter 34
+enter 35
+enter 36
+enter 37
+enter 38
+enter 39
+enter 40
+enter 41
+enter 42
+enter 43
+enter 44
+enter 45
+enter 46
+enter 47
+enter 48
+enter 49
+enter 50
+enter 51
+enter 52
+enter 53
+enter 54
+enter 55
+enter 56
+enter 57
+enter 58
+enter 59
+enter 60
+enter 61
+enter 62
+enter 63
+enter 64
+enter 65
+enter 66
+enter 67
+enter 68
+enter 69
+enter 70
+enter 71
+enter 72
+enter 73
+enter 74
+enter 75
+enter 76
+enter 77
+enter 78
+enter 79
+enter 80
+enter 81
+enter 82
+enter 83
+enter 84
+enter 85
+enter 86
+enter 87
+enter 88
+enter 89
+enter 90
+enter 91
+enter 92
+enter 93
+enter 94
+enter 95
+enter 96
+enter 97
+enter 98
+enter 99
+enter 100
+enter 101
+enter 102
+enter 103
+enter 104
+enter 105
+enter 106
+enter 107
+enter 108
+enter 109
+enter 110
+enter 111
+enter 112
+enter 113
+enter 114
+enter 115
+enter 116
+enter 117
+enter 118
+enter 119
+enter 120
+enter 121
+enter 122
+enter 123
+enter 124
+enter 125
+enter 126
+enter 127
+enter 128
+enter 129
+enter 130
+enter 131
+enter 132
+enter 133
+enter 134
+enter 135
+enter 136
+enter 137
+enter 138
+enter 139
+enter 140
+enter 141
+enter 142
+enter 143
+enter 144
+enter 145
+enter 146
+enter 147
+enter 148
+enter 149
+enter 150
+enter 151
+enter 152
+enter 153
+enter 154
+enter 155
+enter 156
+enter 157
+enter 158
+enter 159
+enter 160
+enter 161
+enter 162
+enter 163
+enter 164
+enter 165
+enter 166
+enter 167
+enter 168
+enter 169
+enter 170
+enter 171
+enter 172
+enter 173
+enter 174
+enter 175
+enter 176
+enter 177
+enter 178
+enter 179
+enter 180
+enter 181
+enter 182
+enter 183
+enter 184
+enter 185
+enter 186
+enter 187
+enter 188
+enter 189
+enter 190
+enter 191
+enter 192
+enter 193
+enter 194
+enter 195
+enter 196
+enter 197
+enter 198
+enter 199
+enter 200
+enter 201
+enter 202
+enter 203
+enter 204
+enter 205
+enter 206
+enter 207
+enter 208
+enter 209
+enter 210
+enter 211
+enter 212
+enter 213
+enter 214
+enter 215
+enter 216
+enter 217
+enter 218
+enter 219
+enter 220
+enter 221
+enter 222
+enter 223
+enter 224
+enter 225
+enter 226
+enter 227
+enter 228
+enter 229
+enter 230
+enter 231
+enter 232
+enter 233
+enter 234
+enter 235
+enter 236
+enter 237
+enter 238
+enter 239
+enter 240
+enter 241
+enter 242
+enter 243
+enter 244
+enter 245
+enter 246
+enter 247
+enter 248
+enter 249
+enter 250
+enter 251
+enter 252
+enter 253
+enter 254
+enter 255
+enter 256
+enter 257
+enter 258
+enter 259
+enter 260
+enter 261
+enter 262
+enter 263
+enter 264
+enter 265
+enter 266
+enter 267
+enter 268
+enter 269
+enter 270
+enter 271
+enter 272
+enter 273
+enter 274
+enter 275
+enter 276
+enter 277
+enter 278
+enter 279
+enter 280
+enter 281
+enter 282
+enter 283
+enter 284
+enter 285
+enter 286
+enter 287
+enter 288
+enter 289
+enter 290
+enter 291
+enter 292
+enter 293
+enter 294
+enter 295
+enter 296
+enter 297
+enter 298
+enter 299
+enter 300
+enter 301
+enter 302
+enter 303
+enter 304
+enter 305
+enter 306
+enter 307
+enter 308
+enter 309
+enter 310
+enter 311
+enter 312
+enter 313
+enter 314
+enter 315
+enter 316
+enter 317
+enter 318
+enter 319
+enter 320
+enter 321
+enter 322
+enter 323
+enter 324
+enter 325
+enter 326
+enter 327
+enter 328
+enter 329
+enter 330
+enter 331
+enter 332
+enter 333
+enter 334
+enter 335
+enter 336
+enter 337
+enter 338
+enter 339
+enter 340
+enter 341
+enter 342
+enter 343
+enter 344
+enter 345
+enter 346
+enter 347
+enter 348
+enter 349
+enter 350
+enter 351
+enter 352
+enter 353
+enter 354
+enter 355
+enter 356
+enter 357
+enter 358
+enter 359
+enter 360
+enter 361
+enter 362
+enter 363
+enter 364
+enter 365
+enter 366
+enter 367
+enter 368
+enter 369
+enter 370
+enter 371
+enter 372
+enter 373
+enter 374
+enter 375
+enter 376
+enter 377
+enter 378
+enter 379
+enter 380
+enter 381
+enter 382
+enter 383
+enter 384
+enter 385
+enter 386
+enter 387
+enter 388
+enter 389
+enter 390
+enter 391
+enter 392
+enter 393
+enter 394
+enter 395
+enter 396
+enter 397
+enter 398
+runtime error: Maximum recursion level reached (perhaps there is an infinite loop)
+To avoid this safety check, set world.loop_checks=0.
+proc name: rec (/proc/rec)
+  usr: (src)
+  src: null
+  call stack:
+rec(399)
+rec(398)
+rec(397)
+rec(396)
+rec(395)
+rec(394)
+rec(393)
+rec(392)
+rec(391)
+rec(390)
+...
+rec(16)
+rec(14)
+rec(12)
+rec(10)
+rec(8)
+rec(6)
+rec(4)
+rec(2)
+world: New()

@@ -1,0 +1,108 @@
+#define TRY(e) if(1) { try { L("[#e] = [S(e)]") } catch(var/exception/xx) { L("[#e] ! [xx.name]") } }
+#define DO(e) if(1) { try { e; L("[#e] ok") } catch(var/exception/xx) { L("[#e] ! [xx.name]") } }
+/proc/L(t)
+	world.log << t
+/proc/S(v)
+	if(isnull(v)) return "null"
+	if(istext(v)) return "'[v]'"
+	if(istype(v,/matrix))
+		var/matrix/M = v
+		return "M([M.a],[M.b],[M.c],[M.d],[M.e],[M.f])"
+	if(islist(v))
+		var/list/l = v
+		. = "list("
+		for(var/i = 1 to l.len) . += (i>1?",":"") + S(l[i])
+		return . + ")"
+	return "[v]"
+var/zero = 0
+/datum/thing
+	var/a = 1
+	var/b
+	var/list/l
+	var/tmp/t = 5
+	var/datum/thing/other
+	var/f
+/mob/pl
+	var/hp = 10
+	var/list/inv
+	Write(savefile/F)
+		..()
+		F["extra"] << "x[hp]"
+	Read(savefile/F)
+		..()
+		var/e
+		F["extra"] >> e
+		L("  read extra [e]")
+/obj/it
+	name = "it"
+/proc/v(x, d = 0)
+	if(isnull(x)) return "null"
+	if(istext(x)) return "'[x]'"
+	if(isnum(x)) return num2text(x, 9)
+	if(ispath(x)) return "path [x]"
+	if(istype(x, /list))
+		if(d > 3) return "list.."
+		var/s = "("
+		for(var/i in 1 to length(x))
+			var/k = x[i]
+			s += "[v(k, d+1)]"
+			if(!isnum(k) && !isnull(x[k])) s += "=[v(x[k], d+1)]"
+			s += ", "
+		return s + ")"
+	if(istype(x, /datum/thing))
+		var/datum/thing/T = x
+		if(d > 3) return "thing.."
+		return "thing{a [v(T.a,d+1)] b [v(T.b,d+1)] l [v(T.l,d+1)] o [v(T.other,d+1)] f [v(T.f,d+1)] t [T.t]}"
+	if(ismob(x))
+		var/mob/pl/M = x
+		return "mob{[M.name] [M.type] hp [M.hp] inv [v(M.inv,d+1)] dir [M.dir] loc [M.loc] c [length(M.contents)] ov [length(M.overlays)] is [M.icon_state] col [M.color]}"
+	if(isobj(x)) return "obj{[x:name] [x:type] [x:desc]}"
+	if(isfile(x)) return "file [x]"
+	return "[x]"
+/proc/dump(savefile/F, path = "/", d = 0)
+	F.cd = path
+	for(var/n in F.dir)
+		L("[path][n] eof [F.eof]")
+		if(d < 8) dump(F, "[path][n]/", d + 1)
+		F.cd = path
+/proc/bytes(what, v, v2)
+	var/savefile/F = new
+	F["a"] << v
+	if(v2) F["b"] << v2
+	var/savefile/G = new
+	G["f"] << F
+	var/t = G.ExportText("/")
+	L("[what]: [copytext(t, findtext(t, "length="))]")
+/world/New()
+
+	var/savefile/F = new('stock_saved.sav')
+	dump(F)
+	F.cd = "/"
+	for(var/k in list("num","big","neg","txt","empty","null","path","ppath","list","cyc","file","matrix","mob","deep/er/still","deep","sub/k1","sub/k2","gone","case","Case","nothing","many/40"))
+		var/x = "unset"
+		F[k] >> x
+		L("[k]: [v(x)]")
+	var/a; var/b; var/c; var/d = "d"
+	F.cd = "two"
+	F >> a; F >> b; F >> c; L("eof [F.eof]"); F >> d
+	L("[v(a)] | [v(b)] | [v(c)] | [v(d)] same [a:other == b]")
+	var/s
+	F["/long"] >> s
+	L("[length(s)] [md5(s)]")
+	// the bytes of a file
+	bytes("number", 1.5, -3)
+	bytes("text", "abc")
+	bytes("list", list(1, "a" = 2, list(null)))
+	bytes("matrix", matrix(1,2,3,4,5,6))
+	bytes("file", 'stock_saved.sav')
+	bytes("path", /mob/pl)
+	bytes("datum", new /datum/thing)
+	// text that starts with an empty entry
+	reimport()
+	del(src)
+
+/proc/reimport()
+	for(var/t in list("; a = 1\nb = 2\n", " ; a = 1\n b = 2\n", ";a = 1\n b = 2\nc = 3\n", ";;; a = 1\n  b = 2\n", "a = 1; b = 2\n c = 3\n", "\n;a = 1; b = 2\n c = 3\nd=4"))
+		var/savefile/F = new
+		F.ImportText("/", t)
+		L("--\n[F.ExportText("/")]")

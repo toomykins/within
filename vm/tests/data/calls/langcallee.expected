@@ -1,0 +1,124 @@
+obj proc: proc</obj/thing/proc/show
+ type: /callee
+ name: show
+ proc: /obj/thing/proc/show
+ category: cat
+ desc: the desc
+ file: null
+ line: 0
+ args: [1,"two"]
+ src: The thing
+ usr: null
+ caller: proc</world/New
+ eq: 0 1 0 1 1
+ ref: [0x5
+ is: 1 0 1 0 1 "/callee"
+obj caller: proc</world/New
+ type: /callee
+ name: New
+ proc: /world/New
+ category: null
+ desc: null
+ file: null
+ line: 0
+ args: []
+ src: 
+ usr: null
+ caller: null
+ eq: 0 0 0 1 1
+ ref: [0x5
+ is: 1 0 1 0 1 "/callee"
+verb: proc</obj/thing/verb/do_it
+ type: /callee
+ name: Do It
+ proc: /obj/thing/verb/do_it
+ category: Verbs
+ desc: does it
+ file: null
+ line: 0
+ args: ["hey"]
+ src: The thing
+ usr: null
+ caller: proc</world/New
+ eq: 0 1 0 1 1
+ ref: [0x5
+ is: 1 0 1 0 1 "/callee"
+world new: proc</world/New
+ type: /callee
+ name: New
+ proc: /world/New
+ category: null
+ desc: null
+ file: null
+ line: 0
+ args: []
+ src: 
+ usr: null
+ caller: null
+ eq: 0 1 0 1 1
+ ref: [0x5
+ is: 1 0 1 0 1 "/callee"
+w caller: null
+ended: 
+ended isnull: 0
+ended truth: 1
+ended nosuch err: bad proc
+proc error: bad proc
+name error: bad proc
+line error: bad proc
+file error: bad proc
+args error: bad proc
+src error: bad proc
+usr error: bad proc
+caller error: bad proc
+type error: bad proc
+category error: bad proc
+desc error: bad proc
+vars error: bad proc
+tag error: bad proc
+ended proc err: bad proc
+proc: /world/New
+name: New
+line: 0
+file: null
+args: []
+src: 
+usr: null
+caller: null
+type: /callee
+category: null
+desc: null
+tag error: undefined variable proc/var/tag
+nosuch: null
+err caller: proc</proc/args_mut
+err caller proc: /proc/args_mut
+err callee: proc</world/Error
+err caller2: proc</world/New
+mut: null
+sl caller: proc</world/New
+sl caller2: /world/New
+sleeper: /proc/sleeper
+sl caller after: null
+sleeper line: 0
+spawn- callee: /proc/spawner
+spawn- caller: proc</proc/spawner
+spawn callee: /proc/spawner
+spawn same: 0
+spawn caller: null
+err caller: proc</proc/spawner
+err caller proc: /proc/spawner
+err callee: proc</world/Error
+err caller2: null
+recur: /proc/recur(0) /proc/recur(0) /proc/recur(0) /proc/recur(0) /world/New(0) 
+nosuch: /world/New
+nosuch null err: Cannot read null.proc
+key: 1
+refcount: 0
+proc type: /world/New
+call: /proc/recur(0) /proc/recur(0) /world/New(0) 
+new caller: proc</world/New
+new caller2: proc</world/New
+err caller: proc</proc/bad
+err caller proc: /proc/bad
+err callee: proc</world/Error
+err caller2: proc</world/New

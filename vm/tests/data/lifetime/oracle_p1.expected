@@ -1,0 +1,61 @@
+0 boot
+0 A1 made refcount=1
+0 Del local refcount(src)=1.87905e+09
+0 A2 after-null
+0 B0
+0 B1 made scope
+0 Del scope refcount(src)=1.87905e+09
+0 B2 after scope
+0 Del temp refcount(src)=1.87905e+09
+0 C after-temp-statement
+0 C2
+0 Del ret refcount(src)=1.87905e+09
+0 C3 retval discarded
+0 D1 cycle made rc a=2
+0 D2 cycle returned
+0 D3 self
+0 Del in-listcycle refcount(src)=1.87905e+09
+0 D4 listcycle
+0 E1 list made
+0 Del el3 refcount(src)=1.87905e+09
+0 Del el2 refcount(src)=1.87905e+09
+0 Del el1 refcount(src)=1.87905e+09
+0 E2 list dropped
+0 F2 outer dropped
+0 Del outer refcount(src)=1.87905e+09
+0 Del inner refcount(src)=1.87905e+09
+0 Del expr refcount(src)=1.87905e+09
+0 G ret after call
+0 Del-sleep start sl
+0 H after-null (Del sleeping)
+0 H2
+2 Del-sleep end sl
+2 Del sl refcount(src)=1.87905e+09
+5 H3
+5 Del-revive rv
+5 I after-null gh=rv rc=1.87905e+09
+5 I2 gh dropped
+5 I3 g2 dropped
+5 Del-nosuper ns
+5 J after-null
+5 Del-nosuper ns2
+5 J2 after-del q=
+5 Del-nosuper ns3
+5 J3 after-del z= gh=ns3 rc=2
+5 Del-nosuper ns3
+5 J4 gh null
+5 K after-null tagged locate=tagged
+5 L in callee rc=1
+5 Del argtmp refcount(src)=1.87905e+09
+5 L after call
+5 M scope end order-firstorder-secondorder-third
+5 Del order-second refcount(src)=1.87905e+09
+5 Del order-first refcount(src)=1.87905e+09
+5 Del order-third refcount(src)=1.87905e+09
+5 N1 obj dropped (no loc)
+5 Del obj free-obj
+5 N2 mob dropped (no loc)
+5 Del mob free-mob
+5 O ref-equal? 1 [0x60002e6] [0x60002e6]
+5 O2 string ref [0x60002e7]
+5 end

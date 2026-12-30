@@ -1,0 +1,81 @@
+runtime error: bad icon operation
+proc name: Scale (/icon/proc/Scale)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Scale("-", null)
+S(0, "-", "-")
+world: New()
+SC0 32x32 p=#00f840
+runtime error: bad icon operation
+proc name: Scale (/icon/proc/Scale)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Scale(5, null)
+S(1, 5, "-")
+world: New()
+SC1 32x32 p=#00f840
+runtime error: bad icon operation
+proc name: Scale (/icon/proc/Scale)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Scale(0, 0)
+S(2, 0, 0)
+world: New()
+SC2 32x32 p=#00f840
+runtime error: bad icon operation
+proc name: Scale (/icon/proc/Scale)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Scale(-3, -3)
+S(3, -3, -3)
+world: New()
+SC3 32x32 p=#00f840
+runtime error: bad icon operation
+proc name: Scale (/icon/proc/Scale)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Scale(5, 0)
+S(4, 5, 0)
+world: New()
+SC4 32x32 p=#00f840
+runtime error: bad icon operation
+proc name: Scale (/icon/proc/Scale)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Scale(0, 7)
+S(5, 0, 7)
+world: New()
+SC5 32x32 p=#00f840
+runtime error: bad icon operation
+proc name: Scale (/icon/proc/Scale)
+  usr: null
+  src: /icon (/icon)
+  call stack:
+/icon (/icon): Scale(5, -3)
+S(6, 5, -3)
+world: New()
+SC6 32x32 p=#00f840
+SC7 5x7 p=#15e940
+CR0____ 1x1 p11=
+CR1_5___ 6x1 p11=
+CR2_5_7__ 6x8 p11=
+CR3_5_7_20_ 16x8 p11=
+CR4_5_7_20_20 16x14 p11=#20c840
+CR4_0_0_5_7 6x8 p11=
+CR4_-3_-3_5_7 9x11 p11=
+DB1 p11=#00f840 p57=#20c840 p58=#20c040 p67=#28c840
+DB2 p11=#00f840 p57=#20c840 p58=#20c040 p67=#28c840
+DB3 p11=#00f840 p57=#3080c0 p58=#20c040 p67=#28c840
+DB4 p11=#00f840 p57=#3080c0 p58=#20c040 p67=#3080c0
+DB5 p11=#00f840 p57=#3080c0 p58=#3080c0 p67=#3080c0
+SH0 p11=#00f840 p1616=#788040
+SH1 p11=#00f840 p1616=#788040
+SH2 p11=#00e040 p1616=#786840
+SH3 p11=#00f840 p1616=#788040
+END

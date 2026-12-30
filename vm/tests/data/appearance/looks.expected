@@ -1,0 +1,141 @@
+1 start
+1 0 0 0 0 0
+2 start
+2 0 0 0 0 0
+3 start
+3 /image
+4 start
+4 /image 0
+5 start
+5 '' '' [0x3a [0x3a
+6 start
+6 0 2 0 0
+7 start
+7 1 1 1
+8 start
+runtime error: Static appearances are not modifiable. (Attempted to assign appearance.icon_state.)
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(8)
+world: New()
+9 start
+runtime error: Static appearances are not modifiable. (Attempted to assign appearance.foo.)
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(9)
+world: New()
+10 start
+runtime error: undefined variable /var/foo
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(10)
+world: New()
+11 start
+11 2 1
+12 start
+12 2
+13 start
+BUG: Del(ref type=58)
+runtime error: bad del
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(13)
+world: New()
+14 start
+14 [""]
+15 start
+15 0 0 0 0 0 0 0 0 0 0
+16 start
+runtime error: undefined variable /var/loc
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(16)
+world: New()
+17 start
+17 /matrix 1 0
+18 start
+runtime error: undefined variable /var/x
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(18)
+world: New()
+19 start
+19 /list
+20 start
+runtime error: Static appearances are not modifiable. (Attempted to assign appearance.color.)
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(20)
+world: New()
+21 start
+21 k obj 1
+22 start
+22 true 0
+23 start
+runtime error: Cannot execute .Blah().
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(23)
+world: New()
+24 start
+24 0
+25 start
+25  0
+26 start
+26 x 2
+27 start
+27 3 1
+28 start
+28 
+29 start
+29 /datum
+30 start
+runtime error: Static appearances are not modifiable. (Attempted to assign appearance.tag.)
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(30)
+world: New()
+31 start
+31 
+32 start
+32  1 0 2   neuter w 0 0
+33 start
+33 0
+34 start
+34 3 3
+35 start
+35 0 0 1
+36 start
+36 
+37 start
+runtime error: undefined variable /var/vis_contents
+proc name: T (/proc/T)
+  usr: (src)
+  src: null
+  call stack:
+T(37)
+world: New()
+38 start
+38  0
+39 start
+39 a
+40 start
+40 1

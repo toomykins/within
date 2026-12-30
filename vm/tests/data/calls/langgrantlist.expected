@@ -1,0 +1,22 @@
+sub: 6 /obj/v1/sub/late|late /obj/v1/sub/verb/early|early /obj/v1/twice|twice /obj/v1/verb/twice|twice /obj/v1/verb/one|First /obj/v1/verb/late|late
+A: 4 /obj/v1/twice|twice /obj/v1/verb/twice|twice /obj/v1/verb/one|First /obj/v1/verb/late|late
+A2: 5 /obj/v1/verb/one|First /obj/v1/proc/three|one /obj/v1/twice|twice /obj/v1/verb/twice|twice /obj/v1/verb/late|late
+pass: three one
+back: 1 0
+late: late
+EX swap not allowed for this list
+swap: 3 /obj/v1/sub/verb/early|early /obj/v1/verb/one|First /obj/v1/verb/late|late
+insert: 4 /obj/v1/proc/three|Third /obj/v1/sub/verb/early|early /obj/v1/verb/one|First /obj/v1/verb/late|late
+splice: 4 /obj/v1/verb/twice|twice /obj/v1/proc/three|Third /obj/v1/verb/one|First /obj/v1/verb/late|late
+len: 1 /obj/v1/verb/twice|twice
+copy: 2 /obj/v1/verb/twice|twice /obj/v1/verb/one|First
+minus copy: 0 
+less list: 2 /obj/v1/twice|twice /obj/v1/verb/twice|twice
+EX Cannot write to atom.verbs.
+plus: 2 /obj/v1/twice|twice /obj/v1/verb/twice|twice
+EX wrong type of value for list
+EX wrong type of value for list
+half list: 1 /obj/v1/proc/three|Third
+EX wrong type of value for list
+add null: 1 /obj/v1/proc/three|Third
+tests: 13

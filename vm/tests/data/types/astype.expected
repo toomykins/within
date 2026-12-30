@@ -1,0 +1,18 @@
+child-of: /datum/a/b istype=1
+unrelated: null istype=0
+null-val: null istype=0
+null-type: null istype=0
+string-type: null istype=0
+string-val: null istype=0
+num-val: null istype=0
+typepath-val: null istype=0
+exact-child: /datum/a/b istype=1
+other-child: null istype=0
+mob: The sub istype=1
+x: /datum/a/b
+x mob: null
+mm: null
+mm mob: The sub
+list: 1
+list-list: /list istype=1
+object-type: /datum/a/b istype=1

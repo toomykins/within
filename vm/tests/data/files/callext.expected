@@ -1,0 +1,157 @@
+start
+runtime error: <install>/bin/libbyond.so: undefined symbol: echo
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("tiny.so", "echo")
+world: New()
+./tiny.so echo 3 => "argc=3 argv!=NULL|x|yz|"
+./tiny.so echo 3 => "argc=3 argv!=NULL|||"
+./tiny.so echo 3 => "argc=3 argv!=NULL|||a b"
+./tiny.so echo 3 => "argc=3 argv!=NULL|caf\u00e9|\"q\"|\n"
+./tiny.so echo L => "argc=2 argv!=NULL|p|q"
+./tiny.so echo L => "argc=2 argv!=NULL||r"
+./tiny.so echo L => "argc=0 argv==NULL"
+./tiny.so retnull 0 => ""
+./tiny.so retlatin 0 => "A\u00e9\u00e9B"
+./tiny.so counter 0 => "c=1"
+./tiny.so counter 0 => "c=2"
+runtime error: <install>/bin/libbyond.so: undefined symbol: whoami
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("tiny.so", "whoami")
+world: New()
+./tiny.so whoami 0 => "CWD"
+runtime error: <install>/bin/libbyond.so: undefined symbol: whoami
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("./tiny", "whoami")
+world: New()
+runtime error: <install>/bin/libbyond.so: undefined symbol: whoami
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("tiny", "whoami")
+world: New()
+both.so whoami 0 => "HOME"
+./both.so whoami 0 => "HOME"
+both whoami 0 => "HOME"
+homeonly.so whoami 0 => "HOME"
+homeonly whoami 0 => "HOME"
+./homeonly.so whoami 0 => "HOME"
+runtime error: <install>/bin/libbyond.so: undefined symbol: whoami
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("/nonexistent/x.so", "whoami")
+world: New()
+runtime error: <install>/bin/libbyond.so: undefined symbol: whoami
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("../x.so", "whoami")
+world: New()
+runtime error: <install>/bin/libbyond.so: undefined symbol: whoami
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("BOTH.SO", "whoami")
+world: New()
+./tiny.so @whoami 0 => "CWD"
+./tiny.so @@whoami 0 => "CWD"
+./tiny.so foo:whoami 0 => "CWD"
+./tiny.so await:whoami 0 => "CWD"
+runtime error: <install>/bin/libbyond.so: undefined symbol: whoami
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("nosuchlib.so", "whoami")
+world: New()
+runtime error: <install>/bin/libbyond.so: undefined symbol: whoami
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("nosuchlib", "whoami")
+world: New()
+runtime error: <install>/bin/libbyond.so: undefined symbol: whoami
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("nosuchlib.dll", "whoami")
+world: New()
+runtime error: <install>/bin/libbyond.so: undefined symbol: echo
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("nosuchlib.so", "echo")
+world: New()
+runtime error: ./tiny.so: undefined symbol: nosuchfn
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("./tiny.so", "nosuchfn")
+world: New()
+runtime error: ./tiny.so: undefined symbol: nosuchfn
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("./tiny.so", "nosuchfn")
+world: New()
+runtime error: <install>/bin/libbyond.so: undefined symbol: whoami
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("", "whoami")
+world: New()
+runtime error: call_ext() must have a library name
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0(null, "whoami")
+world: New()
+runtime error: ./tiny.so: undefined symbol: 
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("./tiny.so", "")
+world: New()
+runtime error: no function name
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("./tiny.so", null)
+world: New()
+runtime error: no function name
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("./tiny.so", 5)
+world: New()
+runtime error: no function name
+proc name: t0 (/proc/t0)
+  usr: (src)
+  src: null
+  call stack:
+t0("nosuchlib.so", null)
+world: New()
+DONE

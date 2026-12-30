@@ -1,0 +1,36 @@
+0 o1 plain, written c a d b
+0 Del d
+0 Del c
+0 Del b
+0 Del a
+0 o2 override, written c a d b
+0 h/ov Del pre-super
+0 Del d
+0 Del c
+0 Del b
+0 Del a
+0 Del d
+0 Del c
+0 Del b
+0 Del a
+0 o3 explicit del, no override
+0 h/ov Del pre-super
+0 Del d
+0 Del c
+0 Del b
+0 Del a
+0 o4 explicit del, override
+0 sn New start
+2 sn New end
+2 s1 new returned /datum/sn
+2 sd Del start
+2 s2 del returned
+4 sd Del end
+5 Enter start
+5 s3 Move returned 0 loc=0
+7 Enter end
+10 inner woke
+10 s4 caller resumed r=7
+10 s5 caller resumed r=
+12 nowait woke
+13 end

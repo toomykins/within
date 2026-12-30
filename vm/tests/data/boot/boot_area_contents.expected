@@ -1,0 +1,10 @@
+nothing given out | /area/north_side: 0 of 0 | /area/south_side: 0 of 0
+all to one | /area/north_side: 10 of 10 | /area/south_side: 0 of 0
+two pebbles | /area/north_side: 10 of 12 | /area/south_side: 0 of 0
+bottom row given away | /area/north_side: 5 of 6 | /area/south_side: 5 of 6
+first 2,1 in /area/south_side, second 5,2 in /area/north_side
+second walked over | /area/north_side: 5 of 5 | /area/south_side: 5 of 7
+second put back: 1,2 in /area/north_side
+second put back | /area/north_side: 5 of 6 | /area/south_side: 5 of 6
+put where it is: 1,2 in /area/north_side
+put in the other: 1,1 in /area/south_side

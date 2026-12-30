@@ -1,0 +1,8 @@
+"a" = (/turf/t,/area/ar)
+"b" = (/turf/u,/area/ar)
+"c" = (/turf/t,/area)
+
+(1,1,1) = {"
+acb
+aac
+"}

@@ -1,0 +1,17 @@
+null 0 truthy 1 text '' len 0 num 0 txt 0 path 0
+eq 1 0 0 0 1
+type2text '' ref 0x29 json [""]
+New v=5 w=edited a= b=bb
+/obj/thing 5 edited
+New v=6 w=x a= b=
+/obj/thing 6 x 1
+New v=/list w=x a= b=
+/obj/thing 1 2
+New v=7 w=x a= b=
+/obj/thing 7 x
+/mob/m mm male
+keys 2 2 find 1 in 1
+initial '' 0 issaved 1
+istype 0 ispath 0 0 typesof 0 text2path 1
+sw else
+locate 1

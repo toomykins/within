@@ -1,0 +1,23 @@
+http://127.0.0.1:1/nope -> list len=2 STATUS=0 (null) CONTENT=null
+127.0.0.1:1 -> null
+Invalid network address in transmission ()
+ -> null
+There is no registered information for 'not a url'.
+not a url -> null
+Invalid network address in transmission (ftp://127.0.0.1:1/x)
+ftp://127.0.0.1:1/x -> null
+http:// -> list len=2 STATUS=0 (null) CONTENT=null
+http://127.0.0.1:1/nope?a=b&c=d -> list len=2 STATUS=0 (null) CONTENT=null
+http://localhost:1/ -> list len=2 STATUS=0 (null) CONTENT=null
+https://127.0.0.1:1/x -> list len=2 STATUS=0 (null) CONTENT=null
+Invalid network address in transmission ()
+null -> null
+Invalid network address in transmission ()
+12 -> null
+Invalid network address in transmission ()
+list -> null
+file -> list len=2 STATUS=0 (null) CONTENT=null
+persist -> list len=2 STATUS=0 (null) CONTENT=null
+clients -> list len=2 STATUS=0 (null) CONTENT=null
+fexists 0
+in 1 1 0 (null) 1

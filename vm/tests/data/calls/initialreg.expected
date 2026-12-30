@@ -1,0 +1,12 @@
+/obj/brick: weight 7, picture 24x16
+pile 2: 14 red
+/icon scaled
+laid 1
+sketch /icon
+sketch scaled
+/obj/brick/hollow: weight 4, picture 24x16
+pile 2: 8 red
+/icon scaled
+laid 1
+sketch /icon
+sketch scaled

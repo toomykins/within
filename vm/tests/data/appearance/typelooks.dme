@@ -1,0 +1,107 @@
+
+
+world
+	maxx=3
+	maxy=1
+	turf=/turf/far
+#define SHOW(D) show(#D, D)
+proc/val(x)
+	if(isnull(x)) return "null"
+	if(islist(x)) return "list[length(x)]:[x[length(x)]]"
+	return "[x]"
+proc/show(n, atom/D)
+	var/t="[n]"
+	for(var/v in list("plane","color","alpha","invisibility","pixel_x","maptext_width","blend_mode","layer","luminosity","glide_size"))
+		if(!(v in D:vars)) continue
+		t+=" [v]=[val(D:vars[v])]/[val(initial(D:vars[v]))]"
+	t+=" dot=[val(D:plane)]/[val(initial(D:plane))]"
+	world.log << t
+proc/saved(n, D)
+	var/savefile/S=new
+	S["o"] << D
+	world.log << "[n]: [S.ExportText("/")]"
+proc/lookof(n, P)
+	var/image/I=image(P)
+	var/mutable_appearance/M=new(P)
+	world.log << "[n] image [val(I.plane)] [val(I.color)] [val(I.alpha)] [val(I.invisibility)] ma [val(M.plane)] [val(M.color)] [val(M.alpha)]"
+/turf/far
+	plane=-32865
+	var/list/things=list()
+/turf/far/near
+	plane=-98
+/turf/far/same
+	icon_state="s"
+/turf/far/other
+	plane=40000
+	var/list/more=list(1,2)
+/turf/plain
+	name="plain"
+/turf/start
+	plane=32671
+/obj/wide
+	plane=-32771
+	invisibility=50
+	alpha=200
+	pixel_x=40000
+	blend_mode=2
+	luminosity=2
+	var/list/own=list("a")
+/obj/wide/sub
+	plane=3
+	pixel_x=1
+	alpha=7
+/obj/wide/sub/back
+	plane=-32771
+	alpha=200
+/obj/tint
+	color="#ff000080"
+/obj/tint/sub
+	color="#00ff00"
+/obj/tint/clear
+	alpha=20
+/obj/tint/both
+	color="#0000ff40"
+	alpha=90
+/obj/mat
+	color=list(1,0.5,0,0, 0,1,0,0, 0,0,0.5,0, 0,0,0,1, 0,0,0,0)
+	alpha=128
+/obj/mat/none
+	color=null
+/obj/far
+	plane=-32865
+world/New()
+	var/turf/T=locate(1,1,1)
+	SHOW(T)
+	T.plane=5
+	SHOW(T)
+	T.plane=T.vars["plane"]-32870
+	SHOW(T)
+	T.plane=initial(T.plane)
+	SHOW(T)
+	for(var/P in list(/turf/far/near,/turf/far/same,/turf/far/other,/turf/plain,/turf/start,/turf/far))
+		var/turf/N=new P(locate(2,1,1))
+		show("[P]",N)
+	for(var/P in typesof(/obj/wide,/obj/tint,/obj/mat))
+		var/obj/O=new P(T)
+		show("[P]",O)
+		lookof("thing [P]",O)
+		O.alpha=255
+		O.plane=initial(O.plane)
+		O.color=initial(O.color)
+		show("reset [P]",O)
+	var/obj/far/F=new(T)
+	saved("far",F)
+	F.plane=-32865
+	saved("far",F)
+	F.plane=4
+	saved("far",F)
+	lookof("thing far",T)
+	var/turf/A=locate(3,1,1)
+	T.appearance=A.appearance
+	SHOW(T)
+	world.log << "same [T.appearance==A.appearance]"
+	var/turf/far/P=/turf/far
+	world.log << "typed [initial(P.plane)]"
+	var/obj/wide/W=/obj/wide
+	world.log << "typed [initial(W.plane)] [initial(W.alpha)] [initial(W.invisibility)] [initial(W.pixel_x)]"
+	del(world)

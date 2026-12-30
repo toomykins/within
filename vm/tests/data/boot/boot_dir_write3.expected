@@ -1,0 +1,21 @@
+img -1 -> 0
+img 300 -> 255
+img 2.7 -> 2
+img -0.5 -> 0
+img 1000000 -> 255
+img 0.5 -> 0
+img str -> 0
+area default 2
+area4 -> 4
+area0 -> 0
+areanull -> 0
+area5 -> 5
+area-2 -> 0
+area302 -> 46
+turf the turf dir 2
+turf0 -> 0
+turfnull -> 0
+turf4 -> 4
+turf0b -> 0
+turf600 -> 88
+mob302 -> 255

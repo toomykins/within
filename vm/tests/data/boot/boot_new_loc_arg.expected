@@ -1,0 +1,7 @@
+area New args=0
+turf New args=0
+obj New args=1 l=/turf/space same=1
+other New args=1
+world New
+obj New args=1 l=/turf/space same=1
+obj New args=1 l=null same=1

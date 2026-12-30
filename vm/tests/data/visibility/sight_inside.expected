@@ -1,0 +1,1150 @@
+A in box view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box oview: 0: box bo1 bo2 bm
+A in box range: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box orange: 0: box bo1 bo2 bm
+A in box viewers: 0:
+A in box oviewers: 0:
+A in box hearers: 0:
+A in box ohearers: 0:
+A in box for x view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box for atom view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box for movable view: 0: ao1 ao2 am bo1 bo2 A bm
+A in box for obj view: 0: ao1 ao2 bo1 bo2
+A in box for box view: 0:
+A in box for mob view: 0: am A bm
+A in box for obj oview: 0: bo1 bo2
+A in box for obj range: 0: ao1 ao2 bo1 bo2
+A in box for obj orange: 0: bo1 bo2
+A in box for mob range: 0: am A bm
+A in box for turf view: 0:
+A in box for area view: 0:
+A in box for mob viewers: 0:
+A in box for mob hearers: 0:
+A in box for mob ohearers: 0:
+box view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box oview: 9: T area o1 o2 m1 m2 near
+box range: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box orange: 9: T area o1 o2 m1 m2 near
+box viewers: 0: m1 m2 near
+box oviewers: 0: m1 m2 near
+box hearers: 0: m1 m2 near
+box ohearers: 0: m1 m2 near
+box for x view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box for atom view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box for movable view: 0: bo1 bo2 A bm o1 box o2 m1 m2 near
+box for obj view: 0: bo1 bo2 o1 box o2
+box for box view: 0: box
+box for mob view: 0: A bm m1 m2 near
+box for obj oview: 0: o1 o2
+box for obj range: 0: bo1 bo2 o1 box o2
+box for obj orange: 0: o1 o2
+box for mob range: 0: A bm m1 m2 near
+box for turf view: 9: T
+box for area view: 0: area
+box for mob viewers: 0: m1 m2 near
+box for mob hearers: 0: m1 m2 near
+box for mob ohearers: 0: m1 m2 near
+bo1 in box view: 0: box bo1 bo2 A bm
+bo1 in box oview: 0: box bo2 A bm
+bo1 in box range: 0: box bo1 bo2 A bm
+bo1 in box orange: 0: box bo2 A bm
+bo1 in box viewers: 0:
+bo1 in box oviewers: 0:
+bo1 in box hearers: 0:
+bo1 in box ohearers: 0:
+bo1 in box for x view: 0: box bo1 bo2 A bm
+bo1 in box for atom view: 0: box bo1 bo2 A bm
+bo1 in box for movable view: 0: bo1 bo2 A bm
+bo1 in box for obj view: 0: bo1 bo2
+bo1 in box for box view: 0:
+bo1 in box for mob view: 0: A bm
+bo1 in box for obj oview: 0: bo2
+bo1 in box for obj range: 0: bo1 bo2
+bo1 in box for obj orange: 0: bo2
+bo1 in box for mob range: 0: A bm
+bo1 in box for turf view: 0:
+bo1 in box for area view: 0:
+bo1 in box for mob viewers: 0:
+bo1 in box for mob hearers: 0:
+bo1 in box for mob ohearers: 0:
+ao1 in A in box view: 0: A ao1 ao2 am
+ao1 in A in box oview: 0: A ao2 am
+ao1 in A in box range: 0: A ao1 ao2 am
+ao1 in A in box orange: 0: A ao2 am
+ao1 in A in box viewers: 0:
+ao1 in A in box oviewers: 0:
+ao1 in A in box hearers: 0:
+ao1 in A in box ohearers: 0:
+ao1 in A in box for x view: 0: A ao1 ao2 am
+ao1 in A in box for atom view: 0: A ao1 ao2 am
+ao1 in A in box for movable view: 0: ao1 ao2 am
+ao1 in A in box for obj view: 0: ao1 ao2
+ao1 in A in box for box view: 0:
+ao1 in A in box for mob view: 0: am
+ao1 in A in box for obj oview: 0: ao2
+ao1 in A in box for obj range: 0: ao1 ao2
+ao1 in A in box for obj orange: 0: ao2
+ao1 in A in box for mob range: 0: am
+ao1 in A in box for turf view: 0:
+ao1 in A in box for area view: 0:
+ao1 in A in box for mob viewers: 0:
+ao1 in A in box for mob hearers: 0:
+ao1 in A in box for mob ohearers: 0:
+m2 view: 9: T area o1 box o2 m1 m2 near
+m2 oview: 9: T area o1 box o2 m1 near
+m2 range: 9: T area o1 box o2 m1 m2 near
+m2 orange: 9: T area o1 box o2 m1 near
+m2 viewers: 0: m1 m2 near
+m2 oviewers: 0: m1 near
+m2 hearers: 0: m1 m2 near
+m2 ohearers: 0: m1 near
+m2 for x view: 9: T area o1 box o2 m1 m2 near
+m2 for atom view: 9: T area o1 box o2 m1 m2 near
+m2 for movable view: 0: o1 box o2 m1 m2 near
+m2 for obj view: 0: o1 box o2
+m2 for box view: 0: box
+m2 for mob view: 0: m1 m2 near
+m2 for obj oview: 0: o1 box o2
+m2 for obj range: 0: o1 box o2
+m2 for obj orange: 0: o1 box o2
+m2 for mob range: 0: m1 m2 near
+m2 for turf view: 9: T
+m2 for area view: 0: area
+m2 for mob viewers: 0: m1 m2 near
+m2 for mob hearers: 0: m1 m2 near
+m2 for mob ohearers: 0: m1 near
+o2 view: 9: T area o1 box o2 m1 m2 near
+o2 oview: 9: T area o1 box m1 m2 near
+o2 range: 9: T area o1 box o2 m1 m2 near
+o2 orange: 9: T area o1 box m1 m2 near
+o2 viewers: 0: m1 m2 near
+o2 oviewers: 0: m1 m2 near
+o2 hearers: 0: m1 m2 near
+o2 ohearers: 0: m1 m2 near
+o2 for x view: 9: T area o1 box o2 m1 m2 near
+o2 for atom view: 9: T area o1 box o2 m1 m2 near
+o2 for movable view: 0: o1 box o2 m1 m2 near
+o2 for obj view: 0: o1 box o2
+o2 for box view: 0: box
+o2 for mob view: 0: m1 m2 near
+o2 for obj oview: 0: o1 box
+o2 for obj range: 0: o1 box o2
+o2 for obj orange: 0: o1 box
+o2 for mob range: 0: m1 m2 near
+o2 for turf view: 9: T
+o2 for area view: 0: area
+o2 for mob viewers: 0: m1 m2 near
+o2 for mob hearers: 0: m1 m2 near
+o2 for mob ohearers: 0: m1 m2 near
+m1 view: 9: T area o1 box o2 m1 m2 near
+m1 oview: 9: T area o1 box o2 m2 near
+m1 range: 9: T area o1 box o2 m1 m2 near
+m1 orange: 9: T area o1 box o2 m2 near
+m1 viewers: 0: m1 m2 near
+m1 oviewers: 0: m2 near
+m1 hearers: 0: m1 m2 near
+m1 ohearers: 0: m2 near
+m1 for x view: 9: T area o1 box o2 m1 m2 near
+m1 for atom view: 9: T area o1 box o2 m1 m2 near
+m1 for movable view: 0: o1 box o2 m1 m2 near
+m1 for obj view: 0: o1 box o2
+m1 for box view: 0: box
+m1 for mob view: 0: m1 m2 near
+m1 for obj oview: 0: o1 box o2
+m1 for obj range: 0: o1 box o2
+m1 for obj orange: 0: o1 box o2
+m1 for mob range: 0: m1 m2 near
+m1 for turf view: 9: T
+m1 for area view: 0: area
+m1 for mob viewers: 0: m1 m2 near
+m1 for mob hearers: 0: m1 m2 near
+m1 for mob ohearers: 0: m2 near
+A in box s1 view: 0: box
+A in box s1 oview: 0: box
+A in box s1 range: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s1 orange: 0: box bo1 bo2 bm
+A in box s1 viewers: 0:
+A in box s1 oviewers: 0:
+A in box s1 hearers: 0:
+A in box s1 ohearers: 0:
+A in box s1 for x view: 0: box
+A in box s1 for atom view: 0: box
+A in box s1 for movable view: 0:
+A in box s1 for obj view: 0:
+A in box s1 for box view: 0:
+A in box s1 for mob view: 0:
+A in box s1 for obj oview: 0:
+A in box s1 for obj range: 0: ao1 ao2 bo1 bo2
+A in box s1 for obj orange: 0: bo1 bo2
+A in box s1 for mob range: 0: am A bm
+A in box s1 for turf view: 0:
+A in box s1 for area view: 0:
+A in box s1 for mob viewers: 0:
+A in box s1 for mob hearers: 0:
+A in box s1 for mob ohearers: 0:
+box, A s1 view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s1 oview: 9: T area o1 o2 m1 m2 near
+box, A s1 range: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s1 orange: 9: T area o1 o2 m1 m2 near
+box, A s1 viewers: 0: m1 m2 near
+box, A s1 oviewers: 0: m1 m2 near
+box, A s1 hearers: 0: m1 m2 near
+box, A s1 ohearers: 0: m1 m2 near
+box, A s1 for x view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s1 for atom view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s1 for movable view: 0: bo1 bo2 A bm o1 box o2 m1 m2 near
+box, A s1 for obj view: 0: bo1 bo2 o1 box o2
+box, A s1 for box view: 0: box
+box, A s1 for mob view: 0: A bm m1 m2 near
+box, A s1 for obj oview: 0: o1 o2
+box, A s1 for obj range: 0: bo1 bo2 o1 box o2
+box, A s1 for obj orange: 0: o1 o2
+box, A s1 for mob range: 0: A bm m1 m2 near
+box, A s1 for turf view: 9: T
+box, A s1 for area view: 0: area
+box, A s1 for mob viewers: 0: m1 m2 near
+box, A s1 for mob hearers: 0: m1 m2 near
+box, A s1 for mob ohearers: 0: m1 m2 near
+A in box s32 view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s32 oview: 0: box bo1 bo2 bm
+A in box s32 range: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s32 orange: 0: box bo1 bo2 bm
+A in box s32 viewers: 0: A
+A in box s32 oviewers: 0:
+A in box s32 hearers: 0:
+A in box s32 ohearers: 0:
+A in box s32 for x view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s32 for atom view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s32 for movable view: 0: ao1 ao2 am bo1 bo2 A bm
+A in box s32 for obj view: 0: ao1 ao2 bo1 bo2
+A in box s32 for box view: 0:
+A in box s32 for mob view: 0: am A bm
+A in box s32 for obj oview: 0: bo1 bo2
+A in box s32 for obj range: 0: ao1 ao2 bo1 bo2
+A in box s32 for obj orange: 0: bo1 bo2
+A in box s32 for mob range: 0: am A bm
+A in box s32 for turf view: 0:
+A in box s32 for area view: 0:
+A in box s32 for mob viewers: 0: A
+A in box s32 for mob hearers: 0:
+A in box s32 for mob ohearers: 0:
+box, A s32 view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s32 oview: 9: T area o1 o2 m1 m2 near
+box, A s32 range: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s32 orange: 9: T area o1 o2 m1 m2 near
+box, A s32 viewers: 0: m1 m2 near
+box, A s32 oviewers: 0: m1 m2 near
+box, A s32 hearers: 0: m1 m2 near
+box, A s32 ohearers: 0: m1 m2 near
+box, A s32 for x view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s32 for atom view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s32 for movable view: 0: bo1 bo2 A bm o1 box o2 m1 m2 near
+box, A s32 for obj view: 0: bo1 bo2 o1 box o2
+box, A s32 for box view: 0: box
+box, A s32 for mob view: 0: A bm m1 m2 near
+box, A s32 for obj oview: 0: o1 o2
+box, A s32 for obj range: 0: bo1 bo2 o1 box o2
+box, A s32 for obj orange: 0: o1 o2
+box, A s32 for mob range: 0: A bm m1 m2 near
+box, A s32 for turf view: 9: T
+box, A s32 for area view: 0: area
+box, A s32 for mob viewers: 0: m1 m2 near
+box, A s32 for mob hearers: 0: m1 m2 near
+box, A s32 for mob ohearers: 0: m1 m2 near
+A in box s4 view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s4 oview: 0: box bo1 bo2 bm
+A in box s4 range: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s4 orange: 0: box bo1 bo2 bm
+A in box s4 viewers: 0: A
+A in box s4 oviewers: 0:
+A in box s4 hearers: 0:
+A in box s4 ohearers: 0:
+A in box s4 for x view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s4 for atom view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s4 for movable view: 0: ao1 ao2 am bo1 bo2 A bm
+A in box s4 for obj view: 0: ao1 ao2 bo1 bo2
+A in box s4 for box view: 0:
+A in box s4 for mob view: 0: am A bm
+A in box s4 for obj oview: 0: bo1 bo2
+A in box s4 for obj range: 0: ao1 ao2 bo1 bo2
+A in box s4 for obj orange: 0: bo1 bo2
+A in box s4 for mob range: 0: am A bm
+A in box s4 for turf view: 0:
+A in box s4 for area view: 0:
+A in box s4 for mob viewers: 0: A
+A in box s4 for mob hearers: 0:
+A in box s4 for mob ohearers: 0:
+box, A s4 view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s4 oview: 9: T area o1 o2 m1 m2 near
+box, A s4 range: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s4 orange: 9: T area o1 o2 m1 m2 near
+box, A s4 viewers: 0: m1 m2 near
+box, A s4 oviewers: 0: m1 m2 near
+box, A s4 hearers: 0: m1 m2 near
+box, A s4 ohearers: 0: m1 m2 near
+box, A s4 for x view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s4 for atom view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s4 for movable view: 0: bo1 bo2 A bm o1 box o2 m1 m2 near
+box, A s4 for obj view: 0: bo1 bo2 o1 box o2
+box, A s4 for box view: 0: box
+box, A s4 for mob view: 0: A bm m1 m2 near
+box, A s4 for obj oview: 0: o1 o2
+box, A s4 for obj range: 0: bo1 bo2 o1 box o2
+box, A s4 for obj orange: 0: o1 o2
+box, A s4 for mob range: 0: A bm m1 m2 near
+box, A s4 for turf view: 9: T
+box, A s4 for area view: 0: area
+box, A s4 for mob viewers: 0: m1 m2 near
+box, A s4 for mob hearers: 0: m1 m2 near
+box, A s4 for mob ohearers: 0: m1 m2 near
+A in box s8 view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s8 oview: 0: box bo1 bo2 bm
+A in box s8 range: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s8 orange: 0: box bo1 bo2 bm
+A in box s8 viewers: 0:
+A in box s8 oviewers: 0:
+A in box s8 hearers: 0:
+A in box s8 ohearers: 0:
+A in box s8 for x view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s8 for atom view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s8 for movable view: 0: ao1 ao2 am bo1 bo2 A bm
+A in box s8 for obj view: 0: ao1 ao2 bo1 bo2
+A in box s8 for box view: 0:
+A in box s8 for mob view: 0: am A bm
+A in box s8 for obj oview: 0: bo1 bo2
+A in box s8 for obj range: 0: ao1 ao2 bo1 bo2
+A in box s8 for obj orange: 0: bo1 bo2
+A in box s8 for mob range: 0: am A bm
+A in box s8 for turf view: 0:
+A in box s8 for area view: 0:
+A in box s8 for mob viewers: 0:
+A in box s8 for mob hearers: 0:
+A in box s8 for mob ohearers: 0:
+box, A s8 view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s8 oview: 9: T area o1 o2 m1 m2 near
+box, A s8 range: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s8 orange: 9: T area o1 o2 m1 m2 near
+box, A s8 viewers: 0: A m1 m2 near
+box, A s8 oviewers: 0: m1 m2 near
+box, A s8 hearers: 0: m1 m2 near
+box, A s8 ohearers: 0: m1 m2 near
+box, A s8 for x view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s8 for atom view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s8 for movable view: 0: bo1 bo2 A bm o1 box o2 m1 m2 near
+box, A s8 for obj view: 0: bo1 bo2 o1 box o2
+box, A s8 for box view: 0: box
+box, A s8 for mob view: 0: A bm m1 m2 near
+box, A s8 for obj oview: 0: o1 o2
+box, A s8 for obj range: 0: bo1 bo2 o1 box o2
+box, A s8 for obj orange: 0: o1 o2
+box, A s8 for mob range: 0: A bm m1 m2 near
+box, A s8 for turf view: 9: T
+box, A s8 for area view: 0: area
+box, A s8 for mob viewers: 0: A m1 m2 near
+box, A s8 for mob hearers: 0: m1 m2 near
+box, A s8 for mob ohearers: 0: m1 m2 near
+A in box s16 view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s16 oview: 0: box bo1 bo2 bm
+A in box s16 range: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s16 orange: 0: box bo1 bo2 bm
+A in box s16 viewers: 0:
+A in box s16 oviewers: 0:
+A in box s16 hearers: 0:
+A in box s16 ohearers: 0:
+A in box s16 for x view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s16 for atom view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s16 for movable view: 0: ao1 ao2 am bo1 bo2 A bm
+A in box s16 for obj view: 0: ao1 ao2 bo1 bo2
+A in box s16 for box view: 0:
+A in box s16 for mob view: 0: am A bm
+A in box s16 for obj oview: 0: bo1 bo2
+A in box s16 for obj range: 0: ao1 ao2 bo1 bo2
+A in box s16 for obj orange: 0: bo1 bo2
+A in box s16 for mob range: 0: am A bm
+A in box s16 for turf view: 0:
+A in box s16 for area view: 0:
+A in box s16 for mob viewers: 0:
+A in box s16 for mob hearers: 0:
+A in box s16 for mob ohearers: 0:
+box, A s16 view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s16 oview: 9: T area o1 o2 m1 m2 near
+box, A s16 range: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s16 orange: 9: T area o1 o2 m1 m2 near
+box, A s16 viewers: 0: m1 m2 near
+box, A s16 oviewers: 0: m1 m2 near
+box, A s16 hearers: 0: m1 m2 near
+box, A s16 ohearers: 0: m1 m2 near
+box, A s16 for x view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s16 for atom view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s16 for movable view: 0: bo1 bo2 A bm o1 box o2 m1 m2 near
+box, A s16 for obj view: 0: bo1 bo2 o1 box o2
+box, A s16 for box view: 0: box
+box, A s16 for mob view: 0: A bm m1 m2 near
+box, A s16 for obj oview: 0: o1 o2
+box, A s16 for obj range: 0: bo1 bo2 o1 box o2
+box, A s16 for obj orange: 0: o1 o2
+box, A s16 for mob range: 0: A bm m1 m2 near
+box, A s16 for turf view: 9: T
+box, A s16 for area view: 0: area
+box, A s16 for mob viewers: 0: m1 m2 near
+box, A s16 for mob hearers: 0: m1 m2 near
+box, A s16 for mob ohearers: 0: m1 m2 near
+A in box s33 view: 0: box A
+A in box s33 oview: 0: box
+A in box s33 range: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box s33 orange: 0: box bo1 bo2 bm
+A in box s33 viewers: 0: A
+A in box s33 oviewers: 0:
+A in box s33 hearers: 0:
+A in box s33 ohearers: 0:
+A in box s33 for x view: 0: box A
+A in box s33 for atom view: 0: box A
+A in box s33 for movable view: 0: A
+A in box s33 for obj view: 0:
+A in box s33 for box view: 0:
+A in box s33 for mob view: 0: A
+A in box s33 for obj oview: 0:
+A in box s33 for obj range: 0: ao1 ao2 bo1 bo2
+A in box s33 for obj orange: 0: bo1 bo2
+A in box s33 for mob range: 0: am A bm
+A in box s33 for turf view: 0:
+A in box s33 for area view: 0:
+A in box s33 for mob viewers: 0: A
+A in box s33 for mob hearers: 0:
+A in box s33 for mob ohearers: 0:
+box, A s33 view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s33 oview: 9: T area o1 o2 m1 m2 near
+box, A s33 range: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s33 orange: 9: T area o1 o2 m1 m2 near
+box, A s33 viewers: 0: m1 m2 near
+box, A s33 oviewers: 0: m1 m2 near
+box, A s33 hearers: 0: m1 m2 near
+box, A s33 ohearers: 0: m1 m2 near
+box, A s33 for x view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s33 for atom view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box, A s33 for movable view: 0: bo1 bo2 A bm o1 box o2 m1 m2 near
+box, A s33 for obj view: 0: bo1 bo2 o1 box o2
+box, A s33 for box view: 0: box
+box, A s33 for mob view: 0: A bm m1 m2 near
+box, A s33 for obj oview: 0: o1 o2
+box, A s33 for obj range: 0: bo1 bo2 o1 box o2
+box, A s33 for obj orange: 0: o1 o2
+box, A s33 for mob range: 0: A bm m1 m2 near
+box, A s33 for turf view: 9: T
+box, A s33 for area view: 0: area
+box, A s33 for mob viewers: 0: m1 m2 near
+box, A s33 for mob hearers: 0: m1 m2 near
+box, A s33 for mob ohearers: 0: m1 m2 near
+A in box near s4 view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box near s4 oview: 0: box bo1 bo2 bm
+A in box near s4 range: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box near s4 orange: 0: box bo1 bo2 bm
+A in box near s4 viewers: 0:
+A in box near s4 oviewers: 0:
+A in box near s4 hearers: 0:
+A in box near s4 ohearers: 0:
+A in box near s4 for x view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box near s4 for atom view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box near s4 for movable view: 0: ao1 ao2 am bo1 bo2 A bm
+A in box near s4 for obj view: 0: ao1 ao2 bo1 bo2
+A in box near s4 for box view: 0:
+A in box near s4 for mob view: 0: am A bm
+A in box near s4 for obj oview: 0: bo1 bo2
+A in box near s4 for obj range: 0: ao1 ao2 bo1 bo2
+A in box near s4 for obj orange: 0: bo1 bo2
+A in box near s4 for mob range: 0: am A bm
+A in box near s4 for turf view: 0:
+A in box near s4 for area view: 0:
+A in box near s4 for mob viewers: 0:
+A in box near s4 for mob hearers: 0:
+A in box near s4 for mob ohearers: 0:
+bo1 in box near s4 view: 0: box bo1 bo2 A bm
+bo1 in box near s4 oview: 0: box bo2 A bm
+bo1 in box near s4 range: 0: box bo1 bo2 A bm
+bo1 in box near s4 orange: 0: box bo2 A bm
+bo1 in box near s4 viewers: 0:
+bo1 in box near s4 oviewers: 0:
+bo1 in box near s4 hearers: 0:
+bo1 in box near s4 ohearers: 0:
+bo1 in box near s4 for x view: 0: box bo1 bo2 A bm
+bo1 in box near s4 for atom view: 0: box bo1 bo2 A bm
+bo1 in box near s4 for movable view: 0: bo1 bo2 A bm
+bo1 in box near s4 for obj view: 0: bo1 bo2
+bo1 in box near s4 for box view: 0:
+bo1 in box near s4 for mob view: 0: A bm
+bo1 in box near s4 for obj oview: 0: bo2
+bo1 in box near s4 for obj range: 0: bo1 bo2
+bo1 in box near s4 for obj orange: 0: bo2
+bo1 in box near s4 for mob range: 0: A bm
+bo1 in box near s4 for turf view: 0:
+bo1 in box near s4 for area view: 0:
+bo1 in box near s4 for mob viewers: 0:
+bo1 in box near s4 for mob hearers: 0:
+bo1 in box near s4 for mob ohearers: 0:
+A in box near s8 view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box near s8 oview: 0: box bo1 bo2 bm
+A in box near s8 range: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box near s8 orange: 0: box bo1 bo2 bm
+A in box near s8 viewers: 0:
+A in box near s8 oviewers: 0:
+A in box near s8 hearers: 0:
+A in box near s8 ohearers: 0:
+A in box near s8 for x view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box near s8 for atom view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box near s8 for movable view: 0: ao1 ao2 am bo1 bo2 A bm
+A in box near s8 for obj view: 0: ao1 ao2 bo1 bo2
+A in box near s8 for box view: 0:
+A in box near s8 for mob view: 0: am A bm
+A in box near s8 for obj oview: 0: bo1 bo2
+A in box near s8 for obj range: 0: ao1 ao2 bo1 bo2
+A in box near s8 for obj orange: 0: bo1 bo2
+A in box near s8 for mob range: 0: am A bm
+A in box near s8 for turf view: 0:
+A in box near s8 for area view: 0:
+A in box near s8 for mob viewers: 0:
+A in box near s8 for mob hearers: 0:
+A in box near s8 for mob ohearers: 0:
+bo1 in box near s8 view: 0: box bo1 bo2 A bm
+bo1 in box near s8 oview: 0: box bo2 A bm
+bo1 in box near s8 range: 0: box bo1 bo2 A bm
+bo1 in box near s8 orange: 0: box bo2 A bm
+bo1 in box near s8 viewers: 0:
+bo1 in box near s8 oviewers: 0:
+bo1 in box near s8 hearers: 0:
+bo1 in box near s8 ohearers: 0:
+bo1 in box near s8 for x view: 0: box bo1 bo2 A bm
+bo1 in box near s8 for atom view: 0: box bo1 bo2 A bm
+bo1 in box near s8 for movable view: 0: bo1 bo2 A bm
+bo1 in box near s8 for obj view: 0: bo1 bo2
+bo1 in box near s8 for box view: 0:
+bo1 in box near s8 for mob view: 0: A bm
+bo1 in box near s8 for obj oview: 0: bo2
+bo1 in box near s8 for obj range: 0: bo1 bo2
+bo1 in box near s8 for obj orange: 0: bo2
+bo1 in box near s8 for mob range: 0: A bm
+bo1 in box near s8 for turf view: 0:
+bo1 in box near s8 for area view: 0:
+bo1 in box near s8 for mob viewers: 0:
+bo1 in box near s8 for mob hearers: 0:
+bo1 in box near s8 for mob ohearers: 0:
+A in box inv view: 0: ao1 ao2 am box bo1 bo2 bm
+A in box inv oview: 0: box bo1 bo2 bm
+A in box inv range: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box inv orange: 0: box bo1 bo2 bm
+A in box inv viewers: 0:
+A in box inv oviewers: 0:
+A in box inv hearers: 0:
+A in box inv ohearers: 0:
+A in box inv for x view: 0: ao1 ao2 am box bo1 bo2 bm
+A in box inv for atom view: 0: ao1 ao2 am box bo1 bo2 bm
+A in box inv for movable view: 0: ao1 ao2 am bo1 bo2 bm
+A in box inv for obj view: 0: ao1 ao2 bo1 bo2
+A in box inv for box view: 0:
+A in box inv for mob view: 0: am bm
+A in box inv for obj oview: 0: bo1 bo2
+A in box inv for obj range: 0: ao1 ao2 bo1 bo2
+A in box inv for obj orange: 0: bo1 bo2
+A in box inv for mob range: 0: am A bm
+A in box inv for turf view: 0:
+A in box inv for area view: 0:
+A in box inv for mob viewers: 0:
+A in box inv for mob hearers: 0:
+A in box inv for mob ohearers: 0:
+box A inv view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box A inv oview: 9: T area o1 o2 m1 m2 near
+box A inv range: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box A inv orange: 9: T area o1 o2 m1 m2 near
+box A inv viewers: 0: m1 m2 near
+box A inv oviewers: 0: m1 m2 near
+box A inv hearers: 0: m1 m2 near
+box A inv ohearers: 0: m1 m2 near
+box A inv for x view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box A inv for atom view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box A inv for movable view: 0: bo1 bo2 A bm o1 box o2 m1 m2 near
+box A inv for obj view: 0: bo1 bo2 o1 box o2
+box A inv for box view: 0: box
+box A inv for mob view: 0: A bm m1 m2 near
+box A inv for obj oview: 0: o1 o2
+box A inv for obj range: 0: bo1 bo2 o1 box o2
+box A inv for obj orange: 0: o1 o2
+box A inv for mob range: 0: A bm m1 m2 near
+box A inv for turf view: 9: T
+box A inv for area view: 0: area
+box A inv for mob viewers: 0: m1 m2 near
+box A inv for mob hearers: 0: m1 m2 near
+box A inv for mob ohearers: 0: m1 m2 near
+A in box, box inv view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box, box inv oview: 0: box bo1 bo2 bm
+A in box, box inv range: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box, box inv orange: 0: box bo1 bo2 bm
+A in box, box inv viewers: 0:
+A in box, box inv oviewers: 0:
+A in box, box inv hearers: 0:
+A in box, box inv ohearers: 0:
+A in box, box inv for x view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box, box inv for atom view: 0: ao1 ao2 am box bo1 bo2 A bm
+A in box, box inv for movable view: 0: ao1 ao2 am bo1 bo2 A bm
+A in box, box inv for obj view: 0: ao1 ao2 bo1 bo2
+A in box, box inv for box view: 0:
+A in box, box inv for mob view: 0: am A bm
+A in box, box inv for obj oview: 0: bo1 bo2
+A in box, box inv for obj range: 0: ao1 ao2 bo1 bo2
+A in box, box inv for obj orange: 0: bo1 bo2
+A in box, box inv for mob range: 0: am A bm
+A in box, box inv for turf view: 0:
+A in box, box inv for area view: 0:
+A in box, box inv for mob viewers: 0:
+A in box, box inv for mob hearers: 0:
+A in box, box inv for mob ohearers: 0:
+box inv view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box inv oview: 9: T area o1 o2 m1 m2 near
+box inv range: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box inv orange: 9: T area o1 o2 m1 m2 near
+box inv viewers: 0:
+box inv oviewers: 0:
+box inv hearers: 0: m1 m2 near
+box inv ohearers: 0: m1 m2 near
+box inv for x view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box inv for atom view: 9: bo1 bo2 A bm T area o1 box o2 m1 m2 near
+box inv for movable view: 0: bo1 bo2 A bm o1 box o2 m1 m2 near
+box inv for obj view: 0: bo1 bo2 o1 box o2
+box inv for box view: 0: box
+box inv for mob view: 0: A bm m1 m2 near
+box inv for obj oview: 0: o1 o2
+box inv for obj range: 0: bo1 bo2 o1 box o2
+box inv for obj orange: 0: o1 o2
+box inv for mob range: 0: A bm m1 m2 near
+box inv for turf view: 9: T
+box inv for area view: 0: area
+box inv for mob viewers: 0:
+box inv for mob hearers: 0: m1 m2 near
+box inv for mob ohearers: 0: m1 m2 near
+A on tile, ao1 inv50 view: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile, ao1 inv50 oview: 9: T area o1 box o2 m1 m2 near
+A on tile, ao1 inv50 range: 9: ao1 ao2 am T area o1 box o2 m1 m2 A near
+A on tile, ao1 inv50 orange: 9: T area o1 box o2 m1 m2 near
+A on tile, ao1 inv50 viewers: 0: m1 m2 A near
+A on tile, ao1 inv50 oviewers: 0: m1 m2 near
+A on tile, ao1 inv50 hearers: 0: m1 m2 A near
+A on tile, ao1 inv50 ohearers: 0: m1 m2 near
+A on tile, ao1 inv50 for x view: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile, ao1 inv50 for atom view: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile, ao1 inv50 for movable view: 0: ao2 am o1 box o2 m1 m2 A near
+A on tile, ao1 inv50 for obj view: 0: ao2 o1 box o2
+A on tile, ao1 inv50 for box view: 0: box
+A on tile, ao1 inv50 for mob view: 0: am m1 m2 A near
+A on tile, ao1 inv50 for obj oview: 0: o1 box o2
+A on tile, ao1 inv50 for obj range: 0: ao1 ao2 o1 box o2
+A on tile, ao1 inv50 for obj orange: 0: o1 box o2
+A on tile, ao1 inv50 for mob range: 0: am m1 m2 A near
+A on tile, ao1 inv50 for turf view: 9: T
+A on tile, ao1 inv50 for area view: 0: area
+A on tile, ao1 inv50 for mob viewers: 0: m1 m2 A near
+A on tile, ao1 inv50 for mob hearers: 0: m1 m2 A near
+A on tile, ao1 inv50 for mob ohearers: 0: m1 m2 near
+A on tile self, ao1 inv50 view: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile self, ao1 inv50 oview: 9: T area o1 box o2 m1 m2 near
+A on tile self, ao1 inv50 range: 9: ao1 ao2 am T area o1 box o2 m1 m2 A near
+A on tile self, ao1 inv50 orange: 9: T area o1 box o2 m1 m2 near
+A on tile self, ao1 inv50 viewers: 0: m1 m2 A near
+A on tile self, ao1 inv50 oviewers: 0: m1 m2 near
+A on tile self, ao1 inv50 hearers: 0: m1 m2 A near
+A on tile self, ao1 inv50 ohearers: 0: m1 m2 near
+A on tile self, ao1 inv50 for x view: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile self, ao1 inv50 for atom view: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile self, ao1 inv50 for movable view: 0: ao2 am o1 box o2 m1 m2 A near
+A on tile self, ao1 inv50 for obj view: 0: ao2 o1 box o2
+A on tile self, ao1 inv50 for box view: 0: box
+A on tile self, ao1 inv50 for mob view: 0: am m1 m2 A near
+A on tile self, ao1 inv50 for obj oview: 0: o1 box o2
+A on tile self, ao1 inv50 for obj range: 0: ao1 ao2 o1 box o2
+A on tile self, ao1 inv50 for obj orange: 0: o1 box o2
+A on tile self, ao1 inv50 for mob range: 0: am m1 m2 A near
+A on tile self, ao1 inv50 for turf view: 9: T
+A on tile self, ao1 inv50 for area view: 0: area
+A on tile self, ao1 inv50 for mob viewers: 0: m1 m2 A near
+A on tile self, ao1 inv50 for mob hearers: 0: m1 m2 A near
+A on tile self, ao1 inv50 for mob ohearers: 0: m1 m2 near
+A on tile, ao1 inv101 view: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile, ao1 inv101 oview: 9: T area o1 box o2 m1 m2 near
+A on tile, ao1 inv101 range: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile, ao1 inv101 orange: 9: T area o1 box o2 m1 m2 near
+A on tile, ao1 inv101 viewers: 0: m1 m2 A near
+A on tile, ao1 inv101 oviewers: 0: m1 m2 near
+A on tile, ao1 inv101 hearers: 0: m1 m2 A near
+A on tile, ao1 inv101 ohearers: 0: m1 m2 near
+A on tile, ao1 inv101 for x view: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile, ao1 inv101 for atom view: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile, ao1 inv101 for movable view: 0: ao2 am o1 box o2 m1 m2 A near
+A on tile, ao1 inv101 for obj view: 0: ao2 o1 box o2
+A on tile, ao1 inv101 for box view: 0: box
+A on tile, ao1 inv101 for mob view: 0: am m1 m2 A near
+A on tile, ao1 inv101 for obj oview: 0: o1 box o2
+A on tile, ao1 inv101 for obj range: 0: ao2 o1 box o2
+A on tile, ao1 inv101 for obj orange: 0: o1 box o2
+A on tile, ao1 inv101 for mob range: 0: am m1 m2 A near
+A on tile, ao1 inv101 for turf view: 9: T
+A on tile, ao1 inv101 for area view: 0: area
+A on tile, ao1 inv101 for mob viewers: 0: m1 m2 A near
+A on tile, ao1 inv101 for mob hearers: 0: m1 m2 A near
+A on tile, ao1 inv101 for mob ohearers: 0: m1 m2 near
+A on tile self, ao1 inv101 view: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile self, ao1 inv101 oview: 9: T area o1 box o2 m1 m2 near
+A on tile self, ao1 inv101 range: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile self, ao1 inv101 orange: 9: T area o1 box o2 m1 m2 near
+A on tile self, ao1 inv101 viewers: 0: m1 m2 A near
+A on tile self, ao1 inv101 oviewers: 0: m1 m2 near
+A on tile self, ao1 inv101 hearers: 0: m1 m2 A near
+A on tile self, ao1 inv101 ohearers: 0: m1 m2 near
+A on tile self, ao1 inv101 for x view: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile self, ao1 inv101 for atom view: 9: ao2 am T area o1 box o2 m1 m2 A near
+A on tile self, ao1 inv101 for movable view: 0: ao2 am o1 box o2 m1 m2 A near
+A on tile self, ao1 inv101 for obj view: 0: ao2 o1 box o2
+A on tile self, ao1 inv101 for box view: 0: box
+A on tile self, ao1 inv101 for mob view: 0: am m1 m2 A near
+A on tile self, ao1 inv101 for obj oview: 0: o1 box o2
+A on tile self, ao1 inv101 for obj range: 0: ao2 o1 box o2
+A on tile self, ao1 inv101 for obj orange: 0: o1 box o2
+A on tile self, ao1 inv101 for mob range: 0: am m1 m2 A near
+A on tile self, ao1 inv101 for turf view: 9: T
+A on tile self, ao1 inv101 for area view: 0: area
+A on tile self, ao1 inv101 for mob viewers: 0: m1 m2 A near
+A on tile self, ao1 inv101 for mob hearers: 0: m1 m2 A near
+A on tile self, ao1 inv101 for mob ohearers: 0: m1 m2 near
+A on tile s33 view: 0:
+A on tile s33 oview: 0:
+A on tile s33 range: 9: ao1 ao2 am T area o1 box o2 m1 m2 A near
+A on tile s33 orange: 9: T area o1 box o2 m1 m2 near
+A on tile s33 viewers: 0: A
+A on tile s33 oviewers: 0:
+A on tile s33 hearers: 0: m1 m2 A near
+A on tile s33 ohearers: 0: m1 m2 near
+A on tile s33 for x view: 0:
+A on tile s33 for atom view: 0:
+A on tile s33 for movable view: 0:
+A on tile s33 for obj view: 0:
+A on tile s33 for box view: 0:
+A on tile s33 for mob view: 0:
+A on tile s33 for obj oview: 0:
+A on tile s33 for obj range: 0: ao1 ao2 o1 box o2
+A on tile s33 for obj orange: 0: o1 box o2
+A on tile s33 for mob range: 0: am m1 m2 A near
+A on tile s33 for turf view: 0:
+A on tile s33 for area view: 0:
+A on tile s33 for mob viewers: 0: A
+A on tile s33 for mob hearers: 0: m1 m2 A near
+A on tile s33 for mob ohearers: 0: m1 m2 near
+tile A s33 view: 9: T area o1 box o2 m1 m2 A near
+tile A s33 oview: 8: T area near
+tile A s33 range: 9: T area o1 box o2 m1 m2 A near
+tile A s33 orange: 8: T area near
+tile A s33 viewers: 0: m1 m2 near
+tile A s33 oviewers: 0: near
+tile A s33 hearers: 0: m1 m2 A near
+tile A s33 ohearers: 0: near
+tile A s33 for x view: 9: T area o1 box o2 m1 m2 A near
+tile A s33 for atom view: 9: T area o1 box o2 m1 m2 A near
+tile A s33 for movable view: 0: o1 box o2 m1 m2 A near
+tile A s33 for obj view: 0: o1 box o2
+tile A s33 for box view: 0: box
+tile A s33 for mob view: 0: m1 m2 A near
+tile A s33 for obj oview: 0:
+tile A s33 for obj range: 0: o1 box o2
+tile A s33 for obj orange: 0:
+tile A s33 for mob range: 0: m1 m2 A near
+tile A s33 for turf view: 9: T
+tile A s33 for area view: 0: area
+tile A s33 for mob viewers: 0: m1 m2 near
+tile A s33 for mob hearers: 0: m1 m2 A near
+tile A s33 for mob ohearers: 0: near
+A on tile s1 view: 0:
+A on tile s1 oview: 0:
+A on tile s1 range: 9: ao1 ao2 am T area o1 box o2 m1 m2 A near
+A on tile s1 orange: 9: T area o1 box o2 m1 m2 near
+A on tile s1 viewers: 0:
+A on tile s1 oviewers: 0:
+A on tile s1 hearers: 0: m1 m2 A near
+A on tile s1 ohearers: 0: m1 m2 near
+A on tile s1 for x view: 0:
+A on tile s1 for atom view: 0:
+A on tile s1 for movable view: 0:
+A on tile s1 for obj view: 0:
+A on tile s1 for box view: 0:
+A on tile s1 for mob view: 0:
+A on tile s1 for obj oview: 0:
+A on tile s1 for obj range: 0: ao1 ao2 o1 box o2
+A on tile s1 for obj orange: 0: o1 box o2
+A on tile s1 for mob range: 0: am m1 m2 A near
+A on tile s1 for turf view: 0:
+A on tile s1 for area view: 0:
+A on tile s1 for mob viewers: 0:
+A on tile s1 for mob hearers: 0: m1 m2 A near
+A on tile s1 for mob ohearers: 0: m1 m2 near
+tile A s1 view: 9: T area o1 box o2 m1 m2 A near
+tile A s1 oview: 8: T area near
+tile A s1 range: 9: T area o1 box o2 m1 m2 A near
+tile A s1 orange: 8: T area near
+tile A s1 viewers: 0: m1 m2 near
+tile A s1 oviewers: 0: near
+tile A s1 hearers: 0: m1 m2 A near
+tile A s1 ohearers: 0: near
+tile A s1 for x view: 9: T area o1 box o2 m1 m2 A near
+tile A s1 for atom view: 9: T area o1 box o2 m1 m2 A near
+tile A s1 for movable view: 0: o1 box o2 m1 m2 A near
+tile A s1 for obj view: 0: o1 box o2
+tile A s1 for box view: 0: box
+tile A s1 for mob view: 0: m1 m2 A near
+tile A s1 for obj oview: 0:
+tile A s1 for obj range: 0: o1 box o2
+tile A s1 for obj orange: 0:
+tile A s1 for mob range: 0: m1 m2 A near
+tile A s1 for turf view: 9: T
+tile A s1 for area view: 0: area
+tile A s1 for mob viewers: 0: m1 m2 near
+tile A s1 for mob hearers: 0: m1 m2 A near
+tile A s1 for mob ohearers: 0: near
+A on tile s5 view: 0:
+A on tile s5 oview: 0:
+A on tile s5 range: 9: ao1 ao2 am T area o1 box o2 m1 m2 A near
+A on tile s5 orange: 9: T area o1 box o2 m1 m2 near
+A on tile s5 viewers: 0:
+A on tile s5 oviewers: 0:
+A on tile s5 hearers: 0: m1 m2 A near
+A on tile s5 ohearers: 0: m1 m2 near
+A on tile s5 for x view: 0:
+A on tile s5 for atom view: 0:
+A on tile s5 for movable view: 0:
+A on tile s5 for obj view: 0:
+A on tile s5 for box view: 0:
+A on tile s5 for mob view: 0:
+A on tile s5 for obj oview: 0:
+A on tile s5 for obj range: 0: ao1 ao2 o1 box o2
+A on tile s5 for obj orange: 0: o1 box o2
+A on tile s5 for mob range: 0: am m1 m2 A near
+A on tile s5 for turf view: 0:
+A on tile s5 for area view: 0:
+A on tile s5 for mob viewers: 0:
+A on tile s5 for mob hearers: 0: m1 m2 A near
+A on tile s5 for mob ohearers: 0: m1 m2 near
+tile A s5 view: 9: T area o1 box o2 m1 m2 A near
+tile A s5 oview: 8: T area near
+tile A s5 range: 9: T area o1 box o2 m1 m2 A near
+tile A s5 orange: 8: T area near
+tile A s5 viewers: 0: m1 m2 near
+tile A s5 oviewers: 0: near
+tile A s5 hearers: 0: m1 m2 A near
+tile A s5 ohearers: 0: near
+tile A s5 for x view: 9: T area o1 box o2 m1 m2 A near
+tile A s5 for atom view: 9: T area o1 box o2 m1 m2 A near
+tile A s5 for movable view: 0: o1 box o2 m1 m2 A near
+tile A s5 for obj view: 0: o1 box o2
+tile A s5 for box view: 0: box
+tile A s5 for mob view: 0: m1 m2 A near
+tile A s5 for obj oview: 0:
+tile A s5 for obj range: 0: o1 box o2
+tile A s5 for obj orange: 0:
+tile A s5 for mob range: 0: m1 m2 A near
+tile A s5 for turf view: 9: T
+tile A s5 for area view: 0: area
+tile A s5 for mob viewers: 0: m1 m2 near
+tile A s5 for mob hearers: 0: m1 m2 A near
+tile A s5 for mob ohearers: 0: near
+A on tile s32 view: 9: ao1 ao2 am T area o1 box o2 m1 m2 A near
+A on tile s32 oview: 9: T area o1 box o2 m1 m2 near
+A on tile s32 range: 9: ao1 ao2 am T area o1 box o2 m1 m2 A near
+A on tile s32 orange: 9: T area o1 box o2 m1 m2 near
+A on tile s32 viewers: 0: A
+A on tile s32 oviewers: 0:
+A on tile s32 hearers: 0: m1 m2 A near
+A on tile s32 ohearers: 0: m1 m2 near
+A on tile s32 for x view: 9: ao1 ao2 am T area o1 box o2 m1 m2 A near
+A on tile s32 for atom view: 9: ao1 ao2 am T area o1 box o2 m1 m2 A near
+A on tile s32 for movable view: 0: ao1 ao2 am o1 box o2 m1 m2 A near
+A on tile s32 for obj view: 0: ao1 ao2 o1 box o2
+A on tile s32 for box view: 0: box
+A on tile s32 for mob view: 0: am m1 m2 A near
+A on tile s32 for obj oview: 0: o1 box o2
+A on tile s32 for obj range: 0: ao1 ao2 o1 box o2
+A on tile s32 for obj orange: 0: o1 box o2
+A on tile s32 for mob range: 0: am m1 m2 A near
+A on tile s32 for turf view: 9: T
+A on tile s32 for area view: 0: area
+A on tile s32 for mob viewers: 0: A
+A on tile s32 for mob hearers: 0: m1 m2 A near
+A on tile s32 for mob ohearers: 0: m1 m2 near
+tile A s32 view: 9: T area o1 box o2 m1 m2 A near
+tile A s32 oview: 8: T area near
+tile A s32 range: 9: T area o1 box o2 m1 m2 A near
+tile A s32 orange: 8: T area near
+tile A s32 viewers: 0: m1 m2 A near
+tile A s32 oviewers: 0: near
+tile A s32 hearers: 0: m1 m2 A near
+tile A s32 ohearers: 0: near
+tile A s32 for x view: 9: T area o1 box o2 m1 m2 A near
+tile A s32 for atom view: 9: T area o1 box o2 m1 m2 A near
+tile A s32 for movable view: 0: o1 box o2 m1 m2 A near
+tile A s32 for obj view: 0: o1 box o2
+tile A s32 for box view: 0: box
+tile A s32 for mob view: 0: m1 m2 A near
+tile A s32 for obj oview: 0:
+tile A s32 for obj range: 0: o1 box o2
+tile A s32 for obj orange: 0:
+tile A s32 for mob range: 0: m1 m2 A near
+tile A s32 for turf view: 9: T
+tile A s32 for area view: 0: area
+tile A s32 for mob viewers: 0: m1 m2 A near
+tile A s32 for mob hearers: 0: m1 m2 A near
+tile A s32 for mob ohearers: 0: near
+order m2 view: 9: T area o1 box o2 m1 m2 A near
+order m2 oview: 9: T area o1 box o2 m1 A near
+order m2 range: 9: T area o1 box o2 m1 m2 A near
+order m2 orange: 9: T area o1 box o2 m1 A near
+order m2 viewers: 0: m1 m2 A near
+order m2 oviewers: 0: m1 A near
+order m2 hearers: 0: m1 m2 A near
+order m2 ohearers: 0: m1 A near
+order m2 for x view: 9: T area o1 box o2 m1 m2 A near
+order m2 for atom view: 9: T area o1 box o2 m1 m2 A near
+order m2 for movable view: 0: o1 box o2 m1 m2 A near
+order m2 for obj view: 0: o1 box o2
+order m2 for box view: 0: box
+order m2 for mob view: 0: m1 m2 A near
+order m2 for obj oview: 0: o1 box o2
+order m2 for obj range: 0: o1 box o2
+order m2 for obj orange: 0: o1 box o2
+order m2 for mob range: 0: m1 m2 A near
+order m2 for turf view: 9: T
+order m2 for area view: 0: area
+order m2 for mob viewers: 0: m1 m2 A near
+order m2 for mob hearers: 0: m1 m2 A near
+order m2 for mob ohearers: 0: m1 A near
+order box view: 9: bo1 bo2 bm T area o1 box o2 m1 m2 A near
+order box oview: 9: T area o1 o2 m1 m2 A near
+order box range: 9: bo1 bo2 bm T area o1 box o2 m1 m2 A near
+order box orange: 9: T area o1 o2 m1 m2 A near
+order box viewers: 0: m1 m2 A near
+order box oviewers: 0: m1 m2 A near
+order box hearers: 0: m1 m2 A near
+order box ohearers: 0: m1 m2 A near
+order box for x view: 9: bo1 bo2 bm T area o1 box o2 m1 m2 A near
+order box for atom view: 9: bo1 bo2 bm T area o1 box o2 m1 m2 A near
+order box for movable view: 0: bo1 bo2 bm o1 box o2 m1 m2 A near
+order box for obj view: 0: bo1 bo2 o1 box o2
+order box for box view: 0: box
+order box for mob view: 0: bm m1 m2 A near
+order box for obj oview: 0: o1 o2
+order box for obj range: 0: bo1 bo2 o1 box o2
+order box for obj orange: 0: o1 o2
+order box for mob range: 0: bm m1 m2 A near
+order box for turf view: 9: T
+order box for area view: 0: area
+order box for mob viewers: 0: m1 m2 A near
+order box for mob hearers: 0: m1 m2 A near
+order box for mob ohearers: 0: m1 m2 A near
+order o2 view: 9: T area o1 box o2 m1 m2 A near
+order o2 oview: 9: T area o1 box m1 m2 A near
+order o2 range: 9: T area o1 box o2 m1 m2 A near
+order o2 orange: 9: T area o1 box m1 m2 A near
+order o2 viewers: 0: m1 m2 A near
+order o2 oviewers: 0: m1 m2 A near
+order o2 hearers: 0: m1 m2 A near
+order o2 ohearers: 0: m1 m2 A near
+order o2 for x view: 9: T area o1 box o2 m1 m2 A near
+order o2 for atom view: 9: T area o1 box o2 m1 m2 A near
+order o2 for movable view: 0: o1 box o2 m1 m2 A near
+order o2 for obj view: 0: o1 box o2
+order o2 for box view: 0: box
+order o2 for mob view: 0: m1 m2 A near
+order o2 for obj oview: 0: o1 box
+order o2 for obj range: 0: o1 box o2
+order o2 for obj orange: 0: o1 box
+order o2 for mob range: 0: m1 m2 A near
+order o2 for turf view: 9: T
+order o2 for area view: 0: area
+order o2 for mob viewers: 0: m1 m2 A near
+order o2 for mob hearers: 0: m1 m2 A near
+order o2 for mob ohearers: 0: m1 m2 A near
+order m2 moved view: 9: T area o1 box o2 m1 A m2 near
+order m2 moved oview: 9: T area o1 box o2 m1 A near
+order m2 moved range: 9: T area o1 box o2 m1 A m2 near
+order m2 moved orange: 9: T area o1 box o2 m1 A near
+order m2 moved viewers: 0: m1 A m2 near
+order m2 moved oviewers: 0: m1 A near
+order m2 moved hearers: 0: m1 A m2 near
+order m2 moved ohearers: 0: m1 A near
+order m2 moved for x view: 9: T area o1 box o2 m1 A m2 near
+order m2 moved for atom view: 9: T area o1 box o2 m1 A m2 near
+order m2 moved for movable view: 0: o1 box o2 m1 A m2 near
+order m2 moved for obj view: 0: o1 box o2
+order m2 moved for box view: 0: box
+order m2 moved for mob view: 0: m1 A m2 near
+order m2 moved for obj oview: 0: o1 box o2
+order m2 moved for obj range: 0: o1 box o2
+order m2 moved for obj orange: 0: o1 box o2
+order m2 moved for mob range: 0: m1 A m2 near
+order m2 moved for turf view: 9: T
+order m2 moved for area view: 0: area
+order m2 moved for mob viewers: 0: m1 A m2 near
+order m2 moved for mob hearers: 0: m1 A m2 near
+order m2 moved for mob ohearers: 0: m1 A near
+order o1 moved view: 9: T area box o2 o1 m1 A m2 near
+order o1 moved oview: 9: T area box o2 m1 A m2 near
+order o1 moved range: 9: T area box o2 o1 m1 A m2 near
+order o1 moved orange: 9: T area box o2 m1 A m2 near
+order o1 moved viewers: 0: m1 A m2 near
+order o1 moved oviewers: 0: m1 A m2 near
+order o1 moved hearers: 0: m1 A m2 near
+order o1 moved ohearers: 0: m1 A m2 near
+order o1 moved for x view: 9: T area box o2 o1 m1 A m2 near
+order o1 moved for atom view: 9: T area box o2 o1 m1 A m2 near
+order o1 moved for movable view: 0: box o2 o1 m1 A m2 near
+order o1 moved for obj view: 0: box o2 o1
+order o1 moved for box view: 0: box
+order o1 moved for mob view: 0: m1 A m2 near
+order o1 moved for obj oview: 0: box o2
+order o1 moved for obj range: 0: box o2 o1
+order o1 moved for obj orange: 0: box o2
+order o1 moved for mob range: 0: m1 A m2 near
+order o1 moved for turf view: 9: T
+order o1 moved for area view: 0: area
+order o1 moved for mob viewers: 0: m1 A m2 near
+order o1 moved for mob hearers: 0: m1 A m2 near
+order o1 moved for mob ohearers: 0: m1 A m2 near
+null A view: 0: ao1 ao2 am A
+null A oview: 0:
+null A range: 0: ao1 ao2 am A
+null A orange: 0:
+null A viewers: 0:
+null A oviewers: 0:
+null A hearers: 0:
+null A ohearers: 0:
+null A for x view: 0: ao1 ao2 am A
+null A for atom view: 0: ao1 ao2 am A
+null A for movable view: 0: ao1 ao2 am A
+null A for obj view: 0: ao1 ao2
+null A for box view: 0:
+null A for mob view: 0: am A
+null A for obj oview: 0:
+null A for obj range: 0: ao1 ao2
+null A for obj orange: 0:
+null A for mob range: 0: am A
+null A for turf view: 0:
+null A for area view: 0:
+null A for mob viewers: 0:
+null A for mob hearers: 0:
+null A for mob ohearers: 0:
+null A blind view: 0: A
+null A blind oview: 0:
+null A blind range: 0: ao1 ao2 am A
+null A blind orange: 0:
+null A blind viewers: 0:
+null A blind oviewers: 0:
+null A blind hearers: 0:
+null A blind ohearers: 0:
+null A blind for x view: 0: A
+null A blind for atom view: 0: A
+null A blind for movable view: 0: A
+null A blind for obj view: 0:
+null A blind for box view: 0:
+null A blind for mob view: 0: A
+null A blind for obj oview: 0:
+null A blind for obj range: 0: ao1 ao2
+null A blind for obj orange: 0:
+null A blind for mob range: 0: am A
+null A blind for turf view: 0:
+null A blind for area view: 0:
+null A blind for mob viewers: 0:
+null A blind for mob hearers: 0:
+null A blind for mob ohearers: 0:
+null A self view: 0: ao1 ao2 am A
+null A self oview: 0:
+null A self range: 0: ao1 ao2 am A
+null A self orange: 0:
+null A self viewers: 0:
+null A self oviewers: 0:
+null A self hearers: 0:
+null A self ohearers: 0:
+null A self for x view: 0: ao1 ao2 am A
+null A self for atom view: 0: ao1 ao2 am A
+null A self for movable view: 0: ao1 ao2 am A
+null A self for obj view: 0: ao1 ao2
+null A self for box view: 0:
+null A self for mob view: 0: am A
+null A self for obj oview: 0:
+null A self for obj range: 0: ao1 ao2
+null A self for obj orange: 0:
+null A self for mob range: 0: am A
+null A self for turf view: 0:
+null A self for area view: 0:
+null A self for mob viewers: 0:
+null A self for mob hearers: 0:
+null A self for mob ohearers: 0:
+null A inv view: 0: ao1 ao2 am A
+null A inv oview: 0:
+null A inv range: 0: ao1 ao2 am A
+null A inv orange: 0:
+null A inv viewers: 0:
+null A inv oviewers: 0:
+null A inv hearers: 0:
+null A inv ohearers: 0:
+null A inv for x view: 0: ao1 ao2 am A
+null A inv for atom view: 0: ao1 ao2 am A
+null A inv for movable view: 0: ao1 ao2 am A
+null A inv for obj view: 0: ao1 ao2
+null A inv for box view: 0:
+null A inv for mob view: 0: am A
+null A inv for obj oview: 0:
+null A inv for obj range: 0: ao1 ao2
+null A inv for obj orange: 0:
+null A inv for mob range: 0: am A
+null A inv for turf view: 0:
+null A inv for area view: 0:
+null A inv for mob viewers: 0:
+null A inv for mob hearers: 0:
+null A inv for mob ohearers: 0:
+A in big view: 0: ao1 ao2 am big A
+A in big oview: 0: big
+A in big range: 0: ao1 ao2 am big A
+A in big orange: 0: big
+A in big viewers: 0:
+A in big oviewers: 0:
+A in big hearers: 0:
+A in big ohearers: 0:
+A in big for x view: 0: ao1 ao2 am big A
+A in big for atom view: 0: ao1 ao2 am big A
+A in big for movable view: 0: ao1 ao2 am A
+A in big for obj view: 0: ao1 ao2
+A in big for box view: 0:
+A in big for mob view: 0: am A
+A in big for obj oview: 0:
+A in big for obj range: 0: ao1 ao2
+A in big for obj orange: 0:
+A in big for mob range: 0: am A
+A in big for turf view: 0:
+A in big for area view: 0:
+A in big for mob viewers: 0:
+A in big for mob hearers: 0:
+A in big for mob ohearers: 0:
+A in null big view: 0: ao1 ao2 am big A
+A in null big oview: 0: big
+A in null big range: 0: ao1 ao2 am big A
+A in null big orange: 0: big
+A in null big viewers: 0:
+A in null big oviewers: 0:
+A in null big hearers: 0:
+A in null big ohearers: 0:
+A in null big for x view: 0: ao1 ao2 am big A
+A in null big for atom view: 0: ao1 ao2 am big A
+A in null big for movable view: 0: ao1 ao2 am A
+A in null big for obj view: 0: ao1 ao2
+A in null big for box view: 0:
+A in null big for mob view: 0: am A
+A in null big for obj oview: 0:
+A in null big for obj range: 0: ao1 ao2
+A in null big for obj orange: 0:
+A in null big for mob range: 0: am A
+A in null big for turf view: 0:
+A in null big for area view: 0:
+A in null big for mob viewers: 0:
+A in null big for mob hearers: 0:
+A in null big for mob ohearers: 0:

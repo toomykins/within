@@ -1,0 +1,9 @@
+other Exited
+Moved on /obj/a a=1
+Health on /obj/a
+unhealthy
+Run on /obj/a
+q 1
+Moved on /obj/a a=2
+Run on /obj/a
+n 2 r 5

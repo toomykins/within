@@ -1,0 +1,15 @@
+truthy: yes
+isnull: 0
+type: /image
+icon_state: base
+name: thing
+layer: 4
+dir: 4
+pixel_x: 3
+islist: 0
+list-len: 1
+snapshot: base
+later: changed
+falsy-count: 3
+ov-len: 1
+ov-first-type: /image

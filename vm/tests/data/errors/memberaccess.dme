@@ -1,0 +1,71 @@
+/datum/dd/proc/un_known()
+	return
+/datum/dd/proc/unknown()
+	return
+/obj/k
+	var/qq=1
+	proc/foo_bar()
+		return
+/datum/q/proc/zed_zed()
+	return
+/proc/S(v)
+	return isnull(v) ? "null" : istext(v) ? "t'[v]'" : isnum(v) ? "n[v]" : "[json_encode(v)]"
+var/n=0
+/proc/r_qq(a)
+	return a:qq
+/proc/w_qq(a)
+	a:qq=5
+	return "set"
+/proc/r_type(a)
+	return a:type
+/proc/r_pt(a)
+	return a:parent_type
+/proc/r_vars(a)
+	return length(a:vars)
+/proc/r_tag(a)
+	return a:tag
+/proc/w_tag(a)
+	a:tag="x"
+	return "set"
+/proc/r_len(a)
+	return a:len
+/proc/w_len(a)
+	a:len=1
+	return "set"
+/proc/r_name(a)
+	return a:name
+/proc/w_name(a)
+	a:name="zz"
+	return "set"
+/proc/r_x(a)
+	return a:x
+/proc/a_qq(a)
+	a:qq+=5
+	return "set"
+/proc/i_qq(a)
+	a:qq++
+	return "set"
+/proc/c_fb(a)
+	return a:foo_bar()
+/proc/c_un(a)
+	return a:un_known()
+/proc/c_un1(a)
+	return a:unknown()
+/proc/s_qq(a)
+	return a?:qq
+world/maxx=1
+world/maxy=1
+world/maxz=1
+world/New()
+	var/list/V=list(null,5,"abc",'memberaccess.dmi',file("x"),list(1,2),new/obj/k,new/datum,/obj/k,world,world.log,world.contents,world.vars,image('memberaccess.dmi'),new/icon('memberaccess.dmi'),matrix(),locate(1,1,1),text2path("/obj/k/proc/foo_bar"),new/savefile,vector(1,2),regex("a"),sound(),newlist())
+	for(var/p in list(/proc/r_qq,/proc/w_qq,/proc/a_qq,/proc/i_qq,/proc/s_qq,/proc/r_type,/proc/r_pt,/proc/r_vars,/proc/r_tag,/proc/w_tag,/proc/r_len,/proc/w_len,/proc/r_name,/proc/w_name,/proc/r_x,/proc/c_fb,/proc/c_un,/proc/c_un1))
+		for(var/i in 1 to V.len)
+			n++
+			var/r
+			try
+				r=S(call(p)(V[i]))
+			catch(var/exception/e)
+				r="E [e.name]"
+			world.log << "[p]_[i] 1 [r]"
+	world.log << "end"
+	del(world)

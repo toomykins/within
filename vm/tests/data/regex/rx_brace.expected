@@ -1,0 +1,457 @@
+start
+rx0 f1=1 idx=1 next=null match="a" group=null text=null
+rx1 f1=1 idx=1 next=null match="a" group=null text=null
+rx2 f1=1 idx=1 next=null match="a" group=null text=null
+rx3 f1=1 idx=1 next=null match="a" group=null text=null
+rx4 f1=0 idx=null next=null match=null group=null text=null
+rx5 f1=1 idx=1 next=null match="aa" group=null text=null
+rx6 f1=1 idx=1 next=null match="a" group=null text=null
+rx7 f1=1 idx=1 next=null match="a" group=null text=null
+rx8 f1=1 idx=1 next=null match="a" group=null text=null
+rx9 f1=1 idx=1 next=null match="a" group=null text=null
+rx10 f1=1 idx=1 next=null match="a" group=null text=null
+rx11 f1=1 idx=1 next=null match="aa" group=null text=null
+rx12 f1=1 idx=1 next=null match="a" group=null text=null
+rx13 f1=0 idx=null next=null match=null group=null text=null
+rx14 f1=1 idx=1 next=null match="a" group=null text=null
+rx15 f1=0 idx=null next=null match=null group=null text=null
+rx16 f1=1 idx=1 next=null match="a" group=null text=null
+rx17 f1=1 idx=1 next=null match="a" group=null text=null
+rx18 f1=1 idx=1 next=null match="a" group=null text=null
+rx19 f1=1 idx=1 next=null match="a" group=null text=null
+rx20 f1=0 idx=null next=null match=null group=null text=null
+rx21 f1=1 idx=1 next=null match="a" group=null text=null
+rx22 f1=1 idx=1 next=null match="a" group=null text=null
+rx23 f1=1 idx=1 next=null match="a" group=null text=null
+rx24 f1=1 idx=1 next=null match="a" group=null text=null
+rx25 f1=1 idx=1 next=null match="a" group=null text=null
+rx26 f1=1 idx=1 next=null match="a" group=null text=null
+rx27 f1=1 idx=1 next=null match="a" group=null text=null
+rx28 f1=1 idx=1 next=null match="a" group=null text=null
+rx29 f1=0 idx=null next=null match=null group=null text=null
+rx30 f1=1 idx=1 next=null match="a" group=null text=null
+rx31 f1=0 idx=null next=null match=null group=null text=null
+rx32 f1=1 idx=1 next=null match="" group=null text=null
+rx33 f1=1 idx=1 next=null match="" group=null text=null
+rx34 f1=1 idx=1 next=null match="" group=null text=null
+rx35 f1=1 idx=1 next=null match="" group=null text=null
+rx36 f1=1 idx=1 next=null match="" group=null text=null
+rx37 f1=1 idx=1 next=null match="" group=null text=null
+rx38 f1=1 idx=1 next=null match="" group=null text=null
+rx39 f1=1 idx=1 next=null match="" group=null text=null
+rx40 f1=1 idx=1 next=null match="" group=null text=null
+rx41 f1=1 idx=1 next=null match="" group=null text=null
+rx42 f1=1 idx=1 next=null match="" group=null text=null
+rx43 f1=1 idx=1 next=null match="" group=null text=null
+rx44 f1=1 idx=1 next=null match="" group=null text=null
+rx45 f1=1 idx=1 next=null match="" group=null text=null
+rx46 f1=1 idx=1 next=null match="" group=null text=null
+rx47 f1=1 idx=1 next=null match="" group=null text=null
+rx48 f1=0 idx=null next=null match=null group=null text=null
+rx49 f1=0 idx=null next=null match=null group=null text=null
+rx50 f1=0 idx=null next=null match=null group=null text=null
+rx51 f1=0 idx=null next=null match=null group=null text=null
+rx52 f1=0 idx=null next=null match=null group=null text=null
+rx53 f1=0 idx=null next=null match=null group=null text=null
+rx54 f1=0 idx=null next=null match=null group=null text=null
+rx55 f1=0 idx=null next=null match=null group=null text=null
+rx56 f1=0 idx=null next=null match=null group=null text=null
+rx57 f1=0 idx=null next=null match=null group=null text=null
+rx58 f1=0 idx=null next=null match=null group=null text=null
+rx59 f1=0 idx=null next=null match=null group=null text=null
+rx60 f1=0 idx=null next=null match=null group=null text=null
+rx61 f1=0 idx=null next=null match=null group=null text=null
+rx62 f1=0 idx=null next=null match=null group=null text=null
+rx63 f1=0 idx=null next=null match=null group=null text=null
+rx64 f1=1 idx=1 next=null match="" group=null text=null
+rx65 f1=1 idx=1 next=null match="" group=null text=null
+rx66 f1=1 idx=1 next=null match="" group=null text=null
+rx67 f1=1 idx=1 next=null match="" group=null text=null
+rx68 f1=1 idx=1 next=null match="x" group=null text=null
+rx69 f1=1 idx=1 next=null match="" group=null text=null
+rx70 f1=1 idx=1 next=null match="" group=null text=null
+rx71 f1=1 idx=1 next=null match="" group=null text=null
+rx72 f1=1 idx=1 next=null match="" group=null text=null
+rx73 f1=1 idx=1 next=null match="" group=null text=null
+rx74 f1=1 idx=1 next=null match="" group=null text=null
+rx75 f1=1 idx=1 next=null match="" group=null text=null
+rx76 f1=1 idx=1 next=null match="" group=null text=null
+rx77 f1=1 idx=1 next=null match="" group=null text=null
+rx78 f1=1 idx=1 next=null match="" group=null text=null
+rx79 f1=1 idx=1 next=null match="" group=null text=null
+rx80 f1=1 idx=1 next=null match="a" group=null text=null
+rx81 f1=1 idx=1 next=null match="a" group=null text=null
+rx82 f1=1 idx=1 next=null match="a" group=null text=null
+rx83 f1=1 idx=1 next=null match="a" group=null text=null
+rx84 f1=1 idx=1 next=null match="" group=null text=null
+rx85 f1=1 idx=1 next=null match="aa" group=null text=null
+rx86 f1=1 idx=1 next=null match="a" group=null text=null
+rx87 f1=1 idx=1 next=null match="a" group=null text=null
+rx88 f1=1 idx=1 next=null match="a" group=null text=null
+rx89 f1=1 idx=1 next=null match="a" group=null text=null
+rx90 f1=1 idx=1 next=null match="a" group=null text=null
+rx91 f1=1 idx=1 next=null match="aa" group=null text=null
+rx92 f1=1 idx=1 next=null match="a" group=null text=null
+rx93 f1=1 idx=1 next=null match="" group=null text=null
+rx94 f1=1 idx=1 next=null match="a" group=null text=null
+rx95 f1=1 idx=1 next=null match="" group=null text=null
+rx96 f1=1 idx=1 next=null match="a" group=null text=null
+rx97 f1=1 idx=1 next=null match="a" group=null text=null
+rx98 f1=1 idx=1 next=null match="a" group=null text=null
+rx99 f1=1 idx=1 next=null match="a" group=null text=null
+rx100 f1=0 idx=null next=null match=null group=null text=null
+rx101 f1=1 idx=1 next=null match="aaa" group=null text=null
+rx102 f1=1 idx=1 next=null match="a" group=null text=null
+rx103 f1=1 idx=1 next=null match="a" group=null text=null
+rx104 f1=1 idx=1 next=null match="a" group=null text=null
+rx105 f1=1 idx=1 next=null match="a" group=null text=null
+rx106 f1=1 idx=1 next=null match="a" group=null text=null
+rx107 f1=1 idx=1 next=null match="aa" group=null text=null
+rx108 f1=1 idx=1 next=null match="a" group=null text=null
+rx109 f1=0 idx=null next=null match=null group=null text=null
+rx110 f1=1 idx=1 next=null match="a" group=null text=null
+rx111 f1=0 idx=null next=null match=null group=null text=null
+rx112 ERR Regex fail: invalid repeat {n,m}
+rx113 ERR Regex fail: invalid repeat {n,m}
+rx114 ERR Regex fail: invalid repeat {n,m}
+rx115 ERR Regex fail: invalid repeat {n,m}
+rx116 ERR Regex fail: invalid repeat {n,m}
+rx117 ERR Regex fail: invalid repeat {n,m}
+rx118 ERR Regex fail: invalid repeat {n,m}
+rx119 ERR Regex fail: invalid repeat {n,m}
+rx120 ERR Regex fail: invalid repeat {n,m}
+rx121 ERR Regex fail: invalid repeat {n,m}
+rx122 ERR Regex fail: invalid repeat {n,m}
+rx123 ERR Regex fail: invalid repeat {n,m}
+rx124 ERR Regex fail: invalid repeat {n,m}
+rx125 ERR Regex fail: invalid repeat {n,m}
+rx126 ERR Regex fail: invalid repeat {n,m}
+rx127 ERR Regex fail: invalid repeat {n,m}
+rx128 f1=1 idx=1 next=null match="" group=null text=null
+rx129 f1=1 idx=1 next=null match="" group=null text=null
+rx130 f1=1 idx=1 next=null match="" group=null text=null
+rx131 f1=1 idx=1 next=null match="" group=null text=null
+rx132 f1=1 idx=1 next=null match="" group=null text=null
+rx133 f1=1 idx=1 next=null match="" group=null text=null
+rx134 f1=1 idx=1 next=null match="" group=null text=null
+rx135 f1=1 idx=1 next=null match="" group=null text=null
+rx136 f1=1 idx=1 next=null match="" group=null text=null
+rx137 f1=1 idx=1 next=null match="" group=null text=null
+rx138 f1=1 idx=1 next=null match="" group=null text=null
+rx139 f1=1 idx=1 next=null match="" group=null text=null
+rx140 f1=1 idx=1 next=null match="" group=null text=null
+rx141 f1=1 idx=1 next=null match="" group=null text=null
+rx142 f1=1 idx=1 next=null match="" group=null text=null
+rx143 f1=1 idx=1 next=null match="" group=null text=null
+rx144 f1=1 idx=1 next=null match="a" group=null text=null
+rx145 f1=1 idx=1 next=null match="a" group=null text=null
+rx146 f1=1 idx=1 next=null match="a" group=null text=null
+rx147 f1=1 idx=1 next=null match="a" group=null text=null
+rx148 f1=0 idx=null next=null match=null group=null text=null
+rx149 f1=1 idx=1 next=null match="aa" group=null text=null
+rx150 f1=1 idx=1 next=null match="a" group=null text=null
+rx151 f1=1 idx=1 next=null match="a" group=null text=null
+rx152 f1=1 idx=1 next=null match="a" group=null text=null
+rx153 f1=1 idx=1 next=null match="a" group=null text=null
+rx154 f1=1 idx=1 next=null match="a" group=null text=null
+rx155 f1=1 idx=1 next=null match="aa" group=null text=null
+rx156 f1=1 idx=1 next=null match="a" group=null text=null
+rx157 f1=0 idx=null next=null match=null group=null text=null
+rx158 f1=1 idx=1 next=null match="a" group=null text=null
+rx159 f1=0 idx=null next=null match=null group=null text=null
+rx160 f1=0 idx=null next=null match=null group=null text=null
+rx161 f1=0 idx=null next=null match=null group=null text=null
+rx162 f1=0 idx=null next=null match=null group=null text=null
+rx163 f1=0 idx=null next=null match=null group=null text=null
+rx164 f1=0 idx=null next=null match=null group=null text=null
+rx165 f1=0 idx=null next=null match=null group=null text=null
+rx166 f1=0 idx=null next=null match=null group=null text=null
+rx167 f1=1 idx=1 next=null match="a{1}" group=null text=null
+rx168 f1=0 idx=null next=null match=null group=null text=null
+rx169 f1=0 idx=null next=null match=null group=null text=null
+rx170 f1=0 idx=null next=null match=null group=null text=null
+rx171 f1=0 idx=null next=null match=null group=null text=null
+rx172 f1=0 idx=null next=null match=null group=null text=null
+rx173 f1=0 idx=null next=null match=null group=null text=null
+rx174 f1=0 idx=null next=null match=null group=null text=null
+rx175 f1=0 idx=null next=null match=null group=null text=null
+rx176 f1=1 idx=1 next=null match="a" group=null text=null
+rx177 f1=1 idx=1 next=null match="a" group=null text=null
+rx178 f1=1 idx=1 next=null match="a" group=null text=null
+rx179 f1=1 idx=1 next=null match="a" group=null text=null
+rx180 f1=0 idx=null next=null match=null group=null text=null
+rx181 f1=1 idx=1 next=null match="a" group=null text=null
+rx182 f1=1 idx=1 next=null match="a" group=null text=null
+rx183 f1=1 idx=1 next=null match="a" group=null text=null
+rx184 f1=1 idx=1 next=null match="a" group=null text=null
+rx185 f1=1 idx=1 next=null match="a" group=null text=null
+rx186 f1=1 idx=1 next=null match="a" group=null text=null
+rx187 f1=1 idx=1 next=null match="a" group=null text=null
+rx188 f1=1 idx=1 next=null match="a" group=null text=null
+rx189 f1=0 idx=null next=null match=null group=null text=null
+rx190 f1=1 idx=1 next=null match="a" group=null text=null
+rx191 f1=0 idx=null next=null match=null group=null text=null
+rx192 ERR Regex fail: ? + * or { follows nothing
+rx193 ERR Regex fail: ? + * or { follows nothing
+rx194 ERR Regex fail: ? + * or { follows nothing
+rx195 ERR Regex fail: ? + * or { follows nothing
+rx196 ERR Regex fail: ? + * or { follows nothing
+rx197 ERR Regex fail: ? + * or { follows nothing
+rx198 ERR Regex fail: ? + * or { follows nothing
+rx199 ERR Regex fail: ? + * or { follows nothing
+rx200 ERR Regex fail: ? + * or { follows nothing
+rx201 ERR Regex fail: ? + * or { follows nothing
+rx202 ERR Regex fail: ? + * or { follows nothing
+rx203 ERR Regex fail: ? + * or { follows nothing
+rx204 ERR Regex fail: ? + * or { follows nothing
+rx205 ERR Regex fail: ? + * or { follows nothing
+rx206 ERR Regex fail: ? + * or { follows nothing
+rx207 ERR Regex fail: ? + * or { follows nothing
+rx208 ERR Regex fail: expected comma or closing brace
+rx209 ERR Regex fail: expected comma or closing brace
+rx210 ERR Regex fail: expected comma or closing brace
+rx211 ERR Regex fail: expected comma or closing brace
+rx212 ERR Regex fail: expected comma or closing brace
+rx213 ERR Regex fail: expected comma or closing brace
+rx214 ERR Regex fail: expected comma or closing brace
+rx215 ERR Regex fail: expected comma or closing brace
+rx216 ERR Regex fail: expected comma or closing brace
+rx217 ERR Regex fail: expected comma or closing brace
+rx218 ERR Regex fail: expected comma or closing brace
+rx219 ERR Regex fail: expected comma or closing brace
+rx220 ERR Regex fail: expected comma or closing brace
+rx221 ERR Regex fail: expected comma or closing brace
+rx222 ERR Regex fail: expected comma or closing brace
+rx223 ERR Regex fail: expected comma or closing brace
+rx224 ERR Regex fail: expected closing brace
+rx225 ERR Regex fail: expected closing brace
+rx226 ERR Regex fail: expected closing brace
+rx227 ERR Regex fail: expected closing brace
+rx228 ERR Regex fail: expected closing brace
+rx229 ERR Regex fail: expected closing brace
+rx230 ERR Regex fail: expected closing brace
+rx231 ERR Regex fail: expected closing brace
+rx232 ERR Regex fail: expected closing brace
+rx233 ERR Regex fail: expected closing brace
+rx234 ERR Regex fail: expected closing brace
+rx235 ERR Regex fail: expected closing brace
+rx236 ERR Regex fail: expected closing brace
+rx237 ERR Regex fail: expected closing brace
+rx238 ERR Regex fail: expected closing brace
+rx239 ERR Regex fail: expected closing brace
+rx240 ERR Regex fail: expected comma or closing brace
+rx241 ERR Regex fail: expected comma or closing brace
+rx242 ERR Regex fail: expected comma or closing brace
+rx243 ERR Regex fail: expected comma or closing brace
+rx244 ERR Regex fail: expected comma or closing brace
+rx245 ERR Regex fail: expected comma or closing brace
+rx246 ERR Regex fail: expected comma or closing brace
+rx247 ERR Regex fail: expected comma or closing brace
+rx248 ERR Regex fail: expected comma or closing brace
+rx249 ERR Regex fail: expected comma or closing brace
+rx250 ERR Regex fail: expected comma or closing brace
+rx251 ERR Regex fail: expected comma or closing brace
+rx252 ERR Regex fail: expected comma or closing brace
+rx253 ERR Regex fail: expected comma or closing brace
+rx254 ERR Regex fail: expected comma or closing brace
+rx255 ERR Regex fail: expected comma or closing brace
+rx256 f1=1 idx=1 next=null match="a" group=null text=null
+rx257 f1=1 idx=1 next=null match="a" group=null text=null
+rx258 f1=1 idx=1 next=null match="a" group=null text=null
+rx259 f1=1 idx=1 next=null match="a" group=null text=null
+rx260 f1=0 idx=null next=null match=null group=null text=null
+rx261 f1=1 idx=1 next=null match="a" group=null text=null
+rx262 f1=1 idx=1 next=null match="a" group=null text=null
+rx263 f1=1 idx=1 next=null match="a" group=null text=null
+rx264 f1=1 idx=1 next=null match="a" group=null text=null
+rx265 f1=1 idx=1 next=null match="a" group=null text=null
+rx266 f1=1 idx=1 next=null match="a" group=null text=null
+rx267 f1=1 idx=1 next=null match="a" group=null text=null
+rx268 f1=1 idx=1 next=null match="a" group=null text=null
+rx269 f1=0 idx=null next=null match=null group=null text=null
+rx270 f1=1 idx=1 next=null match="a" group=null text=null
+rx271 f1=0 idx=null next=null match=null group=null text=null
+rx272 f1=1 idx=1 next=null match="a" group=null text=null
+rx273 f1=1 idx=1 next=null match="a" group=null text=null
+rx274 f1=1 idx=1 next=null match="a" group=null text=null
+rx275 f1=1 idx=1 next=null match="a" group=null text=null
+rx276 f1=0 idx=null next=null match=null group=null text=null
+rx277 f1=1 idx=1 next=null match="aa" group=null text=null
+rx278 f1=1 idx=1 next=null match="a" group=null text=null
+rx279 f1=1 idx=1 next=null match="a" group=null text=null
+rx280 f1=1 idx=1 next=null match="a" group=null text=null
+rx281 f1=1 idx=1 next=null match="a" group=null text=null
+rx282 f1=1 idx=1 next=null match="a" group=null text=null
+rx283 f1=1 idx=1 next=null match="aa" group=null text=null
+rx284 f1=1 idx=1 next=null match="a" group=null text=null
+rx285 f1=0 idx=null next=null match=null group=null text=null
+rx286 f1=1 idx=1 next=null match="a" group=null text=null
+rx287 f1=0 idx=null next=null match=null group=null text=null
+rx288 ERR Regex fail: expected comma or closing brace
+rx289 ERR Regex fail: expected comma or closing brace
+rx290 ERR Regex fail: expected comma or closing brace
+rx291 ERR Regex fail: expected comma or closing brace
+rx292 ERR Regex fail: expected comma or closing brace
+rx293 ERR Regex fail: expected comma or closing brace
+rx294 ERR Regex fail: expected comma or closing brace
+rx295 ERR Regex fail: expected comma or closing brace
+rx296 ERR Regex fail: expected comma or closing brace
+rx297 ERR Regex fail: expected comma or closing brace
+rx298 ERR Regex fail: expected comma or closing brace
+rx299 ERR Regex fail: expected comma or closing brace
+rx300 ERR Regex fail: expected comma or closing brace
+rx301 ERR Regex fail: expected comma or closing brace
+rx302 ERR Regex fail: expected comma or closing brace
+rx303 ERR Regex fail: expected comma or closing brace
+rx304 f1=0 idx=null next=null match=null group=null text=null
+rx305 f1=0 idx=null next=null match=null group=null text=null
+rx306 f1=0 idx=null next=null match=null group=null text=null
+rx307 f1=0 idx=null next=null match=null group=null text=null
+rx308 f1=0 idx=null next=null match=null group=null text=null
+rx309 f1=0 idx=null next=null match=null group=null text=null
+rx310 f1=0 idx=null next=null match=null group=null text=null
+rx311 f1=0 idx=null next=null match=null group=null text=null
+rx312 f1=0 idx=null next=null match=null group=null text=null
+rx313 f1=0 idx=null next=null match=null group=null text=null
+rx314 f1=0 idx=null next=null match=null group=null text=null
+rx315 f1=0 idx=null next=null match=null group=null text=null
+rx316 f1=0 idx=null next=null match=null group=null text=null
+rx317 f1=0 idx=null next=null match=null group=null text=null
+rx318 f1=0 idx=null next=null match=null group=null text=null
+rx319 f1=1 idx=1 next=null match="b" group=null text=null
+rx320 f1=1 idx=1 next=null match="" group=null text=null
+rx321 f1=1 idx=1 next=null match="" group=null text=null
+rx322 f1=1 idx=1 next=null match="" group=null text=null
+rx323 f1=1 idx=1 next=null match="" group=null text=null
+rx324 f1=1 idx=1 next=null match="" group=null text=null
+rx325 f1=1 idx=1 next=null match="" group=null text=null
+rx326 f1=1 idx=1 next=null match="" group=null text=null
+rx327 f1=1 idx=1 next=null match="" group=null text=null
+rx328 f1=1 idx=1 next=null match="" group=null text=null
+rx329 f1=1 idx=1 next=null match="" group=null text=null
+rx330 f1=1 idx=1 next=null match="" group=null text=null
+rx331 f1=1 idx=1 next=null match="" group=null text=null
+rx332 f1=1 idx=1 next=null match="" group=null text=null
+rx333 f1=1 idx=1 next=null match="" group=null text=null
+rx334 f1=1 idx=1 next=null match="" group=null text=null
+rx335 f1=1 idx=1 next=null match="" group=null text=null
+rx336 f1=1 idx=1 next=null match="a" group=null text=null
+rx337 f1=1 idx=1 next=null match="a" group=null text=null
+rx338 f1=1 idx=1 next=null match="a" group=null text=null
+rx339 f1=1 idx=1 next=null match="a" group=null text=null
+rx340 f1=1 idx=1 next=null match="" group=null text=null
+rx341 f1=1 idx=1 next=null match="aaa" group=null text=null
+rx342 f1=1 idx=1 next=null match="a" group=null text=null
+rx343 f1=1 idx=1 next=null match="a" group=null text=null
+rx344 f1=1 idx=1 next=null match="a" group=null text=null
+rx345 f1=1 idx=1 next=null match="a" group=null text=null
+rx346 f1=1 idx=1 next=null match="a" group=null text=null
+rx347 f1=1 idx=1 next=null match="aa" group=null text=null
+rx348 f1=1 idx=1 next=null match="a" group=null text=null
+rx349 f1=1 idx=1 next=null match="" group=null text=null
+rx350 f1=1 idx=1 next=null match="a" group=null text=null
+rx351 f1=1 idx=1 next=null match="" group=null text=null
+rx352 f1=1 idx=1 next=null match="" group=null text=null
+rx353 f1=1 idx=1 next=null match="" group=null text=null
+rx354 f1=1 idx=1 next=null match="" group=null text=null
+rx355 f1=1 idx=1 next=null match="" group=null text=null
+rx356 f1=1 idx=1 next=null match="" group=null text=null
+rx357 f1=1 idx=1 next=null match="" group=null text=null
+rx358 f1=1 idx=1 next=null match="" group=null text=null
+rx359 f1=1 idx=1 next=null match="" group=null text=null
+rx360 f1=1 idx=1 next=null match="" group=null text=null
+rx361 f1=1 idx=1 next=null match="" group=null text=null
+rx362 f1=1 idx=1 next=null match="" group=null text=null
+rx363 f1=1 idx=1 next=null match="" group=null text=null
+rx364 f1=1 idx=1 next=null match="" group=null text=null
+rx365 f1=1 idx=1 next=null match="" group=null text=null
+rx366 f1=1 idx=1 next=null match="" group=null text=null
+rx367 f1=1 idx=1 next=null match="" group=null text=null
+rx368 f1=1 idx=1 next=null match="a" group=null text=null
+rx369 f1=1 idx=1 next=null match="a" group=null text=null
+rx370 f1=1 idx=1 next=null match="a" group=null text=null
+rx371 f1=1 idx=1 next=null match="a" group=null text=null
+rx372 f1=0 idx=null next=null match=null group=null text=null
+rx373 f1=1 idx=1 next=null match="a" group=null text=null
+rx374 f1=1 idx=1 next=null match="a" group=null text=null
+rx375 f1=1 idx=1 next=null match="a" group=null text=null
+rx376 f1=1 idx=1 next=null match="a" group=null text=null
+rx377 f1=1 idx=1 next=null match="a" group=null text=null
+rx378 f1=1 idx=1 next=null match="a" group=null text=null
+rx379 f1=1 idx=1 next=null match="a" group=null text=null
+rx380 f1=1 idx=1 next=null match="a" group=null text=null
+rx381 f1=0 idx=null next=null match=null group=null text=null
+rx382 f1=1 idx=1 next=null match="a" group=null text=null
+rx383 f1=0 idx=null next=null match=null group=null text=null
+rx384 ERR Regex fail: nested *?+
+rx385 ERR Regex fail: nested *?+
+rx386 ERR Regex fail: nested *?+
+rx387 ERR Regex fail: nested *?+
+rx388 ERR Regex fail: nested *?+
+rx389 ERR Regex fail: nested *?+
+rx390 ERR Regex fail: nested *?+
+rx391 ERR Regex fail: nested *?+
+rx392 ERR Regex fail: nested *?+
+rx393 ERR Regex fail: nested *?+
+rx394 ERR Regex fail: nested *?+
+rx395 ERR Regex fail: nested *?+
+rx396 ERR Regex fail: nested *?+
+rx397 ERR Regex fail: nested *?+
+rx398 ERR Regex fail: nested *?+
+rx399 ERR Regex fail: nested *?+
+rx400 ERR Regex fail: * + {} operand could be empty
+rx401 ERR Regex fail: * + {} operand could be empty
+rx402 ok name="(?:a{1,2}){2}" flags=null
+rx403 ERR Regex fail: * + {} operand could be empty
+rx404 ok name="(?:a|b){2}" flags=null
+rx405 ERR Regex fail: * + {} operand could be empty
+rx406 ERR Regex fail: * + {} operand could be empty
+rx407 ok name="(?:a{1})*" flags=null
+rx408 ok name="(?:a?)?" flags=null
+rx409 ERR Regex fail: * + {} operand could be empty
+rx410 ok name="(?:a*)?" flags=null
+rx411 ok name="(?:\\b)?" flags=null
+rx412 ok name="(?:^)?" flags=null
+rx413 ok name="(?:(?=a))?" flags=null
+rx414 ok name="(a)(?:\\1)?" flags=null
+rx415 ERR Regex fail: * + {} operand could be empty
+rx416 ERR Regex fail: * + {} operand could be empty
+rx417 ERR Regex fail: * + {} operand could be empty
+rx418 ok name="(?:(?:a)+)*" flags=null
+rx419 ERR Regex fail: * + {} operand could be empty
+rx420 ok name="(?:a+|b+)*" flags=null
+rx421 ok name="(?:ab?)*" flags=null
+rx422 ok name="(?:a?b)*" flags=null
+rx423 ERR Regex fail: * + {} operand could be empty
+rx424 ok name="(?:a{0}b)*" flags=null
+rx425 ok name="(?:\\w{0})" flags=null
+rx426 ERR Regex fail: * + {} operand could be empty
+rx427 ERR Regex fail: * + {} operand could be empty
+rx428 ERR Regex fail: * + {} operand could be empty
+rx429 ERR Regex fail: * + {} operand could be empty
+rx430 ERR Regex fail: * + {} operand could be empty
+rx431 ERR Regex fail: * + {} operand could be empty
+rx432 ERR Regex fail: * + {} operand could be empty
+rx433 ERR Regex fail: * + {} operand could be empty
+rx434 ERR Regex fail: * + {} operand could be empty
+rx435 ERR Regex fail: * + {} operand could be empty
+rx436 ERR Regex fail: * + {} operand could be empty
+rx437 ERR Regex fail: * + {} operand could be empty
+rx438 ok name="(?:)?" flags=null
+rx439 ERR Regex fail: * + {} operand could be empty
+rx440 ERR Regex fail: * + {} operand could be empty
+rx441 ok name="()?" flags=null
+rx442 ERR Regex fail: * + {} operand could be empty
+rx443 ERR Regex fail: ? + * or { follows nothing
+rx444 ERR Regex fail: ? + * or { follows nothing
+rx445 ERR Regex fail: ? + * or { follows nothing
+rx446 ERR Regex fail: ? + * or { follows nothing
+rx447 ERR Regex fail: ? + * or { follows nothing
+rx448 ERR Regex fail: * + {} operand could be empty
+rx449 ERR Regex fail: ? + * or { follows nothing
+rx450 ok name="(?<!a)?" flags=null
+rx451 ok name="(?<=a)?" flags=null
+rx452 ok name="(?!a)?" flags=null
+rx453 ERR Regex fail: * + {} operand could be empty
+rx454 ERR Regex fail: * + {} operand could be empty
+end

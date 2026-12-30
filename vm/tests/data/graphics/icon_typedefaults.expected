@@ -1,0 +1,7 @@
+ONE icon=a1.dmi isnull=0 state=s px=#10e810 w=32
+TWO icon=b2.dmi isnull=0 state= px=#10e860 w=32
+SUB icon=c3.dmi isnull=0 state= px=#10e8c8 w=32
+THREE icon=c3.dmi isnull=0 state= px=#10e8c8 w=32
+PLAIN icon= isnull=1 state= px= w=0
+INITIAL i=a1.dmi null=0
+ASSIGNED i=c3.dmi initial=a1.dmi

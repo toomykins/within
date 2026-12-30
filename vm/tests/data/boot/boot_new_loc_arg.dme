@@ -1,0 +1,2 @@
+#include "boot_new_loc_arg.dm"
+#include "boot_new_loc_arg.dmm"

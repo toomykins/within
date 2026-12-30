@@ -1,0 +1,165 @@
+world
+	maxx=2
+	maxy=2
+var/n=0
+/obj/k
+	var/aa=1
+	var/list/ll=list(1,2)
+	var/tmp/tt=3
+	var/const/cc=5
+proc/p(x)
+	world.log << "[++n] [isnull(x)?"null":x]"
+proc/k1(D)
+	p(length(D:vars))
+	p("loc" in D:vars)
+	p("aa" in D:vars)
+	p(D:vars.Find("aa"))
+	p(D:vars.Find("type"))
+	p(D:vars[1])
+	p(D:vars[2])
+proc/k2(D)
+	p(D:vars["aa"])
+	p(D:vars["loc"])
+	p(D:vars["x"])
+	p(D:vars["type"])
+	p(istype(D:vars["contents"],/list))
+	p(istype(D:vars["vars"],/list))
+	p(length(D:vars["locs"]))
+	p(D:vars["bounds"])
+	p(D:vars["visibility"])
+	p(D:vars["icon_w"])
+	p(D:vars["pixel_step_size"])
+	p(D:vars["pixloc"])
+proc/k3(D)
+	var/list/C=D:vars.Copy()
+	p(length(C))
+	p(C["aa"])
+	p(C["loc"])
+	p(istype(C["contents"],/list))
+	p(length(C["vars"]))
+	C["aa"]=7
+	p(D:aa)
+proc/k4(D)
+	p(D:vars["nosuch"])
+proc/k5(D)
+	D:vars["nosuch"]=1
+proc/k6(D)
+	D:vars["aa"]=9
+	p(D:aa)
+	D:vars["x"]=2
+	p(D:x)
+	D:vars["loc"]=null
+	p(D:loc)
+	D:vars["loc"]=locate(1,2,1)
+	p(D:y)
+proc/k7(D)
+	D:vars["type"]=/obj
+	p(D:type)
+proc/k8(D)
+	D:vars["cc"]=1
+	p(D:cc)
+proc/k9(D)
+	p(json_encode(D:vars["ll"]))
+	p(initial(D:vars["aa"]))
+	p(issaved(D:vars["aa"]))
+	p(issaved(D:vars["tt"]))
+	p(issaved(D:vars["loc"]))
+proc/ka(D)
+	var/c=0
+	for(var/v,x in D:vars)
+		c++
+		if(v=="aa"||v=="name") p("[v]=[x]")
+	p(c)
+proc/kb(D)
+	var/list/VV=D:vars
+	VV+="zork"
+	p(length(VV))
+	p(length(D:vars))
+proc/kc(D)
+	D:vars.Remove("aa")
+	p(length(D:vars))
+proc/kd(D)
+	D:vars.Cut()
+	p(length(D:vars))
+proc/ke(D)
+	D:vars[1]="x"
+	p(D:vars[1])
+proc/kf(D)
+	p(D:vars==D:vars)
+	p("[D:vars]")
+	p(D:vars.type)
+	p(istype(D:vars,/list))
+	p(islist(D:vars))
+	p(D:vars.len)
+proc/kg(D)
+	p(length(json_encode(D:vars)))
+	p(copytext(json_encode(D:vars),1,150))
+proc/kh(D)
+	var/list/Q=D:vars-list("aa","ll")
+	p(length(Q))
+	p(Q[1])
+	p(Q["name"])
+proc/ki(D)
+	D:bound_x=3
+	p(D:vars["bounds"])
+	D:bound_y=-3
+	p(D:bounds)
+	D:bound_width=5
+	p(D:bounds)
+	D:bound_x=0
+	p(D:bounds)
+	D:bound_y=0
+	p(D:bounds)
+	D:bounds="1,1"
+	p(D:bounds)
+	p(D:bound_width)
+	D:bounds="1,2 to 3,4"
+	p(D:bounds)
+	p("[D:bound_x] [D:bound_y] [D:bound_width] [D:bound_height]")
+	D:bounds="5,6,7,8"
+	p(D:bounds)
+	p("[D:bound_x] [D:bound_y] [D:bound_width] [D:bound_height]")
+	D:bounds=7
+	p(D:bounds)
+	p("[D:bound_x] [D:bound_y] [D:bound_width] [D:bound_height]")
+	p(D:vars["bounds"]=="1")
+	D:vars["bounds"]="1,1"
+proc/kj(D)
+	p(D:vars["icon_w"])
+	D:vars["icon_w"]=5
+	p(D:vars["icon_w"])
+	p(D:vars["pixel_w"])
+	D:vars["visibility"]=0
+	p(D:vars["visibility"])
+	p(D:vars["invisibility"])
+	D:vars["pixel_step_size"]=3
+	p(D:vars["pixel_step_size"])
+world/New()
+	var/list/T=list(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19)
+	for(var/i in T)
+		var/obj/k/D=new(locate(1,1,1))
+		world.log << "[++n] case [i]"
+		try
+			switch(i)
+				if(1) k1(D)
+				if(2) k2(D)
+				if(3) k3(D)
+				if(4) k4(D)
+				if(5) k5(D)
+				if(6) k6(D)
+				if(7) k7(D)
+				if(8) k8(D)
+				if(9) k9(D)
+				if(10) ka(D)
+				if(11) kb(D)
+				if(12) kc(D)
+				if(13) kd(D)
+				if(14) ke(D)
+				if(15) kf(D)
+				if(16) kg(D)
+				if(17) kh(D)
+				if(18) ki(D)
+				if(19) kj(D)
+		catch(var/exception/e)
+			world.log << "[++n] E [e.name]"
+	del(world)

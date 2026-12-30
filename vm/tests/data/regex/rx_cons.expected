@@ -1,0 +1,340 @@
+start
+rx0 ERR Regex fail: * + {} operand could be empty
+rx1 ERR Regex fail: * + {} operand could be empty
+rx2 ERR Regex fail: * + {} operand could be empty
+rx3 ERR Regex fail: * + {} operand could be empty
+rx4 ERR Regex fail: * + {} operand could be empty
+rx5 ERR Regex fail: * + {} operand could be empty
+rx6 ERR Regex fail: * + {} operand could be empty
+rx7 ERR Regex fail: * + {} operand could be empty
+rx8 ERR Regex fail: * + {} operand could be empty
+rx9 ERR Regex fail: * + {} operand could be empty
+rx10 ok name="(a?)?" flags=null
+rx11 ERR Regex fail: nested *?+
+rx12 ERR Regex fail: nested *?+
+rx13 ERR Regex fail: nested *?+
+rx14 ERR Regex fail: nested *?+
+rx15 ERR Regex fail: nested *?+
+rx16 ERR Regex fail: nested *?+
+rx17 ok name="a*?" flags=null
+rx18 ok name="a+?" flags=null
+rx19 ok name="a??" flags=null
+rx20 ok name="a{2}?" flags=null
+rx21 ERR Regex fail: nested *?+
+rx22 ok name="(a|b)*?" flags=null
+rx23 ok name="(?:a*)?" flags=null
+rx24 ERR Regex fail: * + {} operand could be empty
+rx25 ERR Regex fail: * + {} operand could be empty
+rx26 ok name="(\\1)" flags=null
+rx27 ERR Regex fail: * + {} operand could be empty
+rx28 ok name="(a)\\1?" flags=null
+rx29 ERR Regex fail: * + {} operand could be empty
+rx30 ERR Regex fail: * + {} operand could be empty
+rx31 ERR Regex fail: * + {} operand could be empty
+rx32 ERR Regex fail: * + {} operand could be empty
+rx33 ERR Regex fail: * + {} operand could be empty
+rx34 ERR Regex fail: expected comma or closing brace
+rx35 ERR Regex fail: expected comma or closing brace
+rx36 ERR Regex fail: expected closing brace
+rx37 ERR Regex fail: expected closing brace
+rx38 ERR Regex fail: expected comma or closing brace
+rx39 ok name="x{,}" flags=null
+rx40 ERR Regex fail: ? + * or { follows nothing
+rx41 ok name="a{,3}" flags=null
+rx42 ok name="a{0}" flags=null
+rx43 ok name="a{0,0}" flags=null
+rx44 ERR Regex fail: invalid repeat {n,m}
+rx45 ERR Regex fail: expected closing brace
+rx46 ok name="a{ 1}" flags=null
+rx47 ERR Regex fail: expected comma or closing brace
+rx48 ok name="a{1, 2}" flags=null
+rx49 ok name="a{}" flags=null
+rx50 ok name="a{-1}" flags=null
+rx51 ERR Regex fail: nested *?+
+rx52 ERR Regex fail: ? + * or { follows nothing
+rx53 ok name="}" flags=null
+rx54 ok name="a}" flags=null
+rx55 ERR Regex fail: expected comma or closing brace
+rx56 ERR Regex fail: ? + * or { follows nothing
+rx57 ok name="a{255}" flags=null
+rx58 ok name="a{256}" flags=null
+rx59 ok name="a{1000}" flags=null
+rx60 ok name="a{32767}" flags=null
+rx61 ok name="a{32768}" flags=null
+rx62 ok name="a{65535}" flags=null
+rx63 ok name="a{65536}" flags=null
+rx64 ok name="a{99999999999}" flags=null
+rx65 ok name="a{1,65536}" flags=null
+rx66 ok name="a{0,255}" flags=null
+rx67 ok name="a{0,256}" flags=null
+rx68 ok name="a{100}b{100}" flags=null
+rx69 ok name="(?:a{100}){100}" flags=null
+rx70 ok name="(?:a{10}){10}" flags=null
+rx71 ok name="(?:a{1000}){1000}" flags=null
+rx72 ok name="(?:a{255}){255}" flags=null
+rx73 ok name=".{0,70000}" flags=null
+rx74 ok name="(?:a{2,3}){2,3}" flags=null
+rx75 ok name="(?:ab){1000}" flags=null
+rx76 ok name="(?:a|b){1000}" flags=null
+rx77 ok name="(?:a|b){5000}" flags=null
+rx78 ok name="(a){100}" flags=null
+rx79 ok name="(a){1000}" flags=null
+rx80 ok name="|" flags=null
+rx81 ok name="||" flags=null
+rx82 ok name="a|" flags=null
+rx83 ok name="|a" flags=null
+rx84 ok name="()" flags=null
+rx85 ok name="(|)" flags=null
+rx86 ok name="(?:|)" flags=null
+rx87 ok name="(?:)" flags=null
+rx88 ok name="" flags=null
+rx89 ok name="a||b" flags=null
+rx90 ok name="(|a)" flags=null
+rx91 ok name="(a|)" flags=null
+rx92 ERR Regex fail: unmatched []
+rx93 ok name="[]a]" flags=null
+rx94 ERR Regex fail: unmatched []
+rx95 ok name="[^]a]" flags=null
+rx96 ERR Regex fail: unmatched []
+rx97 ERR Regex fail: invalid [] range
+rx98 ok name="[a-]" flags=null
+rx99 ok name="[-a]" flags=null
+rx100 ok name="[\\d-z]" flags=null
+rx101 ok name="[a-\\d]" flags=null
+rx102 ERR Regex fail: trailing \
+rx103 ERR Regex fail: unmatched []
+rx104 ok name="[a-z]+" flags=null
+rx105 ok name="[[]" flags=null
+rx106 ok name="[]]" flags=null
+rx107 ok name="[^]]" flags=null
+rx108 ok name="[\\]]" flags=null
+rx109 ok name="[a-a]" flags=null
+rx110 ok name="[--a]" flags=null
+rx111 ok name="[+--]" flags=null
+rx112 ok name="[a-c-e]" flags=null
+rx113 ok name="[\\w-]" flags=null
+rx114 ok name="[\\n]" flags=null
+rx115 ok name="[\\x41-\\x43]" flags=null
+rx116 ok name="[\\u0041]" flags=null
+rx117 ERR Regex fail: bad character U000000
+rx118 ok name="[\\b]" flags=null
+rx119 ok name="[\\B]" flags=null
+rx120 ok name="[\\1]" flags=null
+rx121 ok name="[\\A]" flags=null
+rx122 ok name="[\\Z]" flags=null
+rx123 ok name="[\\z]" flags=null
+rx124 ok name="[$^]" flags=null
+rx125 ok name="[.*+?]" flags=null
+rx126 ERR Regex fail: bad character x00
+rx127 ok name="[\\0]" flags=null
+rx128 ERR Regex fail: trailing \
+rx129 ERR Regex fail: trailing \
+rx130 ERR Regex fail: unmatched ()
+rx131 ERR Regex fail: unterminated ()
+rx132 ERR Regex fail: unterminated ()
+rx133 ERR Regex fail: unmatched ()
+rx134 ERR Regex fail: ? + * or { follows nothing
+rx135 ERR Regex fail: ? + * or { follows nothing
+rx136 ERR Regex fail: ? + * or { follows nothing
+rx137 ERR Regex fail: ? + * or { follows nothing
+rx138 ERR Regex fail: ? + * or { follows nothing
+rx139 ERR Regex fail: ? + * or { follows nothing
+rx140 ERR Regex fail: ? + * or { follows nothing
+rx141 ERR Regex fail: ? + * or { follows nothing
+rx142 ERR Regex fail: ? + * or { follows nothing
+rx143 ERR Regex fail: ? + * or { follows nothing
+rx144 ERR Regex fail: bad escape x
+rx145 ERR Regex fail: bad escape x4
+rx146 ok name="\\x41" flags=null
+rx147 ERR Regex fail: bad escape x4g
+rx148 ERR Regex fail: bad escape u
+rx149 ERR Regex fail: bad escape u004
+rx150 ok name="\\u0041" flags=null
+rx151 ERR Regex fail: bad escape U0041
+rx152 ERR Regex fail: bad character U000000
+rx153 ok name="\\U00110000" flags=null
+rx154 ok name="\\U001fffff" flags=null
+rx155 ok name="\\U00200000" flags=null
+rx156 ERR Regex fail: bad character x00
+rx157 ERR Regex fail: bad character u0000
+rx158 ok name="\\0" flags=null
+rx159 ok name="\\00" flags=null
+rx160 ERR Regex fail: illegal backreference
+rx161 ok name="(a)\\1" flags=null
+rx162 ERR Regex fail: illegal backreference
+rx163 ERR Regex fail: illegal backreference
+rx164 ok name="(a)\\10" flags=null
+rx165 ok name="\\e" flags=null
+rx166 ok name="\\f" flags=null
+rx167 ok name="\\v" flags=null
+rx168 ok name="\\a" flags=null
+rx169 ok name="\\z" flags=null
+rx170 ok name="\\Z" flags=null
+rx171 ok name="\\A" flags=null
+rx172 ok name="\\G" flags=null
+rx173 ok name="\\K" flags=null
+rx174 ok name="\\Q" flags=null
+rx175 ok name="\\E" flags=null
+rx176 ok name="\\X" flags=null
+rx177 ok name="\\C" flags=null
+rx178 ok name="\\R" flags=null
+rx179 ok name="\\h" flags=null
+rx180 ok name="\\H" flags=null
+rx181 ok name="\\N" flags=null
+rx182 ERR Regex fail: expected comma or closing brace
+rx183 ERR Regex fail: expected comma or closing brace
+rx184 ok name="\\o" flags=null
+rx185 ok name="\\c" flags=null
+rx186 ok name="\\cA" flags=null
+rx187 ok name="\\k<n>" flags=null
+rx188 ok name="\\g1" flags=null
+rx189 ok name="\\d" flags=null
+rx190 ok name="\\D" flags=null
+rx191 ok name="\\w" flags=null
+rx192 ok name="\\W" flags=null
+rx193 ok name="\\s" flags=null
+rx194 ok name="\\S" flags=null
+rx195 ok name="\\l" flags=null
+rx196 ok name="\\L" flags=null
+rx197 ok name="\\b" flags=null
+rx198 ok name="\\B" flags=null
+rx199 ok name="\\n" flags=null
+rx200 ok name="\\r" flags=null
+rx201 ok name="\\t" flags=null
+rx202 ok name="\\-" flags=null
+rx203 ok name="\\/" flags=null
+rx204 ok name="\\ " flags=null
+rx205 ok name="\\." flags=null
+rx206 ok name="(a)(b)(c)(d)(e)(f)(g)(h)(i)" flags=null
+rx207 ERR Regex fail: too many ()
+rx208 ERR Regex fail: too many ()
+rx209 ok name="(((((((((a)))))))))" flags=null
+rx210 ERR Regex fail: too many ()
+rx211 ok name="(?=a)" flags=null
+rx212 ok name="(?!a)" flags=null
+rx213 ok name="(?<=a)" flags=null
+rx214 ok name="(?<!a)" flags=null
+rx215 ok name="(?<=ab)" flags=null
+rx216 ERR Regex fail: illegal lookbehind (non-constant length)
+rx217 ERR Regex fail: illegal lookbehind (non-constant length)
+rx218 ERR Regex fail: illegal lookbehind (non-constant length)
+rx219 ERR Regex fail: illegal lookbehind (non-constant length)
+rx220 ERR Regex fail: illegal lookbehind (non-constant length)
+rx221 ERR Regex fail: illegal lookbehind (non-constant length)
+rx222 ERR Regex fail: illegal lookbehind (non-constant length)
+rx223 ERR Regex fail: illegal lookbehind (non-constant length)
+rx224 ERR Regex fail: illegal lookbehind (non-constant length)
+rx225 ok name="(?<=(a))" flags=null
+rx226 ERR Regex fail: illegal lookbehind (non-constant length)
+rx227 ok name="(?<=^a)" flags=null
+rx228 ok name="(?<=\\b)" flags=null
+rx229 ERR Regex fail: illegal lookbehind (non-constant length)
+rx230 ERR Regex fail: illegal lookbehind (non-constant length)
+rx231 ERR Regex fail: illegal backreference
+rx232 ERR Regex fail: illegal lookbehind (non-constant length)
+rx233 ok name="(?<=\u00e9)" flags=null
+rx234 ok name="(?<=.)" flags=null
+rx235 ERR Regex fail: illegal lookbehind (non-constant length)
+rx236 ERR Regex fail: illegal lookbehind (non-constant length)
+rx237 ERR Regex fail: illegal lookbehind (non-constant length)
+rx238 ERR Regex fail: illegal lookbehind (non-constant length)
+rx239 ERR Regex fail: illegal lookbehind (non-constant length)
+rx240 ERR Regex fail: illegal lookbehind (non-constant length)
+rx241 ERR Regex fail: illegal lookbehind (non-constant length)
+rx242 ok name="(?<=)" flags=null
+rx243 ERR Regex fail: illegal lookbehind (non-constant length)
+rx244 ERR Regex fail: illegal lookbehind (non-constant length)
+rx245 ERR Regex fail: illegal lookbehind (non-constant length)
+rx246 ok name="(?<=\\w\\w\\w)" flags=null
+rx247 ok name="(?<=\\x41)" flags=null
+rx248 ERR Regex fail: illegal lookbehind (non-constant length)
+rx249 ERR Regex fail: illegal lookbehind (non-constant length)
+rx250 ERR Regex fail: illegal lookbehind (non-constant length)
+rx251 ok name="(?<=\\n)" flags=null
+rx252 ok name="(?<=$)" flags=null
+rx253 ok name="(?<=\\A)" flags=null
+rx254 ok name="(?<=a$)" flags=null
+rx255 ok name="(?<=a\\Z)" flags=null
+rx256 ok name="(?=a*)" flags=null
+rx257 ok name="(?=a|b)" flags=null
+rx258 ok name="(?=)" flags=null
+rx259 ok name="(?!)" flags=null
+rx260 ok name="(?=(a))" flags=null
+rx261 ERR Regex fail: * + {} operand could be empty
+rx262 ERR Regex fail: * + {} operand could be empty
+rx263 ok name="(?=a)?" flags=null
+rx264 ERR Regex fail: * + {} operand could be empty
+rx265 ok name="a" flags=null
+rx266 ok name="a" flags="g"
+rx267 ok name="a" flags="i"
+rx268 ok name="a" flags="m"
+rx269 ok name="a" flags="s"
+rx270 ok name="a" flags="gim"
+rx271 ok name="a" flags="ms"
+rx272 ok name="a" flags="sm"
+rx273 ok name="a" flags="M"
+rx274 ok name="a" flags="G"
+rx275 ok name="a" flags="I"
+rx276 ok name="a" flags="S"
+rx277 ok name="a" flags="x"
+rx278 ok name="a" flags="u"
+rx279 ok name="a" flags="q"
+rx280 ok name="a" flags="gg"
+rx281 ok name="a" flags="ii"
+rx282 ok name="a" flags="g i"
+rx283 ok name="a" flags=" g"
+rx284 ok len=41
+rx285 ok len=201
+rx286 ok len=401
+rx287 ok len=801
+rx288 ok len=1001
+rx289 ok len=1201
+rx290 ok len=1601
+rx291 ok len=2001
+rx292 ok len=3201
+rx293 ok len=4001
+rx294 ok len=6001
+rx295 ok len=8001
+rx296 ok len=10001
+rx297 ok len=12001
+rx298 ok len=16001
+rx299 ERR Regex fail: regexp too big
+rx300 ERR Regex fail: regexp too big
+rx301 ok len=51
+rx302 ok len=501
+rx303 ok len=5001
+rx304 ok len=10001
+rx305 ERR Regex fail: regexp too big
+rx306 ERR Regex fail: too many ()
+rx307 ok len=401
+rx308 ok len=601
+rx309 ok len=200
+rx310 ok len=600
+rx311 ERR Regex fail: too many ()
+rx312 ok len=4001
+rx313 ok len=6001
+rx314 ok len=2000
+rx315 ok len=6000
+rx316 ERR Regex fail: too many ()
+rx317 ok len=12001
+rx318 ERR Regex fail: regexp too big
+rx319 ok len=6000
+rx320 ERR Regex fail: regexp too big
+rx321 ok len=1000
+rx322 ok len=10000
+rx323 ok len=32000
+rx324 ERR Regex fail: regexp too big
+rx325 ERR Regex fail: regexp too big
+rx326 ERR Regex fail: regexp too big
+rx327 ERR Regex fail: regexp too big
+rx328 ERR Regex fail: regexp too big
+rx329 ok len=3002
+rx330 ok len=5000
+rx331 ok len=2000
+rx332 ERR Regex fail: regexp too big
+rx333 ERR Regex fail: regexp too big
+rx334 ERR Regex fail: regexp too big
+rx335 ERR Regex fail: regexp too big
+rx336 ERR Regex fail: regexp too big
+rx337 ERR Regex fail: regexp too big
+end

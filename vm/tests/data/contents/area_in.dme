@@ -1,0 +1,32 @@
+// `x in A` and `locate(T) in A` for an atom A look at its contents; an area's are its turfs and what stands on
+// them.
+#include "area_in.dmm"
+/turf/floor
+/area/one
+/area/two
+/obj/fixed/bell
+/obj/early
+/obj/thing
+/mob/m
+
+/obj/early/New()
+	..()
+	var/turf/under = loc
+	world.log << "while the map loads: [under.loc.type] has [(locate(/obj/fixed/bell) in under.loc) ? "a" : "no"] bell"
+
+/world/New()
+	..()
+	var/area/one/A = locate(/area/one)
+	var/area/two/B = locate(/area/two)
+	var/turf/T1 = locate(1, 1, 1)
+	var/turf/T3 = locate(3, 1, 1)
+	var/obj/thing/T = new(T1)
+	var/obj/thing/U = new(T)
+	var/mob/m/M = new(T3)
+	var/obj/thing/V = new(M)
+	world.log << "area: T [T in A] U [U in A] turf [T1 in A] other turf [T3 in A] B has M [M in B] V [V in B]"
+	world.log << "turf: T [T in T1] U [U in T1] M [M in T1]"
+	world.log << "obj: U [U in T] T [T in T] mob: V [V in M]"
+	world.log << "locate: [locate(/obj/thing) in A] [locate(/obj/fixed/bell) in A] [locate(/obj/fixed/bell) in B] [locate(/mob) in B] [locate(/obj/thing) in M]"
+	world.log << "not atoms: [T in null] [T in 5] [5 in A] [null in A]"
+	shutdown()

@@ -1,0 +1,1592 @@
+== a01_all.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "a"
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	loop = 2
+	rewind = 1
+	movement = 1
+	hotspot = 1,2,1
+state = "a"
+	dirs = 1
+	frames = 2
+	delay = 5,6
+state = "m"
+	dirs = 1
+	frames = 2
+	delay = 7,8
+	movement = 1
+state = "n"
+	dirs = 1
+	frames = 2
+	delay = 7,8
+	loop = 5
+# END DMI
+== a02_a.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	loop = 2
+	rewind = 1
+	movement = 1
+	hotspot = 1,2,1
+state = ""
+	dirs = 1
+	frames = 2
+	delay = 5,6
+# END DMI
+== a03_a0.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 2
+	delay = 5,6
+# END DMI
+== a04_a1.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	loop = 2
+	rewind = 1
+	hotspot = 1,2,1
+# END DMI
+== a05_0.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "a"
+	dirs = 1
+	frames = 2
+	delay = 5,6
+state = "n"
+	dirs = 1
+	frames = 2
+	delay = 7,8
+	loop = 5
+# END DMI
+== a06_1.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "a"
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	loop = 2
+	rewind = 1
+	hotspot = 1,2,1
+state = "m"
+	dirs = 1
+	frames = 2
+	delay = 7,8
+# END DMI
+== a07_m.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 2
+	delay = 7,8
+	movement = 1
+# END DMI
+== a08_m1.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 2
+	delay = 7,8
+# END DMI
+== a09_m0.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+# END DMI
+== a10_f2.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "a"
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	loop = 2
+	rewind = 1
+	movement = 1
+	hotspot = 1,2,1
+state = "a"
+	dirs = 1
+	frames = 2
+	delay = 5,6
+state = "m"
+	dirs = 1
+	frames = 2
+	delay = 7,8
+	movement = 1
+state = "n"
+	dirs = 1
+	frames = 2
+	delay = 7,8
+	loop = 5
+# END DMI
+== a11_zz.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "a"
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	loop = 2
+	rewind = 1
+	movement = 1
+	hotspot = 1,2,1
+state = "a"
+	dirs = 1
+	frames = 2
+	delay = 5,6
+state = "m"
+	dirs = 1
+	frames = 2
+	delay = 7,8
+	movement = 1
+state = "n"
+	dirs = 1
+	frames = 2
+	delay = 7,8
+	loop = 5
+# END DMI
+== a12_zz2.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "a"
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	loop = 2
+	rewind = 1
+	movement = 1
+	hotspot = 1,2,1
+state = "a"
+	dirs = 1
+	frames = 2
+	delay = 5,6
+state = "m"
+	dirs = 1
+	frames = 2
+	delay = 7,8
+	movement = 1
+state = "n"
+	dirs = 1
+	frames = 2
+	delay = 7,8
+	loop = 5
+# END DMI
+== a13_as.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	loop = 2
+	rewind = 1
+	movement = 1
+	hotspot = 1,2,1
+state = ""
+	dirs = 1
+	frames = 2
+	delay = 5,6
+# END DMI
+== a14_an.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+# END DMI
+== b01.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+	loop = 3
+	rewind = 1
+# END DMI
+== b02.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+	loop = 3
+	rewind = 1
+# END DMI
+== b03.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 2
+	delay = 1,1
+	loop = 3
+	rewind = 1
+# END DMI
+== b04.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 8
+	frames = 2
+	delay = 1,1
+	loop = 3
+	rewind = 1
+# END DMI
+== b05.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 1
+	loop = 3
+# END DMI
+== b06.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 3
+	delay = 1,1,1
+	loop = 3
+# END DMI
+== b07.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 1
+	loop = 3
+# END DMI
+== b08.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 1,1
+	loop = 3
+# END DMI
+== b09.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 2
+	delay = 1,1
+	loop = 3
+# END DMI
+== b10.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 8
+	frames = 1
+	loop = 3
+# END DMI
+== b11.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 2
+	delay = 3,4
+	loop = 2
+	hotspot = 1,2,1
+# END DMI
+== b12.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+	loop = 2
+	hotspot = 1,2,1
+# END DMI
+== b13.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 2
+	delay = 1,1
+	loop = 2
+# END DMI
+== b14.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 1
+	loop = 2
+# END DMI
+== b15.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 2
+	delay = 1,1
+	loop = 2
+	hotspot = 1,2,5
+# END DMI
+== b16.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 1
+# END DMI
+== b17.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 1
+# END DMI
+== b18.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 1
+# END DMI
+== b19.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 8
+	frames = 2
+	delay = 1,1
+# END DMI
+== b20.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 12,12,13,14
+# END DMI
+== b21.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 11,11,13,14
+# END DMI
+== b22.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 11,12,12,14
+# END DMI
+== b23.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 11,12,13,13
+# END DMI
+== b24.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 6
+	delay = 11,12,13,14,11,14
+# END DMI
+== b25.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 1,1,1,1
+# END DMI
+== b26.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 4
+	frames = 4
+	delay = 11,12,13,14
+# END DMI
+== b27.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 4
+	frames = 4
+	delay = 11,12,13,14
+# END DMI
+== b28.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 11,11,13,14
+# END DMI
+== b29.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 1,1,1,1
+# END DMI
+== b30.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 11,5,13,14
+# END DMI
+== b31.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 11,11,13,14
+# END DMI
+== b32.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 9,9,9,9
+# END DMI
+== b33.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 11,12,12,14
+# END DMI
+== b34.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 3,4,13,14
+# END DMI
+== b35.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 3,4,3,4
+# END DMI
+== b36.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 5,5,5,5
+# END DMI
+== b37.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 4
+	frames = 4
+	delay = 11,12,13,14
+# END DMI
+== b38.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 4
+	frames = 4
+	delay = 11,12,13,14
+# END DMI
+== b39.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 4
+	frames = 4
+	delay = 3,4,13,14
+	hotspot = 1,2,1
+# END DMI
+== b40.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 4
+	frames = 4
+	delay = 11,12,13,14
+# END DMI
+== b41.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 4
+	frames = 2
+	delay = 3,4
+	loop = 2
+# END DMI
+== b42.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 4
+	frames = 2
+	delay = 3,4
+	loop = 2
+# END DMI
+== b43.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 4
+	frames = 2
+	delay = 3,4
+	loop = 2
+	hotspot = 1,2,1
+# END DMI
+== b44.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 4
+	frames = 3
+	delay = 3,4,3
+	loop = 2
+	hotspot = 1,2,1
+# END DMI
+== b45.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 4
+	frames = 2
+	delay = 3,4
+	loop = 2
+	hotspot = 1,2,1
+# END DMI
+== b46.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 4
+	frames = 2
+	delay = 4,4
+	loop = 2
+# END DMI
+== b47.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 4
+	frames = 2
+	delay = 3,3
+	loop = 2
+	hotspot = 1,2,1
+# END DMI
+== b48.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 4
+	frames = 2
+	delay = 1,1
+	loop = 2
+# END DMI
+== b49.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 4
+	frames = 4
+	delay = 11,12,13,14
+	loop = 2
+# END DMI
+== b50.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 4
+	frames = 2
+	delay = 1,1
+	loop = 2
+# END DMI
+== b51.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 8
+	frames = 2
+	delay = 3,1
+	loop = 2
+	hotspot = 1,2,1
+# END DMI
+== b52.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 8
+	frames = 2
+	delay = 3,4
+	loop = 2
+	hotspot = 1,2,1
+# END DMI
+== b53.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "q"
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 3
+	delay = 3,4,8
+	hotspot = 1,2,1
+# END DMI
+== b54.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "q"
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 3
+	delay = 7,7,8
+# END DMI
+== b55.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "q"
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 3
+	delay = 6,7,8
+# END DMI
+== b56.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "q"
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 3
+	delay = 6,7,8
+# END DMI
+== b57.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "q"
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 5
+	delay = 6,7,8,6,7
+# END DMI
+== b58.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+# END DMI
+== b59.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+	loop = 3
+	rewind = 1
+# END DMI
+== b60.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+# END DMI
+== b61.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 1
+	frames = 1
+	loop = 4
+	rewind = 1
+	movement = 1
+# END DMI
+== b62.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 2
+	delay = 1,1
+# END DMI
+== b63.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 4
+	frames = 2
+	delay = 1,1
+# END DMI
+== b64.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 4
+	delay = 9,9,9,9
+# END DMI
+== b65.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 8
+	frames = 1
+# END DMI
+== b66.dmi
+# BEGIN DMI
+version = 4.0
+	width = 8
+	height = 6
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 1
+# END DMI
+== b67.dmi
+# BEGIN DMI
+version = 4.0
+	width = 8
+	height = 6
+state = ""
+	dirs = 1
+	frames = 2
+	delay = 1,1
+# END DMI
+== b68.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 1
+state = "y"
+	dirs = 1
+	frames = 1
+# END DMI
+== b69.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 17
+	delay = 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+# END DMI
+== b70.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 16
+	delay = 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+# END DMI
+== b71.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 20
+	delay = 11,12,13,14,11,12,13,14,11,12,13,14,11,12,13,14,11,12,13,14
+# END DMI
+== b72.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "x"
+	dirs = 1
+	frames = 19
+	delay = 11,12,13,14,11,12,13,14,11,12,13,14,11,12,13,14,11,12,14
+# END DMI
+== c1.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	loop = 2
+	rewind = 1
+	hotspot = 1,2,1
+# END DMI
+== c2.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "w"
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	loop = 2
+	rewind = 1
+	hotspot = 1,2,1
+# END DMI
+== c3.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 2
+	delay = 1,1
+	loop = 2
+# END DMI
+== d1.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 1
+	frames = 3
+	delay = 3,4,3
+	loop = 3
+	rewind = 1
+# END DMI
+== d2.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 2
+	delay = 1,1
+	rewind = 1
+# END DMI
+== d3.dmi
+# BEGIN DMI
+version = 4.0
+	width = 2
+	height = 2
+state = "z"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+	loop = 3
+	rewind = 1
+# END DMI
+== d4.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+	loop = 3
+	rewind = 1
+# END DMI
+== e1.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+	loop = 3
+	rewind = 1
+# END DMI
+== e2.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+	loop = 3
+	rewind = 1
+# END DMI
+== e3.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+	loop = 3
+	rewind = 1
+# END DMI
+== e4.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = "z"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+	loop = 3
+	rewind = 1
+# END DMI
+== i1.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+	loop = 3
+	rewind = 1
+# END DMI
+== i10.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 3,4
+	loop = 3
+	rewind = 1
+	movement = 1
+# END DMI
+== i11.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 2
+	delay = 3,4
+# END DMI
+== i12.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 2
+	delay = 9,9
+# END DMI
+== i13.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+# END DMI
+== i14.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 2
+	delay = 1,9
+# END DMI
+== i15.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 4
+	delay = 1,1,1,9
+	rewind = 1
+# END DMI
+== i16.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 1,1
+# END DMI
+== i17.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 5,3
+# END DMI
+== i18.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 3,3
+# END DMI
+== i19.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 5,3
+# END DMI
+== i2.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 6,6
+	loop = 3
+# END DMI
+== i20.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 1,1
+	loop = 3
+	rewind = 1
+# END DMI
+== i21.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 8,8
+	loop = 3
+# END DMI
+== i22.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 4,4
+	loop = 3
+# END DMI
+== i23.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 2
+	delay = 3,4
+	loop = 3
+# END DMI
+== i24.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	hotspot = 1,2,1
+# END DMI
+== i25.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "a"
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	loop = 2
+	rewind = 1
+	hotspot = 1,2,1
+# END DMI
+== i26.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "q"
+	dirs = 1
+	frames = 3
+	delay = 1,2.5,3
+	loop = 2
+	rewind = 1
+	movement = 1
+	hotspot = 1,2,1
+# END DMI
+== i27.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 3
+	delay = 4,4,4
+	hotspot = 1,2,1
+# END DMI
+== i28.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 0.5,0.5
+	loop = 3
+# END DMI
+== i29.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 1
+	loop = 3
+# END DMI
+== i3.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 6,6
+	loop = 3
+	rewind = 1
+# END DMI
+== i4.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 1
+	loop = 3
+# END DMI
+== i5.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 2
+	delay = 1,6
+	loop = 3
+# END DMI
+== i6.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 3
+	delay = 1,1,6
+	loop = 3
+# END DMI
+== i7.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 1
+	frames = 3
+	delay = 1,1,1
+	loop = 3
+# END DMI
+== i8.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 2
+	delay = 1,1
+	loop = 3
+	rewind = 1
+# END DMI
+== i9.dmi
+# BEGIN DMI
+version = 4.0
+	width = 4
+	height = 4
+state = ""
+	dirs = 1
+	frames = 1
+state = "x"
+	dirs = 4
+	frames = 2
+	delay = 1,1
+	loop = 3
+# END DMI

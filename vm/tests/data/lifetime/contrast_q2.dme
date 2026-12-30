@@ -1,0 +1,80 @@
+var/global/datum/n/gh
+/proc/log_(t)
+	world.log << "[t]"
+/datum/n
+	var/name = "?"
+	var/datum/n/v1
+	var/datum/n/v2
+	var/datum/n/v3
+	New(n)
+		name = n
+	Del()
+		log_("Del [name]")
+		..()
+/datum/u
+	var/zu
+	var/name = "?"
+	var/v1
+	var/v2
+	var/v3
+	New(n)
+		name = n
+	Del()
+		log_("Del [name]")
+		..()
+/datum/t
+	var/zt
+	var/name = "?"
+	var/datum/t/v1
+	var/datum/t/v2
+	var/datum/t/v3
+	New(n)
+		name = n
+/proc/n1()
+	var/datum/n/h = new("h1")
+	h.v3 = new /datum/n("v3")
+	h.v1 = new /datum/n("v1")
+	h.v2 = new /datum/n("v2")
+/proc/n2()
+	var/datum/n/h = new("h2")
+	h.v3 = new /datum/n("v3")
+	h.v1 = new /datum/n("v1")
+	h.v2 = new /datum/n("v2")
+	h = null
+	log_("end n2")
+/proc/n3()
+	var/datum/u/h = new("h3")
+	h.v3 = new /datum/u("v3")
+	h.v1 = new /datum/u("v1")
+	h.v2 = new /datum/u("v2")
+	h = null
+	log_("end n3")
+/proc/n4()
+	var/datum/t/h = new("h4")
+	h.v3 = new /datum/t("v3")
+	h.v1 = new /datum/t("v1")
+	h.v2 = new /datum/t("v2")
+	h = null
+	log_("end n4")
+	del h
+/proc/n5()
+	var/datum/n/h = new("h5")
+	var/datum/n/a = new("v3")
+	var/datum/n/b = new("v1")
+	var/datum/n/c = new("v2")
+	h.v3 = a
+	h.v1 = b
+	h.v2 = c
+	a = null
+	b = null
+	c = null
+	h = null
+	log_("end n5")
+/world/New()
+	n1()
+	log_("after n1")
+	n2()
+	n3()
+	n4()
+	n5()
+	del(world)

@@ -1,0 +1,73 @@
+ftp null ok
+run null ok
+ftpname null ok
+ftp num ERR bad file
+run num ERR bad file
+ftpname num ok
+ftp str ok
+run str ok
+ftpname str ok
+ftp list ERR bad file
+run list ERR bad file
+ftpname list ok
+ftp path ERR bad file
+run path ERR bad file
+ftpname path ok
+ftp icon ok
+run icon ok
+ftpname icon ok
+ftp rsc ok
+run rsc ok
+ftpname rsc ok
+ftp mob ERR bad file
+run mob ERR bad file
+ftpname mob ok
+ftp datum ok
+run datum ok
+ftpname datum ok
+ftp file ok
+run file ok
+ftpname file ok
+ftp savefile ERR bad file
+run savefile ERR bad file
+ftpname savefile ok
+ftp regex ok
+run regex ok
+ftpname regex ok
+ftp image ERR bad file
+run image ERR bad file
+ftpname image ok
+ftp world ERR bad file
+run world ERR bad file
+ftpname world ok
+ftp sound ok
+run sound ok
+ftpname sound ok
+ftp obj ERR bad file
+run obj ERR bad file
+ftpname obj ok
+ftp alist ERR bad file
+run alist ERR bad file
+ftpname alist ok
+ftp matrix ok
+run matrix ok
+ftpname matrix ok
+ftp database ok
+run database ok
+ftpname database ok
+ftp exception ok
+run exception ok
+ftpname exception ok
+ftp proc ERR bad file
+run proc ERR bad file
+ftpname proc ok
+ftp vector ERR bad file
+run vector ERR bad file
+ftpname vector ok
+ftp anon ok
+run anon ok
+ftpname anon ok
+ftp missing ok
+run missing ok
+ftpname missing ok
+targets ok

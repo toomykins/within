@@ -1,0 +1,108 @@
+#define TRY(e) if(1) { try { L("[#e] = [S(e)]") } catch(var/exception/xx) { L("[#e] ! [xx.name]") } }
+#define DO(e) if(1) { try { e; L("[#e] ok") } catch(var/exception/xx) { L("[#e] ! [xx.name]") } }
+/proc/L(t)
+	world.log << t
+/proc/S(v)
+	if(isnull(v)) return "null"
+	if(istext(v)) return "'[v]'"
+	if(istype(v,/matrix))
+		var/matrix/M = v
+		return "M([M.a],[M.b],[M.c],[M.d],[M.e],[M.f])"
+	if(islist(v))
+		var/list/l = v
+		. = "list("
+		for(var/i = 1 to l.len) . += (i>1?",":"") + S(l[i])
+		return . + ")"
+	return "[v]"
+var/zero = 0
+
+/proc/part_t4()
+	var/line = ""
+	for(var/c = 1 to 70000)
+		if(c >= 0xd800 && c < 0xe000) continue
+		var/s = ascii2text(c)
+		if(length(trimtext("[s]a")) == 1) line += " [c]"
+	world.log << "trim[line]"
+	line = ""
+	for(var/c = 128 to 255)
+		if(length(trimtext("a[ascii2text(c)]")) == 1) line += " [c]"
+	world.log << "end[line]"
+	for(var/s in list("http://a.b/c d?x=1&y=%20","%zz%4","a%2gb%","\n[ascii2text(13)]\n[ascii2text(13)]","é~!*'();:@&=+$,/?#\[]\"<>\\^`{|}","%00%0a%0d%25"))
+		for(var/f in list(0,1,2,-1,null,0.5,1.5,"1"))
+			world.log << "[isnull(f)?"null":f] [url_encode(s,f)]"
+		world.log << "def [url_encode(s)] dec [url_decode(s)] l2p [list2params(list(s))] [list2params(list("k"=s))]"
+	world.log << "[html_encode("a\nb  c\td")]"
+
+/proc/t6_esc(t)
+	. = ""
+	for(var/i = 1 to length(t))
+		. += "[text2ascii(t,i)] "
+/proc/part_t6()
+	var/cr = ascii2text(13)
+	for(var/s in list("a[cr]\nb","[cr]\n","\n","[cr]","a\n\nb","[cr][cr]\n","\n[cr]"))
+		world.log << "[url_encode(s)] [url_encode(s,1)] [url_encode(s,2)] [list2params(list(s))] [t6_esc(url_decode(url_encode(s)))]"
+	for(var/s in list("%41%4","%4g","%","%%41","%e9%20x","%c3%a9","a%","%zz","%0","%00","%25","%2525","~","a%0Ab"))
+		world.log << "[s]: [url_encode(s,1)] [url_encode(s)] [t6_esc(url_decode(s))]"
+	world.log << html_encode("visit http://example.com/?a=1&b=2 & <ok>")
+	for(var/s in list("http://a?b&c","&","https://x&y z&w","www.a.com/?a&b","ftp://a&b","http://a&b\"c&d","byond://?src=1&x=2 &","http:&","mailto:a&b","(http://a&b)&","http://a&b<c&d","http://a&b'c&d","http://a&b\nc&d","xhttp://a&b","HTTP://a&b","a://b&c","telnet://a&b","http://a&b)&c","http:/a&b","http://é&b","http://a&b&lt;&c","?a=1&b","file://a&b","ed2k://a&b","javascript:a&b","irc://a&b","a.com?x&y","http://&","&http://a&b"))
+		world.log << "[s] => [html_encode(s)] => [html_decode(html_encode(s))]"
+
+/proc/part_t7()
+	var/l1 = "", l2 = "", l3 = "", l4 = ""
+	for(var/c in 1 to 300)
+		var/x = ascii2text(c)
+		if(!findtextEx(html_encode("http://a[x]&b"), "&amp;b")) l1 += " [c]"
+		if(!findtextEx(html_encode("http://[x]&b"), "&amp;b")) l2 += " [c]"
+		if(!findtextEx(html_encode("[x]://a&b"), "&amp;b")) l3 += " [c]"
+		if(!findtextEx(html_encode("http:/[x]/a&b"), "&amp;b")) l4 += " [c]"
+	world.log << "body[l1]"
+	world.log << "first[l2]"
+	world.log << "scheme[l3]"
+	world.log << "slash[l4]"
+	for(var/s in list("://a&b","http://a.&b","http://a...","http://a/&","http://a/&b&","http://&a","http://a&","http://a&&","http://a& b&c","x http://a&b, c&d","http://a&b,c&d","http://a&b http://c&d","http://a:80&b","http://a/b/c?d&e#f&g","http://a://b&c","http:///a&b","http://a&b://c&d","http://a&b\tc&d","http://a&b&#34;c","1http://a&b"))
+		world.log << "[s] => [html_encode(s)]"
+	var/t = ""
+	for(var/c in 1 to 300)
+		var/e = html_encode(ascii2text(c))
+		if(e != ascii2text(c)) t += " [c]=[e]"
+	world.log << t
+
+/proc/part_t9()
+	for(var/c = 70001 to 200000)
+		if(c >= 0xd800 && c < 0xe000) continue
+		var/s = ascii2text(c)
+		var/u = uppertext(s)
+		var/l = lowertext(s)
+		if(u != s || l != s)
+			world.log << "[c] [text2ascii_char(u)] [length(u)] [text2ascii_char(l)] [length(l)] [findtext(s,u)][findtext(u,s)][findtext(s,l)][findtext(l,s)][findtext(u,l)] [cmptext(s,u)][cmptext(s,l)][cmptext(u,l)] [sorttext(s,u)][sorttext(s,l)]"
+
+/proc/t11_esc(t)
+	. = ""
+	for(var/i = 1 to length_char(t))
+		. += "[text2ascii_char(t,i)] "
+/proc/part_t11()
+	for(var/s in list("x%0d%0ay","%0d%0d%0az","%0dq%0a","%0a%0d","%0a","%0d","a%0d","%0d%0a%0d%0a"))
+		var/list/L = params2list("a=[s]&[s]")
+		world.log << "[s]: [t11_esc(url_decode(s))] | [t11_esc(L["a"])] | [t11_esc(L[2])]"
+	for(var/nd in list("ab","Ab","aB","AB","a1","A1","1a","1A","яа","Яа","яА","a b","a B"))
+		for(var/s in list("ab Ab aB AB","a1 A1 1a 1A","яа Яа яА ЯА","a b A B a B"))
+			if(findtext(s,nd))
+				world.log << "[s] | [nd]: [replacetext(s,nd,"xyz")] | [replacetext_char(s,nd,"xyz")] | [replacetext(s,nd,"XYz")]"
+	world.log << "regex"
+	var/regex/r = regex("one","gi")
+	world.log << "[replacetext("One ONE one", r, "two")] [r.Replace("One ONE one","two")]"
+	r = regex("one","i")
+	world.log << "[replacetext("One ONE one", r, "two")] [r.Replace("One ONE one","two")]"
+
+/world/New()
+	L("-- t4")
+	part_t4()
+	L("-- t6")
+	part_t6()
+	L("-- t7")
+	part_t7()
+	L("-- t9")
+	part_t9()
+	L("-- t11")
+	part_t11()
+	del(src)

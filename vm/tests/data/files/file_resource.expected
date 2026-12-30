@@ -1,0 +1,7 @@
+F2T lit="compiled\nresource text\n"
+F2T var="compiled\nresource text\n"
+FILE file_resource.txt isfile=1 same=1 f2t="compiled\nresource text\n"
+FEXISTS null null null
+T2F 0 after="compiled\nresource text\n"
+FDEL err: bad file
+F2T num=null null=null

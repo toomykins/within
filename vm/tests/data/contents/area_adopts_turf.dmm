@@ -1,0 +1,11 @@
+"a" = (/turf,/area)
+"b" = (/turf,/area/two{name="edited"})
+"c" = (/turf,/area/two)
+"d" = (/turf,/area/three{name="edited"})
+
+(1,1,1) = {"
+aaa
+abb
+aac
+add
+"}

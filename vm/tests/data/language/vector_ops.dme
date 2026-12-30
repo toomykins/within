@@ -1,0 +1,148 @@
+// /vector: components, len and size, the operators (a compound one changes its left side), text, and the procs.
+
+/proc/s(vector/v)
+	if(isnull(v))
+		return "null"
+	if(!istype(v, /vector))
+		return "\[[v]\]"
+	return "([v.x],[v.y],[v.z]) len=[v.len] size=[v.size]"
+
+/proc/t(name, x)
+	world.log << "[name]: [s(x)]"
+
+/proc/try1(name, vector/a, b, op)
+	try
+		switch(op)
+			if("-")
+				t(name, a - b)
+			if("+")
+				t(name, a + b)
+			if("*")
+				t(name, a * b)
+			if("/")
+				t(name, a / b)
+	catch(var/exception/e)
+		world.log << "[name]: ERR [e.name]"
+
+/proc/part1()
+	var/vector/a = vector(3, 4)
+	var/vector/b = vector(1, 2, 2)
+	var/n = 2
+	t("a", a)
+	t("b", b)
+	t("a-b", a - b)
+	t("a+b", a + b)
+	t("a*n", a * n)
+	t("n*a", n * a)
+	t("a/n", a / n)
+	t("-a", -a)
+	t("a*b", a * b)
+	t("a==a2", a == vector(3, 4))
+	t("a!=b", a != b)
+	t("a.size", a.size)
+	t("b.size", b.size)
+	t("text", "[a]")
+	var/vector/c = a
+	c += b
+	t("c+=b", c)
+	t("a after", a)
+	var/vector/d = vector(1, 1)
+	d *= 3
+	t("d*=3", d)
+	var/vector/e = vector(1.5, -2.5)
+	t("e", e)
+	t("a.Dot(b)", a.Dot(b))
+	t("cross", a.Cross(b))
+	t("norm", a.Normalize())
+	t("interp", a.Interpolate(b, 0.5))
+	t("turn", vector(1, 0).Turn(90))
+	a.size = 10
+	t("a.size=10", a)
+	t("v1", vector(7))
+	t("a-num", a - 1)
+	t("a+num", a + 1)
+	t("vector(a)", vector(a))
+	t("list", vector(list(1, 2, 3)))
+
+/proc/part2()
+	var/vector/a = vector(3, 4)
+	var/vector/n = a.Normalize()
+	t("a after Normalize", a)
+	t("n", n)
+	world.log << "same=[n == a]"
+	t("turn01", vector(0, 1).Turn(90))
+	t("turn10-90", vector(1, 0).Turn(-90))
+	t("turn45", vector(2, 0).Turn(45))
+	try1("a-1", vector(3, 4), 1, "-")
+	try1("a+1", vector(3, 4), 1, "+")
+	try1("a+null", vector(3, 4), null, "+")
+	try1("a*null", vector(3, 4), null, "*")
+	try1("a/0", vector(3, 4), 0, "/")
+	try1("a/b", vector(3, 4), vector(1, 2), "/")
+	try1("a+list", vector(3, 4), list(1, 2), "+")
+	t("copy", vector(vector(1, 2, 3)))
+	t("fromlist", vector(list(5, 6)))
+	t("fromlist3", vector(list(5, 6, 7)))
+	var/vector/b = vector(1, 2)
+	var/vector/c = b
+	c -= vector(1, 1, 1)
+	t("c-=", c)
+	t("b", b)
+	var/vector/d = vector(2, 4)
+	d /= 2
+	t("d/=2", d)
+	var/vector/e = vector(1, 2)
+	e = e * 2
+	t("e*2", e)
+	var/vector/z = vector(0, 0)
+	t("norm0", z.Normalize())
+	var/vector/q = vector(1, 1)
+	q.x = 5
+	q.z = 2
+	t("q.z=2", q)
+	q.len = 3
+	t("q.len=3", q)
+	world.log << "text3 [vector(1.5, 2, 3)]"
+	world.log << "dot2 [vector(1,2).Dot(vector(3,4,5))]"
+	world.log << "type [vector(1,2).type] istype [istype(vector(1,2), /vector)]"
+
+/proc/part3()
+	var/vector/a = vector(1, 0)
+	var/vector/r = a.Turn(90)
+	t("turn ret", r)
+	t("turn a", a)
+	world.log << "turn same=[r == a]"
+	var/vector/b = vector(1, 2, 3)
+	var/vector/i = b.Interpolate(vector(3, 2, 1), 0.25)
+	t("interp ret", i)
+	t("interp b", b)
+	var/vector/c = vector(3, 4)
+	c.size = 10
+	t("size=10", c)
+	var/vector/z = vector(0, 0)
+	z.size = 5
+	t("zero size=5", z)
+	var/vector/q = vector(1, 1)
+	q.len = 3
+	t("q.len=3", q)
+	q.z = 4
+	t("q.z=4", q)
+	q.len = 2
+	t("q.len=2", q)
+	world.log << "text [vector(1.5, 2, 3)] [vector(1, 2)] [vector(-0.5, 1e6)]"
+	world.log << "dot [vector(1,2).Dot(vector(3,4,5))] cross [s(vector(1,0,0).Cross(vector(0,1,0)))]"
+	world.log << "cross2 [s(vector(1,2).Cross(vector(3,4)))]"
+	world.log << "type [vector(1,2).type] istype [istype(vector(1,2), /vector)]"
+	var/vector/m = vector(2, 3)
+	var/vector/k = m
+	k = k + vector(1, 1)
+	t("m after k=k+", m)
+	world.log << "neg [s(-vector(1, -2, 3))]"
+	world.log << "div [s(vector(3, 4, 5) / vector(1, 2))]"
+
+/world/New()
+	..()
+	part1()
+	part2()
+	part3()
+	shutdown()

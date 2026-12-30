@@ -1,0 +1,7 @@
+"a" = (/turf/space,/area/zone)
+"b" = (/obj/thing,/turf/space,/area/zone)
+"c" = (/obj/other,/turf/space,/area/zone)
+
+(1,1,1) = {"
+abc
+"}

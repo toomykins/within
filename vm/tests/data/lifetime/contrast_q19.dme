@@ -1,0 +1,37 @@
+#include "contrast_q19.dmm"
+/proc/log_(t)
+	world.log << "[t]"
+/turf/t
+	name = "tt"
+/turf/u
+	name = "uu"
+/obj/o
+	name = "oo"
+/obj/p
+	name = "pp"
+/area/ar
+	name = "ar"
+/world/New()
+	var/turf/T1 = locate(1,1,1)
+	var/turf/T2 = locate(2,1,1)
+	new /obj/o(T2)
+	new /obj/p(T1)
+	new /obj/o(T1)
+	var/area/A = locate(/area/ar)
+	var/s = ""
+	for(var/atom/X in A.contents)
+		s += "[X.name]@[X.x],[X.y] "
+	log_("area contents: [s]")
+	var/s2 = ""
+	for(var/atom/X in orange(0, T1))
+		s2 += "[X.name]@[X.x],[X.y] "
+	log_("orange0: [s2]")
+	var/s3 = ""
+	for(var/atom/X in range(0, T1))
+		s3 += "[X.name]@[X.x],[X.y] "
+	log_("range0: [s3]")
+	var/s4 = ""
+	for(var/atom/X in world)
+		s4 += "[X.name] "
+	log_("world: [s4]")
+	del(world)

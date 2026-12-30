@@ -1,0 +1,63 @@
+/proc/say(t)
+	world.log << "[t]"
+
+/proc/sw(x)
+	switch(x)
+		if(1)
+			return "one"
+		if(2, 3)
+			return "two-three"
+		if(4 to 9)
+			return "four-nine"
+		if("a", "b")
+			return "ab"
+		if("hello")
+			return "hello"
+		else
+			return "other"
+
+/proc/loops(n)
+	var/o = ""
+	var/i = 0
+	while(i < n)
+		i++
+		if(i == 2)
+			continue
+		if(i == 6)
+			break
+		o += "w[i] "
+	do
+		i--
+		o += "d[i] "
+	while(i > 3)
+	for(var/a = 1, a <= 3, a++)
+		for(var/b = 1, b <= 3, b++)
+			if(b == 2)
+				continue
+			if(a == 3)
+				break
+			o += "[a][b] "
+	return o
+
+/proc/logic(a, b)
+	return "[a && b] [a || b] [!a] [(a && b) || 5] [a ? "t" : "f"]"
+
+/proc/fib(n)
+	if(n < 2)
+		return n
+	return fib(n - 1) + fib(n - 2)
+
+/proc/dotvar()
+	. = 5
+	. += 2
+	return
+
+/world/New()
+	for(var/v in list(1, 2, 3, 5, 9, 10, "a", "b", "hello", "z", 0))
+		say("sw([v]) = [sw(v)]")
+	say(loops(10))
+	say(logic(1, 0))
+	say(logic(0, 3))
+	say(logic("x", "y"))
+	say("fib=[fib(15)] dot=[dotvar()]")
+	del(src)

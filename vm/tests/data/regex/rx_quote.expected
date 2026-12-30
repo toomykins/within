@@ -1,0 +1,180 @@
+start
+rx0 obj name="a.b" flags=null
+rx1 val "a\\.b" text=1 null=0
+rx2 val "a.b" text=1 null=0
+rx3 ERR Unknown regex operation
+rx4 obj name="a.b" flags=null
+rx5 val "a\\.b" text=1 null=0
+rx6 val "a.b" text=1 null=0
+rx7 obj name="a.b" flags=null
+rx8 obj name="a$b" flags=null
+rx9 val "a\\$b" text=1 null=0
+rx10 val "a$$b" text=1 null=0
+rx11 ERR Unknown regex operation
+rx12 obj name="a$b" flags=null
+rx13 val "a\\$b" text=1 null=0
+rx14 val "a$$b" text=1 null=0
+rx15 obj name="a$b" flags=null
+rx16 obj name="a\\b" flags=null
+rx17 val "a\\\\b" text=1 null=0
+rx18 val "a\\b" text=1 null=0
+rx19 ERR Unknown regex operation
+rx20 obj name="a\\b" flags=null
+rx21 val "a\\\\b" text=1 null=0
+rx22 val "a\\b" text=1 null=0
+rx23 obj name="a\\b" flags=null
+rx24 obj name="" flags=null
+rx25 val "" text=1 null=0
+rx26 val "" text=1 null=0
+rx27 ERR Unknown regex operation
+rx28 obj name="" flags=null
+rx29 val "" text=1 null=0
+rx30 val "" text=1 null=0
+rx31 obj name="" flags=null
+rx32 obj name="plain" flags=null
+rx33 val "plain" text=1 null=0
+rx34 val "plain" text=1 null=0
+rx35 ERR Unknown regex operation
+rx36 obj name="plain" flags=null
+rx37 val "plain" text=1 null=0
+rx38 val "plain" text=1 null=0
+rx39 obj name="plain" flags=null
+rx40 ERR Regex fail: * + {} operand could be empty
+rx41 val "\\\\\\^\\$\\*\\+\\?\\.\\(\\)\\|\\{\\}\\[\\]-/" text=1 null=0
+rx42 val "\\^$$*+?.()|{}[]-/" text=1 null=0
+rx43 ERR Unknown regex operation
+rx44 ERR Regex fail: * + {} operand could be empty
+rx45 val "\\\\\\^\\$\\*\\+\\?\\.\\(\\)\\|\\{\\}\\[\\]-/" text=1 null=0
+rx46 val "\\^$$*+?.()|{}[]-/" text=1 null=0
+rx47 ERR Regex fail: * + {} operand could be empty
+rx48 obj name="a\tb\nc\rd" flags=null
+rx49 val "a\\tb\\nc\\rd" text=1 null=0
+rx50 val "a\tb\nc\rd" text=1 null=0
+rx51 ERR Unknown regex operation
+rx52 obj name="a\tb\nc\rd" flags=null
+rx53 val "a\\tb\\nc\\rd" text=1 null=0
+rx54 val "a\tb\nc\rd" text=1 null=0
+rx55 obj name="a\tb\nc\rd" flags=null
+rx56 obj name="caf\u00e9 \u4e2d" flags=null
+rx57 val "caf\u00e9 \u4e2d" text=1 null=0
+rx58 val "caf\u00e9 \u4e2d" text=1 null=0
+rx59 ERR Unknown regex operation
+rx60 obj name="caf\u00e9 \u4e2d" flags=null
+rx61 val "caf\u00e9 \u4e2d" text=1 null=0
+rx62 val "caf\u00e9 \u4e2d" text=1 null=0
+rx63 obj name="caf\u00e9 \u4e2d" flags=null
+rx64 obj name="\"quoted\" 'q'" flags=null
+rx65 val "\"quoted\" 'q'" text=1 null=0
+rx66 val "\"quoted\" 'q'" text=1 null=0
+rx67 ERR Unknown regex operation
+rx68 obj name="\"quoted\" 'q'" flags=null
+rx69 val "\"quoted\" 'q'" text=1 null=0
+rx70 val "\"quoted\" 'q'" text=1 null=0
+rx71 obj name="\"quoted\" 'q'" flags=null
+rx72 obj name="#<>&;:!~@%=," flags=null
+rx73 val "#<>&;:!~@%=," text=1 null=0
+rx74 val "#<>&;:!~@%=," text=1 null=0
+rx75 ERR Unknown regex operation
+rx76 obj name="#<>&;:!~@%=," flags=null
+rx77 val "#<>&;:!~@%=," text=1 null=0
+rx78 val "#<>&;:!~@%=," text=1 null=0
+rx79 obj name="#<>&;:!~@%=," flags=null
+rx80 obj name=" x " flags=null
+rx81 val " x " text=1 null=0
+rx82 val " x " text=1 null=0
+rx83 ERR Unknown regex operation
+rx84 obj name=" x " flags=null
+rx85 val " x " text=1 null=0
+rx86 val " x " text=1 null=0
+rx87 obj name=" x " flags=null
+rx88 ERR Regex fail: illegal backreference
+rx89 val "\\$1 \\$\\$ \\\\1" text=1 null=0
+rx90 val "$$1 $$$$ \\1" text=1 null=0
+rx91 ERR Unknown regex operation
+rx92 ERR Regex fail: illegal backreference
+rx93 val "\\$1 \\$\\$ \\\\1" text=1 null=0
+rx94 val "$$1 $$$$ \\1" text=1 null=0
+rx95 ERR Regex fail: illegal backreference
+rx96 obj name="a.b" flags="i"
+rx97 obj name="a.b" flags="g"
+rx98 obj name="a.b" flags=null
+rx99 obj name="a.b" flags=null
+rx100 obj name="a.b" flags="1"
+rx101 ERR Invalid regex
+rx102 ERR Unknown regex operation
+rx103 ERR Unknown regex operation
+rx104 ERR Unknown regex operation
+rx105 ERR Invalid regex
+rx106 ERR Unknown regex operation
+rx107 ERR Unknown regex operation
+rx108 ERR Unknown regex operation
+rx109 ERR Invalid regex
+rx110 ERR Invalid regex
+rx111 ERR Invalid regex
+rx112 ERR Invalid regex
+rx113 ERR Unknown regex operation
+rx114 ok name="a" flags=null
+rx115 ERR Unknown regex operation
+rx116 ok name="" flags=null
+rx117 ok name="" flags="g"
+rx118 ok name="a" flags=null
+rx119 ok name="a" flags=null
+rx120 obj name="a.b" flags=null
+rx121 obj name="a.b" flags=null
+rx122 obj name="a.b" flags=null
+rx123 obj name="a.b" flags=null
+rx124 val "a\\.b" text=1 null=0
+rx125 obj name="a.b" flags=null
+rx126 ERR Invalid regex
+rx127 obj name="a.b" flags=null
+rx128 ERR Invalid regex
+rx129 ERR Invalid regex
+rx130 ERR Invalid regex
+rx131 ERR Invalid regex
+rx132 ERR Invalid regex
+rx133 obj name="a.b" flags="i"
+rx134 obj name="a.b" flags="i"
+rx135 obj name="a.b" flags="i"
+rx136 ERR Unknown regex operation
+rx137 ERR Invalid regex
+rx138 obj name="a.b" flags=null
+rx139 obj name="a.b" flags=null
+rx140 ERR Wrong number of arguments in regex operation
+rx141 ERR Invalid regex
+rx142 val null text=0 null=1
+rx143 ERR Wrong number of arguments in regex operation
+rx144 ERR Wrong number of arguments in regex operation
+rx145 ERR Wrong number of arguments in regex operation
+rx146 ERR Wrong number of arguments in regex operation
+rx147 ERR Wrong number of arguments in regex operation
+rx148 ERR Wrong number of arguments in regex operation
+rx149 ERR Wrong number of arguments in regex operation
+rx150 ERR Invalid regex
+rx151 ERR Invalid regex
+rx152 ERR Invalid regex
+rx153 ERR Invalid regex
+rx154 ERR Unknown regex operation
+rx155 obj name="a.b" flags="i"
+rx156 ERR Unknown regex operation
+rx157 val "a\\.b" text=1 null=0
+rx158 obj name="a.b" flags="i"
+rx159 val "a\\.b" text=1 null=0
+rx160 obj name="a.b" flags=null
+rx161 val "a.b" text=1 null=0
+rx162 ERR Unknown regex operation
+rx163 ERR Unknown regex operation
+rx164 ERR Invalid regex
+rx165 ERR Unknown regex operation
+rx166 ERR Unknown regex operation
+rx167 ERR Unknown regex operation
+rx168 val "a\\.b" text=1 null=0
+rx169 val "a.b" text=1 null=0
+rx170 obj name="a.b" flags="i"
+rx171 val "a\\.b" text=1 null=0
+rx172 val "a\\.b" text=1 null=0
+rx173 obj name="a.b" flags="i"
+rx174 val "a\\.b" text=1 null=0
+rx175 obj name="a.b" flags=null
+rx176 obj name="a.b" flags=null
+rx177 val "a\\.b" text=1 null=0
+end

@@ -1,0 +1,13 @@
+start
+calls done gn=1200000
+Infinite loop suspected--switching proc to background.
+If it is not an infinite loop, either do 'set background=1' or set world.loop_checks=0.
+proc name: spin (/proc/spin)
+  usr: (src)
+  src: null
+  call stack:
+spin()
+world: New()
+observer ran while spin is looping: 1
+spin done
+New done

@@ -1,0 +1,17 @@
+file2text -> 2
+flist -> 1
+text2file -> 1
+fcopy src -> 1
+fcopy dst -> 1
+fdel -> 1
+md5 -> 32
+fcopy_rsc -> rel.txt
+file << -> 1
+savefile -> 1
+ExportText -> 1
+ImportText -> 1
+database new -> 1
+database Open -> 1
+icon -> /icon
+world.log -> 1
+length -> 2

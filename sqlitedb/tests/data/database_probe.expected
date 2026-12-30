@@ -1,0 +1,220 @@
+R:pre_exists=n:0
+R:post_new_exists=n:1
+R:fresh: dberr=n:0 dbmsg=t:<>
+R:dtext abs=1 tail=t.db
+R:ctor: text=<CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT, pts REAL, b BLOB, n, u TEXT UNIQUE)>
+R:freshq: err=n:0 msg=t:<>
+R:create=n:1
+R:create_rows=n:0
+R:create_cols=l[]
+R:create_next=n:0
+R:create_next: err=n:1 msg=t:<table t already exists>
+R:ins: text=<INSERT INTO t(name, pts, b, n, u) VALUES ('foo', 1.5, NULL, 1, 'u1')>
+R:ins=n:1
+R:ins_rows=n:1
+R:uniq=n:1
+R:uniq: err=n:19 msg=t:<column u is not unique>
+R:uniq: dberr=n:19 dbmsg=t:<column u is not unique>
+R:uniq_rows=n:0
+R:params: text=<SELECT NULL, NULL, 'a''b"c?d', NULL, '', '5', NULL, 7>
+R:nums: text=<0,-1,1.5,0.1,0.333333,123456792,16777216,33554432,2.14748e+09,-2147483648,3e+09,1e-05,1e+30,0,12345.7,inf,-inf,>
+R:appends: text=<AB25>
+R:addadd=n:1
+R:addadd_row=l[t:<a>=n:1,t:<b>=n:2,]
+R:add_after_exec: text=<SELECT 3 AS c>
+R:add_after_exec_next=n:0
+R:add_after_exec_cols=null
+R:few=n:1
+R:few: err=n:0 msg=t:<>
+R:few_row=l[t:<1>=n:1,t:<?>,]
+R:many=n:1
+R:many_row=l[t:<1>=n:1,]
+R:qlit=n:0
+R:qlit: err=n:1 msg=t:<near "x''": syntax error>
+R:numbered=n:0
+R:numbered: err=n:1 msg=t:<near "2": syntax error>
+R:lit_exec=n:1
+R:lit_before_next=l[t:<7>,t:<7.25>,t:<'txt'>,t:<x'41420043'>,t:<NULL>,t:<9007199254740993>,t:<123456789>,t:<-0.0>,t:<1e400>,t:<2.5e-3>,t:<'12'>,]
+R:lit_getcol_before_next=null
+R:lit_row=l[t:<7>=n:7,t:<7.25>=n:7.25,t:<'txt'>=t:<txt>,t:<x'41420043'>,t:<NULL>,t:<9007199254740993>=n:9.00719925474e+15,t:<123456789>=n:123456792,t:<-0.0>=n:-0,t:<1e400>=n:inf,t:<2.5e-3>=n:0.00249999994412,t:<'12'>=t:<12>,]
+R:getcol-1=null
+R:cols-1=t:<>
+R:getcol0=null
+R:cols0=t:<>
+R:getcol0.5=n:7
+R:cols0.5=t:<7>
+R:getcol1=n:7
+R:cols1=t:<7>
+R:getcol1.9=n:7
+R:cols1.9=t:<7>
+R:getcol2=n:7.25
+R:cols2=t:<7.25>
+R:getcol3=t:<txt>
+R:cols3=t:<'txt'>
+R:getcol4=null
+R:cols4=t:<x'41420043'>
+R:getcol5=null
+R:cols5=t:<NULL>
+R:getcol6=n:9.00719925474e+15
+R:cols6=t:<9007199254740993>
+R:getcol7=n:123456792
+R:cols7=t:<123456789>
+R:getcol8=n:-0
+R:cols8=t:<-0.0>
+R:getcol9=n:inf
+R:cols9=t:<1e400>
+R:getcol10=n:0.00249999994412
+R:cols10=t:<2.5e-3>
+R:getcol11=t:<12>
+R:cols11=t:<'12'>
+R:getcol12=null
+R:cols12=t:<>
+R:cols_null=l[t:<7>,t:<7.25>,t:<'txt'>,t:<x'41420043'>,t:<NULL>,t:<9007199254740993>,t:<123456789>,t:<-0.0>,t:<1e400>,t:<2.5e-3>,t:<'12'>,]
+R:cols_text=l[t:<7>,t:<7.25>,t:<'txt'>,t:<x'41420043'>,t:<NULL>,t:<9007199254740993>,t:<123456789>,t:<-0.0>,t:<1e400>,t:<2.5e-3>,t:<'12'>,]
+R:getcol_null=null
+R:after_oob: err=n:0 msg=t:<>
+R:getcol_text=null
+R:getcol_text_resumed=n:1
+R:getcol_text_caught=t:<type mismatch: "b" - 1>
+R:sel=n:1
+R:sel_cols=l[t:<id>,t:<name>,t:<pts>,t:<b>,t:<n>,t:<u>,]
+R:sel_n1=n:1
+R:sel_row1=l[t:<id>=n:1,t:<name>=t:<foo>,t:<pts>=n:1.5,t:<b>,t:<n>=n:1,t:<u>=t:<u1>,]
+R:sel_n2=n:0
+R:sel_after_end=l[t:<id>,t:<name>,t:<pts>,t:<b>,t:<n>,t:<u>,]
+R:sel_n3=n:1
+R:sel_rows=n:0
+R:rerun_exec=n:1
+R:rerun_count1=n:2
+R:rerun_next=n:0
+R:rerun_next: err=n:19 msg=t:<column x is not unique>
+R:rerun_count2=n:2
+R:rerun_rowdata=l[]
+R:rerun_reset=n:0
+R:rerun_reset: err=n:19 msg=t:<column x is not unique>
+R:upd_rows=n:2
+R:q2_rows_fresh=n:0
+R:q2_rows_shared=n:2
+R:q2_rows_closed=n:0
+R:q2_next_closed=n:0
+R:q2_reexec=n:1
+R:add_after_close: text=<X>
+R:late_exec=n:1
+R:late_exec: err=n:0 msg=t:<>
+R:late_n1=n:1
+R:late_n2=n:0
+R:late_n2: err=n:1 msg=t:<integer overflow>
+R:late_n2: dberr=n:1 dbmsg=t:<integer overflow>
+R:late_reset1=n:0
+R:late_reset2=n:1
+R:late_reset2: err=n:0 msg=t:<>
+R:late_after_reset=n:1
+R:first_exec=n:1
+R:first_exec: err=n:1 msg=t:<integer overflow>
+R:first_reset=n:0
+R:bad=n:0
+R:bad: err=n:1 msg=t:<near "SELEKT": syntax error>
+R:bad: dberr=n:1 dbmsg=t:<near "SELEKT": syntax error>
+R:bad_next=n:0
+R:bad_cols=null
+R:bad_cols1=t:<>
+R:bad_reset=n:0
+R:add_clears_err: err=n:0 msg=t:<>
+R:good_clears_db: dberr=n:0 dbmsg=t:<>
+R:e:SELECT * FROM nope=n:0
+R:e:SELECT * FROM nope: err=n:1 msg=t:<no such table: nope>
+R:e:SELECT nosuchfunc(1)=n:0
+R:e:SELECT nosuchfunc(1): err=n:1 msg=t:<no such function: nosuchfunc>
+R:e:SELECT zz FROM t=n:0
+R:e:SELECT zz FROM t: err=n:1 msg=t:<no such column: zz>
+R:e:INSERT INTO t(id) VALUES (1)=n:1
+R:e:INSERT INTO t(id) VALUES (1): err=n:19 msg=t:<PRIMARY KEY must be unique>
+R:e:CREATE TABLE c(i INTEGER PRIMARY KEY, tp TEXT, u1, u2, nn NOT NULL DEFAULT 0, ck CHECK(ck > 0), UNIQUE(u1, u2))=n:1
+R:e:CREATE TABLE c(i INTEGER PRIMARY KEY, tp TEXT, u1, u2, nn NOT NULL DEFAULT 0, ck CHECK(ck > 0), UNIQUE(u1, u2)): err=n:0 msg=t:<>
+R:e:CREATE TABLE c2(tp TEXT PRIMARY KEY, uu UNIQUE)=n:1
+R:e:CREATE TABLE c2(tp TEXT PRIMARY KEY, uu UNIQUE): err=n:0 msg=t:<>
+R:e:INSERT INTO c(u1, u2) VALUES (1, 1)=n:1
+R:e:INSERT INTO c(u1, u2) VALUES (1, 1): err=n:0 msg=t:<>
+R:e:INSERT INTO c(u1, u2) VALUES (1, 1)=n:1
+R:e:INSERT INTO c(u1, u2) VALUES (1, 1): err=n:19 msg=t:<columns u1, u2 are not unique>
+R:e:INSERT INTO c(nn) VALUES (NULL)=n:1
+R:e:INSERT INTO c(nn) VALUES (NULL): err=n:19 msg=t:<c.nn may not be NULL>
+R:e:INSERT INTO c(ck) VALUES (-1)=n:1
+R:e:INSERT INTO c(ck) VALUES (-1): err=n:19 msg=t:<constraint failed>
+R:e:INSERT INTO c2 VALUES ('a', 1)=n:1
+R:e:INSERT INTO c2 VALUES ('a', 1): err=n:0 msg=t:<>
+R:e:INSERT INTO c2 VALUES ('a', 2)=n:1
+R:e:INSERT INTO c2 VALUES ('a', 2): err=n:19 msg=t:<column tp is not unique>
+R:e:INSERT INTO c2 VALUES ('b', 1)=n:1
+R:e:INSERT INTO c2 VALUES ('b', 1): err=n:19 msg=t:<column uu is not unique>
+R:e:SELECT 1; SELEKT=n:1
+R:e:SELECT 1; SELEKT: err=n:0 msg=t:<>
+R:e:   =n:1
+R:e:   : err=n:21 msg=t:<not an error>
+R:e:-- c=n:1
+R:e:-- c: err=n:21 msg=t:<not an error>
+R:e:=n:0
+R:e:: err=n:0 msg=t:<>
+R:multi=n:1
+R:multi_count=n:3
+R:utf8=n:1
+R:D_after_D2_bad: dberr=n:0 dbmsg=t:<>
+R:D2_after_D2_bad: dberr=n:1 dbmsg=t:<near "SELEKT": syntax error>
+R:tx_same_path=n:4
+R:tx_other_path=n:3
+R:locked=n:1
+R:locked: err=n:5 msg=t:<database is locked>
+R:tx_text_path=n:1
+R:unlocked_next=n:0
+R:unlocked_next: err=n:19 msg=t:<column x is not unique>
+R:unlocked_reset=n:0
+R:unlocked_reset: err=n:19 msg=t:<column x is not unique>
+R:abandoned_row=n:1
+R:other_conn_write=n:1
+R:snapshot_after_abandon=n:6
+R:write_after_abandon=n:1
+R:write_after_abandon: err=n:0 msg=t:<>
+R:closed: dberr=n:0 dbmsg=t:<>
+R:D2_after_D_close=n:7
+R:closed_exec=n:0
+R:closed_exec: err=n:21 msg=t:<out of memory>
+R:closed_exec: dberr=n:21 dbmsg=t:<out of memory>
+R:reopen: dberr=n:21 dbmsg=t:<out of memory>
+R:reopen_exec=n:0
+R:reopen_exec: dberr=n:21 dbmsg=t:<out of memory>
+R:tp_newdir=n:1
+R:tp_newdir_exists=n:1
+R:subdir: dberr=n:0 dbmsg=t:<>
+R:subdir_exists=n:1
+R:dir_new: dberr=n:14 dbmsg=t:<unable to open database file>
+R:dir_exec=n:0
+R:dir_exec: err=n:21 msg=t:<out of memory>
+R:dir_exec: dberr=n:21 dbmsg=t:<out of memory>
+R:notdb_new: dberr=n:0 dbmsg=t:<>
+R:notdb_exec=n:0
+R:notdb: err=n:26 msg=t:<file is encrypted or is not a database>
+R:empty: dberr=n:0 dbmsg=null
+R:empty_text=<>
+R:emptystr: dberr=n:0 dbmsg=null
+R:bad_target_caught=t:<Bad database>
+R:bad_target_caught=t:<Bad database>
+R:bad_target_caught=t:<Bad database>
+R:bad_target_caught=t:<Bad database>
+R:noarg_caught=t:<Bad database>
+R:after_bad_target: err=n:0 msg=t:<>
+R:add_after_bad_target: text=<SELECT 1X>
+R:badexec_callee_resumed=n:1
+R:badexec_resumed=n:1
+R:empty_open: dberr=n:0 dbmsg=t:<>
+R:noq_exec=n:0
+R:noq: err=n:0 msg=t:<>
+R:noq_next=n:0
+R:noq_rowdata=null
+R:noq_cols=null
+R:noq_cols1=t:<>
+R:noq_getcol1=null
+R:noq_rows=n:0
+R:noq_reset=n:0
+R:noq_close=null
+R:noq_clear=null
+R:DONE

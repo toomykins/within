@@ -1,0 +1,29 @@
+// Deep stacks: the call-stack elision in an error trace, and the recursion limit, which unwinds the chain.
+/proc/d(n, k)
+	if(n < k)
+		return d(n + 1, k)
+	var/z = 0
+	return 1 / z
+
+/proc/rec(n)
+	world.log << "enter [n]"
+	return rec(n + 1)
+
+/datum/link
+	var/next
+
+/datum/link/Del()
+	..()
+
+/world/New()
+	d(1, 21)
+	world.log << "------"
+	d(1, 23)
+	world.log << "------"
+	d(1, 31)
+	world.log << "------"
+	d(1, 60)
+	world.log << "------"
+	rec(1)
+	world.log << "not reached"
+	del(src)

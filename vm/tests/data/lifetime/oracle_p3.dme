@@ -1,0 +1,109 @@
+#include "oracle_p3.dmm"
+/proc/log_(t)
+	world.log << "[world.time] [t]"
+/datum/x
+	var/name = "?"
+	New(n)
+		name = n
+	Del()
+		log_("Del [name]")
+		..()
+/datum/h
+	var/name = "h"
+	var/a
+	var/b
+	var/c
+	var/d
+/datum/h/ov
+	Del()
+		log_("h/ov Del pre-super")
+		..()
+/datum/h/set_in_new
+	var/e = 3
+	New()
+		c = new /datum/x("new-c")
+		a = new /datum/x("new-a")
+/proc/fill(datum/h/h)
+	h.c = new /datum/x("c")
+	h.a = new /datum/x("a")
+	h.d = new /datum/x("d")
+	h.b = new /datum/x("b")
+/proc/o1()
+	var/datum/h/h = new
+	fill(h)
+	log_("o1 plain, written c a d b")
+/proc/o2()
+	var/datum/h/ov/h = new
+	fill(h)
+	log_("o2 override, written c a d b")
+/proc/o3()
+	var/datum/h/h = new
+	fill(h)
+	del h
+	log_("o3 explicit del, no override")
+/proc/o4()
+	var/datum/h/ov/h = new
+	fill(h)
+	del h
+	log_("o4 explicit del, override")
+/datum/sn
+	New()
+		log_("sn New start")
+		sleep(2)
+		log_("sn New end")
+/datum/sd
+	Del()
+		log_("sd Del start")
+		sleep(2)
+		log_("sd Del end")
+		..()
+/turf/t
+/turf/s
+	Enter(atom/movable/m)
+		log_("Enter start")
+		sleep(2)
+		log_("Enter end")
+		return 1
+/proc/s1()
+	var/datum/sn/x = new
+	log_("s1 new returned [x]")
+/proc/s2()
+	var/datum/sd/x = new
+	del x
+	log_("s2 del returned")
+/proc/s3()
+	var/turf/a = locate(1,1,1)
+	var/turf/b = locate(2,1,1)
+	var/obj/o = new(a)
+	var/r = o.Move(b)
+	log_("s3 Move returned [r] loc=[o.loc == b]")
+/proc/inner_sleep()
+	sleep(2)
+	log_("inner woke")
+	return 7
+/proc/s4()
+	var/r = inner_sleep()
+	log_("s4 caller resumed r=[r]")
+/proc/inner_nowait()
+	set waitfor = 0
+	sleep(2)
+	log_("nowait woke")
+	return 7
+/proc/s5()
+	var/r = inner_nowait()
+	log_("s5 caller resumed r=[r]")
+/world/New()
+	o1()
+	o2()
+	o3()
+	o4()
+	s1()
+	s2()
+	sleep(3)
+	s3()
+	sleep(3)
+	s4()
+	s5()
+	sleep(3)
+	log_("end")
+	del(world)

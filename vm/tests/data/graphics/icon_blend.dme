@@ -1,0 +1,106 @@
+// /icon.Blend contrast world. Every argument comes from a global so nothing constant-folds.
+/proc/gf()
+	var/f = 'two.dmi'
+	return f
+var/global/gx = 5
+var/global/gy = 7
+var/global/gcol = "#3080c0"
+var/global/gcola = "#3080c080"
+var/global/gsa = "a"
+var/global/gsb = "b"
+
+/proc/sig(icon/I)
+	var/s = ""
+	var/w = I.Width()
+	var/h = I.Height()
+	for(var/i = 1 to 3)
+		for(var/j = 1 to 3)
+			var/x = round((i - 0.5) * w / 3)
+			var/y = round((j - 0.5) * h / 3)
+			s += "[I.GetPixel(x, y)];"
+	return "[w]x[h] [s]"
+
+/proc/blendmode(n, mode)
+	var/icon/A = icon(gf(), gsa)
+	var/icon/B = icon(gf(), gsb)
+	var/r = A.Blend(B, mode)
+	world.log << "BLENDICON [n] isnull=[isnull(r)] same=[r == A] [sig(A)]"
+
+/proc/blendcolor(n, mode)
+	var/icon/A = icon(gf(), gsa)
+	var/r = A.Blend(gcol, mode)
+	world.log << "BLENDCOL [n] isnull=[isnull(r)] [sig(A)]"
+
+/proc/blendcolora(n, mode)
+	var/icon/A = icon(gf(), gsa)
+	A.Blend(gcola, mode)
+	world.log << "BLENDCOLA [n] [sig(A)]"
+
+/proc/blendoff(n, mode)
+	var/icon/A = icon(gf(), gsa)
+	var/icon/B = icon(gf(), gsb)
+	A.Blend(B, mode, gx, gy)
+	world.log << "BLENDOFF [n] [sig(A)]"
+
+/proc/blenddefaults()
+	var/icon/A = icon(gf(), gsa)
+	var/icon/B = icon(gf(), gsb)
+	A.Blend(B)
+	world.log << "BLENDDEF_ICON [sig(A)]"
+	var/icon/C = icon(gf(), gsa)
+	C.Blend(gcol)
+	world.log << "BLENDDEF_COL [sig(C)]"
+	var/icon/D = icon(gf(), gsa)
+	var/rd = D.Blend()
+	world.log << "BLENDNOARG isnull=[isnull(rd)] [sig(D)]"
+	var/icon/E = icon(gf(), gsa)
+	var/re = E.Blend(null, 0)
+	world.log << "BLENDNULLOP isnull=[isnull(re)] [sig(E)]"
+	// colour operand with x/y supplied: Reference says x,y are ignored
+	var/icon/F = icon(gf(), gsa)
+	F.Blend(gcol, 0, gx, gy)
+	world.log << "BLENDCOLOFF [sig(F)]"
+	// negative / zero offsets with an icon operand
+	var/icon/G = icon(gf(), gsa)
+	var/icon/H = icon(gf(), gsb)
+	G.Blend(H, 0, 0, 0)
+	world.log << "BLENDOFF0 [sig(G)]"
+	var/icon/I2 = icon(gf(), gsa)
+	var/icon/J = icon(gf(), gsb)
+	I2.Blend(J, 0, -3, -4)
+	world.log << "BLENDOFFNEG [sig(I2)]"
+	// an out-of-vocabulary function number
+	var/icon/K = icon(gf(), gsa)
+	var/icon/L = icon(gf(), gsb)
+	K.Blend(L, 99)
+	world.log << "BLENDBADMODE [sig(K)]"
+	// blend a bare icon FILE (not an /icon object)
+	var/icon/M = icon(gf(), gsa)
+	M.Blend(gf(), 0)
+	world.log << "BLENDFILE [sig(M)]"
+	// blend against itself
+	var/icon/N = icon(gf(), gsa)
+	N.Blend(N, 0)
+	world.log << "BLENDSELF [sig(N)]"
+	// operand mutation must be visible
+	var/icon/O = icon(gf(), gsa)
+	var/icon/P = icon(gf(), gsb)
+	P.Scale(16, 16)
+	O.Blend(P, 0)
+	world.log << "BLENDSMALLOP [sig(O)]"
+
+/world/New()
+	var/icon/A = icon(gf(), gsa)
+	var/icon/B = icon(gf(), gsb)
+	world.log << "SRCA [sig(A)]"
+	world.log << "SRCB [sig(B)]"
+	for(var/m = 0 to 6)
+		blendmode(m, m)
+	for(var/m = 0 to 6)
+		blendcolor(m, m)
+	for(var/m = 0 to 6)
+		blendcolora(m, m)
+	for(var/m = 0 to 6)
+		blendoff(m, m)
+	blenddefaults()
+	del(world)

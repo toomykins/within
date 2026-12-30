@@ -1,0 +1,14 @@
+num-hay: null
+num-hay-str-needle: null
+str-hay-num-needle: aX3Xb
+str-hay-num-repl: a9b
+null-repl: ab
+null-hay: null
+ex-num-hay: null
+ex-str-hay-num-needle: aX3Xb
+c-num-hay: null
+c-str-hay-num-needle: aX3Xb
+c-str-hay-num-repl: a9b
+c-null-repl: ab
+c-null-hay: null
+exc-num-hay: null

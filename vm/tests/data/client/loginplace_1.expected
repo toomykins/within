@@ -1,0 +1,13 @@
+WORLD maxx=5 maxy=5 maxz=2
+CNEW before mob=null
+MOB New before loc=null x=0 y=0 z=0 type=-
+MOB New after loc=null x=0 y=0 z=0 type=-
+LOGIN entry loc=null x=0 y=0 z=0 type=-
+Enter /mob/p -> 1,1,1
+Cross /mob/p at 1,1,1
+area Enter /mob/p
+Entered /mob/p at 1,1,1 old=null
+Crossed /mob/p at 1,1,1
+area Entered /mob/p
+LOGIN after.. loc=the t x=1 y=1 z=1 type=/turf/t
+CNEW after mob=/mob/p ret=/mob/p loc=the t x=1 y=1 z=1 type=/turf/t

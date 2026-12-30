@@ -1,0 +1,20 @@
+// length() of a file() is its size on disk (null when there is none), of a resource its size; an /icon, a
+// datum and a /sound are 0. fcopy_rsc() of a file() that exists is that file.
+/datum/foo
+/world/New()
+	..()
+	fdel("file_length.tmp")
+	text2file("hello", "file_length.tmp")
+	var/f = file("file_length.tmp")
+	var/missing = file("file_length.none")
+	var/r = 'a1.dmi'
+	world.log << "file [length(f)] missing [isnull(length(missing))] rsc [length(r)] char [length_char(f)] [length_char(r)]"
+	var/datum/foo/F = new
+	world.log << "icon [length(icon('a1.dmi'))] datum [length(F)] sound [length(sound('a1.dmi'))] num [length(5)] null [length(null)]"
+	var/fr = fcopy_rsc(f)
+	world.log << "fcopy_rsc [length(fr)] [isnull(fr)] none [isnull(fcopy_rsc(missing))]"
+	text2file("more", f)
+	world.log << "grown [length(f)] [length(file2text(f))]"
+	fdel(f)
+	world.log << "gone [isnull(length(f))]"
+	shutdown()

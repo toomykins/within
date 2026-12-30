@@ -1,0 +1,102 @@
+area /zone zone zone
+area /area/inside inside none
+area /area/inside Cellar cellar
+area /zone zone far
+turf /turf/ground ground at 2,2,3 in /area/inside
+turf /tile tile at 1,2,3 in /zone
+turf /tile tile at 2,1,3 in /zone
+turf /turf/ground pit at 1,1,3 in /area/inside
+turf /turf/ground/wet wet at 2,2,2 in /area/inside
+turf /turf/ground/wet wet at 1,2,2 in /area/inside
+turf /turf/ground/wet wet at 2,1,2 in /area/inside
+turf /turf/ground/wet wet at 1,1,2 in /area/inside
+turf /turf/ground pit at 2,2,1 in /area/inside
+turf /turf/ground ground at 1,2,1 in /area/inside
+turf /turf/ground ground at 2,1,1 in /area/inside
+turf /tile tile at 1,1,1 in /zone
+obj /thing thing at 1,1,1 in /tile
+  n=5
+obj /thing thing at 1,1,1 in /tile
+  n=50
+obj /obj/crate crate at 2,1,1 in /turf/ground
+  n=1 kind=null items=(a;b=2;) icon=null
+obj /obj/crate crate at 2,1,1 in /turf/ground
+  n=1 kind=null items=(a;b=2;) icon=null
+obj /obj/crate/big big at 2,1,1 in /turf/ground
+  n=10 kind=null items=(c;) icon=null
+mob /mob/guard guard at 2,1,1 in /turf/ground
+  n=3 route=null dir=2
+obj /obj/crate crate at 1,2,1 in /turf/ground
+  n=1 kind=null items=(a;b=2;) icon=null
+obj /obj/crate crate at 1,2,1 in /turf/ground
+  n=1 kind=null items=(a;b=2;) icon=null
+obj /obj/crate/big big at 1,2,1 in /turf/ground
+  n=10 kind=null items=(c;) icon=null
+mob /mob/guard guard at 1,2,1 in /turf/ground
+  n=3 route=null dir=2
+obj /obj/crate marked at 2,2,1 in /turf/ground
+  n=4 kind=null items=(a;b=2;) icon=null
+obj /obj/crate crate at 2,2,1 in /turf/ground
+  n=1 kind=/obj/crate/big items=(p=1;q=(7;8;);r;) icon=null
+mob /mob/guard guard at 2,2,1 in /turf/ground
+  n=3 route=(1;2;) dir=4
+obj /obj/crate crate at 1,2,2 in /turf/ground/wet
+  n=-1.5 kind=null items=null icon=null
+obj /obj/crate crate at 1,2,2 in /turf/ground/wet
+  n=300 kind=/mob/guard items=(a;b=2;) icon=null
+obj /obj/crate  at 1,2,2 in /turf/ground/wet
+  n=1 kind=a1.dmi items=(a;b=2;) icon=null
+obj /obj/crate crate at 1,2,2 in /turf/ground/wet
+  n=1 kind=/obj/crate/proc/open items=(a;b=2;) icon=a1.dmi
+obj /obj/crate marked at 1,1,3 in /turf/ground
+  n=4 kind=null items=(a;b=2;) icon=null
+obj /obj/crate crate at 1,1,3 in /turf/ground
+  n=1 kind=/obj/crate/big items=(p=1;q=(7;8;);r;) icon=null
+mob /mob/guard guard at 1,1,3 in /turf/ground
+  n=3 route=(1;2;) dir=4
+mob /mob/guard guard at 2,1,3 in /tile
+  n=3 route=null dir=2
+mob /mob/guard guard at 2,1,3 in /tile
+  n=9 route=null dir=2
+obj /thing thing at 2,1,3 in /tile
+  n=5
+obj /obj/crate/big last at 2,1,3 in /tile
+  n=10 kind=null items=(c;) icon=null
+mob /mob/guard guard at 1,2,3 in /tile
+  n=3 route=null dir=2
+mob /mob/guard guard at 1,2,3 in /tile
+  n=9 route=null dir=2
+obj /thing thing at 1,2,3 in /tile
+  n=5
+obj /obj/crate/big last at 1,2,3 in /tile
+  n=10 kind=null items=(c;) icon=null
+obj /obj/crate crate at 2,2,3 in /turf/ground
+  n=1 kind=null items=(a;b=2;) icon=null
+obj /obj/crate crate at 2,2,3 in /turf/ground
+  n=1 kind=null items=(a;b=2;) icon=null
+obj /obj/crate/big big at 2,2,3 in /turf/ground
+  n=10 kind=null items=(c;) icon=null
+mob /mob/guard guard at 2,2,3 in /turf/ground
+  n=3 route=null dir=2
+size 2x2x3
+1,1,1 /tile depth=9 /zone zone under=0: /thing /thing
+2,1,1 /turf/ground depth=1 /area/inside none under=0: /obj/crate /obj/crate /obj/crate/big /mob/guard
+1,2,1 /turf/ground depth=1 /area/inside none under=0: /obj/crate /obj/crate /obj/crate/big /mob/guard
+2,2,1 /turf/ground depth=6 /area/inside none under=0: /obj/crate /obj/crate /mob/guard
+1,1,2 /turf/ground/wet depth=2 /area/inside none under=0:
+2,1,2 /turf/ground/wet depth=2 /area/inside none under=0:
+1,2,2 /turf/ground/wet depth=2 /area/inside cellar under=1: /obj/crate /obj/crate /obj/crate /obj/crate
+2,2,2 /turf/ground/wet depth=2 /area/inside none under=0:
+1,1,3 /turf/ground depth=6 /area/inside none under=0: /obj/crate /obj/crate /mob/guard
+2,1,3 /tile depth=3 /zone far under=0: /thing /obj/crate/big /mob/guard /mob/guard
+1,2,3 /tile depth=3 /zone far under=0: /thing /obj/crate/big /mob/guard /mob/guard
+2,2,3 /turf/ground depth=1 /area/inside none under=0: /obj/crate /obj/crate /obj/crate/big /mob/guard
+obj /obj/crate crate at 1,1,1 in /tile
+  n=77 kind=made items=(a;b=2;) icon=null
+77 made (a;b=2;)
+obj /obj/crate/big odd at 1,1,2 in /turf/ground/wet
+  n=10 kind=null items=(x=(1;2;);) icon=null
+10 odd (x=(1;2;);)
+mob /mob/guard guard at 2,1,2 in /turf/ground/wet
+  n=8 route=(w;e;) dir=2
+/mob/guard 8 (w;e;)

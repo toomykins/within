@@ -1,0 +1,6 @@
+W=32 H=32
+MEMBER={"floor":null,"player":null}
+GLOBAL={"floor":null,"player":null}
+CONTROL_PLAIN=["floor","player"]
+EW=0 EH=0 ES=[]
+DONE

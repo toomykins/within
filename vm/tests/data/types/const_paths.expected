@@ -1,0 +1,37 @@
+--- /datum/holder
+a:  path=0 ispath(thing)=0 eq=0
+b: /obj/thing path=1 ispath(thing)=1 eq=1 type=/obj/thing v=1 w=x
+c: null path=0 ispath(thing)=0 eq=0
+d: /proc/pr1 path=0 ispath(thing)=0 eq=0
+e: /obj/proc/pr2 path=0 ispath(thing)=0 eq=0
+f: /obj/thing/proc/pr3 path=0 ispath(thing)=0 eq=0
+g: /obj/thing/verb/vb path=0 ispath(thing)=0 eq=0
+l:  path=0 ispath(thing)=0 eq=0
+h: /mob path=1 ispath(thing)=0 eq=0 type=/mob name=mob
+i:  path=0 ispath(thing)=0 eq=0
+ia:  path=0 ispath(thing)=0 eq=0
+ib: /obj/thing path=1 ispath(thing)=1 eq=1 type=/obj/thing v=1 w=x
+ic: null path=0 ispath(thing)=0 eq=0
+id: /proc/pr1 path=0 ispath(thing)=0 eq=0
+call pr1 pr2
+--- /datum/holder/sub
+a: null path=0 ispath(thing)=0 eq=0
+b:  path=0 ispath(thing)=0 eq=0
+c:  path=0 ispath(thing)=0 eq=0
+d: /obj/thing/proc/pr3 path=0 ispath(thing)=0 eq=0
+e: /obj/proc/pr2 path=0 ispath(thing)=0 eq=0
+f: /obj/thing/proc/pr3 path=0 ispath(thing)=0 eq=0
+g: /obj/thing/verb/vb path=0 ispath(thing)=0 eq=0
+l:  path=0 ispath(thing)=0 eq=0
+h: /mob path=1 ispath(thing)=0 eq=0 type=/mob name=mob
+i:  path=0 ispath(thing)=0 eq=0
+ia: null path=0 ispath(thing)=0 eq=0
+ib:  path=0 ispath(thing)=0 eq=0
+ic:  path=0 ispath(thing)=0 eq=0
+id: /obj/thing/proc/pr3 path=0 ispath(thing)=0 eq=0
+call  pr2
+x:  path=0 ispath(thing)=0 eq=0
+gl:  path=0 ispath(thing)=0 eq=0
+gp: /proc/pr1 path=0 ispath(thing)=0 eq=0
+K: /obj/thing path=1 ispath(thing)=1 eq=1 type=/obj/thing v=1 w=x
+typeinit:  path=0 ispath(thing)=0 eq=0

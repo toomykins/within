@@ -1,0 +1,12 @@
+/first fruit=(fig=3;lime=green;plum;) none=()
+/first/sub fruit=(date=(dry=1;fresh=(2;3;););) none=() more=(4;5;)
+/first/sub/plain fruit=(date=(dry=1;fresh=(2;3;););) none=null more=(4;5;)
+/obj/tool uses=(cut=1;hit=2;) pockets=(null;null;null;null;) weight=2
+/obj/tool/saw uses=(saw=9;) pockets=(null;null;null;null;) weight=3
+/obj/tool/saw/rusty uses=(saw=9;) pockets=(rust;) weight=3
+/mob/worker tools=(/obj/tool=1;/obj/tool/saw=2;) shared=(one;two=2;)
+/shelf jars=(pear=old pear jam;plum=plum jam;fig=fig jam;) prices=(pear=5;plum=3;) last=1
+/shelf/last jars=(pear=old pear jam;plum=plum jam;fig=fig jam;) prices=(only=1.5;) last=1 end=(((deep;););k=(v=(););)
+/shelf/last/one jars=(pear=old pear jam;plum=plum jam;fig=fig jam;) prices=(only=1.5;) last=2 end=(end=/shelf/last/one;)
+globals (saw=/obj/tool/saw;/obj/tool;nested=(x=1;);) (null;null;null;) ((null;null;null;);(null;null;null;);) 5
+own copies (pear=old pear jam;plum=plum jam;fig=fig jam;) (pear=5;plum=3;)

@@ -1,0 +1,132 @@
+start
+rx0 r="" idx=null next=null match=null group=null text=""
+rx1 r="babxebccbab" idx=1 next=1 match=null group=null text="babxebccbab"
+rx2 ERR Regex fail: * + {} operand could be empty
+rx3 ERR Regex fail: * + {} operand could be empty
+rx4 ERR Regex fail: * + {} operand could be empty
+rx5 ERR Regex fail: * + {} operand could be empty
+rx6 r="1" idx=null next=null match=null group=null text="1"
+rx7 ERR Regex fail: * + {} operand could be empty
+rx8 ERR Regex fail: * + {} operand could be empty
+rx9 f1=0 idx=null next=null match=null group=null text=null
+rx9 f2=0 idx=null next=null match=null group=null text=null
+rx9 f3=0 idx=null next=null match=null group=null text=null
+rx10 ERR Regex fail: * + {} operand could be empty
+rx11 ERR Regex fail: * + {} operand could be empty
+rx12 ERR Regex fail: * + {} operand could be empty
+rx13 ERR Regex fail: * + {} operand could be empty
+rx14 ERR Regex fail: * + {} operand could be empty
+rx15 ERR Regex fail: * + {} operand could be empty
+rx16 f1=1 idx=1 next=2 match="" group=null text=""
+rx16 f2=0 idx=1 next=null match="" group=null text=""
+rx16 f3=1 idx=1 next=2 match="" group=null text=""
+rx17 ERR Regex fail: * + {} operand could be empty
+rx18 ERR Regex fail: illegal backreference
+rx19 ERR Regex fail: * + {} operand could be empty
+rx20 ERR Regex fail: illegal backreference
+rx21 ERR Regex fail: * + {} operand could be empty
+rx22 ERR Regex fail: illegal backreference
+rx23 ERR Regex fail: * + {} operand could be empty
+rx24 ERR Regex fail: * + {} operand could be empty
+rx25 ERR Regex fail: * + {} operand could be empty
+rx26 f1=0 idx=null next=null match=null group=null text=""
+rx26 f2=0 idx=null next=null match=null group=null text=""
+rx26 f3=0 idx=null next=null match=null group=null text=""
+rx27 ERR Regex fail: * + {} operand could be empty
+rx28 f1=0 idx=null next=null match=null group=null text=null
+rx28 f2=0 idx=null next=null match=null group=null text=null
+rx28 f3=0 idx=null next=null match=null group=null text=null
+rx29 ERR Regex fail: * + {} operand could be empty
+rx30 ERR Regex fail: * + {} operand could be empty
+rx31 ERR Regex fail: * + {} operand could be empty
+rx32 ERR Regex fail: * + {} operand could be empty
+rx33 ERR Regex fail: * + {} operand could be empty
+rx34 ERR Regex fail: * + {} operand could be empty
+rx35 f1=1 idx=1 next=null match="" group=null text=null
+rx35 f2=1 idx=1 next=null match="" group=null text=null
+rx35 f3=1 idx=1 next=null match="" group=null text=null
+rx36 f1=1 idx=1 next=null match="A\u00e9Aca" group=null text=null
+rx36 f2=1 idx=1 next=null match="A\u00e9Aca" group=null text=null
+rx36 f3=1 idx=1 next=null match="A\u00e9Aca" group=null text=null
+rx37 ERR Regex fail: * + {} operand could be empty
+rx38 ERR Regex fail: * + {} operand could be empty
+rx39 ERR Regex fail: * + {} operand could be empty
+rx40 r="\nabx" idx=null next=null match=null group=null text="\nabx"
+rx41 ERR Regex fail: * + {} operand could be empty
+rx42 f1=0 idx=null next=null match=null group=null text="bcb.\nb   "
+rx42 f2=0 idx=null next=null match=null group=null text="bcb.\nb   "
+rx42 f3=0 idx=null next=null match=null group=null text="bcb.\nb   "
+rx43 f1=1 idx=1 next=null match="" group=null text=null
+rx43 f2=1 idx=1 next=null match="" group=null text=null
+rx43 f3=1 idx=1 next=null match="" group=null text=null
+rx44 ERR Regex fail: * + {} operand could be empty
+rx45 f1=8 idx=8 next=10 match=" A" group=[" A"] text="xabcx . A"
+rx45 f2=0 idx=8 next=null match=" A" group=[" A"] text="xabcx . A"
+rx45 f3=8 idx=8 next=10 match=" A" group=[" A"] text="xabcx . A"
+rx46 ERR Regex fail: illegal backreference
+rx47 ERR Regex fail: * + {} operand could be empty
+rx48 f1=1 idx=1 next=2 match="" group=null text="ab\u00e91c "
+rx48 f2=2 idx=2 next=3 match="" group=null text="ab\u00e91c "
+rx48 f3=3 idx=3 next=5 match="\u00e9" group=null text="ab\u00e91c "
+rx49 f1=2 idx=2 next=null match="x" group=null text=null
+rx49 f2=2 idx=2 next=null match="x" group=null text=null
+rx49 f3=2 idx=2 next=null match="x" group=null text=null
+rx50 ERR Regex fail: * + {} operand could be empty
+rx51 f1=0 idx=null next=null match=null group=null text=null
+rx51 f2=0 idx=null next=null match=null group=null text=null
+rx51 f3=0 idx=null next=null match=null group=null text=null
+rx52 ERR Regex fail: * + {} operand could be empty
+rx53 ERR Regex fail: * + {} operand could be empty
+rx54 ERR Regex fail: * + {} operand could be empty
+rx55 ERR Regex fail: * + {} operand could be empty
+rx56 f1=1 idx=1 next=null match="A\u00e9" group=null text=null
+rx56 f2=1 idx=1 next=null match="A\u00e9" group=null text=null
+rx56 f3=1 idx=1 next=null match="A\u00e9" group=null text=null
+rx57 ERR Regex fail: * + {} operand could be empty
+rx58 sp=["a","","b","","a","","\n","","x","","b","","a","","a",""," ","",""] ft=1 fx=1 idx=1 next=null match="" group=null text=null
+rx59 ERR Regex fail: illegal backreference
+rx60 f1=0 idx=null next=null match=null group=null text=null
+rx60 f2=0 idx=null next=null match=null group=null text=null
+rx60 f3=0 idx=null next=null match=null group=null text=null
+rx61 sp=[""] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx62 ERR Regex fail: illegal backreference
+rx63 sp=["1"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx64 f1=0 idx=null next=null match=null group=null text=null
+rx64 f2=0 idx=null next=null match=null group=null text=null
+rx64 f3=0 idx=null next=null match=null group=null text=null
+rx65 r="-" idx=null next=null match=null group=null text=null
+rx66 ERR Regex fail: * + {} operand could be empty
+rx67 sp=["ab","\ne"] ft=3 fx=0 idx=3 next=null match="ab1" group=null text="abab1\ne"
+rx68 r="bc1aba1x" idx=null next=null match=null group=null text=null
+rx69 ERR Regex fail: * + {} operand could be empty
+rx70 ERR Regex fail: * + {} operand could be empty
+rx71 ERR Regex fail: illegal backreference
+rx72 ERR Regex fail: * + {} operand could be empty
+rx73 r="bcabxbc" idx=null next=null match=null group=null text="bcabxbc"
+rx74 f1=1 idx=1 next=null match="b" group=null text=null
+rx74 f2=1 idx=1 next=null match="b" group=null text=null
+rx74 f3=1 idx=1 next=null match="b" group=null text=null
+rx75 ERR Regex fail: illegal backreference
+rx76 ERR Regex fail: * + {} operand could be empty
+rx77 r="|xx xaacxx|x xaacxxx| xaac xx |xaacxxx x|aacaxx xa|acaxx xaa|ccxx xaac|" idx=null next=null match=null group=null text=null
+rx78 r="bc " idx=null next=null match=null group=null text=null
+rx79 f1=0 idx=null next=null match=null group=null text="\nb"
+rx79 f2=0 idx=null next=null match=null group=null text="\nb"
+rx79 f3=0 idx=null next=null match=null group=null text="\nb"
+rx80 f1=0 idx=null next=null match=null group=null text="abb\nA.Ax.1"
+rx80 f2=0 idx=null next=null match=null group=null text="abb\nA.Ax.1"
+rx80 f3=0 idx=null next=null match=null group=null text="abb\nA.Ax.1"
+rx81 ERR Regex fail: * + {} operand could be empty
+rx82 ERR Regex fail: illegal backreference
+rx83 ERR Regex fail: * + {} operand could be empty
+rx84 f1=1 idx=1 next=2 match="a" group=null text="ax\nbababca"
+rx84 f2=5 idx=5 next=6 match="a" group=null text="ax\nbababca"
+rx84 f3=7 idx=7 next=8 match="a" group=null text="ax\nbababca"
+rx85 ERR Regex fail: * + {} operand could be empty
+rx86 f1=0 idx=null next=null match=null group=null text=null
+rx86 f2=0 idx=null next=null match=null group=null text=null
+rx86 f3=0 idx=null next=null match=null group=null text=null
+rx87 ERR Regex fail: * + {} operand could be empty
+rx88 r="-xec" idx=1 next=2 match=null group=null text="-xec"
+rx89 ERR Regex fail: * + {} operand could be empty
+end

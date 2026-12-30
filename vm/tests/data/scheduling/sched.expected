@@ -1,0 +1,14 @@
+0 begin
+0 A start
+0 spawn0
+1 spawn1
+3 A woke
+3 got A
+3 bg start
+3 bg returned 
+3 before sleep
+3 zero a
+3 zero b
+4 after sleep 1
+5 bg done
+9 end

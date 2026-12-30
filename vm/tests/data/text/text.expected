@@ -1,0 +1,14 @@
+len=5 up=HELLO low=hello copy=el find=3 findEx=0
+rep=heLLLLo repEx=hello t2n= n2t=4 4
+join=hello-x-4 add=helloz ascii=101
+cmp 1 0 1 0 1 1
+len=6 up=12.5E1 low=12.5e1 copy=2.5e1 find=0 findEx=0
+rep=12.5e1 repEx=12.5e1 t2n=125 n2t=12 12
+join=12.5e1-x-12 add=12.5e1z ascii=50
+cmp 1 0 0 1 1 0
+len=0 up= low= copy= find=0 findEx=0
+rep= repEx= t2n= n2t=0 0
+join=-x-0 add=z ascii=0
+cmp 1 0 0 1 1 0
+a1-a2-a1-a3-a1-a2-a1-a
+3 items 3rd iii items

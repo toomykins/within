@@ -1,0 +1,30 @@
+// world.mob in a world whose code never names `world`. Read as a rank in type-table order, or through the loader's /mob
+// post-order (mobEnum), 0 is /mob/round.
+
+
+
+world
+	maxx = 5
+	maxy = 5
+	turf = /turf/floor
+	mob = /mob/lobby
+
+turf/floor
+
+mob/lobby
+	var/ready = 1
+
+mob/lobby/Stat()
+	..()
+	stat("Ready: [ready]", "Waiting: [ready]")
+
+mob/lobby/Login()
+	..()
+	src << "lobby"
+
+mob/round
+	var/hp = 100
+
+mob/lobby/verb/join()
+	var/mob/round/m = new /mob/round(loc)
+	client.mob = m

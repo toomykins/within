@@ -1,0 +1,9 @@
+"a" = (/mob/a,/obj/a,/mob/b,/obj/b,/turf/s,/area/q)
+"b" = (/obj/b,/mob/a,/obj/a,/turf/s,/area/q)
+"c" = (/obj/c,/mob/a,/obj/b,/turf/s,/area)
+"d" = (/mob/a,/mob/b,/obj/b,/obj/a,/obj/b,/turf/s,/area)
+
+(1,1,1) = {"
+abcd
+dcba
+"}

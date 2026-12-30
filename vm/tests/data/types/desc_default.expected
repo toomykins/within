@@ -1,0 +1,12 @@
+/obj/crate: desc=[A sturdy crate.] null=0 name=crate vars=[A sturdy crate.] init=[A sturdy crate.]
+/obj/crate/sub: desc=[A sturdy crate.] null=0 name=crate vars=[A sturdy crate.] init=[A sturdy crate.]
+/obj/crate/sub2: desc=[Other.] null=0 name=crate vars=[Other.] init=[Other.]
+/obj/crate/sub3: desc=[] null=0 name=crate vars=[] init=[]
+/obj/plain: desc=[] null=1 name=plain vars=[] init=[]
+/obj/onlydesc: desc=[Only desc.] null=0 name=onlydesc vars=[Only desc.] init=[Only desc.]
+/obj/named: desc=[] null=1 name=named thing vars=[] init=[]
+/obj/withicon: desc=[Iconed.] null=0 name=withicon vars=[Iconed.] init=[Iconed.]
+/mob/m: desc=[A mob.] null=0 name=m vars=[A mob.] init=[A mob.]
+/area/a: desc=[An area.] null=0 name=a vars=[An area.] init=[An area.]
+turf desc=[A floor.]
+DONE

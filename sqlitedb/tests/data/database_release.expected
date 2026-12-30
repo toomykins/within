@@ -1,0 +1,17 @@
+R:after_proc_return_exec=1
+R:after_proc_return: err=0 msg=
+R:query_alive_db_dropped_exec=1
+R:query_alive_db_dropped: err=5 msg=database is locked
+R:query_dropped_exec=1
+R:query_dropped: err=0 msg=
+R:db_alive_query_dropped_exec=1
+R:db_alive_query_dropped: err=5 msg=database is locked
+R:db_dropped_exec=1
+R:db_dropped: err=0 msg=
+R:closed_db_open_query_exec=1
+R:closed_db_open_query: err=0 msg=
+R:closed_query_exec=1
+R:closed_query: err=0 msg=
+R:deleted_db_exec=1
+R:deleted_db: err=0 msg=
+R:DONE

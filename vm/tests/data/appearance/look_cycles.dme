@@ -1,0 +1,107 @@
+// A mutable_appearance that is, directly or through another, part of its own overlays or underlays.
+/proc/n(what, x)
+	var/obj/h = new
+	h.appearance = x
+	var/t = ""
+	for(var/i in h.overlays)
+		t += " [i:pixel_x]/[length(i:overlays)]/[istype(i, /image)][istype(i, /mutable_appearance)]"
+	var/mutable_appearance/m = x
+	for(var/i in m.overlays)
+		t += " own [i:pixel_x]/[length(i:overlays)]/[istype(i, /image)][istype(i, /mutable_appearance)][i == x]"
+	world.log << "[what]: own [length(m.overlays)] worn [length(h.overlays)][t] | un [length(m.underlays)] [length(h.underlays)]"
+/proc/more()
+	var/mutable_appearance/a = new
+	a.pixel_x = 32
+	a.overlays += a
+	n("self", a)
+	a.overlays += a
+	n("self twice", a)
+	a.pixel_x = 33
+	n("changed after", a)
+	var/mutable_appearance/b = new
+	b.pixel_x = 5
+	b.overlays += b.appearance
+	n("own look", b)
+	b = new
+	b.pixel_x = 5
+	var/mutable_appearance/c = new
+	c.pixel_x = 6
+	b.overlays += c
+	c.pixel_x = 7
+	n("another, changed after", b)
+	c.overlays += b
+	b.overlays += c
+	n("each other", b)
+	n("each other, c", c)
+	b = new
+	b.pixel_x = 5
+	b.underlays += b
+	n("underlay self", b)
+	b = new
+	b.pixel_x = 5
+	b.overlays = list(b)
+	n("list of self", b)
+	b = new
+	b.pixel_x = 5
+	b.overlays.Add(b)
+	n("Add self", b)
+	b = new
+	b.pixel_x = 5
+	c = new
+	c.pixel_x = 6
+	b.overlays += list(c, b, c)
+	n("list with self", b)
+	b = new
+	c = b
+	b.pixel_x = 4
+	c.overlays += b
+	n("alias", b)
+	var/image/I = image(null)
+	I.pixel_x = 3
+	I.overlays += I
+	n("image self", I)
+	var/obj/o = new
+	o.pixel_x = 2
+	o.overlays += o
+	n("obj self", o)
+	b = new
+	b.pixel_x = 5
+	b.overlays += b
+	o = new
+	o.overlays += b
+	for(var/image/i in o.overlays)
+		world.log << "as overlay [i.pixel_x] [length(i.overlays)]"
+	c = new(b)
+	n("copy", c)
+/world/New()
+	var/mutable_appearance/b = new
+	b.pixel_x = 5
+	b.overlays += b
+	world.log << "plain self [length(b.overlays)]"
+	var/mutable_appearance/c = new
+	b = new
+	c.overlays += b
+	world.log << "c [length(c.overlays)] b [length(b.overlays)]"
+	b.overlays += c
+	world.log << "c [length(c.overlays)] b [length(b.overlays)]"
+	var/obj/o = new
+	o.overlays += c
+	world.log << "worn c: c [length(c.overlays)] b [length(b.overlays)] o [length(o.overlays)]"
+	o.overlays += b
+	world.log << "worn b: c [length(c.overlays)] b [length(b.overlays)] o [length(o.overlays)]"
+	b = new
+	b.overlays += b
+	b.pixel_x = 3
+	b.overlays += "x"
+	world.log << "self then text [length(b.overlays)]"
+	b = new
+	var/list/l = b.overlays
+	l += b
+	world.log << "by list [length(l)] [length(b.overlays)]"
+	b = new
+	b.overlays += b
+	var/mutable_appearance/d = new(b)
+	world.log << "copy [length(d.overlays)] src [length(b.overlays)]"
+	more()
+	world.log << "END"
+	del(world)

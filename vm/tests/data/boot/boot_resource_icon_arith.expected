@@ -1,0 +1,61 @@
+isicon dmi 1 txt 0 file dmi 1 0
+null=0 file=0 icon=1 text=
+a==b 0 a==f 0
+null=0 file=0 icon=1 text=
+null=0 file=0 icon=1 text=
+null=0 file=0 icon=1 text=
+null=0 file=0 icon=1 text=
+null=0 file=0 icon=1 text=
+null=0 file=0 icon=1 text=
+I.icon 0 1
+I.icon 0 1
+null=0 file=0 icon=1 text=
+runtime error: bad icon operation
+proc name: t1 (/proc/t1)
+  usr: (src)
+  src: null
+  call stack:
+t1()
+world: New()
+runtime error: bad icon operation
+proc name: t2 (/proc/t2)
+  usr: (src)
+  src: null
+  call stack:
+t2()
+world: New()
+runtime error: Division by zero
+proc name: t3 (/proc/t3)
+  usr: (src)
+  src: null
+  call stack:
+t3()
+world: New()
+runtime error: bad icon operation
+proc name: t4 (/proc/t4)
+  usr: (src)
+  src: null
+  call stack:
+t4()
+world: New()
+runtime error: Undefined operation: 'boot_res_b.dmi' / "hello"
+proc name: t5 (/proc/t5)
+  usr: (src)
+  src: null
+  call stack:
+t5()
+world: New()
+runtime error: type mismatch: 'boot_res_b.dmi' %= 2
+proc name: t6 (/proc/t6)
+  usr: (src)
+  src: null
+  call stack:
+t6()
+world: New()
+runtime error: bad icon operation
+proc name: t7 (/proc/t7)
+  usr: (src)
+  src: null
+  call stack:
+t7()
+world: New()

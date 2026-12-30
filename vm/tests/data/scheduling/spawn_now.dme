@@ -1,0 +1,125 @@
+// spawn() with a delay of a whole tick or more in the past runs its body at once, on the caller's stack, until it
+// sleeps or ends; the caller then resumes.
+var/global/NEG = -1
+var/global/HALF = -0.5
+var/global/list/D = list(-0.1, -0.49, -0.5, -0.51, -0.99, -1, -1.5, -2)
+
+/datum/thing
+	var/name = "thing"
+
+/datum/thing/proc/run_it()
+	world.log << "A1 src=[src.name] usr=[usr]"
+	spawn(NEG)
+		world.log << "A2 body src=[src.name] usr=[usr]"
+	world.log << "A3 after"
+
+/proc/never_sleeps()
+	var/x = 1
+	world.log << "B1"
+	spawn(-1)
+		world.log << "B2 body x=[x]"
+		x = 5
+		world.log << "B3 body set x=[x]"
+	world.log << "B4 caller x=[x]"
+
+/proc/nested()
+	world.log << "C1"
+	spawn(-1)
+		world.log << "C2 outer"
+		spawn(-1)
+			world.log << "C3 inner"
+			sleep(1)
+			world.log << "C4 inner woke"
+		world.log << "C5 outer after inner"
+		sleep(1)
+		world.log << "C6 outer woke"
+	world.log << "C7 caller"
+
+/proc/half()
+	world.log << "G1"
+	spawn(HALF)
+		world.log << "G2 half body"
+	world.log << "G3"
+	spawn(-10)
+		world.log << "G4 -10 body"
+	world.log << "G5"
+
+/proc/sleeps0()
+	world.log << "D1"
+	spawn(0)
+		world.log << "D-s0 queued before"
+	spawn(-1)
+		world.log << "D2 body"
+		sleep(0)
+		world.log << "D3 body after sleep0"
+	world.log << "D4 caller"
+	spawn(-1)
+		world.log << "D5 body2"
+		sleep(-1)
+		world.log << "D6 body2 after sleep-1"
+	world.log << "D7 caller"
+
+/proc/blocker()
+	world.log << "E-blk start"
+	sleep(1)
+	world.log << "E-blk end"
+	return 3
+
+/proc/callsleeper()
+	world.log << "E1"
+	spawn(-1)
+		var/r = blocker()
+		world.log << "E2 body got [r]"
+	world.log << "E3 caller"
+
+/proc/errs_outer()
+	errs_inner()
+
+/proc/errs_inner()
+	world.log << "F1"
+	spawn(NEG)
+		world.log << "F2"
+		var/datum/thing/T = null
+		world.log << T.name
+		world.log << "F3 unreachable"
+	world.log << "F4 caller continues"
+
+/proc/retval()
+	. = 7
+	spawn(-1)
+		world.log << "H2 body"
+		return 9
+	world.log << "H3 caller dot=[.]"
+
+/proc/retval_outer()
+	var/v = retval()
+	world.log << "H4 got [v]"
+
+/proc/probe(d)
+	spawn(d)
+		world.log << "body [d]"
+	world.log << "caller [d]"
+
+/world/New()
+	..()
+	var/datum/thing/t = new
+	t.run_it()
+	never_sleeps()
+	nested()
+	half()
+	sleeps0()
+	callsleeper()
+	errs_outer()
+	retval_outer()
+	world.log << "WN before sleep"
+	sleep(5)
+	world.log << "--- thresholds"
+	for(var/d in D)
+		probe(d)
+	world.log << "--- tick_lag 0.5"
+	world.tick_lag = 0.5
+	for(var/d in D)
+		probe(d)
+	sleep(2)
+	world.log << "WN end"
+	shutdown()

@@ -1,0 +1,84 @@
+world/maxx=3
+world/maxy=3
+world/maxz=1
+/obj/k
+/datum/d
+	var/x=1
+var/list/keep=list()
+/proc/S(n,v)
+	var/r="\ref[v]"
+	var/l=locate(r)
+	world.log << "[n] [copytext(r,1,-6)] [l==v] [isnull(l)] [length(r)]"
+world/New()
+	..()
+	var/obj/k/A=new
+	A.filters+=filter(type="blur",size=2)
+	S("1 filter", A.filters[1])
+	S("3 lone", filter(type="blur",size=2))
+	S("4 datum", new/datum/d)
+	S("5 vector", vector(1,2))
+	S("6 matrix", matrix())
+	S("7 image", image('memberaccess.dmi'))
+	S("8 app", A.appearance)
+	S("9 icon", new/icon('memberaccess.dmi'))
+	S("10 regex", regex("a"))
+	S("11 save", new/savefile)
+	S("12 gen", generator("num",1,2))
+	S("13 list", list(1))
+	S("14 client", null)
+	S("15 pixloc", pixloc(1,1,1))
+	S("17 ex", new/exception("x"))
+	S("19 sound", sound())
+	S("21 world", world)
+	S("22 str", "abc")
+	S("23 type", /obj/k)
+	// a freed datum's number taken by a filter
+	var/hit=0
+	for(var/i in 1 to 40)
+		var/datum/d/D=new
+		var/r="\ref[D]"
+		D=null
+		A.filters+=filter(type="blur",size=i)
+		var/got=locate(r)
+		if(got) hit++
+		var/f=filter(type="blur",size=i)
+		keep+=f
+		if(locate(r)) hit++
+		var/v=vector(1,i)
+		keep+=v
+		if(locate(r)) hit++
+	world.log << "30 hits [hit]"
+	by_number()
+	del(world)
+
+/proc/L(r)
+	try
+		var/l=locate(r)
+		world.log << "[r] [isnull(l)] [l] [istext(l)] [ispath(l)] [isnum(l)]"
+	catch(var/exception/e)
+		world.log << "[r] E [e.name]"
+var/s="unique text"
+/proc/by_number()
+	var/r="\ref[s]"
+	world.log << "41 [locate(r)==s] [istext(locate(r))]"
+	r="\ref[/obj/k]"
+	world.log << "42 [locate(r)==/obj/k] [ispath(locate(r))]"
+	r="\ref['memberaccess.dmi']"
+	world.log << "43 [locate(r)=='memberaccess.dmi'] [isicon(locate(r))]"
+	r="\ref[/obj/k::type]"
+	world.log << "44 [locate(r)==world]"
+	L("\[0xe000000]")
+	L("\[0xe000001]")
+	L("\[0x9ffffff]")
+	L("\[0x0]")
+	L("\[0xcffffff]")
+	L("0xe000000")
+	r="\ref[/mob]"
+	world.log << "45 [locate(r)==/mob]"
+	r="\ref[/turf]"
+	world.log << "46 [locate(r)==/turf]"
+	r="\ref[/area]"
+	world.log << "47 [locate(r)==/area]"
+	r="\ref[/datum]"
+	world.log << "48 [locate(r)==/datum]"
+

@@ -1,0 +1,7 @@
+WORLD maxx=5 maxy=5 maxz=2
+CNEW before mob=null
+MOB New before loc=null x=0 y=0 z=0 type=-
+MOB New after loc=null x=0 y=0 z=0 type=-
+LOGIN entry loc=null x=0 y=0 z=0 type=-
+LOGIN (no ..())
+CNEW after mob=/mob/p ret=/mob/p loc=null x=0 y=0 z=0 type=-

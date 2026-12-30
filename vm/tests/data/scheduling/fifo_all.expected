@@ -1,0 +1,45 @@
+all start@3
+c1 sp@3
+c1 self@3
+c4 A1@3
+c6 start@3
+c6 neg@3
+c6 after neg@3
+all end@3
+c2 sleeper@3
+c2 spawn@3
+c3 spawn@3
+c3 sleeper@3
+c4 A2@3
+c4 B1@3
+c4 C@3
+c5 A1@3
+c5 B1@3
+c6 body@3
+c6 inner neg@3
+c6 body after neg@3
+c7 zero@3
+c8 s0@3
+c8 sp@3
+c4 A3@3
+c4 B2@3
+c5 A spawn@3
+c5 A2@3
+c5 B2@3
+c8 s0 spawn@3
+c4 B3@3
+c7 sp1 a@4
+c7 sl1 b@4
+c7 sp1 c@4
+c7 sl1 d@4
+c8 due@4
+c8 s0 next@4
+c7 d spawn0@4
+c7 d after sleep0@4
+c9 wake@5
+c9 n1@5
+c9 n3@5
+c9 n4@5
+c9 n5@5
+c9 n2@6
+c9 n6@6

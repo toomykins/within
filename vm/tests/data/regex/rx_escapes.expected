@@ -1,0 +1,72 @@
+start
+rx0 ok name="(?<=(?:ab))" flags=null
+rx1 ok name="(?<=a(?:b))" flags=null
+rx2 ok name="(?<=(?:a)(?:b))" flags=null
+rx3 ok name="(?<=\\bfoo)" flags=null
+rx4 ERR Regex fail: illegal lookbehind (non-constant length)
+rx5 ERR Regex fail: illegal lookbehind (non-constant length)
+rx6 ok name="(?<=a\\b)" flags=null
+rx7 ok name="(?<=[ab][cd])" flags=null
+rx8 ok name="(?<=(ab)(cd))" flags=null
+rx9 ok name="(?<=a.)" flags=null
+rx10 ok name="(?<=\\d\\s)" flags=null
+rx11 ok name="(?<=a\\Zb)" flags=null
+rx12 ok name="(?<=(?:a))" flags=null
+rx13 ok name="(?<=((a)))" flags=null
+rx14 ok name="(?<=(a)(b))" flags=null
+rx15 ok name="(?<!(?:ab))" flags=null
+rx16 ERR Regex fail: illegal lookbehind (non-constant length)
+rx17 ERR Regex fail: illegal lookbehind (non-constant length)
+rx18 ERR Regex fail: illegal lookbehind (non-constant length)
+rx19 ok name="[\\x00-\\x08]" flags=null
+rx20 ERR Regex fail: bad character x00
+rx21 ERR Regex fail: bad character x00
+rx22 ERR Regex fail: bad character x00
+rx23 ERR Regex fail: bad character x00
+rx24 ERR Regex fail: bad character x00
+rx25 ERR Regex fail: bad character x00
+rx26 ok name="[\\u0000-\\u0008]" flags=null
+rx27 ERR Regex fail: bad character u0000
+rx28 ok name="[\\x00-]" flags=null
+rx29 ERR Regex fail: invalid [] range
+rx30 ERR Regex fail: bad character x00
+rx31 ERR Regex fail: bad character u0000
+rx32 ok name="[\\U000000-\\U000008]" flags=null
+rx33 ERR Regex fail: bad character U000000
+rx34 ok name="[\\U000001]" flags=null
+rx35 ok name="\\U000001" flags=null
+rx36 ok name="\\U0000411" flags=null
+rx37 ERR Regex fail: bad escape x{
+rx38 ERR Regex fail: bad escape x{
+rx39 ERR Regex fail: bad escape x4]
+rx40 ERR Regex fail: bad escape xg
+rx41 ERR Regex fail: bad escape u12]
+rx42 ERR Regex fail: invalid [] range
+rx43 ok name="[\\x41-]" flags=null
+rx44 ERR Regex fail: invalid [] range
+rx45 ok name="[\\s-a]" flags=null
+rx46 ok name="[\\s-\\d]" flags=null
+rx47 ok name="[a-b-c]" flags=null
+rx48 ERR Regex fail: invalid [] range
+rx49 ok name="[--]" flags=null
+rx50 ok name="[-]" flags=null
+rx51 ok name="[^-]" flags=null
+rx52 ok name="[]-a]" flags=null
+rx53 ERR Regex fail: unmatched []
+rx54 ok name="[\\\\]" flags=null
+rx55 ERR Regex fail: expected closing brace
+rx56 ERR Regex fail: expected comma or closing brace
+rx57 ERR Regex fail: expected comma or closing brace
+rx58 ERR Regex fail: expected closing brace
+rx59 ERR Regex fail: expected comma or closing brace
+rx60 ERR Regex fail: expected comma or closing brace
+rx61 ERR Regex fail: expected closing brace
+rx62 ERR Regex fail: expected comma or closing brace
+rx63 ok name="a{+1}" flags=null
+rx64 ok name="a{1,+2}" flags=null
+rx65 ERR Regex fail: expected comma or closing brace
+rx66 ERR Regex fail: expected comma or closing brace
+rx67 ERR Regex fail: expected comma or closing brace
+rx68 ok name="a{9999999999999999999999}" flags=null
+rx69 ok name="a{1,9999999999999999999999}" flags=null
+end

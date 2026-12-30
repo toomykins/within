@@ -1,0 +1,15 @@
+runtime error: Cannot read null.mob
+proc name: pc (/proc/pc)
+  usr: (src)
+  src: null
+  call stack:
+pc()
+world: New()
+runtime error: Cannot read null.mob
+proc name: pd (/proc/pd)
+  usr: (src)
+  src: null
+  call stack:
+pd()
+world: New()
+done

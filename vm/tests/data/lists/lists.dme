@@ -1,0 +1,47 @@
+/proc/say(t)
+	world.log << "[t]"
+
+/proc/dump(list/L)
+	var/o = ""
+	for(var/x in L)
+		o += "[x],"
+	say("[L.len]: [o]")
+
+/world/New()
+	var/list/L = list(1, 2, 3, 2)
+	dump(L)
+	L.Add(4, 5)
+	L += 6
+	L += list(7, 8)
+	dump(L)
+	say("remove=[L.Remove(2)] removeMissing=[L.Remove(99)]")
+	dump(L)
+	say("find=[L.Find(3)] findMissing=[L.Find(99)] insert=[L.Insert(2, "a", "b")]")
+	dump(L)
+	L.Swap(1, 2)
+	L.Cut(3, 5)
+	dump(L)
+	var/list/C = L.Copy(2, 4)
+	dump(C)
+	L -= 7
+	dump(L)
+	say("L[1]=[L[1]] L[L.len]=[L[L.len]] in=[(3 in L)] notin=[(99 in L)] join=[L.Join("/")]")
+	var/list/A = list("a" = 1, "b" = 2)
+	A["c"] = 3
+	A["a"] = 10
+	var/o = ""
+	for(var/k in A)
+		o += "[k]=[A[k]],"
+	say("assoc [o] len=[A.len] missing=[A["zz"]]")
+	var/list/N = list()
+	for(var/i = 1 to 3)
+		for(var/j = 1 to 2)
+			N += i * 10 + j
+	dump(N)
+	var/list/U = list(1, 2) | list(2, 3)
+	dump(U)
+	dump(N + list(0))
+	dump(N - list(11, 22))
+	say("oob=[L[99]]")
+	say("after")
+	del(src)

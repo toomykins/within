@@ -1,0 +1,15 @@
+start
+rx0 n=18 len=262145 r=0 m=0
+rx1 n=19 len=524289 r=0 m=0
+rx2 n=14 len=16385 r=0 m=0
+rx3 n=9 len=513 r=0 m=0
+rx4 ERR Regex fail: * + {} operand could be empty
+rx5 n=14 len=16385 r=0 m=0
+rx6 n=14 len=16385 r=0 m=0
+rx7 ERR Regex fail: * + {} operand could be empty
+rx8 ERR Regex fail: * + {} operand could be empty
+rx9 n=14 len=16385 r=0 m=0
+rx10 n=12 len=4097 r=0 m=0
+rx11 n=10 len=1025 r=0 m=0
+rx12 n=12 len=4097 r=0 m=0
+end

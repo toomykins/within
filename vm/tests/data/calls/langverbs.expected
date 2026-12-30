@@ -1,0 +1,75 @@
+/obj/o v: v
+/obj/o named: named
+/obj/o n2: n2
+/obj/o p: p
+/obj/o v: v
+/obj/o named: named
+/obj/o Long Name: named
+/obj/o n2: n2
+/obj/o Long Two: n2
+/obj/o Other: ! undefined proc or verb /obj/o/Other().
+
+/obj/o p: p
+/obj/o verb: /obj/o/verb/n2 Long Two
+/obj/o verb: /obj/o/verb/named Long Name
+/obj/o verb: /obj/o/verb/v v
+/obj/o has: 1 1 1
+/obj/o/s v: s(v)
+/obj/o/s named: s(named)
+/obj/o/s n2: s(n2)
+/obj/o/s p: s(p)
+/obj/o/s v: s(v)
+/obj/o/s named: s(named)
+/obj/o/s Long Name: s(named)
+/obj/o/s n2: s(n2)
+/obj/o/s Long Two: s(n2)
+/obj/o/s Other: ! undefined proc or verb /obj/o/s/Other().
+
+/obj/o/s p: s(p)
+/obj/o/s verb: /obj/o/s/n2 Long Two
+/obj/o/s verb: /obj/o/s/named Long Name
+/obj/o/s verb: /obj/o/s/v v
+/obj/o/s verb: /obj/o/verb/n2 Long Two
+/obj/o/s verb: /obj/o/verb/named Long Name
+/obj/o/s verb: /obj/o/verb/v v
+/obj/o/s has: 1 1 1
+/obj/o/s/t v: t(s(v))
+/obj/o/s/t named: t(s(named))
+/obj/o/s/t n2: s(n2)
+/obj/o/s/t p: s(p)
+/obj/o/s/t v: t(s(v))
+/obj/o/s/t named: t(s(named))
+/obj/o/s/t Long Name: t(s(named))
+/obj/o/s/t n2: s(n2)
+/obj/o/s/t Long Two: s(n2)
+/obj/o/s/t Other: ! undefined proc or verb /obj/o/s/t/Other().
+
+/obj/o/s/t p: s(p)
+/obj/o/s/t verb: /obj/o/s/t/named Long Name
+/obj/o/s/t verb: /obj/o/s/t/v v
+/obj/o/s/t verb: /obj/o/s/n2 Long Two
+/obj/o/s/t verb: /obj/o/s/named Long Name
+/obj/o/s/t verb: /obj/o/s/v v
+/obj/o/s/t verb: /obj/o/verb/n2 Long Two
+/obj/o/s/t verb: /obj/o/verb/named Long Name
+/obj/o/s/t verb: /obj/o/verb/v v
+/obj/o/s/t has: 1 1 1
+/obj/o/s/u v: s(v)
+/obj/o/s/u named: s(named)
+/obj/o/s/u n2: s(n2)
+/obj/o/s/u p: s(p)
+/obj/o/s/u v: s(v)
+/obj/o/s/u named: s(named)
+/obj/o/s/u Long Name: s(named)
+/obj/o/s/u n2: s(n2)
+/obj/o/s/u Long Two: s(n2)
+/obj/o/s/u Other: ! undefined proc or verb /obj/o/s/u/Other().
+
+/obj/o/s/u p: s(p)
+/obj/o/s/u verb: /obj/o/s/n2 Long Two
+/obj/o/s/u verb: /obj/o/s/named Long Name
+/obj/o/s/u verb: /obj/o/s/v v
+/obj/o/s/u verb: /obj/o/verb/n2 Long Two
+/obj/o/s/u verb: /obj/o/verb/named Long Name
+/obj/o/s/u verb: /obj/o/verb/v v
+/obj/o/s/u has: 1 1 1

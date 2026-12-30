@@ -1,0 +1,19 @@
+var/global/n = 100
+/proc/log_(t)
+	world.log << "[t]"
+/world/New()
+	var/a = "x[n]"
+	log_("a \ref[a]")
+	sleep(6)
+	var/b = "y[n]"
+	log_("b \ref[b]")
+	var/c = "z[world.time]"
+	log_("c \ref[c]")
+	var/d = "w[world.time]"
+	log_("d \ref[d]")
+	sleep(1)
+	var/e = "v[world.time]"
+	log_("e \ref[e]")
+	var/f = "u[world.timeofday]"
+	log_("f \ref[f]")
+	del(world)

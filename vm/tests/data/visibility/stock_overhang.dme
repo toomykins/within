@@ -1,0 +1,99 @@
+#define TRY(e) if(1) { try { L("[#e] = [S(e)]") } catch(var/exception/xx) { L("[#e] ! [xx.name]") } }
+#define DO(e) if(1) { try { e; L("[#e] ok") } catch(var/exception/xx) { L("[#e] ! [xx.name]") } }
+/proc/L(t)
+	world.log << t
+/proc/S(v)
+	if(isnull(v)) return "null"
+	if(istext(v)) return "'[v]'"
+	if(istype(v,/matrix))
+		var/matrix/M = v
+		return "M([M.a],[M.b],[M.c],[M.d],[M.e],[M.f])"
+	if(islist(v))
+		var/list/l = v
+		. = "list("
+		for(var/i = 1 to l.len) . += (i>1?",":"") + S(l[i])
+		return . + ")"
+	return "[v]"
+var/zero = 0
+/world
+	maxx = 8
+	maxy = 8
+	movement_mode = PIXEL_MOVEMENT_MODE
+/area/a
+/area/b
+/obj/big
+	bound_width = 96
+	bound_height = 64
+/obj/neg
+	bound_x = -32
+	bound_width = 96
+/mob/m
+	bound_width = 64
+/proc/n(list/l)
+	. = "[l.len]:"
+	for(var/atom/x in l) . += " [isturf(x) ? "t[x.x],[x.y]" : isarea(x) ? "area" : x.name]"
+/proc/show(w)
+	L(w)
+	for(var/p in list(/area, /area/a, /area/b))
+		var/area/A = locate(p)
+		L("  [p] [n(A.contents)]")
+		var/list/c = A.contents.Copy()
+		L("  copy [c.len] uniq [length(c | list())]")
+		var/k = 0
+		for(var/obj/o in A) k++
+		var/j = 0
+		for(var/turf/t in A) j++
+		L("  objs [k] turfs [j]")
+		if(p == /area/b)
+			var/raw = ""
+			for(var/i in 1 to c.len) raw += " [c[i]:name]\ref[c[i]]"
+			L("  raw copy[raw]")
+			raw = ""
+			for(var/i in 1 to A.contents.len) raw += " \ref[A.contents[i]]"
+			L("  raw live[raw]")
+			raw = ""
+			for(var/x in A) raw += " \ref[x]"
+			L("  raw loop[raw]")
+		var/cl = 0
+		for(var/x in c) cl++
+		var/ins = ""
+		for(var/obj/x in world) ins += " [x.name]:[x in A][x in A.contents][x in c]"
+		L("  loop copy [cl]; in[ins]; areas [length(A.contents & c)] [length(A.contents | c)]")
+		var/nulls = ""
+		for(var/i in 1 to c.len) if(isnull(c[i])) nulls += " [i]"
+		var/nl = ""
+		for(var/i in 1 to A.contents.len) if(isnull(A.contents[i])) nl += " [i]"
+		var/loop = 0
+		for(var/x in A) loop++
+		var/lp = 0
+		for(var/x in A.contents) lp++
+		L("  nulls copy[nulls] live[nl] loop [loop] [lp] last [A.contents[A.contents.len]] big at [A.contents.Find(locate(/obj/big) in A)] cut [length(A.contents - A.contents[1])] in [locate(/obj/neg) in A]")
+/world/New()
+	var/area/a/A = new
+	var/area/b/B = new
+	for(var/turf/t in block(locate(1,1,1),locate(3,3,1))) A.contents += t
+	for(var/turf/t in block(locate(4,1,1),locate(6,3,1))) B.contents += t
+	show("start")
+	var/obj/big/o = new(locate(2,2,1)); o.name = "big"
+	show("big across")
+	var/obj/neg/g = new(locate(4,3,1)); g.name = "neg"
+	show("neg")
+	var/mob/m/m = new(locate(3,1,1)); m.name = "mob"
+	show("mob")
+	var/obj/big/q = new(locate(3,3,1)); q.name = "up"
+	show("up")
+	o.loc = locate(1,1,1)
+	show("moved")
+	g.step_x = 5; q.step_y = -7
+	show("stepped")
+	g.loc = locate(2,2,1); g.step_x = 0
+	show("neg inside")
+	g.bound_y = -32; g.bound_height = 96
+	show("neg box")
+	g.loc = locate(5,2,1)
+	show("neg box b")
+	g.loc = locate(4,4,1)
+	show("neg box outside")
+	del(q)
+	show("deleted")
+	del(src)

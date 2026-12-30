@@ -1,0 +1,20 @@
+shell -> 3
+shell status -> 0
+shell none -> 0
+shell ok? -> 1
+runtime error: <install>/libbyond.so: undefined symbol: f
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(5)
+world: New()
+runtime error: <install>/libbyond.so: undefined symbol: f
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(6)
+world: New()
+fcopy order -> 1
+fcopy order, dst inside -> 1

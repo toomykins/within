@@ -1,0 +1,259 @@
+runtime error: Cannot modify null.light.
+proc name: dim (/obj/lamp/proc/dim)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): dim()
+Tall Lamp (/obj/lamp): New(the turf (2,2,1) (/turf))
+world: New()
+2 value
+runtime error: Cannot modify null.light.
+proc name: dim (/obj/lamp/proc/dim)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): dim()
+world: New()
+runtime error: Cannot modify null.light.
+proc name: glow (/obj/lamp/proc/glow)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): glow()
+world: New()
+runtime error: Cannot execute null.relight().
+proc name: refresh (/obj/lamp/proc/refresh)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): refresh()
+world: New()
+3 value
+runtime error: Cannot modify null.light.
+proc name: dim (/obj/lamp/proc/dim)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): dim()
+world: New()
+runtime error: Cannot modify null.light.
+proc name: glow (/obj/lamp/proc/glow)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): glow()
+world: New()
+runtime error: Cannot execute 0.relight().
+proc name: refresh (/obj/lamp/proc/refresh)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): refresh()
+world: New()
+4 value
+runtime error: Cannot modify null.light.
+proc name: dim (/obj/lamp/proc/dim)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): dim()
+world: New()
+runtime error: Cannot modify null.light.
+proc name: glow (/obj/lamp/proc/glow)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): glow()
+world: New()
+runtime error: Cannot execute 1.relight().
+proc name: refresh (/obj/lamp/proc/refresh)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): refresh()
+world: New()
+5 value
+runtime error: Cannot modify a.light.
+proc name: dim (/obj/lamp/proc/dim)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): dim()
+world: New()
+runtime error: Cannot modify a.light.
+proc name: glow (/obj/lamp/proc/glow)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): glow()
+world: New()
+runtime error: Cannot execute "a".relight().
+proc name: refresh (/obj/lamp/proc/refresh)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): refresh()
+world: New()
+6 value
+runtime error: undefined variable list/var/light
+proc name: dim (/obj/lamp/proc/dim)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): dim()
+world: New()
+runtime error: undefined variable list/var/light
+proc name: glow (/obj/lamp/proc/glow)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): glow()
+world: New()
+runtime error: undefined proc or verb /list/relight().
+
+proc name: refresh (/obj/lamp/proc/refresh)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): refresh()
+world: New()
+7 value2
+runtime error: Cannot modify null.icon_state.
+proc name: tint (/obj/lamp/proc/tint)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): tint()
+world: New()
+runtime error: Cannot read null.icon_state
+proc name: tinted (/obj/lamp/proc/tinted)
+  usr: null
+  src: Tall Lamp (/obj/lamp)
+  src.loc: the turf (2,2,1) (/turf)
+  call stack:
+Tall Lamp (/obj/lamp): tinted()
+world: New()
+r null
+runtime error: Cannot read null.icon_state
+proc name: hash (/proc/hash)
+  usr: (src)
+  src: null
+  call stack:
+hash(null)
+world: New()
+h 
+8 value2
+runtime error: Cannot modify null.icon_state.
+proc name: tint (/obj/lamp/proc/tint)
+runtime error: Cannot read 0.icon_state
+proc name: tinted (/obj/lamp/proc/tinted)
+r null
+runtime error: Cannot read 0.icon_state
+proc name: hash (/proc/hash)
+h 
+9 value2
+runtime error: Cannot modify null.icon_state.
+proc name: tint (/obj/lamp/proc/tint)
+runtime error: Cannot read 1.icon_state
+proc name: tinted (/obj/lamp/proc/tinted)
+r null
+runtime error: Cannot read 1.icon_state
+proc name: hash (/proc/hash)
+h 
+10 value2
+runtime error: Cannot modify a.icon_state.
+proc name: tint (/obj/lamp/proc/tint)
+runtime error: Cannot read "a".icon_state
+proc name: tinted (/obj/lamp/proc/tinted)
+r null
+runtime error: Cannot read "a".icon_state
+proc name: hash (/proc/hash)
+h 
+11 value2
+runtime error: undefined variable list/var/icon_state
+proc name: tint (/obj/lamp/proc/tint)
+runtime error: undefined variable list/var/icon_state
+proc name: tinted (/obj/lamp/proc/tinted)
+r null
+runtime error: undefined variable list/var/icon_state
+proc name: hash (/proc/hash)
+h 
+12 value2
+runtime error: undefined variable list/var/icon_state
+proc name: tint (/obj/lamp/proc/tint)
+runtime error: undefined variable list/var/icon_state
+proc name: tinted (/obj/lamp/proc/tinted)
+r null
+runtime error: undefined variable list/var/icon_state
+proc name: hash (/proc/hash)
+h 
+13 value2
+r null
+h 
+14 value2
+runtime error: Cannot modify /obj/lamp.icon_state.
+proc name: tint (/obj/lamp/proc/tint)
+r null
+h 
+15 value2
+runtime error: Undefined variable /datum/var/icon_state
+
+proc name: tint (/obj/lamp/proc/tint)
+runtime error: undefined variable /datum/var/icon_state
+proc name: tinted (/obj/lamp/proc/tinted)
+r null
+runtime error: undefined variable /datum/var/icon_state
+proc name: hash (/proc/hash)
+h 
+16 value2
+runtime error: undefined variable world/var/icon_state
+proc name: tint (/obj/lamp/proc/tint)
+runtime error: undefined variable world/var/icon_state
+proc name: tinted (/obj/lamp/proc/tinted)
+r null
+runtime error: undefined variable world/var/icon_state
+proc name: hash (/proc/hash)
+h 
+17 value2
+r null
+h 
+len 0 0
+runtime error: x
+proc name: f (/obj/bookcase/proc/f)
+runtime error: x
+proc name: f (/obj/bookcase/proc/f)
+runtime error: x
+proc name: f (/obj/bookcase/proc/f)
+runtime error: y
+proc name: f (/mob/m/proc/f)
+runtime error: x
+proc name: f (/obj/bookcase/proc/f)
+runtime error: z
+proc name: f (/proc/f)
+runtime error: y
+proc name: f (/mob/m/proc/f)
+images
+17 image Del wall
+after overlay add
+after cut
+17 image Del floor
+after 2
+17 image Del 
+end

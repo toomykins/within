@@ -1,0 +1,16 @@
+-- new
+Enter 1 /obj/holder from null
+Cross 1
+  -> 0
+Enter 2 /obj/holder from null
+Cross 2
+  -> 1
+holder at 2
+-- assign
+Enter 1 /obj/holder from null
+Cross 1
+  -> 0
+Enter 2 /obj/holder from null
+Cross 2
+  -> 1
+holder2 at 2

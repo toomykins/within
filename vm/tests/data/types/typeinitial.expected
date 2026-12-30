@@ -1,0 +1,13 @@
+a=S1 b=S1 c=S1 d=S1 k2=S2 pa=S1
+t:k1=S1
+t:k1=
+t:k2=S2 sub /datum/base/sub /datum/base
+len=0 same=1
+runtime error: Cannot modify /datum/base/sub.k1.
+proc name: t4 (/proc/t4)
+  usr: (src)
+  src: null
+  call stack:
+t4(/datum/base/sub (/datum/base/sub))
+world: New()
+t:k1=S1

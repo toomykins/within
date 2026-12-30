@@ -1,0 +1,126 @@
+runtime error: Safety violation: tried to access 'W/rel.txt' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(1)
+world: New()
+runtime error: Safety violation: tried to access 'W/./rel.txt' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(2)
+world: New()
+runtime error: Safety violation: tried to access 'W/sub/in.txt' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(3)
+world: New()
+runtime error: Safety violation: tried to access 'W/sub/../rel.txt' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(4)
+world: New()
+runtime error: Safety violation: tried to access 'W/sub/..' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(5)
+world: New()
+runtime error: Safety violation: tried to access 'W/.' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(6)
+world: New()
+runtime error: Safety violation: tried to access 'W/../ws/rel.txt' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(7)
+world: New()
+runtime error: Safety violation: tried to access 'W/../wsx/e.txt' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(8)
+world: New()
+runtime error: Safety violation: tried to access 'W/../outside.txt' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(9)
+world: New()
+runtime error: Safety violation: tried to access '/dev/null' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(10)
+world: New()
+runtime error: Safety violation: tried to access 'W/link/x.txt' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(11)
+world: New()
+runtime error: Safety violation: tried to access 'W/fsym.txt' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(12)
+world: New()
+runtime error: Safety violation: tried to access 'W/..' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(13)
+world: New()
+runtime error: Safety violation: tried to access 'W/newdir/n.txt' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(14)
+world: New()
+runtime error: Safety violation: tried to access 'W/../wsx/new.txt' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(15)
+world: New()
+runtime error: Safety violation: tried to access 'W/link/newfile.txt' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(16)
+world: New()
+runtime error: Safety violation: tried to access 'W/' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(17)
+world: New()
+runtime error: Safety violation: tried to access 'W/sub/' outside of current directory.
+proc name: probe (/proc/probe)
+  usr: (src)
+  src: null
+  call stack:
+probe(18)
+world: New()

@@ -1,0 +1,78 @@
+#include "contrast_q18.dmm"
+/proc/log_(t)
+	world.log << "[t]"
+/datum/hold
+	var/name = "h"
+	var/a
+	var/b
+/turf/t
+	name = "tt"
+	Entered(atom/movable/m, atom/old)
+		log_("Entered [m.name] at [x],[y] from [old ? old.name : "null"]")
+	Exited(atom/movable/m, atom/n)
+		log_("Exited [m.name] at [x],[y] to [n ? n.name : "null"]")
+/turf/u
+	name = "uu"
+	density = 1
+/obj/o
+	name = "oo"
+	Crossed(atom/movable/m)
+		log_("Crossed [name] by [m.name]")
+	Uncrossed(atom/movable/m)
+		log_("Uncrossed [name] by [m.name]")
+/obj/solid
+	name = "solid"
+	density = 1
+	Cross(atom/movable/m)
+		log_("Cross solid by [m.name]")
+		return 1
+/mob/m
+	name = "mm"
+	Bump(atom/o)
+		log_("Bump [o.name]")
+/area/ar
+	name = "ar"
+/proc/t1()
+	var/mob/m/M = new(locate(1,1,1))
+	log_("t1 start loc=[M.loc.name] xyz=[M.x],[M.y],[M.z]")
+	var/r = M.Move(locate(2,1,1))
+	log_("t1 move r=[r] xyz=[M.x],[M.y],[M.z]")
+	r = M.Move(locate(3,1,1))
+	log_("t1 move into dense r=[r] xyz=[M.x],[M.y],[M.z]")
+	M.x = 1
+	M.y = 2
+	log_("t1 coord assign xyz=[M.x],[M.y],[M.z] loc=[M.loc.name]")
+	M.z = 5
+	log_("t1 off map loc=[M.loc ? M.loc.name : "null"] xyz=[M.x],[M.y],[M.z]")
+	del M
+/proc/t2()
+	var/obj/o/O = new(locate(2,2,1))
+	var/obj/solid/S = new(locate(3,2,1))
+	var/mob/m/M = new(locate(1,2,1))
+	var/r = M.Move(locate(2,2,1))
+	log_("t2 onto obj r=[r]")
+	r = M.Move(locate(3,2,1))
+	log_("t2 onto solid r=[r]")
+	log_("t2 contents: [locate(2,2,1).contents.len] [locate(3,2,1).contents.len]")
+	var/obj/o/I = new(M)
+	log_("t2 inside xyz=[I.x],[I.y],[I.z] loc=[I.loc.name]")
+	var/T = locate(1,1,1)
+	T:x = 3
+	log_("never")
+/proc/t3()
+	var/list/L = block(locate(1,1,1), locate(2,2,1))
+	log_("t3 block [L.len]")
+	var/list/R = range(1, locate(2,2,1))
+	log_("t3 range [R.len]")
+	var/list/O = orange(1, locate(2,2,1))
+	log_("t3 orange [O.len]")
+	var/area/A = locate(/area/ar)
+	log_("t3 area contents [A.contents.len]")
+	log_("t3 get_dist [get_dist(locate(1,1,1), locate(3,2,1))] get_dir [get_dir(locate(1,1,1), locate(3,2,1))]")
+	var/turf/S = get_step(locate(1,1,1), EAST)
+	log_("t3 get_step [S.x],[S.y]")
+/world/New()
+	t1()
+	t2()
+	t3()
+	del(world)

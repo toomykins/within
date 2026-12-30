@@ -1,0 +1,4 @@
+find_char 3 3 abc
+find_char2 8
+replace_char xxZxxabc
+find 3 replace xxYxxabc

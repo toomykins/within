@@ -1,0 +1,39 @@
+world
+	maxx=3
+	maxy=3
+proc/s(v)
+	if(isnull(v)) return "null"
+	if(istext(v)) return "\"[v]\""
+	if(isnum(v)) return num2text(v,9)
+	if(istype(v,/list)) return "list[length(v)]"
+	if(isfile(v)||isicon(v)) return "file"
+	return "other"
+var/list/fails=list()
+world/New()
+	var/list/K=list("obj"=new /obj(locate(1,1,1)),"mob"=new /mob(locate(1,1,1)),"turf"=locate(2,2,1),"image"=image('looks.dmi'),"ma"=new /mutable_appearance)
+	var/list/X=list(0,1,2,3,5,7,9,16,-1,-7.5,3.7,100.5,255,256,300,1000,40000,70000,-40000,1e10,null,"","abc","#f00","#11223344","#1234","red","1,1","male","north",'looks.dmi',list(),list(1,2),src,/obj,NORTH|EAST)
+	for(var/k in K)
+		var/datum/D=K[k]
+		for(var/v in list("icon_state","dir","layer","plane","alpha","color","pixel_x","pixel_y","pixel_z","pixel_w","opacity","density","invisibility","luminosity","infra_luminosity","mouse_opacity","mouse_over_pointer","mouse_drag_pointer","mouse_drop_pointer","mouse_drop_zone","appearance_flags","blend_mode","maptext","maptext_width","maptext_height","maptext_x","maptext_y","suffix","gender","text","glide_size","render_source","render_target","vis_flags","screen_loc","icon","desc","name","animate_movement","bound_width","bound_height","bound_x","bound_y","step_size","step_x","step_y","transform","filters","override"))
+			if(!(v in D.vars)) continue
+			var/old=D.vars[v]
+			world.log << "[k].[v] default [s(old)]"
+			for(var/i=1 to X.len)
+				if(D.type==/turf && v=="opacity") continue
+				if(v=="glide_size" && !isnum(X[i])) continue
+				var/r="fault"
+				try
+					D.vars[v]=X[i]
+					r=s(D.vars[v])
+				catch(var/exception/e)
+					r="threw [copytext(e.name,1,40)]"
+				var/more=""
+				if(v=="color") more=" alpha [D.vars["alpha"]]"
+				world.log << "[k].[v] = #[i] [s(X[i])] -> [r][more]"
+			try
+				D.vars[v]=old
+			catch
+			if(v=="color") D.vars["alpha"]=255
+	K=null;X=null
+	world.log << "END"
+	del(world)

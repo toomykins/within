@@ -1,0 +1,17 @@
+// The ceil() call raises the header to "min compatibility v515", which adds two u16 fields between the world
+// record's head and its tail marker. Nothing else about the record changes. (Two format strings, not one: with one,
+// the loader's +1 StringTable model misnames every type of this world; see DMB-FORMAT-516.md, "world.mob".)
+world
+	name = "rec515"
+	fps = 25
+	view = 3
+	turf = /turf/floor
+	mob = /mob/p
+
+turf/floor
+
+mob/p
+
+mob/p/proc/f(x)
+	src << "ceil [x]"
+	src << "is [ceil(x)]"

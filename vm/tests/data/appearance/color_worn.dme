@@ -1,0 +1,35 @@
+// A colour list that is no more than a colour becomes that colour, except where the thing wears it already.
+/mob/c9
+	color = list(1, 0, 0, 0, 0.5, 0, 0, 0, 0.25)
+/proc/show(v)
+	if(islist(v))
+		var/list/l = v
+		return "list([l.Join(",")])"
+	return "[v]"
+/world/New()
+	var/mob/m = new
+	for(var/list/l in list(list(1,0,0,0,0.5,0,0,0,0.25), list(1,0,0,0, 0,0.5,0,0, 0,0,0.25,0, 0,0,0,1), list(1,0,0,0, 0,0.5,0,0, 0,0,0.25,0, 0,0,0,1, 0,0,0,0), list(1,0,0,0,0.5,0,0,0,0.25,0,0,0), list("#ff0000","#008000","#000040"), list(1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,0.5), list(2,0,0,0,1,0,0,0,1)))
+		m.color = l
+		var/mob/n = new
+		n.color = m.color
+		var/savefile/f = new
+		f["m"] << m
+		f.cd = "/m/.0"
+		var/saved = f.dir.Find("color") ? show(f["color"]) : "no"
+		f["color"] << l
+		f.cd = "/"
+		var/mob/x
+		f["m"] >> x
+		var/image/i = image(null)
+		i.color = l
+		world.log << "[l.len]: is [show(m.color)] copy [show(n.color)] saved [saved] listloaded [show(x.color)] image [show(i.color)]"
+	var/mob/c9/c = new
+	m.color = c.color
+	world.log << "from default [show(m.color)]"
+	c.color = c.color
+	world.log << "self [show(c.color)]"
+	c.color = initial(c.color)
+	world.log << "initial [show(c.color)]"
+	m.appearance = new /mob/c9
+	world.log << "appearance [show(m.color)]"
+	del(src)

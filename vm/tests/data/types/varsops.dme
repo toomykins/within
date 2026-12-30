@@ -1,0 +1,178 @@
+world
+	maxx=2
+	maxy=2
+var/n=0
+/obj/k
+	var/aa=1
+	var/list/ll=list(1,2)
+	var/tmp/tt=3
+	var/const/cc=5
+	var/static/ss=6
+proc/p(x)
+	world.log << "[++n] [isnull(x)?"null":x]"
+proc/k0(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV|="zork"
+proc/k1(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV&="aa"
+proc/k2(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV^="aa"
+proc/k3(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV.Insert(1,"q")
+proc/k4(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV.Swap(1,2)
+proc/k5(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV.len=3
+proc/k6(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV.Add("q")
+proc/k7(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV.Splice(1,2)
+proc/k8(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV.RemoveAll("aa")
+proc/k9(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(VV.Join(",",1,4))
+proc/k10(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV+=null
+proc/k11(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV+=list()
+proc/k12(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV-="nosuch"
+proc/k13(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV.Remove("nosuch")
+proc/k14(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV["aa"]+=5
+	p(D.aa)
+proc/k15(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV["aa"]++
+	p(D.aa)
+proc/k16(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(VV["aa"]?"y":"n")
+proc/k17(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(VV[0])
+proc/k18(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(VV[500])
+proc/k19(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(VV[null])
+proc/k20(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(VV[D])
+proc/k21(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV[500]=1
+proc/k22(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	VV[null]=1
+proc/k23(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p("[VV]")
+proc/k24(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(0)
+proc/k25(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(istype(VV,/alist))
+proc/k26(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(VV~=D.vars)
+proc/k27(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(1)
+	p(length(D.vars))
+proc/k28(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	D.vars["vars"]=1
+proc/k29(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	D.vars["contents"]=null
+	p(length(D.contents))
+proc/k30(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	D.vars["parent_type"]=1
+proc/k31(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	D.vars["locs"]=1
+proc/k32(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	D.vars["y"]="a"
+	p(D.y)
+proc/k33(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(VV.Find("zork"))
+proc/k34(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(VV.Find(5))
+proc/k35(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(VV.Find("aa",2))
+proc/k36(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(length(VV.Copy(1,3)))
+proc/k37(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(json_encode(VV.Copy(1,4)))
+proc/k38(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(initial(D.vars["cc"]))
+proc/k39(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(D.vars["ss"])
+	D.vars["ss"]=8
+	p(D.ss)
+proc/k40(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(0)
+proc/k41(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	del(D)
+	p(VV["aa"])
+proc/k42(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	var/list/G=VV+list("a")
+	p(length(G))
+proc/k43(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(D.contents==D.contents)
+proc/k44(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(D.vars["contents"]==D.contents)
+proc/k45(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	D.vars["bounds"]="1,1"
+	p(D.bound_width)
+proc/k46(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(D.vars["icon_w"])
+proc/k47(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	D.icon_w=3
+	p(D.icon_w)
+	p(initial(D.icon_w))
+proc/k48(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(min(VV))
+proc/k49(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(VV.len)
+	p(length(VV))
+proc/k50(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(("aa" in VV)+("nosuch" in VV))
+proc/k51(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(M.vars["group"])
+	p(length(M.group))
+proc/k52(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	M.group=list(D)
+	p(length(M.group))
+proc/k53(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	M.group=M
+	p(length(M.group))
+proc/k54(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(0)
+	p(length(M.group))
+proc/k55(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(length(A.vars["contents"]))
+	p(A.vars["loc"])
+proc/k56(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(A.vars["pixloc"])
+proc/k57(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(T.vars["bounds"])
+proc/k58(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(T.vars["pixel_step_size"])
+proc/k59(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(T.vars["locs"])
+proc/k60(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	p(T.vars["visibility"])
+	p(A.vars["visibility"])
+proc/k61(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	var/image/I=image(null)
+	p(I.vars["loc"])
+	p(I.vars["x"])
+	p(I.vars["pixel_step_size"])
+	I.glide_size=4
+	p(I.vars["pixel_step_size"])
+proc/k62(var/obj/k/D,var/list/VV,var/mob/M,var/area/A,var/turf/T)
+	var/image/I=image(null,D)
+	p(I.vars["loc"])
+	p(I.vars["x"])
+	p(I.x)
+	p(I.vars["contents"])
+world/New()
+	var/turf/T=locate(1,1,1)
+	var/area/A=T.loc
+	for(var/i=0;i<63;i++)
+		var/obj/k/D=new(T)
+		var/mob/M=new(T)
+		world.log << "[++n] case [i]"
+		try
+			call(text2path("/proc/k[i]"))(D,D.vars,M,A,T)
+		catch(var/exception/e)
+			world.log << "[++n] E [e.name]"
+	del(world)

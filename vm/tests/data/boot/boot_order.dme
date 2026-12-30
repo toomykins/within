@@ -1,0 +1,64 @@
+// /world/New runs before what the global initialisers and the map's New() procs queued; a spawn(-1) there runs at once.
+// world/New's own spawn comes after its first sleep so the order does not depend on how spawn(0) and sleep(0) share the
+// queue, and the map's procs queue only sleep(0)s for the same reason.
+
+#include "boot_order.dmm"
+/turf/floor
+/area/one
+/area/two
+/obj/fixed/bell
+/obj/early
+
+var/G = init_g()
+
+/proc/init_g()
+	spawn(0)
+		world.log << "global-init spawn0"
+	spawn(-1)
+		world.log << "global-init spawn-1"
+		sleep(0)
+		world.log << "global-init spawn-1 after sleep0"
+	world.log << "global-init returns"
+	return 1
+
+/obj/early/New()
+	..()
+	world.log << "early New [x]"
+	spawn(1)
+		world.log << "early spawn1"
+	spawn(-1)
+		world.log << "early spawn-1 src=[src] x=[x] usr=[usr]"
+		spawn(-1)
+			world.log << "early nested spawn-1"
+		sleep(0)
+		world.log << "early spawn-1 after sleep0"
+	world.log << "early New end"
+
+/obj/fixed/bell/New()
+	..()
+	world.log << "bell New"
+	sleep(0)
+	world.log << "bell New after sleep0"
+
+/area/two/New()
+	..()
+	world.log << "area two New"
+	spawn(1)
+		world.log << "area two spawn1"
+
+/world/New()
+	world.log << "WN start"
+	..()
+	world.log << "WN after parent"
+	sleep(0)
+	world.log << "WN after sleep0 #1"
+	spawn(0)
+		world.log << "WN spawn0"
+	sleep(0)
+	world.log << "WN after sleep0 #2"
+	sleep(-1)
+	world.log << "WN after sleep-1"
+	sleep(1)
+	world.log << "WN after sleep1"
+	sleep(2)
+	shutdown()

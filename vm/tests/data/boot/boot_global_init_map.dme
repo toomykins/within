@@ -1,0 +1,2 @@
+#include "boot_global_init_map.dm"
+#include "boot_global_init_map.dmm"

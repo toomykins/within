@@ -1,0 +1,12 @@
+ginit: maxx=3 turfs=7 obj=none sp=found at(1,1)=the space
+area New
+turf New 3,2
+turf New 2,2
+turf New 1,2
+turf New 3,1
+turf New 2,1
+turf New 1,1
+obj New 1,1
+obj New 3,1
+obj New 2,2
+world New

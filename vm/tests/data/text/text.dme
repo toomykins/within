@@ -1,0 +1,20 @@
+/proc/say(t)
+	world.log << "[t]"
+
+/proc/texts(s, n)
+	say("len=[length(s)] up=[uppertext(s)] low=[lowertext(s)] copy=[copytext(s, 2, n)] find=[findtext(s, "l")] findEx=[findtextEx(s, "L")]")
+	say("rep=[replacetext(s, "l", "LL")] repEx=[replacetextEx(s, "L", "x")] t2n=[text2num(s)] n2t=[num2text(n)] [num2text(n, 2)]")
+	say("join=[jointext(list(s, "x", n), "-")] add=[addtext(s, n, "z")] ascii=[text2ascii(s, 2)]")
+	say("cmp [s < "m"] [s > "m"] [s == "hello"] [s != "hello"] [s <= "hello"] [s >= "hello"]")
+
+/world/New()
+	texts("hello", 4)
+	texts("12.5e1", 12)
+	texts("", 0)
+	var/s = "a"
+	for(var/i = 1 to 3)
+		s += "[i]-[s]"
+	say(s)
+	var/n = 3
+	say("[n] item[n == 1 ? "" : "s"] [n]\th \roman[n] item\s")
+	del(src)

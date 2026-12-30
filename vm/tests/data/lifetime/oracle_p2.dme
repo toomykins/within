@@ -1,0 +1,211 @@
+var/global/datum/n/gh
+var/global/list/glist
+var/global/gstr
+/proc/log_(t)
+	world.log << "[world.time] [t]"
+/datum/n
+	var/name = "?"
+	var/datum/n/v1
+	var/datum/n/v2
+	var/datum/n/v3
+	New(n)
+		name = n
+	Del()
+		log_("Del [name] before-super rc=[refcount(src)] gh=[gh ? gh.name : "null"]")
+		..()
+		log_("NOTREACHED after super [name]")
+/datum/c
+	var/datum/c/next
+/datum/d
+	var/datum/d/next
+	Del()
+		global.cnt++
+		..()
+var/global/cnt = 0
+/datum/noover
+	var/name
+	var/datum/n/v1
+	var/datum/n/v2
+/datum/nosup
+	var/name = "x"
+	Del()
+		log_("Del-nosup [name] rc=[refcount(src)] n=[++dels]")
+var/global/dels = 0
+/datum/err
+	Del()
+		log_("Del-err start")
+		var/datum/n/x = null
+		log_(x.name)
+		log_("Del-err NOTREACHED")
+		..()
+/proc/p_nosuper_alive()
+	var/datum/nosup/d = new
+	var/r = "\ref[d]"
+	d = null
+	log_("A1 locate after refzero no-super=[locate(r) ? "alive" : "gone"]")
+	var/datum/nosup/e = locate(r)
+	if(e)
+		log_("A2 rc=[refcount(e)] name=[e.name]")
+		e = null
+		log_("A3 dropped again")
+	var/datum/n/plain = new("plain")
+	r = "\ref[plain]"
+	plain = null
+	log_("A4 plain locate=[locate(r) ? "alive" : "gone"]")
+/proc/p_tag()
+	var/datum/n/d = new("tagged")
+	log_("B1 rc=[refcount(d)]")
+	d.tag = "t1"
+	log_("B2 rc with tag=[refcount(d)]")
+	d.tag = null
+	log_("B3 tag cleared rc=[refcount(d)]")
+	d.tag = "t2"
+	d = null
+	log_("B4 dropped")
+	var/datum/n/e = locate("t2")
+	log_("B5 relocated rc=[refcount(e)]")
+	e.tag = null
+	log_("B6 tag cleared while held")
+	e = null
+	log_("B7 dropped")
+/proc/p_varorder()
+	var/datum/noover/h = new
+	h.v1 = new /datum/n("v1")
+	h.v2 = new /datum/n("v2")
+	h = null
+	log_("C holder dropped (register holds it)")
+/proc/p_varorder2()
+	var/datum/n/h = new("h")
+	h.v3 = new /datum/n("v3")
+	h.v1 = new /datum/n("v1")
+	h.v2 = new /datum/n("v2")
+/proc/p_assign_order()
+	gh = new /datum/n("old")
+	gh = new /datum/n("new")
+	log_("D after assign")
+	gh = null
+	log_("D2")
+/proc/p_chain_plain(n)
+	var/datum/c/h = new
+	var/datum/c/t = h
+	for(var/i in 1 to n)
+		t.next = new /datum/c
+		t = t.next
+	t = null
+	var/w = world.timeofday
+	h = null
+	log_("E plain chain [n] released; rc-free ok, ms=[(world.timeofday-w)*100]")
+/proc/p_chain_del(n)
+	cnt = 0
+	var/datum/d/h = new
+	var/datum/d/t = h
+	for(var/i in 1 to n)
+		t.next = new /datum/d
+		t = t.next
+	t = null
+	h = null
+	log_("F override chain [n] released count=[cnt]")
+/proc/p_list_chain(n)
+	var/list/h = list()
+	var/list/t = h
+	for(var/i in 1 to n)
+		var/list/x = list()
+		t += null
+		t[1] = x
+		t = x
+	t = null
+	h = null
+	log_("G list chain [n] released")
+/proc/p_err()
+	var/datum/err/e = new
+	e = null
+	log_("H caller continued after Del error")
+/proc/p_usr()
+	var/datum/n/d = new("u")
+	d.v1 = null
+	return
+/proc/p_listops()
+	var/list/L = list(new /datum/n("a"), new /datum/n("b"), new /datum/n("c"), new /datum/n("d"))
+	log_("I1 cut")
+	L.Cut(2,4)
+	log_("I2 set elem")
+	L[1] = 5
+	log_("I3 len")
+	L.len = 0
+	log_("I4 assoc")
+	L = list("k1" = new /datum/n("kv1"), "k2" = new /datum/n("kv2"))
+	L = null
+	log_("I5 keys")
+	var/datum/n/k = new("key")
+	L = list()
+	L[k] = new /datum/n("val")
+	k = null
+	log_("I6")
+	L = null
+	log_("I7")
+/proc/p_delcycle()
+	var/datum/n/a = new("cycA")
+	var/datum/n/b = new("cycB")
+	a.v1 = b
+	b.v1 = a
+	var/datum/n/c = b
+	b = null
+	log_("J1 del a rc=[refcount(a)]")
+	del a
+	log_("J2 c=[c ? c.name : "null"] c.v1=[c.v1 ? "set" : "null"] rc=[refcount(c)]")
+/proc/p_listcycle()
+	var/list/L = list(1, new /datum/n("in-cyc-list"))
+	L[1] = L
+	log_("K rc=[refcount(L)]")
+/proc/p_spawn()
+	var/datum/n/s = new("spawned")
+	spawn(1)
+		log_("L in spawn [s.name] rc=[refcount(s)]")
+	log_("L after spawn rc=[refcount(s)]")
+/proc/p_sleephold()
+	var/datum/n/s = new("sleeper")
+	sleep(1)
+	log_("L2 woke [s.name]")
+/proc/p_del_rc()
+	var/datum/n/s = new("hard")
+	gh = s
+	log_("M rc=[refcount(s)]")
+	del s
+	log_("M2 gh=[gh ? gh.name : "null"]")
+/proc/p_strings()
+	var/a = "abc[cnt]"
+	var/b = "ABC[cnt]"
+	log_("N [a==b] [cmptext(a,b)] \ref[a] \ref[b] \ref["abc0"]")
+/proc/p_retcycle()
+	var/datum/n/a = new("result")
+	. = a
+	a = null
+	log_("O in proc . holds it")
+/proc/p_ret2()
+	p_retcycle()
+	log_("O2 after")
+/world/New()
+	p_nosuper_alive()
+	p_tag()
+	p_varorder()
+	p_varorder2()
+	log_("C2")
+	p_assign_order()
+	p_chain_plain(1000)
+	p_chain_plain(5000)
+	p_chain_del(100)
+	p_list_chain(5000)
+	p_err()
+	p_listops()
+	p_delcycle()
+	log_("J3")
+	p_listcycle()
+	log_("K2")
+	p_spawn()
+	sleep(3)
+	p_sleephold()
+	p_del_rc()
+	p_strings()
+	p_ret2()
+	log_("end")
+	del(world)

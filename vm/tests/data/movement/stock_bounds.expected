@@ -1,0 +1,207 @@
+-- b2
+p.Interpolate(e, 0.25) = pix(50,51.25,1)
+p.Interpolate(e, 0.75) = pix(70,71.75,1)
+p.Interpolate(e, 0.5) = pix(60,61.5,1)
+p.Interpolate(e, 0) = pix(40,41,1)
+p.Interpolate(e, 1) = pix(80,82,1)
+p.Interpolate(e, 2) = pix(120,123,1)
+p.Interpolate(e, -1) = pix(0,0,1)
+p.Interpolate(e) ! wrong number of arguments in Interpolate()
+p.Interpolate(e, v) = pix(40,41,1)
+p.Interpolate(e, "a") = pix(40,41,1)
+p.Interpolate(v, 1) ! bad pixloc in Interpolate()
+p.Interpolate(5, 1) ! bad pixloc in Interpolate()
+p.Interpolate(v2, 1) ! bad pixloc in Interpolate()
+p.Interpolate(locate(1,1,1), 1) ! bad pixloc in Interpolate()
+p.Interpolate() ! wrong number of arguments in Interpolate()
+p.Interpolate(p, 0.3333) = pix(40,41,1)
+p:Turn(5) ! undefined proc or verb /Turn().
+
+p:Normalize() = pix(40,41,1)
+p:Dot(p) ! undefined proc or verb /Dot().
+
+p.Copy(1,2) = pix(40,41,1)
+-- b3
+TILE_MOVER 2048 PASS_MOUSE 1024
+  at -5,40,1 loc 1,2,1 step -6,7
+  at 500,40,1 loc 5,2,1 step 371,7
+  at 161,161,1 loc 5,5,1 step 32,32
+  at 160.5,160.5,1 loc 5,5,1 step 31.5,31.5
+  at 0,0,2 loc 1,1,2 step -1,-1
+  at 0.5,1,2 loc 1,1,2 step -0.5,0
+  at 50,-3000,1 loc 2,1,1 step 17,-3001
+  at 4,40,1 loc 1,2,1 step 3,7
+  at 700,40,1 loc 5,2,1 step 571,7
+  at 132,40,1 loc 5,2,1 step 3,7
+  at 36,40,1 loc 2,2,1 step 3,7
+o.pixloc = pixloc(-5,40,1) ok
+1,2 s-6,7 d2
+o.loc = pixloc(-5,40,1) ok
+1,2 s-6,7 d2
+tExited the b3 t
+tExited the b3 t
+o.Move(pixloc(-5,40,1)) = 26
+1,2 s0,7 d8
+o.Move(pixloc(900,40,1)) = 0
+1,2 s0,7 d4
+2,2 s0,0 d4
+tExited the b3 t
+step(o,EAST,8) = 1
+3,2 s0,0 d4
+tExited the b3 t
+step(o,EAST,40) = 1
+4,2 s0,0 d4
+tExited the b3 t
+step(o,NORTH) = 1
+4,3 s0,0 d1
+tExited the b3 t
+step(o,NORTH,64) = 1
+4,4 s0,0 d1
+o.Move(o.loc,0,40,0) = 0
+4,4 s0,0 d4
+tExited the b3 t
+o.Move(o.loc,0,-1,0) = 32
+3,4 s0,0 d8
+b3_f3(1) ! cannot write to indexed value in this type of list
+Cannot execute 5.Enter().
+proc name: Move (/obj/b3_m/Move)
+  usr: null
+  src: the b3 m (/obj/b3_m)
+  src.loc: the turf (1,1,1) (/turf)
+  call stack:
+the b3 m (/obj/b3_m): Move(5, null)
+part b3()
+world: New()
+
+runtime error: Cannot execute 5.Enter().
+proc name: Move (/obj/b3_m/Move)
+  usr: null
+  src: the b3 m (/obj/b3_m)
+  src.loc: the turf (1,1,1) (/turf)
+  call stack:
+the b3 m (/obj/b3_m): Move(5, 1)
+part b3()
+world: New()
+-- l1
+Del the l1 i
+Del the l1 i
+/obj/l1_b 1 1 1 1 1
+Del the l1 i
+Del the l1 i
+/mob 1 1 1 1 1
+Del the l1 i
+Del the l1 i
+/obj/l1_t 1 1 1 1 1
+-- l2
+in 2
+0 1 1
+in 2
+1 1 1
+tExited the obj
+in 2
+2 1 1
+tExited the obj
+tExited the obj
+in 2
+3 1 1
+tExited the obj
+in 2
+4 1 1
+tExited the obj
+tExited the obj
+in 2
+5 1 1
+tExited the obj
+in 2
+6 1 1
+tExited the obj
+tExited the obj
+in 2
+7 1 1
+in 2
+8 1 1
+in 2
+9 1 1
+tExited the obj
+in 2
+10 1 1
+tExited the obj
+tExited the obj
+in 2
+11 1 1
+tExited the obj
+in 2
+12 1 1
+tExited the obj
+tExited the obj
+in 2
+13 1 1
+tExited the obj
+in 2
+14 1 1
+tExited the obj
+tExited the obj
+in 2
+15 1 1
+-- l3
+0 1
+1 1
+in 1
+2 1
+in 1
+3 1
+in 1
+4 1
+in 1
+5 1
+in 1
+in 1
+6 1
+in 1
+in 1
+7 1
+8 1
+9 1
+in 1
+10 1
+in 1
+11 1
+in 1
+12 1
+in 1
+13 1
+in 1
+in 1
+14 1
+in 1
+in 1
+15 1
+-- l4
+1 2
+Del mid 0
+Del in1 0
+1 1 1 1 1 g 1 l 0 1
+1 1 1 1 0 0  1
+1 2
+Del in1 0
+2 1 1 1 1 g 1 l 0 1
+1 1 1 1 0 0  1
+1 2
+Del mid 0
+3 1 1 1 1 g 1 l 0 1
+1 1 1 1 0 0  1
+1 2
+Del box 0
+Del in1 0
+4 1 1 1 1 g 1 l 0 1
+1 1 1 1 0 0  1
+1 2
+Del box 0
+Del mid 0
+Del in1 0
+5 1 1 1 1 g 1 l 0 1
+1 1 1 1 0 0  1
+1 2
+Del box 0
+6 1 1 1 1 g 1 l 0 1
+1 1 1 1 0 0  1

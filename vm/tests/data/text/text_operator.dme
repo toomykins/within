@@ -1,0 +1,61 @@
+// An object that gives its own text is named by it everywhere; what += and |= do to the order of contents.
+/datum/tx
+	var/name = "dname"
+	proc/operator""()
+		return "\proper From Op"
+/datum/num
+	var/name = "dname"
+	proc/operator""()
+		return 5
+/datum/nul
+	proc/operator""()
+		return null
+/obj/tx
+	name = "oname"
+	proc/operator""()
+		return "from op"
+/obj/prop
+	name = "oname"
+	proc/operator""()
+		return "From Op"
+/obj/num
+	name = "oname"
+	proc/operator""()
+		return 5
+/obj/nul
+	name = "oname"
+	proc/operator""()
+		return null
+/proc/fail(datum/x)
+	var/y = 1
+	return y + x
+/world/New()
+	for(var/t in list(/datum/tx, /datum/num, /datum/nul, /obj/tx, /obj/prop, /obj/num, /obj/nul))
+		var/datum/x = new t
+		world.log << "[t] plain <[x]> the <\the [x]> a <\a [x]> add <[" " + "[x]"]> len [length("[x]")]"
+		try
+			fail(x)
+		catch(var/exception/e)
+			world.log << "err [e.name]"
+		try
+			call(x, "nothing")()
+		catch(var/exception/e2)
+			world.log << "err2 [e2.name]"
+		world.log << x
+	var/obj/box = new /obj
+	var/obj/a = new /obj
+	var/obj/b = new /obj
+	a.name = "a"
+	b.name = "b"
+	box.contents += a
+	box.contents += b
+	box.contents |= a
+	world.log << "or: [box.contents[1]] [box.contents[2]]"
+	box.contents += a
+	world.log << "add: [box.contents[1]] [box.contents[2]]"
+	box.contents.Add(b)
+	world.log << "Add: [box.contents[1]] [box.contents[2]]"
+	box.contents.Insert(1, a)
+	world.log << "Insert: [box.contents[1]] [box.contents[2]]"
+	fail(new /obj/tx)
+	del(src)

@@ -1,0 +1,42 @@
+/proc/log_(t)
+	world.log << "[t]"
+/datum/x
+	var/name = "?"
+	New(n)
+		name = n
+	Del()
+		log_("Del [name]")
+		..()
+/proc/a1()
+	var/list/L = list()
+	L["m"] = new /datum/x("vm")
+	L["c"] = new /datum/x("vc")
+	L["z"] = new /datum/x("vz")
+	L["a"] = new /datum/x("va")
+	L["q"] = new /datum/x("vq")
+	L = null
+	log_("a1 end")
+/proc/a2()
+	var/list/L = list()
+	L[new /datum/x("km")] = new /datum/x("vm")
+	L[new /datum/x("kc")] = new /datum/x("vc")
+	L[new /datum/x("kz")] = new /datum/x("vz")
+	L = null
+	log_("a2 end")
+/proc/a3()
+	var/datum/x/a = new("A")
+	var/datum/x/b = new("B")
+	var/datum/x/c = new("C")
+	log_("a3 refs \ref[a] \ref[b] \ref[c]")
+	a = null
+	b = null
+	c = null
+	var/datum/x/d = new("D")
+	var/datum/x/e = new("E")
+	var/datum/x/f = new("F")
+	log_("a3 refs2 \ref[d] \ref[e] \ref[f]")
+/world/New()
+	a1()
+	a2()
+	a3()
+	del(world)

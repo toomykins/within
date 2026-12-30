@@ -1,0 +1,15 @@
+vane 2, north-south
+  big vane 2, north-south
+vane 4, east-west
+  big vane 4, east-west
+vane 1, north-south
+  big vane 1, north-south
+vane 10, rising
+  big vane 10, rising
+vane 6, falling
+  big vane 6, falling
+vane 6, falling
+  big vane 6, falling
+vane 8, east-west
+  big vane 8, east-west
+roof 8, vane 8

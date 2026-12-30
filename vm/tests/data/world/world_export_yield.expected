@@ -1,0 +1,21 @@
+http -> spawn ran first: 1
+https -> spawn ran first: 1
+http bare -> spawn ran first: 1
+localhost -> spawn ran first: 1
+host:port -> spawn ran first: 1
+byond -> spawn ran first: 1
+Invalid network address in transmission ()
+empty -> spawn ran first: 0
+There is no registered information for 'not a url'.
+not a url -> spawn ran first: 1
+Invalid network address in transmission (ftp://127.0.0.1:1/x)
+ftp -> spawn ran first: 0
+Invalid network address in transmission ()
+null -> spawn ran first: 0
+Invalid network address in transmission ()
+number -> spawn ran first: 0
+Invalid network address in transmission ()
+list -> spawn ran first: 0
+file -> spawn ran first: 1
+persist -> spawn ran first: 1
+clients -> spawn ran first: 1

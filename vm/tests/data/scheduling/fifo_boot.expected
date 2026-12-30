@@ -1,0 +1,45 @@
+boot start@0
+c1 sp@0
+c1 self@0
+c4 A1@0
+c6 start@0
+c6 neg@0
+c6 after neg@0
+boot end@0
+c2 sleeper@0
+c2 spawn@0
+c3 spawn@0
+c3 sleeper@0
+c4 A2@0
+c4 B1@0
+c4 C@0
+c5 A1@0
+c5 B1@0
+c6 body@0
+c6 inner neg@0
+c6 body after neg@0
+c7 zero@0
+c8 s0@0
+c8 sp@0
+c4 A3@0
+c4 B2@0
+c5 A spawn@0
+c5 A2@0
+c5 B2@0
+c8 s0 spawn@0
+c4 B3@0
+c7 sp1 a@1
+c7 sl1 b@1
+c7 sp1 c@1
+c7 sl1 d@1
+c8 due@1
+c8 s0 next@1
+c7 d spawn0@1
+c7 d after sleep0@1
+c9 wake@2
+c9 n1@2
+c9 n3@2
+c9 n4@2
+c9 n5@2
+c9 n2@3
+c9 n6@3

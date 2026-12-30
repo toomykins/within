@@ -1,0 +1,172 @@
+// animate(appearance = ...) with each of the other arguments: when dir and density come along.
+/proc/s(obj/o)
+	return "a[o.alpha] x[o.pixel_x] d[o.dir] de[o.density] n[o.name]"
+/world/New()
+	var/mutable_appearance/m = new
+	m.dir = 4
+	m.density = 1
+	m.name = "nn"
+	m.pixel_x = 5
+	var/obj/o = new
+	o.appearance = m
+	var/obj/b
+	b = new
+	animate(b, appearance = o.appearance)
+	world.log << " [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m)
+	world.log << "ma  [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, time = 5)
+	world.log << "time = 5 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, time = 5)
+	world.log << "ma time = 5 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, loop = 2)
+	world.log << "loop = 2 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, loop = 2)
+	world.log << "ma loop = 2 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, easing = 1)
+	world.log << "easing = 1 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, easing = 1)
+	world.log << "ma easing = 1 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, flags = 256)
+	world.log << "flags = 256 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, flags = 256)
+	world.log << "ma flags = 256 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, flags = 0)
+	world.log << "flags = 0 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, flags = 0)
+	world.log << "ma flags = 0 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, flags = 4)
+	world.log << "flags = 4 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, flags = 4)
+	world.log << "ma flags = 4 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, delay = 1)
+	world.log << "delay = 1 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, delay = 1)
+	world.log << "ma delay = 1 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, tag = "t")
+	world.log << "tag = 't' [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, tag = "t")
+	world.log << "ma tag = 't' [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, command = "x")
+	world.log << "command = 'x' [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, command = "x")
+	world.log << "ma command = 'x' [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, pixel_x = 9)
+	world.log << "pixel_x = 9 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, pixel_x = 9)
+	world.log << "ma pixel_x = 9 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, time = 0)
+	world.log << "time = 0 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, time = 0)
+	world.log << "ma time = 0 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, time = 5, loop = 1)
+	world.log << "time = 5, loop = 1 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, time = 5, loop = 1)
+	world.log << "ma time = 5, loop = 1 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, time = 5, loop = 1, easing = 0)
+	world.log << "time = 5, loop = 1, easing = 0 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, time = 5, loop = 1, easing = 0)
+	world.log << "ma time = 5, loop = 1, easing = 0 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, time = 5, easing = 1)
+	world.log << "time = 5, easing = 1 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, time = 5, easing = 1)
+	world.log << "ma time = 5, easing = 1 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, time = 5, flags = 1)
+	world.log << "time = 5, flags = 1 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, time = 5, flags = 1)
+	world.log << "ma time = 5, flags = 1 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, time = 5, flags = 4)
+	world.log << "time = 5, flags = 4 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, time = 5, flags = 4)
+	world.log << "ma time = 5, flags = 4 [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, time = 5, tag = "q")
+	world.log << "time = 5, tag = 'q' [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, time = 5, tag = "q")
+	world.log << "ma time = 5, tag = 'q' [s(b)]"
+	b = new
+	animate(b, appearance = o.appearance, time = 5, dir = 8)
+	world.log << "time = 5, dir = 8 [s(b)]"
+	b = new
+	b.pixel_x = 100
+	animate(b, appearance = m, time = 5, dir = 8)
+	world.log << "ma time = 5, dir = 8 [s(b)]"
+	b = new
+	animate(b, time = 5, appearance = o.appearance)
+	world.log << "after time [s(b)]"
+	b = new
+	animate(b, flags = 1, appearance = o.appearance)
+	world.log << "after flags [s(b)]"
+	b = new
+	b.density = 1
+	b.dir = 8
+	animate(b, appearance = new /obj, time = 5, loop = 2)
+	world.log << "onto dense [s(b)]"
+	b = new
+	animate(b, alpha = 5, time = 5)
+	animate(appearance = o.appearance, time = 5)
+	world.log << "chained [s(b)]"
+	b = new
+	animate(b, alpha = 5, time = 5)
+	animate(appearance = o.appearance, time = 5, loop = 2)
+	world.log << "chained loop [s(b)]"
+	var/image/I = new
+	animate(I, appearance = o.appearance, time = 5)
+	world.log << "image [I.dir] [I.name]"
+	I = new
+	animate(I, appearance = o.appearance, time = 5, loop = 2)
+	world.log << "image [I.dir] [I.name]"
+	world.log << "END"
+	del(world)

@@ -1,0 +1,54 @@
+obj good alpha color dir icon icon_state infra_luminosity invisibility layer luminosity maptext maptext_height maptext_width maptext_x maptext_y pixel_w pixel_x pixel_y pixel_z suffix transform appearance command tag time loop easing flags delay
+bad name{bad arg name 'name'} desc{bad arg name 'desc'} plane{bad arg name 'plane'} blend_mode{bad arg name 'blend_mode'} mouse_opacity{bad arg name 'mouse_opacity'} glide_size{bad arg name 'glide_size'} appearance_flags{bad arg name 'appearance_flags'} overlays{bad arg name 'overlays'} underlays{bad arg name 'underlays'} filters{bad arg name 'filters'} vis_flags{bad arg name 'vis_flags'} render_source{bad arg name 'render_source'} render_target{bad arg name 'render_target'} opacity{bad arg name 'opacity'} density{bad arg name 'density'} gender{bad arg name 'gender'} mine{bad arg name 'mine'} view{bad arg name 'view'} eye{bad arg name 'eye'} var-list{bad arg name 'var-list'} var_list{bad arg name 'var_list'} object{bad arg name 'object'} Object{bad arg name 'Object'} size{bad arg name 'size'} radius{bad arg name 'radius'} particles{bad arg name 'particles'} verbs{bad arg name 'verbs'} contents{bad arg name 'contents'} loc{bad arg name 'loc'} x{bad arg name 'x'} step_x{bad arg name 'step_x'} bound_x{bad arg name 'bound_x'} mouse_over_pointer{bad arg name 'mouse_over_pointer'} text{bad arg name 'text'} vis_contents{bad arg name 'vis_contents'} screen_loc{bad arg name 'screen_loc'}
+filter good command tag time loop easing flags delay size
+bad alpha{bad arg name 'alpha'} color{bad arg name 'color'} dir{bad arg name 'dir'} icon{bad arg name 'icon'} icon_state{bad arg name 'icon_state'} infra_luminosity{bad arg name 'infra_luminosity'} invisibility{bad arg name 'invisibility'} layer{bad arg name 'layer'} luminosity{bad arg name 'luminosity'} maptext{bad arg name 'maptext'} maptext_height{bad arg name 'maptext_height'} maptext_width{bad arg name 'maptext_width'} maptext_x{bad arg name 'maptext_x'} maptext_y{bad arg name 'maptext_y'} pixel_w{bad arg name 'pixel_w'} pixel_x{bad arg name 'pixel_x'} pixel_y{bad arg name 'pixel_y'} pixel_z{bad arg name 'pixel_z'} suffix{bad arg name 'suffix'} transform{bad arg name 'transform'} appearance{bad arg name 'appearance'} name{bad arg name 'name'} desc{bad arg name 'desc'} plane{bad arg name 'plane'} blend_mode{bad arg name 'blend_mode'} mouse_opacity{bad arg name 'mouse_opacity'} glide_size{bad arg name 'glide_size'} appearance_flags{bad arg name 'appearance_flags'} overlays{bad arg name 'overlays'} underlays{bad arg name 'underlays'} filters{bad arg name 'filters'} vis_flags{bad arg name 'vis_flags'} render_source{bad arg name 'render_source'} render_target{bad arg name 'render_target'} opacity{bad arg name 'opacity'} density{bad arg name 'density'} gender{bad arg name 'gender'} mine{bad arg name 'mine'} view{bad arg name 'view'} eye{bad arg name 'eye'} var-list{bad arg name 'var-list'} var_list{bad arg name 'var_list'} object{bad arg name 'object'} Object{bad arg name 'Object'} radius{bad arg name 'radius'} particles{bad arg name 'particles'} verbs{bad arg name 'verbs'} contents{bad arg name 'contents'} loc{bad arg name 'loc'} x{bad arg name 'x'} step_x{bad arg name 'step_x'} bound_x{bad arg name 'bound_x'} mouse_over_pointer{bad arg name 'mouse_over_pointer'} text{bad arg name 'text'} vis_contents{bad arg name 'vis_contents'} screen_loc{bad arg name 'screen_loc'}
+before a255 x0 y0 is'' n'o' l3 d2 c inv0 ttt mo1 op0 de0 mt pl0 bm0 ov0 un0 fi0 gs0 ap0 rs rt vf0 desc su genneuter
+ma a90 x5 y0 is's' n'nn' l7 d4 c#ff0000 inv5 ttt mo2 op1 de1 mtmt pl3 bm2 ov1 un1 fi1 gs4 ap8 rsrs rtrt vf0 descdd susuf genmale
+assigned a90 x5 y0 is's' n'nn' l7 d4 c#ff0000 inv5 t mo2 op1 de1 mtmt pl3 bm2 ov1 un1 fi1 gs4 ap8 rsrs rtrt vf0 descdd susuf genmale
+look a90 x5 y0 is's' n'nn' l7 d2 c#ff0000 inv5 t mo2 op1 de0 mtmt pl3 bm2 ov1 un1 fi1 gs4 ap8 rsrs rtrt vf0 descdd susuf genmale
+obj a90 x5 y0 is's' n'nn' l7 d2 c#ff0000 inv5 t mo2 op1 de0 mtmt pl3 bm2 ov1 un1 fi1 gs4 ap8 rsrs rtrt vf0 descdd susuf genmale
+look, more a11 x12 y0 is's' n'nn' l7 d4 c#ff0000 inv5 t mo2 op1 de1 mtmt pl3 bm2 ov1 un1 fi1 gs4 ap8 rsrs rtrt vf0 descdd susuf genmale
+more, look a90 x5 y0 is's' n'nn' l7 d4 c#ff0000 inv5 t mo2 op1 de1 mtmt pl3 bm2 ov1 un1 fi1 gs4 ap8 rsrs rtrt vf0 descdd susuf genmale
+null a90 x5 y0 is's' n'nn' l7 d4 c#ff0000 inv5 t mo2 op1 de1 mtmt pl3 bm2 ov1 un1 fi1 gs4 ap8 rsrs rtrt vf0 descdd susuf genmale
+relative a90 x5 y0 is's' n'nn' l7 d4 c#ff0000 inv5 t mo2 op1 de1 mtmt pl3 bm2 ov1 un1 fi1 gs4 ap8 rsrs rtrt vf0 descdd susuf genmale
+odd a255 x0 y0 is'' n'o' l3 d2 c inv0 t mo1 op0 de0 mt pl0 bm0 ov0 un0 fi0 gs0 ap0 rs rt vf0 desc su genneuter
+odd a255 x0 y0 is'text' n'' l-1 d2 c inv0 t mo1 op0 de0 mt pl-32767 bm0 ov0 un0 fi0 gs0 ap0 rs rt vf0 desc su genneuter
+odd a255 x0 y0 is'' n'o' l3 d2 c inv0 t mo1 op0 de0 mt pl0 bm0 ov0 un0 fi0 gs0 ap0 rs rt vf0 desc su genneuter
+odd a255 x0 y0 is'' n'o' l3 d2 c inv0 t mo1 op0 de0 mt pl0 bm0 ov0 un0 fi0 gs0 ap0 rs rt vf0 desc su genneuter
+a 8
+b 9
+c 10
+image bad arg name 'nonsense'
+first 1 x0 threw invalid object
+first 2 x12
+first 3 x0 threw invalid object
+first 4 x0 threw invalid object
+first 5 x0 threw invalid object
+first 6 x12
+first 7 x0 threw invalid object
+first 8 x0 threw invalid object
+first 9 x0 threw invalid object
+first 10 x0
+first 11 x12
+first 12 x12
+first 13 x0 threw invalid object
+first 14 x0
+first 15 x0 threw invalid object
+alone 1
+alone 2
+alone 3
+alone 4
+alone 5
+alone 6
+alone 7
+alone 8
+alone 9
+alone 10
+alone 11
+alone 12
+alone 13
+alone 14
+alone 15
+h 15
+i 16
+END

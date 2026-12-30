@@ -1,0 +1,9 @@
+picked 2: b=20 c=30
+both 2 a=10 c=30
+one 1 c=30
+plain 2 2 4
+xor 3 a=1 c=3 d=40
+or 4 b=2 d=40
+sub 2 a=1 c=3
+andeq 1 b=2
+xoreq 3 a=1 d=40

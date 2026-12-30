@@ -1,0 +1,5 @@
+file 6 missing 1 rsc 1314 char 6 1314
+icon 0 datum 0 sound 0 num 0 null 0
+fcopy_rsc 6 0 none 1
+grown 11 11
+gone 1

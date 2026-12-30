@@ -1,0 +1,28 @@
+var/global/n1 = 7
+var/global/n2 = 12
+var/global/n3 = 7
+var/global/n4 = 123456
+var/global/n5 = 0
+var/global/n6 = 1.5
+/proc/log_(t)
+	world.log << "[t]"
+/world/New()
+	var/a = "x[n1]"
+	log_("a \ref[a]")
+	var/b = "x[n2]"
+	log_("b \ref[b]")
+	var/c = "x[n3]"
+	log_("c \ref[c]")
+	var/d = "x[n4]"
+	log_("d \ref[d]")
+	var/e = "y[n1]"
+	log_("e \ref[e]")
+	var/f = "x[n5]"
+	log_("f \ref[f]")
+	var/g = "x[n6]"
+	log_("g \ref[g]")
+	var/h = "x[n1][n2]"
+	log_("h \ref[h]")
+	var/i = "[n1]"
+	log_("i \ref[i]")
+	del(world)

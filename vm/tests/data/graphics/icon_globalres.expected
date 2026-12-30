@@ -1,0 +1,6 @@
+SCALARS n=42 s=hi list=3
+GRES null=0 v=two.dmi
+GICONOBJ null=0 w=32
+GFILE null=0 v=two.dmi
+GRESUSE w=32 px=#20d840
+LOCALRES null=0 v=two.dmi

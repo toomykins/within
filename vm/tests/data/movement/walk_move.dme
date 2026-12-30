@@ -1,0 +1,2 @@
+#include "walk_move.dm"
+#include "walk_move.dmm"

@@ -1,0 +1,12 @@
+1,2: empty stall, keeper none, facing 2, shift 0, sells 1: hay
+2,2: bakery, keeper none, facing 2, shift 0, sells 1: hay
+3,2: empty stall, keeper none, facing 2, shift 0, sells 1: bread
+4,2: bakery, keeper none, facing 2, shift 0, sells 3: bread; rolls; pie
+5,2: empty stall, keeper Ann, facing 2, shift 0, sells 2: bread at 3; rolls at 5
+6,2: empty stall, keeper none, facing 2, shift 0, sells 0: 
+7,2: empty stall, keeper Bob, facing 8, shift -7, sells 1: fish
+8,2: forge, keeper none, facing 2, shift 12, sells 1: hay
+9,2: empty stall, keeper none, facing 2, shift 0, sells 3: 1; 2.5; /obj/stall
+10,2: weaver, keeper none, facing 2, shift 0, sells 1: cloth
+10,2: dyer, keeper none, facing 2, shift 0, sells 1: dye
+open

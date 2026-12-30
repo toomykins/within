@@ -1,0 +1,11 @@
+9: is #ff8040 copy #ff8040 saved #ff8040 listloaded #ff8040 image #ff8040
+16: is #ff8040 copy #ff8040 saved #ff8040 listloaded #ff8040 image #ff8040
+20: is #ff8040 copy #ff8040 saved #ff8040 listloaded #ff8040 image #ff8040
+12: is #ff8040 copy #ff8040 saved #ff8040 listloaded #ff8040 image #ff8040
+3: is #ff8040 copy #ff8040 saved #ff8040 listloaded #ff8040 image #ff8040
+16: is  copy  saved no listloaded  image 
+9: is list(2,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0.501961,0,0,0,0) copy list(2,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0.501961,0,0,0,0) saved list(2,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0.501961,0,0,0,0) listloaded list(2,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0.501961,0,0,0,0) image list(2,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0)
+from default #ff8040
+self list(1,0,0,0,0,0.5,0,0,0,0,0.25,0,0,0,0,1,0,0,0,0)
+initial list(1,0,0,0,0,0.5,0,0,0,0,0.25,0,0,0,0,1,0,0,0,0)
+appearance list(1,0,0,0,0,0.5,0,0,0,0,0.25,0,0,0,0,1,0,0,0,0)

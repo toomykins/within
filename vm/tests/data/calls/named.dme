@@ -1,0 +1,24 @@
+/proc/say(t)
+	world.log << "[t]"
+
+/proc/f(a, b = 2, c = 3)
+	return "a=[a] b=[b] c=[c]"
+
+/datum/m
+/datum/m/proc/g(x, y)
+	return "x=[x] y=[y]"
+
+/proc/spread(list/L)
+	return f(arglist(L))
+
+/world/New()
+	say(f(1))
+	say(f(1, c = 9))
+	say(f(c = 7, a = 5))
+	say(f(b = 4, a = 8))
+	var/datum/m/o = new
+	say(o.g(y = 1, x = 2))
+	say(o.g(3, y = 4))
+	say(spread(list(10, 20, 30)))
+	say(spread(list("b" = 1, "a" = 2)))
+	del(src)

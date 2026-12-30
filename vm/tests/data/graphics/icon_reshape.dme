@@ -1,0 +1,73 @@
+// Scale, Turn, Flip, SwapColor and GetPixel over odd sizes and partly clear pixels; a picture is logged as its digest.
+var/list/cols = list("#ff0000","#00ff0080","#0000ff","#10204040","#ffffff","#808080ff","#c0400010","#7f3311")
+/proc/mk(w, h, seed)
+	var/icon/I = icon('icons/base.dmi')
+	I.Scale(w, h)
+	I.DrawBox(null, 1, 1, w, h)
+	var/n = seed
+	for(var/x in 1 to w)
+		for(var/y in 1 to h)
+			n = (n * 7 + 3) % 31
+			if(n % 9 == 8) continue
+			I.DrawBox(cols[n % 8 + 1], x, y)
+	return I
+/proc/show(icon/I)
+	var/t = ""
+	for(var/y in 1 to I.Height())
+		for(var/x in 1 to I.Width())
+			t += "[I.GetPixel(x, y) || "-"],"
+		t += " "
+	return "[I.Width()]x[I.Height()] [copytext(md5(t), 1, 13)]"
+/proc/v(x)
+	return isnull(x) ? "null" : "'[x]'"
+/proc/scales()
+	var/list/sizes = list(1, 2, 3, 5, 6, 9)
+	for(var/s in sizes)
+		for(var/d in sizes)
+			var/icon/I = mk(s, 5, s)
+			I.Scale(d, 5)
+			world.log << "[s]x5 -> [d]x5 [I.Width()]x[I.Height()] [show(I)]"
+			I = mk(5, s, s + 1)
+			I.Scale(5, d)
+			world.log << "5x[s] -> 5x[d] [show(I)]"
+			I = mk(s, d, s + d)
+			I.Scale(d, s)
+			world.log << "[s]x[d] -> [d]x[s] [show(I)]"
+/proc/turns()
+	var/list/sizes = list(list(4,2), list(3,3), list(4,4), list(2,5))
+	for(var/list/s in sizes)
+		world.log << "base [show(mk(s[1], s[2], 5))]"
+		for(var/a in list(0, 45, 90, 135, 180, 270, -90, 360, 450, 30, 1))
+			var/icon/I = mk(s[1], s[2], 5)
+			I.Turn(a)
+			world.log << "turn [a] [show(I)]"
+			var/icon/J = turn(mk(s[1], s[2], 5), a)
+			world.log << "fn [a] [show(J)]"
+		for(var/d in list(0,1,2,3,4,5,6,7,8,9,10,12,15,16))
+			var/icon/I = mk(s[1], s[2], 5)
+			I.Flip(d)
+			world.log << "flip [d] [show(I)]"
+	for(var/o in list("#ff0000", "#ff000000", "#ff000080", "#ff0000ff", null, "#000000", "#00000000", "#10204040", "#102040", "#0000"))
+		for(var/n in list("#010203", "#01020304", null, "#01020300"))
+			var/icon/I = mk(4, 4, 5)
+			I.DrawBox("#ff000080", 1, 1)
+			I.DrawBox("#000000", 2, 1)
+			I.DrawBox("#ff000000", 3, 1)
+			I.SwapColor(o, n)
+			world.log << "swap [o || "null"] [n || "null"] [show(I)]"
+/world/New()
+	scales()
+	turns()
+	var/icon/E = new
+	world.log << "empty [v(E.GetPixel(1,1))]"
+	var/icon/A = new('icons/d4.dmi')
+	var/n = 99
+	var/z = 0
+	world.log << "in [v(A.GetPixel(1,1))] far [v(A.GetPixel(n,1))] zero [v(A.GetPixel(z,z))] neg [v(A.GetPixel(-n,1))] none [v(A.GetPixel())] one [v(A.GetPixel(1))]"
+	world.log << "state [v(A.GetPixel(1,1,"nope"))] dir [v(A.GetPixel(1,1,"",5))] frame [v(A.GetPixel(1,1,"",2,n))]"
+	A.DrawBox(null, 1, 1)
+	world.log << "clear [v(A.GetPixel(1,1))]"
+	A.DrawBox(rgb(1,2,3,0), 2, 1)
+	world.log << "a0 [v(A.GetPixel(2,1))]"
+	world.log << "END"
+	del(world)

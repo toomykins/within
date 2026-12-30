@@ -1,0 +1,27 @@
+CB eye is mob 1 statobj is mob 1 virtual_eye is eye 1
+CB defaults spm=1 glide=0 persp=0 rsc=1 auth=1 cf=0 dir=1 gender=neuter map=1 vp=1 tl=0 fps=0 el= cp= pss=0
+CB at 4,4 1 1 224 224 1,1,224,224,1
+CB view 5 -63 -63 352 352 -63,-63,352,352,1
+CB view 9x7 -31 1 288 224 -31,1,288,224,1
+CB view 8x6 -31 1 256 192 -31,1,256,192,1
+CB view 0 97 97 32 32 97,97,32,32,1
+CB view 1 65 65 96 96 65,65,96,96,1
+CB view 1x1 97 97 32 32 97,97,32,32,1
+CB view 2x2 65 65 64 64 65,65,64,64,1
+CB at 1,1 -127 -95 288 224 -127,-95,288,224,1
+CB at 20,20 481 513 288 224 481,513,288,224,1
+CB at 10,10,2 161 193 288 224 161,193,288,224,2
+CB pixel 168 190 288 224 168,190,288,224,2
+CB pixel_wz 175 192 288 224 175,192,288,224,2
+CB mob step 197 193 224 224 197,193,224,224,1
+CB after vars write 193 193 224 224 193,193,224,224,1 vars=1
+CB eye turf 129 129 224 224 129,129,224,224,1 ve=1
+CB eye box 68 65 224 224 68,65,224,224,1
+CB eye inner 65 65 224 224 65,65,224,224,1 ve=1
+CB eye held 193 193 224 224 193,193,224,224,1
+CB eye nowhere     null ve=1
+CB eye null     null ve=1
+CB mob nowhere     null
+CB mob other: eye kept 1 statobj 1 -63 -63 224 224 -63,-63,224,224,1
+CB mob back: eye null 1 statobj 1
+CB DONE

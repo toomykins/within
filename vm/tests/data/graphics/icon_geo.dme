@@ -1,0 +1,77 @@
+/proc/gf()
+	var/f = 'two.dmi'
+	return f
+var/global/gx = 5
+var/global/gy = 7
+var/global/gzero = 0
+var/global/gneg = -3
+var/global/gcol = "#3080c0"
+
+/proc/dim(icon/I)
+	return "[I.Width()]x[I.Height()]"
+
+/proc/S(n, w, h)
+	var/icon/A = icon(gf(), "a")
+	if(h == "-")
+		A.Scale(w)
+	else if(w == "-")
+		A.Scale()
+	else
+		A.Scale(w, h)
+	world.log << "SC[n] [dim(A)] p=[A.GetPixel(1,1)]"
+
+/proc/C(n, a, b, c, d)
+	var/icon/A = icon(gf(), "a")
+	switch(n)
+		if(0) A.Crop()
+		if(1) A.Crop(a)
+		if(2) A.Crop(a, b)
+		if(3) A.Crop(a, b, c)
+		if(4) A.Crop(a, b, c, d)
+	world.log << "CR[n]_[a]_[b]_[c]_[d] [dim(A)] p11=[A.GetPixel(1,1)]"
+
+/proc/DB(n, a, b, c, d)
+	var/icon/A = icon(gf(), "a")
+	switch(n)
+		if(1) A.DrawBox(gcol)
+		if(2) A.DrawBox(gcol, a)
+		if(3) A.DrawBox(gcol, a, b)
+		if(4) A.DrawBox(gcol, a, b, c)
+		if(5) A.DrawBox(gcol, a, b, c, d)
+	world.log << "DB[n] p11=[A.GetPixel(1,1)] p57=[A.GetPixel(5,7)] p58=[A.GetPixel(5,8)] p67=[A.GetPixel(6,7)]"
+
+/proc/SH(n, d, off)
+	var/icon/A = icon(gf(), "a")
+	if(off == "-")
+		A.Shift(d)
+	else
+		A.Shift(d, off)
+	world.log << "SH[n] p11=[A.GetPixel(1,1)] p1616=[A.GetPixel(16,16)]"
+
+/world/New()
+	S(0, "-", "-")
+	S(1, gx, "-")
+	S(2, gzero, gzero)
+	S(3, gneg, gneg)
+	S(4, gx, gzero)
+	S(5, gzero, gy)
+	S(6, gx, gneg)
+	S(7, gx, gy)
+	C(0)
+	C(1, gx)
+	C(2, gx, gy)
+	C(3, gx, gy, 20)
+	C(4, gx, gy, 20, 20)
+	C(4, gzero, gzero, gx, gy)
+	C(4, gneg, gneg, gx, gy)
+	DB(1)
+	DB(2, gx)
+	DB(3, gx, gy)
+	DB(4, gx, gy, 6)
+	DB(5, gx, gy, 6, 8)
+	SH(0, 1, "-")
+	SH(1, 1, gzero)
+	SH(2, 1, gneg)
+	SH(3, gzero, gx)
+	world.log << "END"
+	del(world)

@@ -1,0 +1,13 @@
+fo/a.txt: "hello\n"
+fo/a.txt: "hello\nsecond\nt2f\nafter t2f\nvia F2\n"
+fo/k.txt: "text\n5\n1.5\n\na5b\n"
+before 0
+fo/deep/er/n.txt: "x\n"
+dir done
+no name
+5
+
+4.5
+back on the log
+fo/w.log: "seed\nto w.log\n5\n\nruntime error: Division by zero\nproc name: err (/proc/err)\n  usr: (src)\n  src: null\n  call stack:\nerr()\nrelog()\nworld: New()\nagain\n"
+fo/lg/w2.log: "w2\n"

@@ -1,0 +1,8 @@
+S 7 hi 1
+M 7 2
+runtime error: invalid bounds
+proc name: New (/world/New)
+  usr: null
+  src: world
+  call stack:
+world: New()

@@ -1,0 +1,40 @@
+turf made: /obj/a2 /obj/b4 /obj/a5 /mob/a1 /mob/b3 
+turf out: /obj/b4 /obj/a5 /mob/a1 /mob/b3 
+turf back: /obj/b4 /obj/a5 /obj/a2 /mob/a1 /mob/b3 
+turf mob back: /obj/b4 /obj/a5 /obj/a2 /mob/b3 /mob/a1 
+turf +=: /obj/b4 /obj/a5 /obj/a2 /obj/a6 /mob/b3 /mob/a1 
+turf insert: /obj/b4 /obj/a5 /obj/a2 /obj/a6 /mob/b3 /mob/a1 /mob/a7 
+1st 4 last 7 find 6 3
+turf -=: /obj/a5 /obj/a2 /obj/a6 /mob/b3 /mob/a1 /mob/a7 
+turf copy: /obj/a5 /obj/a2 /obj/a6 /mob/b3 /mob/a1 /mob/a7 
+turf cut: /obj/a2 /obj/a6 /mob/b3 /mob/a1 /mob/a7 
+turf =: /obj/a9 /mob/a8 
+locate: /obj/a9 /mob/a8 
+obj made: /obj/a2 /obj/b4 /obj/a5 /mob/a1 /mob/b3 
+obj out: /obj/b4 /obj/a5 /mob/a1 /mob/b3 
+obj back: /obj/b4 /obj/a5 /obj/a2 /mob/a1 /mob/b3 
+obj mob back: /obj/b4 /obj/a5 /obj/a2 /mob/b3 /mob/a1 
+obj +=: /obj/b4 /obj/a5 /obj/a2 /obj/a6 /mob/b3 /mob/a1 
+obj insert: /obj/b4 /obj/a5 /obj/a2 /obj/a6 /mob/b3 /mob/a1 /mob/a7 
+1st 4 last 7 find 6 3
+obj -=: /obj/a5 /obj/a2 /obj/a6 /mob/b3 /mob/a1 /mob/a7 
+obj copy: /obj/a5 /obj/a2 /obj/a6 /mob/b3 /mob/a1 /mob/a7 
+obj cut: /obj/a2 /obj/a6 /mob/b3 /mob/a1 /mob/a7 
+obj =: /obj/a9 /mob/a8 
+locate: /obj/a9 /mob/a8 
+mob made: /obj/a2 /obj/b4 /obj/a5 /mob/a1 /mob/b3 
+mob out: /obj/b4 /obj/a5 /mob/a1 /mob/b3 
+mob back: /obj/b4 /obj/a5 /obj/a2 /mob/a1 /mob/b3 
+mob mob back: /obj/b4 /obj/a5 /obj/a2 /mob/b3 /mob/a1 
+mob +=: /obj/b4 /obj/a5 /obj/a2 /obj/a6 /mob/b3 /mob/a1 
+mob insert: /obj/b4 /obj/a5 /obj/a2 /obj/a6 /mob/b3 /mob/a1 /mob/a7 
+1st 4 last 7 find 6 3
+mob -=: /obj/a5 /obj/a2 /obj/a6 /mob/b3 /mob/a1 /mob/a7 
+mob copy: /obj/a5 /obj/a2 /obj/a6 /mob/b3 /mob/a1 /mob/a7 
+mob cut: /obj/a2 /obj/a6 /mob/b3 /mob/a1 /mob/a7 
+mob =: /obj/a9 /mob/a8 
+locate: /obj/a9 /mob/a8 
+area: /turfturf /obj/a9 /mob/a8 /turfturf /mob/aa /turfturf 
+area: /turfturf /obj/a9 /mob/a8 /turfturf /mob/aa /turfturf /obj/aa 
+vis: /mob/am1 /obj/ao1 /mob/am2 /obj/ao2 /mob/am3 /obj/ao3 
+ov 2

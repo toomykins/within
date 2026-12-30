@@ -1,0 +1,9 @@
+type=/image icon=set state= layer=-1
+type=/image icon=set state= layer=-1
+type=/image icon=set state= layer=-1
+runtime error: undefined variable /icon/var/icon_state
+proc name: New (/world/New)
+  usr: null
+  src: world
+  call stack:
+world: New()

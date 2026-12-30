@@ -1,0 +1,46 @@
+var/n=0
+proc/p(x)
+	world.log << "[++n] [isnull(x)?"null":x]"
+world/New()
+	var/mutable_appearance/M=new
+	M.filters=list(1,2)
+	p(length(M.filters))
+	p(M.filters[1])
+	M.filters=list("a",filter(type="blur"),3)
+	p(length(M.filters))
+	p(M.filters[1])
+	p(istype(M.filters,/list))
+	M.filters+=5
+	p(length(M.filters))
+	M.filters=list(type="blur",size=3)
+	p(length(M.filters))
+	p(M.filters)
+	p(M.filters[1])
+	p(M.filters["type"])
+	M.filters=filter(type="blur")
+	p(length(M.filters))
+	p(M.filters)
+	M.filters=5
+	p(M.filters)
+	p(length(M.filters))
+	var/list/L=list(1,2)
+	M.filters=L
+	L+=3
+	p(length(M.filters))
+	p(M.filters==L)
+	M.filters=null
+	p(M.filters)
+	M.filters+=filter(type="blur")
+	p(length(M.filters))
+	p(M.filters[1])
+	M.filters=list(1,filter(type="blur"))
+	var/obj/O=new
+	O.appearance=M
+	p(length(O.filters))
+	p(O.filters[1])
+	var/mutable_appearance/N=new(M)
+	p(length(N.filters))
+	M.filters=list("type"="blur","size"=2)
+	O.appearance=M
+	p(length(O.filters))
+	del(world)

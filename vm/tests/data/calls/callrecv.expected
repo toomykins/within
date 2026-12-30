@@ -1,0 +1,52 @@
+runtime error: Cannot execute "abc".foo().
+proc name: c (/proc/c)
+  usr: (src)
+  src: null
+  call stack:
+c("abc", "string")
+world: New()
+runtime error: Cannot execute 5.foo().
+proc name: c (/proc/c)
+  usr: (src)
+  src: null
+  call stack:
+c(5, "number")
+world: New()
+runtime error: Cannot execute /datum/d (/datum/d).foo().
+proc name: c (/proc/c)
+  usr: (src)
+  src: null
+  call stack:
+c(/datum/d (/datum/d), "typepath")
+world: New()
+runtime error: Cannot execute "".foo().
+proc name: c (/proc/c)
+  usr: (src)
+  src: null
+  call stack:
+c("", "empty-string")
+world: New()
+datum -> 1
+runtime error: Cannot execute null.foo().
+proc name: c (/proc/c)
+  usr: (src)
+  src: null
+  call stack:
+c(null, "null")
+world: New()
+runtime error: undefined proc or verb /list/foo().
+
+proc name: c (/proc/c)
+  usr: (src)
+  src: null
+  call stack:
+c(/list (/list), "list")
+world: New()
+runtime error: undefined proc or verb /datum/d/nosuch2().
+
+proc name: c2 (/proc/c2)
+  usr: (src)
+  src: null
+  call stack:
+c2(/datum/d (/datum/d), "undefined-on-datum")
+world: New()

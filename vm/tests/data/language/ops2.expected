@@ -1,0 +1,8 @@
+a+b=(11,22) b-a=(9,18) -a=(-1,-2) a*3=(3,6)
+a<b=1 b<a=0
+a+=b -> (11,22)
+a1=99 a2=98
+after += (100,98)
+maybe=100 maybe(null)=
+t=the widget u=Widget 	hethe widget widget
+/datum/vec / /obj/thing / /datum/vec

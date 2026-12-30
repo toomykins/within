@@ -1,0 +1,21 @@
+global-init spawn-1
+global-init returns
+area two New
+bell New
+early New 4
+early spawn-1 src=the early x=4 usr=
+early nested spawn-1
+early New end
+WN start
+WN after parent
+global-init spawn0
+global-init spawn-1 after sleep0
+bell New after sleep0
+early spawn-1 after sleep0
+WN after sleep0 #1
+WN spawn0
+WN after sleep0 #2
+WN after sleep-1
+area two spawn1
+early spawn1
+WN after sleep1

@@ -1,0 +1,15 @@
+cut-null-bound: 0
+c1-after: list3
+cut-str-bound: 0
+c2-after: list3
+cut-null-list: 0
+cut-num-list: 0
+cut-over-null-bound: 3
+sum-null: 0
+sum-num: 0
+sum-str: 0
+product-null: 1
+dot-null: 0
+dot-num: 0
+dot-equal-len: 0
+dot-short-first: 0

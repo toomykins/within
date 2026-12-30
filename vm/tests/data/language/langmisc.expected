@@ -1,0 +1,150 @@
+named none: ! bad arg name 'extra'
+named two: 1,,2
+named two: ,1,2
+named two: 2,1,2
+named two: 5,1,2
+named two: 1,,2
+named two: ! bad arg name 'z'
+named two: ! bad arg name 'z'
+named g: ! bad arg name 'q'
+named g: ,1,2
+arglist: 1,5,2
+arglist: ! bad arg name 'q'
+arglist: ! bad arg name 'q'
+arglist: ! bad arg name 'q'
+arglist: ok
+arglist: ok
+call: ,v,2
+call: ,v,2
+call: ! bad arg name 'q'
+call: ,v,2
+call: ,v,2
+call: ,v,2
+call: ,v,2
+call: ! bad arg name 'y'
+call: ! bad proc
+lib: ! library call must use a constant library name or call_ext()
+lib: ! library call must use a constant library name or call_ext()
+- W << 
+called Wok
+- P << 
+- R << 
+got: null
+- P >> 
+P >> : ! bad input src
+got: null
+- num <<
+- txt <<
+- nul <<
+- li <<
+ok
+- li0 <<
+- li5 <<
+- obj <<
+- mob <<
+- log << P
+- log << li5
+- log << li
+- li << P
+- li << world
+li << world: ! bad output value
+- mob << world
+- mob << P
+- mob << li
+- mob << li5
+- mob << 5
+- mob << null
+- mob << /obj
+- world << world
+- log << world
+log << world: ! bad output value
+- M << output
+- li << output world
+- M << output world
+- li5 << output
+- P << browse
+- num << browse
+- num << output
+- nul << browse
+- li5 << browse
+- M << link
+- P << link
+- P << sound
+-x: bin10
+x-3: bin7
+-x: un-10
+x-3: un-10
+-P: 0
+-li: 0
+newlist: 3 /obj 1
+verb in: 1
+verb in: 1
+verb in: 1
+verb in: 0
+verb in: 0
+verb in: 0
+verb find: 2
+verbs: 3
+verb in: 1
+verbs: 4
+verbs: 4
+verbs: 3 0 1
+verb: /obj/v2/verb/other other 0 0
+verb: /obj/v1/verb/same Ping Me 0 0
+verb: /obj/v1/verb/pong pong 0 0
+verbs += 5: ! wrong type of value for list
+verbs += t: ! wrong type of value for list
+verbs: 4
+verbs: 6
+verbs: 6
+verbs: 0
+verbs: 1
+verbs: 0
+verbs =: ! Cannot write to atom.verbs.
+verbs: 0 
+verbs2: 3
+group: 0 0
+group: 1 1 0 0
+group2: 0
+group: 1
+group: 2
+group: 2
+group: 2
+group: 2
+group: 1
+init xf: /matrix 4
+init xf: 1
+init xf: /matrix
+init xf: 0
+init xf: 1
+ispath: 1
+ispath: 1
+ispath: 0
+ispath: 0
+ispath: 0
+ispath: 0
+as text: alpha;beta;k;
+as num: 7;
+as text|num: alpha;7;beta;k;
+as color: alpha;7;The v1;beta;;The m;/datum/plain;/obj;k;;/list;
+as cmd: alpha;7;The v1;beta;;The m;/datum/plain;/obj;k;;/list;
+as message: alpha;beta;k;
+as null|obj: The v1;
+as mob|obj: The v1;The m;
+as file: 
+as anything: alpha;7;The v1;beta;;The m;/datum/plain;/obj;k;;/list;
+as text, y: alpha=;beta=;k=5;
+rgb: #ff008000
+rgb: #ff008040
+rgb: #ff008000
+rgb: #00000000
+rgb: #ff008000
+rgb: #ff058000
+new: ! Cannot create objects of type null.
+new: ! Cannot create objects of type null.
+new: ! new() called with an object of type /datum/plain instead of the type path itself
+new: ! Cannot create objects of type null.
+new: ! new() called with an object of type /list instead of the type path itself
+new list: ! new() called with an object of type /list instead of the type path itself
+new list: ! new() called with an object of type /list instead of the type path itself
+new list: ! new() called with an object of type /list instead of the type path itself

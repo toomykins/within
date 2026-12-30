@@ -1,0 +1,28 @@
+type len=8: 9 9 8 9 5 5 5 4
+type-same null
+type-adj len=3: 8 8 8
+toturf len=10: 9 9 8 9 5 5 5 4 4 4
+min 0 len=8: 9 9 8 9 5 5 5 4
+min 1 len=7: 9 9 8 9 5 5 5
+min 2 len=6: 9 9 8 9 5 5
+min 3 len=5: 9 9 8 9 5
+min 5 len=1: 1
+min 6 null
+min 7 null
+min 20 null
+min -1 len=8: 9 9 8 9 5 5 5 4
+fromobj len=6: 2 2 2 2 2 2
+fromturf null
+null1 null
+diag len=3: 5 5 5
+path0 the tplain the tplain
+badarg null
+num len=8: 9 9 8 9 5 5 5 4
+distinct 0
+far len=12: 5 5 9 9 5 5 5 5 4 4 4 4
+ghost len=6: 1 1 1 1 1 1
+denseobj-target len=7: 9 9 8 9 5 5 4
+denseobj-ghost len=5: 1 1 1 1 1
+sealed len=2: 1 1
+sealed-ghost len=6: 1 1 1 1 1 1
+sealed-step the tplain

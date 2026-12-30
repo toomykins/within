@@ -1,0 +1,183 @@
+start
+rx0 ft=1 rt="<a>bcabc" sp=["","a","","b","c","a","","b","c"] ftc=1 rtc="<a>bcabc" idx=1 next=4 match="a" group=["a"] text="<a>bcabc"
+rx1 ft=1 rt="<a><b>c<a><b>c" sp=["","a","","b","c","a","","b","c"] ftc=2 rtc="<a><b>c<a><b>c" idx=2 next=3 match="b" group=["b"] text="abcabc"
+rx2 ft=0 rt="abcabc" sp=["abcabc"] ftc=0 rtc="abcabc" idx=null next=null match=null group=null text="abcabc"
+rx3 ft=0 rt="abcabc" sp=["abcabc"] ftc=0 rtc="abcabc" idx=null next=null match=null group=null text="abcabc"
+rx4 ft=0 rt="abcabc" sp=["abcabc"] ftc=0 rtc="abcabc" idx=null next=null match=null group=null text="abcabc"
+rx5 ft=0 rt="abcabc" sp=["abcabc"] ftc=0 rtc="abcabc" idx=null next=null match=null group=null text="abcabc"
+rx6 ft=1 rt="<a>bcabc" sp=["","bc","bc"] ftc=1 rtc="<a>bcabc" idx=1 next=4 match="a" group=null text="<a>bcabc"
+rx7 ft=0 rt="abcabc" sp=["abcabc"] ftc=0 rtc="abcabc" idx=null next=null match=null group=null text="abcabc"
+rx8 ft=1 rt="<>a<>b<>c<>a<>b<>c<>" sp=["a","b","c","a","b","c",""] ftc=2 rtc="<>a<>b<>c<>a<>b<>c<>" idx=2 next=3 match="" group=null text="abcabc"
+rx9 ft=1 rt="<>abcabc" sp=["a","b","c","a","b","c",""] ftc=1 rtc="<>abcabc" idx=1 next=3 match="" group=null text="<>abcabc"
+rx10 ft=2 rt="a<>bca<>bc" sp=["a","bca","bc"] ftc=5 rtc="a<>bca<>bc" idx=5 next=6 match="" group=null text="abcabc"
+rx11 ft=0 rt="abcabc" sp=["abcabc"] ftc=0 rtc="abcabc" idx=null next=null match=null group=null text="abcabc"
+rx12 ft=1 rt="<a><b><c><a><b><c>" sp=["","","","","","",""] ftc=2 rtc="<a><b><c><a><b><c>" idx=2 next=3 match="b" group=null text="abcabc"
+rx13 ft=1 rt="<a>1b22c333" sp=["","a","1","b","22c333"] ftc=1 rtc="<a>1b22c333" idx=1 next=4 match="a" group=["a"] text="<a>1b22c333"
+rx14 ft=1 rt="<a>1<b>22c333" sp=["","a","1","b","22c333"] ftc=3 rtc="<a>1<b>22c333" idx=3 next=4 match="b" group=["b"] text="a1b22c333"
+rx15 ft=2 rt="a<1>b22c333" sp=["a","b","c",""] ftc=2 rtc="a<1>b22c333" idx=2 next=5 match="1" group=null text="a<1>b22c333"
+rx16 ft=2 rt="a<1>b<22>c<333>" sp=["a","b","c",""] ftc=4 rtc="a<1>b<22>c<333>" idx=4 next=6 match="22" group=null text="a1b22c333"
+rx17 ft=0 rt="a1b22c333" sp=["a1b22c333"] ftc=0 rtc="a1b22c333" idx=null next=null match=null group=null text="a1b22c333"
+rx18 ft=0 rt="a1b22c333" sp=["a1b22c333"] ftc=0 rtc="a1b22c333" idx=null next=null match=null group=null text="a1b22c333"
+rx19 ft=1 rt="<a>1b22c333" sp=["","1b22c333"] ftc=1 rtc="<a>1b22c333" idx=1 next=4 match="a" group=null text="<a>1b22c333"
+rx20 ft=0 rt="a1b22c333" sp=["a1b22c333"] ftc=0 rtc="a1b22c333" idx=null next=null match=null group=null text="a1b22c333"
+rx21 ft=1 rt="<>a<>1<>b<>2<>2<>c<>3<>3<>3<>" sp=["a","1","b","2","2","c","3","3","3",""] ftc=2 rtc="<>a<>1<>b<>2<>2<>c<>3<>3<>3<>" idx=2 next=3 match="" group=null text="a1b22c333"
+rx22 ft=1 rt="<>a1b22c333" sp=["a","1","b","2","2","c","3","3","3",""] ftc=1 rtc="<>a1b22c333" idx=1 next=3 match="" group=null text="<>a1b22c333"
+rx23 ft=3 rt="a1<>b22c333" sp=["a1","b22c333"] ftc=0 rtc="a1<>b22c333" idx=3 next=null match="" group=null text="a1b22c333"
+rx24 ft=0 rt="a1b22c333" sp=["a1b22c333"] ftc=0 rtc="a1b22c333" idx=null next=null match=null group=null text="a1b22c333"
+rx25 ft=1 rt="<a><1><b><2><2><c><3><3><3>" sp=["","","","","","","","","",""] ftc=2 rtc="<a><1><b><2><2><c><3><3><3>" idx=2 next=3 match="1" group=null text="a1b22c333"
+rx26 ft=0 rt="x,y;;z" sp=["x,y;;z"] ftc=0 rtc="x,y;;z" idx=null next=null match=null group=null text="x,y;;z"
+rx27 ft=0 rt="x,y;;z" sp=["x,y;;z"] ftc=0 rtc="x,y;;z" idx=null next=null match=null group=null text="x,y;;z"
+rx28 ft=0 rt="x,y;;z" sp=["x,y;;z"] ftc=0 rtc="x,y;;z" idx=null next=null match=null group=null text="x,y;;z"
+rx29 ft=0 rt="x,y;;z" sp=["x,y;;z"] ftc=0 rtc="x,y;;z" idx=null next=null match=null group=null text="x,y;;z"
+rx30 ft=2 rt="x<,>y;;z" sp=["x","y","","z"] ftc=2 rtc="x<,>y;;z" idx=2 next=5 match="," group=null text="x<,>y;;z"
+rx31 ft=2 rt="x<,>y<;><;>z" sp=["x","y","","z"] ftc=4 rtc="x<,>y<;><;>z" idx=4 next=5 match=";" group=null text="x,y;;z"
+rx32 ft=0 rt="x,y;;z" sp=["x,y;;z"] ftc=0 rtc="x,y;;z" idx=null next=null match=null group=null text="x,y;;z"
+rx33 ft=0 rt="x,y;;z" sp=["x,y;;z"] ftc=0 rtc="x,y;;z" idx=null next=null match=null group=null text="x,y;;z"
+rx34 ft=1 rt="<x><>,<>y<>;<>;<>z<>" sp=["",",","y",";",";","z",""] ftc=2 rtc="<x><>,<>y<>;<>;<>z<>" idx=2 next=3 match="" group=null text="x,y;;z"
+rx35 ft=1 rt="<>x,y;;z" sp=["x",",","y",";",";","z",""] ftc=1 rtc="<>x,y;;z" idx=1 next=3 match="" group=null text="<>x,y;;z"
+rx36 ft=0 rt="x,y;;z" sp=["x,y;;z"] ftc=0 rtc="x,y;;z" idx=null next=null match=null group=null text="x,y;;z"
+rx37 ft=0 rt="x,y;;z" sp=["x,y;;z"] ftc=0 rtc="x,y;;z" idx=null next=null match=null group=null text="x,y;;z"
+rx38 ft=1 rt="<x><,><y><;><;><z>" sp=["","","","","","",""] ftc=2 rtc="<x><,><y><;><;><z>" idx=2 next=3 match="," group=null text="x,y;;z"
+rx39 ft=0 rt="" sp=[""] ftc=0 rtc="" idx=null next=null match=null group=null text=""
+rx40 ft=0 rt="" sp=[""] ftc=0 rtc="" idx=null next=null match=null group=null text=""
+rx41 ft=0 rt="" sp=[""] ftc=0 rtc="" idx=null next=null match=null group=null text=""
+rx42 ft=0 rt="" sp=[""] ftc=0 rtc="" idx=null next=null match=null group=null text=""
+rx43 ft=0 rt="" sp=[""] ftc=0 rtc="" idx=null next=null match=null group=null text=""
+rx44 ft=0 rt="" sp=[""] ftc=0 rtc="" idx=null next=null match=null group=null text=""
+rx45 ft=0 rt="" sp=[""] ftc=0 rtc="" idx=null next=null match=null group=null text=""
+rx46 ft=0 rt="" sp=[""] ftc=0 rtc="" idx=null next=null match=null group=null text=""
+rx47 ft=1 rt="<>" sp=[""] ftc=0 rtc="<>" idx=1 next=null match="" group=null text=""
+rx48 ft=1 rt="<>" sp=[""] ftc=1 rtc="<>" idx=1 next=3 match="" group=null text="<>"
+rx49 ft=0 rt="" sp=[""] ftc=0 rtc="" idx=null next=null match=null group=null text=""
+rx50 ft=0 rt="" sp=[""] ftc=0 rtc="" idx=null next=null match=null group=null text=""
+rx51 ft=0 rt="" sp=[""] ftc=0 rtc="" idx=null next=null match=null group=null text=""
+rx52 ft=3 rt="\u00e9<a>\u00e9b" sp=["\u00e9","a","\u00e9","b",""] ftc=2 rtc="\u00e9<a>\u00e9b" idx=3 next=6 match="a" group=["a"] text="\u00e9<a>\u00e9b"
+rx53 ft=3 rt="\u00e9<a>\u00e9<b>" sp=["\u00e9","a","\u00e9","b",""] ftc=4 rtc="\u00e9<a>\u00e9<b>" idx=4 next=5 match="b" group=["b"] text="\u00e9a\u00e9b"
+rx54 ft=0 rt="\u00e9a\u00e9b" sp=["\u00e9a\u00e9b"] ftc=0 rtc="\u00e9a\u00e9b" idx=null next=null match=null group=null text="\u00e9a\u00e9b"
+rx55 ft=0 rt="\u00e9a\u00e9b" sp=["\u00e9a\u00e9b"] ftc=0 rtc="\u00e9a\u00e9b" idx=null next=null match=null group=null text="\u00e9a\u00e9b"
+rx56 ft=0 rt="\u00e9a\u00e9b" sp=["\u00e9a\u00e9b"] ftc=0 rtc="\u00e9a\u00e9b" idx=null next=null match=null group=null text="\u00e9a\u00e9b"
+rx57 ft=0 rt="\u00e9a\u00e9b" sp=["\u00e9a\u00e9b"] ftc=0 rtc="\u00e9a\u00e9b" idx=null next=null match=null group=null text="\u00e9a\u00e9b"
+rx58 ft=3 rt="\u00e9<a>\u00e9b" sp=["\u00e9","\u00e9b"] ftc=2 rtc="\u00e9<a>\u00e9b" idx=3 next=6 match="a" group=null text="\u00e9<a>\u00e9b"
+rx59 ft=0 rt="\u00e9a\u00e9b" sp=["\u00e9a\u00e9b"] ftc=0 rtc="\u00e9a\u00e9b" idx=null next=null match=null group=null text="\u00e9a\u00e9b"
+rx60 ft=6 rt="\u00e9a\u00e9<>b" sp=["\u00e9a\u00e9","b"] ftc=0 rtc="\u00e9a\u00e9<>b" idx=6 next=null match="" group=null text="\u00e9a\u00e9b"
+rx61 ft=1 rt="<\u00e9>a<\u00e9>b" sp=["","a","b"] ftc=3 rtc="<\u00e9>a<\u00e9>b" idx=3 next=4 match="\u00e9" group=null text="\u00e9a\u00e9b"
+rx62 ft=1 rt="<\u00e9><a><\u00e9><b>" sp=["","","","",""] ftc=3 rtc="<\u00e9><a><\u00e9><b>" idx=3 next=4 match="\u00e9" group=null text="\u00e9a\u00e9b"
+rx63 ft=0 rt="one two  three" sp=["one two  three"] ftc=0 rtc="one two  three" idx=null next=null match=null group=null text="one two  three"
+rx64 ft=0 rt="one two  three" sp=["one two  three"] ftc=0 rtc="one two  three" idx=null next=null match=null group=null text="one two  three"
+rx65 ft=0 rt="one two  three" sp=["one two  three"] ftc=0 rtc="one two  three" idx=null next=null match=null group=null text="one two  three"
+rx66 ft=0 rt="one two  three" sp=["one two  three"] ftc=0 rtc="one two  three" idx=null next=null match=null group=null text="one two  three"
+rx67 ft=0 rt="one two  three" sp=["one two  three"] ftc=0 rtc="one two  three" idx=null next=null match=null group=null text="one two  three"
+rx68 ft=0 rt="one two  three" sp=["one two  three"] ftc=0 rtc="one two  three" idx=null next=null match=null group=null text="one two  three"
+rx69 ft=0 rt="one two  three" sp=["one two  three"] ftc=0 rtc="one two  three" idx=null next=null match=null group=null text="one two  three"
+rx70 ft=4 rt="one< >two<  >three" sp=["one","two","three"] ftc=8 rtc="one< >two<  >three" idx=8 next=10 match="  " group=null text="one two  three"
+rx71 ft=1 rt="<>o<>n<>e<> <>t<>w<>o<> <> <>t<>h<>r<>e<>e<>" sp=["o","n","e"," ","t","w","o"," "," ","t","h","r","e","e",""] ftc=2 rtc="<>o<>n<>e<> <>t<>w<>o<> <> <>t<>h<>r<>e<>e<>" idx=2 next=3 match="" group=null text="one two  three"
+rx72 ft=1 rt="<>one two  three" sp=["o","n","e"," ","t","w","o"," "," ","t","h","r","e","e",""] ftc=1 rtc="<>one two  three" idx=1 next=3 match="" group=null text="<>one two  three"
+rx73 ft=0 rt="one two  three" sp=["one two  three"] ftc=0 rtc="one two  three" idx=null next=null match=null group=null text="one two  three"
+rx74 ft=0 rt="one two  three" sp=["one two  three"] ftc=0 rtc="one two  three" idx=null next=null match=null group=null text="one two  three"
+rx75 ft=1 rt="<o><n><e>< ><t><w><o>< >< ><t><h><r><e><e>" sp=["","","","","","","","","","","","","","",""] ftc=2 rtc="<o><n><e>< ><t><w><o>< >< ><t><h><r><e><e>" idx=2 next=3 match="n" group=null text="one two  three"
+rx76 ft=1 rt="<a>aa" sp=["","a","","a","","a",""] ftc=1 rtc="<a>aa" idx=1 next=4 match="a" group=["a"] text="<a>aa"
+rx77 ft=1 rt="<a><a><a>" sp=["","a","","a","","a",""] ftc=2 rtc="<a><a><a>" idx=2 next=3 match="a" group=["a"] text="aaa"
+rx78 ft=0 rt="aaa" sp=["aaa"] ftc=0 rtc="aaa" idx=null next=null match=null group=null text="aaa"
+rx79 ft=0 rt="aaa" sp=["aaa"] ftc=0 rtc="aaa" idx=null next=null match=null group=null text="aaa"
+rx80 ft=0 rt="aaa" sp=["aaa"] ftc=0 rtc="aaa" idx=null next=null match=null group=null text="aaa"
+rx81 ft=0 rt="aaa" sp=["aaa"] ftc=0 rtc="aaa" idx=null next=null match=null group=null text="aaa"
+rx82 ft=1 rt="<a>aa" sp=["","","",""] ftc=1 rtc="<a>aa" idx=1 next=4 match="a" group=null text="<a>aa"
+rx83 ft=0 rt="aaa" sp=["aaa"] ftc=0 rtc="aaa" idx=null next=null match=null group=null text="aaa"
+rx84 ft=1 rt="<>a<>a<>a<>" sp=["a","a","a",""] ftc=2 rtc="<>a<>a<>a<>" idx=2 next=3 match="" group=null text="aaa"
+rx85 ft=1 rt="<>aaa" sp=["a","a","a",""] ftc=1 rtc="<>aaa" idx=1 next=3 match="" group=null text="<>aaa"
+rx86 ft=0 rt="aaa" sp=["aaa"] ftc=0 rtc="aaa" idx=null next=null match=null group=null text="aaa"
+rx87 ft=0 rt="aaa" sp=["aaa"] ftc=0 rtc="aaa" idx=null next=null match=null group=null text="aaa"
+rx88 ft=1 rt="<a><a><a>" sp=["","","",""] ftc=2 rtc="<a><a><a>" idx=2 next=3 match="a" group=null text="aaa"
+rx89 sp=["a","b","c","a","","b","c"] ft=2 fx=2 idx=2 next=null match="b" group=["b"] text=null
+rx90 sp=["a","b","b","c","a","a","","b","b","c"] ft=2 fx=2 idx=2 next=null match="b" group=["b"] text=null
+rx91 sp=["","a","a","","b","b","cabc"] ft=1 fx=1 idx=1 next=null match="a" group=["a"] text=null
+rx92 sp=["abc","a","","b","c"] ft=4 fx=4 idx=4 next=null match="a" group=["a"] text=null
+rx93 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx94 sp=["a","b","cabc"] ft=2 fx=2 idx=2 next=null match="b" group=["b"] text=null
+rx95 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx96 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx97 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx98 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx99 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx100 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text="abcabc"
+rx101 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx102 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx103 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx104 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx105 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx106 sp=["abcabc"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx107 sp=["a1","b","22c333"] ft=3 fx=3 idx=3 next=null match="b" group=["b"] text=null
+rx108 sp=["a1","b","b","22c333"] ft=3 fx=3 idx=3 next=null match="b" group=["b"] text=null
+rx109 sp=["","a","a","1","b","b","22c333"] ft=1 fx=1 idx=1 next=null match="a" group=["a"] text=null
+rx110 sp=["a1","b","22c333"] ft=3 fx=3 idx=3 next=null match="b" group=["b"] text=null
+rx111 sp=["a1b22c333"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx112 sp=["a1b22c333"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx113 sp=["a","b","c",""] ft=2 fx=4 idx=4 next=6 match="22" group=null text="a1b22c333"
+rx114 sp=["a","1","b","22","c","333",""] ft=2 fx=4 idx=4 next=6 match="22" group=null text="a1b22c333"
+rx115 sp=["a","1","b22c333"] ft=2 fx=0 idx=2 next=null match="1" group=null text="a1b22c333"
+rx116 sp=["a1b","c",""] ft=4 fx=7 idx=7 next=10 match="333" group=null text="a1b22c333"
+rx117 sp=["a1b22c333"] ft=0 fx=2 idx=2 next=3 match="1" group=null text="a1b22c333"
+rx118 sp=["a","b22c333"] ft=2 fx=0 idx=2 next=null match="1" group=null text="a1b22c333"
+rx119 sp=["a1b22c333"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx120 sp=["a1b22c333"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx121 sp=["a1b22c333"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx122 sp=["a1b22c333"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx123 sp=["a1b22c333"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx124 sp=["a1b22c333"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx125 sp=["\u00e9","a","\u00e9","b",""] ft=3 fx=3 idx=3 next=null match="a" group=["a"] text=null
+rx126 sp=["\u00e9","a","a","\u00e9","b","b",""] ft=3 fx=3 idx=3 next=null match="a" group=["a"] text=null
+rx127 sp=["\u00e9","a","a","\u00e9b"] ft=3 fx=3 idx=3 next=null match="a" group=["a"] text=null
+rx128 sp=["\u00e9","a","\u00e9","b",""] ft=3 fx=3 idx=3 next=null match="a" group=["a"] text=null
+rx129 sp=["\u00e9a\u00e9b"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx130 sp=["\u00e9a\u00e9b"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx131 sp=["\u00e9a\u00e9b"] ft=0 fx=0 idx=null next=null match=null group=null text="\u00e9a\u00e9b"
+rx132 sp=["\u00e9a\u00e9b"] ft=0 fx=0 idx=null next=null match=null group=null text="\u00e9a\u00e9b"
+rx133 sp=["\u00e9a\u00e9b"] ft=0 fx=0 idx=null next=null match=null group=null text="\u00e9a\u00e9b"
+rx134 sp=["\u00e9a\u00e9b"] ft=0 fx=0 idx=null next=null match=null group=null text="\u00e9a\u00e9b"
+rx135 sp=["\u00e9a\u00e9b"] ft=0 fx=0 idx=null next=null match=null group=null text="\u00e9a\u00e9b"
+rx136 sp=["\u00e9a\u00e9b"] ft=0 fx=0 idx=null next=null match=null group=null text="\u00e9a\u00e9b"
+rx137 sp=["\u00e9a","b"] ft=4 fx=4 idx=4 next=null match="\u00e9" group=null text=null
+rx138 sp=["\u00e9a","\u00e9","b"] ft=4 fx=4 idx=4 next=null match="\u00e9" group=null text=null
+rx139 sp=["","\u00e9","a\u00e9b"] ft=1 fx=1 idx=1 next=null match="\u00e9" group=null text=null
+rx140 sp=["\u00e9a","b"] ft=4 fx=4 idx=4 next=null match="\u00e9" group=null text=null
+rx141 sp=["\u00e9a\u00e9b"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx142 sp=["\u00e9a\u00e9b"] ft=0 fx=0 idx=null next=null match=null group=null text=null
+rx143 fc1=2 idx=2 next=null match="a" group=null text=null
+rx143 fc2=2 idx=2 next=null match="a" group=null text=null
+rx143 fc3=2 idx=2 next=null match="a" group=null text=null
+rx143 rc="\u00e9<a>\u00e9a" idx=3 next=6 match="a" group=null text="\u00e9<a>\u00e9a"
+rx143 rc2="\u00e9-\u00e9a" idx=3 next=4 match="a" group=null text="\u00e9-\u00e9a"
+rx144 fc1=2 idx=2 next=null match="a" group=null text=null
+rx144 fc2=2 idx=2 next=null match="a" group=null text=null
+rx144 fc3=2 idx=2 next=null match="a" group=null text=null
+rx144 rc="x<a>\u00e9aa" idx=2 next=5 match="a" group=null text="x<a>\u00e9aa"
+rx144 rc2="x-\u00e9aa" idx=2 next=3 match="a" group=null text="x-\u00e9aa"
+rx145 fc1=2 idx=2 next=3 match="a" group=null text="\u00e9a\u00e9a"
+rx145 fc2=4 idx=4 next=5 match="a" group=null text="\u00e9a\u00e9a"
+rx145 fc3=0 idx=4 next=null match="a" group=null text="\u00e9a\u00e9a"
+rx145 rc="\u00e9<a>\u00e9<a>" idx=4 next=null match="a" group=null text="\u00e9a\u00e9a"
+rx145 rc2="\u00e9-\u00e9a" idx=4 next=null match="a" group=null text="\u00e9a\u00e9a"
+rx146 fc1=2 idx=2 next=3 match="a" group=null text="xa\u00e9aa"
+rx146 fc2=4 idx=4 next=5 match="a" group=null text="xa\u00e9aa"
+rx146 fc3=5 idx=5 next=6 match="a" group=null text="xa\u00e9aa"
+rx146 rc="x<a>\u00e9<a><a>" idx=5 next=6 match="a" group=null text="xa\u00e9aa"
+rx146 rc2="x-\u00e9aa" idx=5 next=6 match="a" group=null text="xa\u00e9aa"
+rx147 fc1=1 idx=1 next=2 match="\u00e9" group=null text="\u00e9a\u00e9a"
+rx147 fc2=3 idx=3 next=4 match="\u00e9" group=null text="\u00e9a\u00e9a"
+rx147 fc3=0 idx=3 next=null match="\u00e9" group=null text="\u00e9a\u00e9a"
+rx147 rc="\u00e9a<\u00e9>a" idx=3 next=null match="\u00e9" group=null text="\u00e9a\u00e9a"
+rx147 rc2="-a\u00e9a" idx=3 next=null match="\u00e9" group=null text="\u00e9a\u00e9a"
+rx148 fc1=3 idx=3 next=4 match="\u00e9" group=null text="xa\u00e9aa"
+rx148 fc2=0 idx=3 next=null match="\u00e9" group=null text="xa\u00e9aa"
+rx148 fc3=3 idx=3 next=4 match="\u00e9" group=null text="xa\u00e9aa"
+rx148 rc="xa<\u00e9>aa" idx=3 next=4 match="\u00e9" group=null text="xa\u00e9aa"
+rx148 rc2="xa\u00e9aa" idx=3 next=4 match="\u00e9" group=null text="xa\u00e9aa"
+rx149 num=1 null=1 list=1 rnum="z" rnull="z" snum=[""] idx=1 next=2 match="" group=null text="z"
+rx149 rep-null="abc" rep-num="7abc"
+rx150 num=0 null=0 list=0 rnum=null rnull=null snum=[""] idx=null next=null match=null group=null text=null
+rx150 rep-null="ac" rep-num="a7c"
+rx151 num=0 null=0 list=0 rnum=null rnull=null snum=[""] idx=null next=null match=null group=null text=null
+rx151 rep-null="ac" rep-num="a7c"
+rx152 num=1 null=0 list=1 rnum="z" rnull="z" snum=[""] idx=1 next=2 match="" group=null text=null
+rx152 rep-null="abc" rep-num="7a7b7c7"
+end

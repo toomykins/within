@@ -1,0 +1,7 @@
+"a" = (/turf/t,/area/q)
+"b" = (/obj/a,/obj/a/b{pixel_x = 3},/turf/t,/area/q)
+"c" = (/turf/t{transform = matrix(9, 0, 0, 0, 9, 0)},/area/q)
+
+(1,1,1) = {"
+abac
+"}

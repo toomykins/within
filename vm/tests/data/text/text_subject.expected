@@ -1,0 +1,55 @@
+1: </datum/a > <the box /datum/a his> </datum/a the box his> </datum/a its> </datum/a it>
+2: </datum/g > <the box /datum/g his> </datum/g the box his> </datum/g her> </datum/g she>
+3: <thing > <the box thing his> <thing the box his> <the thing its> <a thing it>
+4: <thing > <the box thing his> <thing the box his> <the thing her> <a thing she>
+5: <the box his> <the box the box his> <the box the box his> <the box his> <a box he>
+6: </matrix > <the box /matrix his> </matrix the box his> </matrix its> </matrix it>
+7: </list > <the box /list his> </list the box his> </list its> </list it>
+8: <5 > <the box 5 his> <5 the box his> < its> < it>
+9: <txt > <the box txt his> <txt the box his> <the txt its> <a txt it>
+10: < > <the box  his> < the box his> < > < >
+11: < > <the box  his> < the box his> < its> < it>
+12: < > <the box  his> < the box his> < its> < it>
+1: EX Wrong number of arguments in matrix operation
+a: EX Invalid matrix
+: /matrix
+0: EX Invalid matrix
+p0: EX Invalid matrix
+n0: 1,0,0,0,1,0
+p1: EX Wrong number of arguments in matrix operation
+n1: EX Invalid matrix
+p2: EX Wrong number of arguments in matrix operation
+n2: EX Invalid matrix
+p3: EX Wrong number of arguments in matrix operation
+n3: EX Invalid matrix
+p4: EX Wrong number of arguments in matrix operation
+n4: EX Invalid matrix
+p5: EX Invalid matrix
+n5: EX Invalid matrix
+p6: 0,0,0,0,0,0
+n6: EX Invalid matrix
+p7: 1,0,0,0,1,0
+n7: EX Invalid matrix
+p8: EX Wrong number of arguments in matrix operation
+n8: EX Invalid matrix
+p9: EX Unknown matrix operation
+n9: EX Invalid matrix
+p-1: EX Invalid matrix
+n-1: EX Invalid matrix
+p0.5: EX Invalid matrix
+n0.5: EX Invalid matrix
+p1.5: EX Wrong number of arguments in matrix operation
+n1.5: EX Invalid matrix
+p64: EX Unknown matrix operation
+n64: EX Invalid matrix
+p65: EX Unknown matrix operation
+n65: EX Invalid matrix
+p128: EX Invalid matrix
+n128: EX Invalid matrix
+p129: EX Invalid matrix
+n129: EX Invalid matrix
+p133: EX Invalid matrix
+n133: EX Invalid matrix
+p192: EX Invalid matrix
+n192: EX Invalid matrix
+a: the box   / the box  its /  the box his / the txt  its / the box txt his / /obj/o its

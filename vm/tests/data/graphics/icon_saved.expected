@@ -1,0 +1,40 @@
+1 length=196;crc32=0xd30a2a6 4d22b7f22b052049091673e1cbec2abc
+2 length=202;crc32=0x4050381a fc88f36765c88ddf1568493883b7546e
+2 one clear length=215;crc32=0x9cdac36b 0ab93f4c1f5364520f77c4256ee9ffb7
+3 length=216;crc32=0x8d3eafe c55aaa3b90a681c8d76bc96b6d7ad412
+3 one clear length=229;crc32=0x3e81b82d b614031cba2e42c670e6cbc1a2951908
+4 length=209;crc32=0xdf1a63a3 44b94f7b42b96eed4e390e16bf4b8070
+4 one clear length=222;crc32=0x3e180ab c7df58deaf5786fe9ba7e6223375e9c8
+5 length=233;crc32=0x952cf17 67d7f65081a8db54d7f3a00e0c95adfc
+5 one clear length=246;crc32=0x4660a8b 4e9e73eb5b43bc8ba5849b27f411c6d7
+8 length=226;crc32=0xc2f57c94 d953295c8ea079ccdd94ce070f7f7954
+8 one clear length=239;crc32=0xf7fb844a dffc073b30bb5186c3c54de52c8914d8
+15 length=306;crc32=0x6aa1d0df 6358a0684b8bf69cdedb936d8d588bec
+15 one clear length=320;crc32=0x8fbf491f 60ef0df59e76128e66d736bb92eaafa4
+16 length=265;crc32=0xe18d62b7 1a6a567beba350b4d23c98584a25e911
+16 one clear length=280;crc32=0xc04de349 c2f9ba15e22cc0bf7960b1cf771705b8
+17 length=335;crc32=0x14257b33 751efb5a06d855cf0fd94738b9f42208
+17 one clear length=348;crc32=0xea00cd72 7e33d4b221fb9ae72a6394c44585b00d
+255 length=1343;crc32=0x47d2436a f4b03eb11dba7e190d91f78142c08865
+255 one clear length=1357;crc32=0xdd24cc3f d6ebed14dcbf2f7f44635a2eabddcc75
+256 length=1246;crc32=0xf0b245da 9271137a0340bde32b0c42aacdf24c54
+256 one clear length=1259;crc32=0xf3d91dff 02179c94e9d6ded22b0a589052fdc83b
+257 length=821;crc32=0x5c112cbe 562cafe286347e0c6cb0ad704c0fbf6d
+257 one clear length=825;crc32=0x465854c7 8e7ecfa0303433247b405fefa19041c3
+two clear length=229;crc32=0xd7e460b8 0c5872417fcb36f40827007c0abc64ff
+two clear late length=232;crc32=0x81087d20 5ab98c94abc59cd0489c33e18156b135
+clear and seen alike length=215;crc32=0x53a7e13f 8f80fc59a8cc66448c78e4ec1aa8eba8
+two clear alone length=212;crc32=0x13d3f2ae f4d8ed0231cd2f8f0030543610b617b8
+many clear length=411;crc32=0xad4d9fa0 7df843a4369340030d436634820adde7
+half length=221;crc32=0x2ba3a4c6 8ab1d6e2b2f3d43a3acf7e264bbb33be
+a slope of 1 length=186;crc32=0xa811623a 4589b97fcfc040792b875f3bc73567e2
+a slope of 7 length=201;crc32=0xbcae9da a4dd4d0f3c3f5a9b5027c513386dedc7
+a slope of 32 length=227;crc32=0x2a1e0ca9 46b1e8776967fe9c1651ca8913331f72
+a slope of 48 length=262;crc32=0x3e6a4a00 ffa360c89812077e6ca0283e36a1b3b0
+a slope of 64 length=308;crc32=0xee81a440 fe72ba21b30a8e69e25cd0d966beea55
+noise of 3 length=24187;crc32=0xbdbc8297 fc8a95ca38f23ae426b00710b0d30d25
+noise of 9 length=38928;crc32=0xf38a6624 76ee45991ce848bd03d4138b289a86ea
+noise of 256 length=67918;crc32=0x94965566 a63944dce375d437e57c93701dbd4fab
+stripes length=541;crc32=0xb3fe1435 31536481640cd76b3ad5273f9d9665c9
+the file length=216;crc32=0x8d3eafe c55aaa3b90a681c8d76bc96b6d7ad412
+the file by a state it does not have length=216;crc32=0x8d3eafe c55aaa3b90a681c8d76bc96b6d7ad412

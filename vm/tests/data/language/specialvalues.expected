@@ -1,0 +1,61 @@
+1 generator("num", 1, 2, UNIFORM_RAND)
+2 "generator(\"num\", 1, 2, UNIFORM_RAND)"
+3 /generator
+4 1
+5 1
+6 generator("num", 1, 5, UNIFORM_RAND)
+7 "generator(\"num\", 1, 5, NORMAL_RAND)"
+8 "generator(\"num\", 1, 5, LINEAR_RAND)"
+9 "generator(\"num\", 1, 5, SQUARE_RAND)"
+10 generator("vector", list(1,2,3), list(3,4,5.5), UNIFORM_RAND)
+11 "generator(\"vector\", list(1,2,3), list(3,4,5.5), NORMAL_RAND)"
+12 "generator(\"vector\", list(1,2,3), list(3,4,5.5), LINEAR_RAND)"
+13 "generator(\"vector\", list(1,2,3), list(3,4,5.5), SQUARE_RAND)"
+14 generator("box", list(1,2,3), list(3,4,5.5), UNIFORM_RAND)
+15 "generator(\"box\", list(1,2,3), list(3,4,5.5), NORMAL_RAND)"
+16 "generator(\"box\", list(1,2,3), list(3,4,5.5), LINEAR_RAND)"
+17 "generator(\"box\", list(1,2,3), list(3,4,5.5), SQUARE_RAND)"
+18 generator("circle", 2, 7, UNIFORM_RAND)
+19 "generator(\"circle\", 2, 7, NORMAL_RAND)"
+20 "generator(\"circle\", 2, 7, LINEAR_RAND)"
+21 "generator(\"circle\", 2, 7, SQUARE_RAND)"
+22 generator("sphere", 2, 7, UNIFORM_RAND)
+23 "generator(\"sphere\", 2, 7, NORMAL_RAND)"
+24 "generator(\"sphere\", 2, 7, LINEAR_RAND)"
+25 "generator(\"sphere\", 2, 7, SQUARE_RAND)"
+26 generator("square", 0, 0, UNIFORM_RAND)
+27 "generator(\"square\", 0, 0, NORMAL_RAND)"
+28 "generator(\"square\", 0, 0, LINEAR_RAND)"
+29 "generator(\"square\", 0, 0, SQUARE_RAND)"
+30 generator("cube", 0, 0, UNIFORM_RAND)
+31 "generator(\"cube\", 0, 0, NORMAL_RAND)"
+32 "generator(\"cube\", 0, 0, LINEAR_RAND)"
+33 "generator(\"cube\", 0, 0, SQUARE_RAND)"
+34 generator("color", "#ff0000", "#ff0000", UNIFORM_RAND)
+35 "generator(\"color\", \"#ff0000\", \"#ff0000\", NORMAL_RAND)"
+36 "generator(\"color\", \"#ff0000\", \"#ff0000\", LINEAR_RAND)"
+37 "generator(\"color\", \"#ff0000\", \"#ff0000\", SQUARE_RAND)"
+38 /alist
+39 /alist
+40 1
+41 0
+42 0
+43 1
+44 0
+45 /alist
+46 /alist
+47 1
+48 /alist
+49 /alist
+50 w.filters
+51 w.filters[1]
+52 w.filters
+53 Bob.filters[1]
+54 1
+55 .filters .filters[1]
+56 1
+57 1
+58 1
+59 1
+60 t
+61 1

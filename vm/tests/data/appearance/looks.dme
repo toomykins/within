@@ -1,0 +1,99 @@
+/datum/zz
+	var/foo
+	proc/Blah()
+/obj/w
+	icon='looks.dmi'
+	icon_state="obj"
+/proc/T(i)
+	var/obj/O=new/obj/w
+	O.overlays+=image('looks.dmi',"a")
+	O.overlays+="t"
+	var/A=O.overlays[1]
+	var/B=O.appearance
+	var/s=""
+	switch(i)
+		if(1) s="[istype(A,/image)] [istype(A,/atom)] [istype(A,/datum)] [istype(A,/mutable_appearance)] [istype(A,/obj)]"
+		if(2) s="[istype(B,/image)] [istype(B,/atom)] [istype(B,/datum)] [istype(B,/mutable_appearance)] [istype(B,/obj)]"
+		if(3) s="[A:type]"
+		if(4) s="[B:type] [isnull(B:type)]"
+		if(5) s="'[A]' '[B]' [copytext("\ref[A]",1,6)] [copytext("\ref[B]",1,6)]"
+		if(6)
+			var/n=0
+			for(var/image/I in O.overlays) n+=1
+			var/m=0
+			for(var/I in O.overlays) m+=1
+			var/q=0
+			for(var/obj/I in O.overlays) q+=1
+			var/z=0
+			for(var/mutable_appearance/I in O.overlays) z+=1
+			s="[n] [m] [q] [z]"
+		if(7) s="[B==O.appearance] [A==O.overlays[1]] [A==image('looks.dmi',"a").appearance]"
+		if(8)
+			B:icon_state="z"
+			s="done"
+		if(9)
+			B:foo=3
+			s="done"
+		if(10) s="[B:foo]"
+		if(11) s="[length(B:overlays)] [istype(B:overlays,/list)]"
+		if(12)
+			B:overlays+="q"
+			s="[length(O.overlays)]"
+		if(13)
+			del(B)
+			s="deleted [isnull(B)] [O.icon_state]"
+		if(14) s=json_encode(list(A))
+		if(15) s="[isicon(A)] [ismob(A)] [isobj(A)] [isloc(A)] [ismovable(A)] [istext(A)] [isnum(A)] [islist(A)] [isfile(A)] [ispath(A)]"
+		if(16) s="[B:loc] [isnull(B:loc)]"
+		if(17) s="[B:transform] [istype(B:transform,/matrix)] [isnull(B:transform)]"
+		if(18) s="[B:x]"
+		if(19) s="[B:verbs]"
+		if(20)
+			B:color="#ff0000"
+			s="x"
+		if(21)
+			var/image/I=image(B)
+			I.icon_state="k"
+			s="[I.icon_state] [O.icon_state] [istype(I,/image)]"
+		if(22) s="[A ? "true" : "false"] [!A]"
+		if(23) s="[B:Blah()]"
+		if(24) s="[hascall(B,"New")]"
+		if(25) s="[locate(/image) in O.overlays] [isnull(locate(/image) in O.overlays)]"
+		if(26)
+			var/list/L=O.overlays.Copy()
+			L[1]="x"
+			s="[L[1]] [O.overlays.len]"
+		if(27)
+			var/list/L=O.overlays
+			L+="x"
+			s="[O.overlays.len] [L==O.overlays]"
+		if(28) s="[initial(B:icon_state)]"
+		if(29) s="[B:parent_type]"
+		if(30)
+			B:tag="x"
+			s="tag"
+		if(31) s="[B:tag]"
+		if(32) s="[B:desc] [isnull(B:desc)] [B:density] [B:dir] [B:screen_loc] [B:suffix] [B:gender] [B:text] [B:opacity] [B:luminosity]"
+		if(33) s="[istype(image('looks.dmi').appearance,/image)]"
+		if(34)
+			var/list/L=list()
+			L[A]=3
+			s="[L[O.overlays[1]]] [L[image('looks.dmi',"a").appearance]]"
+		if(35)
+			var/mutable_appearance/M=new(O)
+			s="[istype(M.appearance,/mutable_appearance)] [M.appearance==M] [M.appearance==O.appearance]"
+		if(36) s="[A>B]"
+		if(37) s="[B:icon_state] [B:icon] [B:vis_contents]"
+		if(38) s="[get_step(B,1)] [B in list(O)]"
+		if(39)
+			O.overlays.Cut()
+			s="[A:icon_state]"
+		if(40) s="[ispath(B:type)]"
+	world.log << "[i] [s]"
+world/New()
+	for(var/i in 1 to 40)
+		spawn()
+			world.log << "[i] start"
+			T(i)
+	sleep(5)
+	del(world)

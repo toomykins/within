@@ -1,0 +1,25 @@
+/proc/L(t)
+	world.log << t
+/world/New()
+	try_file("typeloop", 'hostile_typeloop.sav')
+	try_file("parents", 'hostile_parents.sav')
+	try_file("sizes", 'hostile_sizes.sav')
+	try_file("twice", 'hostile_twice.sav')
+	var/deep = ""
+	for(var/i in 1 to 20000) deep += "list("
+	var/savefile/T = new
+	T.ImportText("/", "a = [deep]\n")
+	L("deep [length(T.ExportText("/"))]")
+	del(src)
+/proc/try_file(n, f)
+	var/savefile/F = new(f)
+	var/list/names = list()
+	for(var/k in F.dir) names += k
+	L("[n]: [json_encode(names)]")
+	for(var/k in names)
+		var/x = "unset"
+		try
+			F[k] >> x
+			L("  [k] = [islist(x) ? "list [length(x)]" : isnull(x) ? "null" : x]")
+		catch(var/exception/e)
+			L("  [k] ! [e]")

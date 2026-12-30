@@ -1,0 +1,55 @@
+/proc/say(t)
+	world.log << "[t]"
+
+/datum/n
+	var/name
+
+/datum/n/New(n)
+	name = n
+
+/datum/n/Del()
+	say("Del [name] rc=[refcount(src)]")
+	..()
+	say("NOTREACHED [name]")
+
+/datum/quiet
+	var/name
+
+/datum/quiet/New(n)
+	name = n
+
+/datum/quiet/Del()
+	say("Del-quiet [name]")
+
+/proc/drop()
+	var/datum/n/a = new("a")
+	var/datum/n/b = new("b")
+	say("dropping")
+	a = null
+	say("after a")
+	b = new("c")
+	say("after reassign")
+
+/proc/scope()
+	var/datum/n/x = new("scoped")
+	say("in scope")
+
+/proc/explicit()
+	var/datum/quiet/q = new("q")
+	del(q)
+	say("after del q: [q ? "alive" : "gone"]")
+
+/world/New()
+	drop()
+	say("---")
+	scope()
+	say("---")
+	explicit()
+	say("---")
+	var/datum/n/keep = new("kept")
+	var/list/L = list(keep)
+	keep = null
+	say("held by list")
+	L.Cut()
+	say("end")
+	del(src)

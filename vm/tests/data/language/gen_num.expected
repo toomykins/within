@@ -1,0 +1,11 @@
+UNIFORM inrange=1 mean_ok=1
+NORMAL inrange=1 mean_ok=1
+LINEAR inrange=1 mean_ok=1
+SQUARE inrange=1 mean_ok=1
+UNIFORM2 inrange=1 mean_ok=1
+REVERSED inrange=1 mean_ok=1
+LINEAR-REV inrange=1 mean_ok=1
+SQUARE-REV inrange=1 mean_ok=1
+LINEAR24 inrange=1 mean_ok=1
+SQUARE24 inrange=1 mean_ok=1
+FIXED 5

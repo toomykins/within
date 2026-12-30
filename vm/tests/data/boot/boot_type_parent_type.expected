@@ -1,0 +1,6 @@
+/datum/tool/saw/band < /datum/tool/saw < /datum/tool < /datum (3)
+/obj/shelf/tall < /obj/shelf < /obj < /atom/movable < /atom < /datum (5)
+/mob/clerk < /obj/shelf/tall < /obj/shelf < /obj < /atom/movable < /atom < /datum (6)
+/turf < /atom < /datum (2)
+/datum (0)
+typed variable: /datum/tool/saw 1

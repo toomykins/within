@@ -1,0 +1,11 @@
+atom in: 4
+atom anything: 8
+turf in: 2
+turf anything: 8
+obj anything: 8
+mob in: 1
+movable in: 2
+any: 8
+datum in: 5
+datum anything: 8
+area in: 0

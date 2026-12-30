@@ -1,0 +1,126 @@
+runtime error: Safety violation: tried to access 'W/w1.txt' outside of current directory.
+proc name: put (/proc/put)
+  usr: (src)
+  src: null
+  call stack:
+put(1)
+world: New()
+runtime error: Safety violation: tried to access 'W/newdir/w2.txt' outside of current directory.
+proc name: put (/proc/put)
+  usr: (src)
+  src: null
+  call stack:
+put(2)
+world: New()
+runtime error: Safety violation: tried to access 'W/../wsx/w3.txt' outside of current directory.
+proc name: put (/proc/put)
+  usr: (src)
+  src: null
+  call stack:
+put(3)
+world: New()
+runtime error: Safety violation: tried to access 'W/sub/../../w4.txt' outside of current directory.
+proc name: put (/proc/put)
+  usr: (src)
+  src: null
+  call stack:
+put(4)
+world: New()
+runtime error: Safety violation: tried to access 'W/link/w5.txt' outside of current directory.
+proc name: put (/proc/put)
+  usr: (src)
+  src: null
+  call stack:
+put(5)
+world: New()
+runtime error: Safety violation: tried to access 'W/sub/' outside of current directory.
+proc name: put (/proc/put)
+  usr: (src)
+  src: null
+  call stack:
+put(6)
+world: New()
+runtime error: Safety violation: tried to access 'W/w1.txt' outside of current directory.
+proc name: copy (/proc/copy)
+  usr: (src)
+  src: null
+  call stack:
+copy(1)
+world: New()
+runtime error: Safety violation: tried to access 'W/newdir/w2.txt' outside of current directory.
+proc name: copy (/proc/copy)
+  usr: (src)
+  src: null
+  call stack:
+copy(2)
+world: New()
+runtime error: Safety violation: tried to access 'W/../wsx/w3.txt' outside of current directory.
+proc name: copy (/proc/copy)
+  usr: (src)
+  src: null
+  call stack:
+copy(3)
+world: New()
+runtime error: Safety violation: tried to access 'W/sub/../../w4.txt' outside of current directory.
+proc name: copy (/proc/copy)
+  usr: (src)
+  src: null
+  call stack:
+copy(4)
+world: New()
+runtime error: Safety violation: tried to access 'W/link/w5.txt' outside of current directory.
+proc name: copy (/proc/copy)
+  usr: (src)
+  src: null
+  call stack:
+copy(5)
+world: New()
+runtime error: Safety violation: tried to access 'W/sub/' outside of current directory.
+proc name: copy (/proc/copy)
+  usr: (src)
+  src: null
+  call stack:
+copy(6)
+world: New()
+runtime error: Safety violation: tried to access 'W/w1.txt' outside of current directory.
+proc name: remove (/proc/remove)
+  usr: (src)
+  src: null
+  call stack:
+remove(1)
+world: New()
+runtime error: Safety violation: tried to access 'W/newdir/w2.txt' outside of current directory.
+proc name: remove (/proc/remove)
+  usr: (src)
+  src: null
+  call stack:
+remove(2)
+world: New()
+runtime error: Safety violation: tried to access 'W/../wsx/w3.txt' outside of current directory.
+proc name: remove (/proc/remove)
+  usr: (src)
+  src: null
+  call stack:
+remove(3)
+world: New()
+runtime error: Safety violation: tried to access 'W/sub/../../w4.txt' outside of current directory.
+proc name: remove (/proc/remove)
+  usr: (src)
+  src: null
+  call stack:
+remove(4)
+world: New()
+runtime error: Safety violation: tried to access 'W/link/w5.txt' outside of current directory.
+proc name: remove (/proc/remove)
+  usr: (src)
+  src: null
+  call stack:
+remove(5)
+world: New()
+runtime error: Safety violation: tried to access 'W/sub/' outside of current directory.
+proc name: remove (/proc/remove)
+  usr: (src)
+  src: null
+  call stack:
+remove(6)
+world: New()

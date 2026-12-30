@@ -1,0 +1,75 @@
+0 Del-nosup x rc=1.87905e+09 n=1
+0 A1 locate after refzero no-super=alive
+0 A2 rc=1.87905e+09 name=x
+0 A3 dropped again
+0 Del plain before-super rc=1.87905e+09 gh=null
+0 A4 plain locate=gone
+0 B1 rc=1
+0 B2 rc with tag=3
+0 B3 tag cleared rc=2
+0 B4 dropped
+0 B5 relocated rc=3
+0 B6 tag cleared while held
+0 B7 dropped
+0 Del tagged before-super rc=1.87905e+09 gh=null
+0 C holder dropped (register holds it)
+0 Del v2 before-super rc=1.87905e+09 gh=null
+0 Del v1 before-super rc=1.87905e+09 gh=null
+0 Del h before-super rc=1.87905e+09 gh=null
+0 Del v3 before-super rc=1.87905e+09 gh=null
+0 Del v1 before-super rc=1.87905e+09 gh=null
+0 Del v2 before-super rc=1.87905e+09 gh=null
+0 C2
+0 Del old before-super rc=1.87905e+09 gh=new
+0 D after assign
+0 Del new before-super rc=1.87905e+09 gh=null
+0 D2
+0 E plain chain 1000 released; rc-free ok, ms=0
+0 E plain chain 5000 released; rc-free ok, ms=50
+0 F override chain 100 released count=99
+0 G list chain 5000 released
+0 Del-err start
+runtime error: Cannot read null.name
+proc name: Del (/datum/err/Del)
+  usr: null
+  src: /datum/err (/datum/err)
+  call stack:
+/datum/err (/datum/err): Del()
+p err()
+world: New()
+0 H caller continued after Del error
+0 I1 cut
+0 Del c before-super rc=1.87905e+09 gh=null
+0 Del b before-super rc=1.87905e+09 gh=null
+0 I2 set elem
+0 Del a before-super rc=1.87905e+09 gh=null
+0 I3 len
+0 Del d before-super rc=1.87905e+09 gh=null
+0 I4 assoc
+0 Del kv2 before-super rc=1.87905e+09 gh=null
+0 Del kv1 before-super rc=1.87905e+09 gh=null
+0 I5 keys
+0 I6
+0 Del val before-super rc=1.87905e+09 gh=null
+0 I7
+0 Del key before-super rc=1.87905e+09 gh=null
+0 J1 del a rc=2
+0 Del cycA before-super rc=3 gh=null
+0 J2 c=cycB c.v1=null rc=2
+0 Del cycB before-super rc=1.87905e+09 gh=null
+0 J3
+0 K rc=2
+0 K2
+0 L after spawn rc=2
+1 L in spawn spawned rc=2
+1 Del spawned before-super rc=1.87905e+09 gh=null
+4 L2 woke sleeper
+4 Del sleeper before-super rc=1.87905e+09 gh=null
+4 M rc=2
+4 Del hard before-super rc=3 gh=hard
+4 M2 gh=null
+4 N 0 1 [0x60002f2] [0x60002f4] [0x60001e7]
+4 O in proc . holds it
+4 Del result before-super rc=1.87905e+09 gh=null
+4 O2 after
+4 end

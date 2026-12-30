@@ -1,0 +1,50 @@
+add str: 1 same=1
+mul str: 1 same=1
+mul num: 1 same=1
+div num: 1 same=1
+add icon: 1 same=1
+sub and or: 1 same=1
+plus: 1 same=0
+times: 1 same=0
+runtime error: bad icon operation
+proc name: t1 (/proc/t1)
+  usr: (src)
+  src: null
+  call stack:
+t1()
+world: New()
+runtime error: bad icon operation
+proc name: t2 (/proc/t2)
+  usr: (src)
+  src: null
+  call stack:
+t2()
+world: New()
+runtime error: Division by zero
+proc name: t3 (/proc/t3)
+  usr: (src)
+  src: null
+  call stack:
+t3()
+world: New()
+runtime error: bad icon operation
+proc name: t4 (/proc/t4)
+  usr: (src)
+  src: null
+  call stack:
+t4()
+world: New()
+runtime error: Undefined operation: /icon (/icon) / "hello"
+proc name: t5 (/proc/t5)
+  usr: (src)
+  src: null
+  call stack:
+t5()
+world: New()
+runtime error: type mismatch: /icon (/icon) %= 2
+proc name: t6 (/proc/t6)
+  usr: (src)
+  src: null
+  call stack:
+t6()
+world: New()

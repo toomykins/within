@@ -1,0 +1,141 @@
+brk loop 1
+brk loop 2
+brk loop 3
+brk after
+brk 1
+brk after
+brk 2
+brk after
+brk 3
+brk after
+cont loop 1
+cont loop 2
+cont loop 3
+cont after
+cont 1
+cont loop 2
+cont loop 3
+cont after
+cont 2
+cont loop 3
+cont after
+cont 3
+cont after
+cont 2
+cont loop 3
+cont after
+cont 3
+cont after
+cont 3
+cont after
+cont 3
+cont after
+cont2 loop 1
+cont2 loop 3
+cont2 loop 5
+cont2 after
+cont2 1
+cont2 loop 3
+cont2 loop 5
+cont2 after
+cont2 3
+cont2 loop 5
+cont2 after
+cont2 5
+cont2 after
+cont2 3
+cont2 loop 5
+cont2 after
+cont2 5
+cont2 after
+cont2 5
+cont2 after
+cont2 5
+cont2 after
+nest loop 1 1
+nest loop 1 2
+nest loop 2 1
+nest loop 2 2
+nest after
+nest 1 1 5
+nest loop 1 2
+nest loop 2 1
+nest loop 2 2
+nest after
+nest 1 2 5
+nest loop 2 1
+nest loop 2 2
+nest after
+nest 2 1 5
+nest loop 2 2
+nest after
+nest 2 2 5
+nest after
+nest 1 2 5
+nest loop 2 1
+nest loop 2 2
+nest after
+nest 2 1 5
+nest loop 2 2
+nest after
+nest 2 2 5
+nest after
+nest 2 1 5
+nest loop 2 2
+nest after
+nest 2 2 5
+nest after
+nest 2 2 5
+nest after
+nest 2 1 5
+nest loop 2 2
+nest after
+nest 2 2 5
+nest after
+nest 2 2 5
+nest after
+nest 2 2 5
+nest after
+nest 2 2 5
+nest after
+lst after
+lst p
+lst after
+lst q
+lst after
+lst r
+lst after
+lst q
+lst after
+lst r
+lst after
+lst r
+lst after
+lst r
+lst after
+mix 1 a
+mix 1 b
+mix past 1 b
+mix 2 a
+mix 2 b
+mix past 2 b
+mix 1 b
+mix past 1 b
+mix 2 a
+mix 2 b
+mix past 2 b
+mix 2 a
+mix 2 b
+mix past 2 b
+mix 2 b
+mix past 2 b
+mix 2 a
+mix 2 b
+mix past 2 b
+mix 2 b
+mix past 2 b
+mix 2 b
+mix past 2 b
+mix 2 b
+mix past 2 b
+done

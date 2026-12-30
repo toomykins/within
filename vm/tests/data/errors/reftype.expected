@@ -1,0 +1,42 @@
+datum: tag=[0x21 bracket_tag=/datu islist=0 isloc=0
+bare datum: tag=[0x21 bracket_tag=/datu islist=0 isloc=0
+obj: tag=[0x20 bracket_tag=The o islist=0 isloc=1
+mob: tag=[0x30 bracket_tag=The m islist=0 isloc=1
+turf: tag=[0x10 bracket_tag=The t islist=0 isloc=1
+area: tag=[0x40 bracket_tag=The a islist=0 isloc=1
+image: tag=[0xd0 bracket_tag= islist=0 isloc=0
+mutable_appearance: tag=[0xd0 bracket_tag= islist=0 isloc=0
+icon: tag=[0x21 bracket_tag=/icon islist=0 isloc=0
+sound: tag=[0x21 bracket_tag=/soun islist=0 isloc=0
+matrix: tag=[0x21 bracket_tag=/matr islist=0 isloc=0
+list: tag=[0xf0 bracket_tag=/list islist=1 isloc=0
+savefile: tag=[0x23 bracket_tag= islist=0 isloc=0
+regex: tag=[0x21 bracket_tag=a islist=0 isloc=0
+world: tag=[0xe0 bracket_tag= islist=0 isloc=0
+datum: type=/datum/app ptype=/datum istype_datum=1 istype_atom=0 istype_list=0 istype_image=0 istype_movable=0
+obj: type=/obj/o ptype=/obj istype_datum=1 istype_atom=1 istype_list=0 istype_image=0 istype_movable=1
+mob: type=/mob/m ptype=/mob istype_datum=1 istype_atom=1 istype_list=0 istype_image=0 istype_movable=1
+turf: type=/turf ptype=/atom istype_datum=1 istype_atom=1 istype_list=0 istype_image=0 istype_movable=0
+area: type=/area/ar ptype=/area istype_datum=1 istype_atom=1 istype_list=0 istype_image=0 istype_movable=0
+image: type=/image ptype=/datum istype_datum=1 istype_atom=0 istype_list=0 istype_image=1 istype_movable=0
+mutable_appearance: type=/mutable_appearance ptype=/image istype_datum=1 istype_atom=0 istype_list=0 istype_image=1 istype_movable=0
+icon: type=/icon ptype=/datum istype_datum=1 istype_atom=0 istype_list=0 istype_image=0 istype_movable=0
+sound: type=/sound ptype=/datum istype_datum=1 istype_atom=0 istype_list=0 istype_image=0 istype_movable=0
+matrix: type=/matrix ptype=/datum istype_datum=1 istype_atom=0 istype_list=0 istype_image=0 istype_movable=0
+list: type=/list ptype= istype_datum=0 istype_atom=0 istype_list=1 istype_image=0 istype_movable=0
+savefile: type=/savefile ptype= istype_datum=0 istype_atom=0 istype_list=0 istype_image=0 istype_movable=0
+regex: type=/regex ptype=/datum istype_datum=1 istype_atom=0 istype_list=0 istype_image=0 istype_movable=0
+datum: roundtrip=same found=/datum/app
+obj: roundtrip=same found=/obj/o
+mob: roundtrip=same found=/mob/m
+turf: roundtrip=same found=/turf
+area: roundtrip=same found=/area/ar
+image: roundtrip=same found=/image
+mutable_appearance: roundtrip=same found=/mutable_appearance
+icon: roundtrip=same found=/icon
+sound: roundtrip=same found=/sound
+matrix: roundtrip=same found=/matrix
+list: roundtrip=same found=/list
+savefile: roundtrip=same found=/savefile
+regex: roundtrip=same found=/regex
+list type const: 1 /list

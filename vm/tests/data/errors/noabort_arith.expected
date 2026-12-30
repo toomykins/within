@@ -1,0 +1,28 @@
+start
+bign%-1: 0
+7%-1: 0
+-7%-1: 0
+splice 10,12: abcx
+splice 4,4: abcx
+splice 5,12: abcx
+splice -5,1: xabc
+splice 1,5: x
+splice 1,big: x
+splice -big,2: xbc
+splice big,big: abcx
+splice -big,-big: xabc
+copytext big: 
+copytext -big: a
+runtime error: bad text or out of bounds
+proc name: New (/world/New)
+  usr: null
+  src: world
+  call stack:
+world: New()
+runtime error: illegal numerical operation
+proc name: New (/world/New)
+  usr: null
+  src: world
+  call stack:
+world: New()
+end

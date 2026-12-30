@@ -1,0 +1,42 @@
+end t1 (A: c a d b)
+Del d
+Del c
+Del b
+Del a
+end t2 (B: v3 v1 v2)
+Del v2
+Del v1
+Del v3
+end t3 (B: v1 v2 v3)
+Del v2
+Del v1
+Del v3
+end t4 (B: v2 v3 v1)
+Del v2
+Del v1
+Del v3
+end t5 (C name-in-New: v3 v1 v2)
+Del v2
+Del v1
+Del v3
+end t6 (D Del: v3 v1 v2)
+Del D
+Del v2
+Del v1
+Del v3
+end t7 (E name+Del: v3 v1 v2)
+Del E
+Del v2
+Del v1
+Del v3
+end t8 (F: v5 v2 v6 v1 v4 v3)
+Del v4
+Del v6
+Del v5
+Del v2
+Del v1
+Del v3
+Del v2
+Del v1
+Del v3
+end t9 (B del: v3 v1 v2)

@@ -1,0 +1,50 @@
+New0 2
+new: /datum/n0
+new: ! bad arg name 'x'
+new: ! bad arg name 'x'
+New1  5 2
+new: /datum/n1
+new: ! bad arg name 'c'
+new: ! positional parameters must precede all named args
+new: ! positional parameters must precede all named args
+new: ! bad arg name 'c'
+new: ! illegal use of list2args() or named parameters
+new: ! illegal use of list2args() or named parameters
+super: p,1,2
+super: ! bad arg name 'zz'
+super: p1,5,2
+super: ! bad arg name 'zz'
+va: ! bad arg name 'x'
+va: ! bad arg name 'x'
+va: ! bad arg name 'x'
+one: one1|3
+one: one3|3
+one: ! positional parameters must precede all named args
+one: one/datum|1
+one: one/datum|1
+one: one|1
+one: oneq|1
+one: ! bad arg name 'z'
+one: ! bad arg name 'A'
+us: us1|
+us: us1|
+us: ! bad arg name 'a b'
+one: one|1
+one: one|1
+one: one1|1
+one: ! bad arg name 'b'
+one: one1|1
+ctext: ! bad proc
+ctext: one1|1
+ctext: one2|1
+ctext: one2|1
+ctext: p1,,2
+ctext: ! bad proc
+ctext: ! bad proc
+ctext: ! undefined proc or verb /datum/p/g/().
+
+ctext: ! undefined proc or verb /datum/p/g/zz().
+
+ctext: ! Cannot execute null.zz().
+ctext: p,1,2
+ctext: one1|2

@@ -1,0 +1,15 @@
+start
+BUG: Out of memory.
+grown -> 0
+ok -> 1000
+again -> 0
+new ok -> 1000
+runtime error: Cannot read null.len
+proc name: m2 (/proc/m2)
+  usr: (src)
+  src: null
+  call stack:
+m2()
+world: New()
+shrunk -> 2
+end

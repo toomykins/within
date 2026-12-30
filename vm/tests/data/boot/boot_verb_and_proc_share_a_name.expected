@@ -1,0 +1,8 @@
+verb drop_v 1
+proc drop_it 1
+verb pick_v
+proc pick_p 2
+proc drop_it 1
+r 7
+only_v
+only_v

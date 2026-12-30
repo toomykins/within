@@ -1,0 +1,20 @@
+B vis_locs: 2 h1 h2 
+C vis_locs: 1 h2 
+A after +=: 3 keep doomed a1 
+B: 2 keep doomed 
+C: 2 keep doomed 
+A after del: 3 keep doomed a1 
+B after del: 2 keep doomed 
+C after del: 2 keep doomed 
+P after del: 2 keep doomed 
+D under keep
+D under doomed
+C after Cut: 0 
+B again: 2 keep doomed 
+B = A: 3 keep doomed a1 
+A: 4 keep doomed a1 a2 
+B: 3 keep doomed a1 
+C vis_locs after del B: 1 h2 
+A after del P: 4 keep doomed a1 a2 
+D under 2
+done

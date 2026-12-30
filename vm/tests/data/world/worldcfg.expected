@@ -1,0 +1,45 @@
+system_type=UNIX 1
+"env","WITHIN_TEST_SET" => "hello"
+"env","WITHIN_TEST_UNSET" => null
+"env","WITHIN_TEST_EMPTY" => ""
+"env",5 => null
+"env",null => null
+runtime error: bad config set
+proc name: g (/proc/g)
+  usr: (src)
+  src: null
+  call stack:
+g(null, "WITHIN_TEST_SET")
+world: New()
+runtime error: bad config set
+proc name: g (/proc/g)
+  usr: (src)
+  src: null
+  call stack:
+g("nosuch", "WITHIN_TEST_SET")
+world: New()
+"admin","WITHIN_TEST_SET" => null
+"ban","WITHIN_TEST_SET" => null
+"keyban","WITHIN_TEST_SET" => null
+"ipban","WITHIN_TEST_SET" => null
+"env" => null
+"admin" => []
+"ban" => null
+"keyban" => []
+"ipban" => []
+runtime error: bad config set
+proc name: g1 (/proc/g1)
+  usr: (src)
+  src: null
+  call stack:
+g1("ADMIN")
+world: New()
+runtime error: bad config set
+proc name: g (/proc/g)
+  usr: (src)
+  src: null
+  call stack:
+g("ENV", "WITHIN_TEST_SET")
+world: New()
+"env","" => null
+"admin",null => []

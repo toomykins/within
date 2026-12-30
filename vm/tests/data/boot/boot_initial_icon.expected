@@ -1,0 +1,3 @@
+path: 0 boot_res_b.dmi st2 #abcdef
+inst: 0 boot_res_b.dmi st2 boot_res_b.dmi #abcdef
+base: boot_res_b.dmi st

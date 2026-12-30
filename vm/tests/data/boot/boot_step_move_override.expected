@@ -1,0 +1,12 @@
+1,1 to 2,1 heading 4: went, 0 hit
+step: 1
+  hit /obj/post
+2,1 to 3,1 heading 4: stayed, 1 hit
+step: 0
+  hit /obj/post
+2,1 to 3,1 heading 4: stayed, 1 hit
+towards: 0
+2,1 to 2,2 heading 1: went, 0 hit
+towards: 1
+over the edge: 0
+at 2,2 facing 1

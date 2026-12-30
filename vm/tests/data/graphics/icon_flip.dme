@@ -1,0 +1,36 @@
+// Flip axis per dir, and Turn resampling, read out over a full 32x32 cell.
+/proc/gf()
+	var/f = 'two.dmi'
+	return f
+var/global/gd = 0
+
+/proc/full(icon/I)
+	// every pixel, row major, compact
+	var/s = ""
+	for(var/y = 1 to 32)
+		for(var/x = 1 to 32)
+			s += "[I.GetPixel(x, y)]|"
+	return s
+
+/proc/mapline(icon/I, tag)
+	// for each of 9 probe points print WHERE the pixel came from (decoded from the coordinate-encoding art)
+	var/s = ""
+	for(var/i in list(2, 9, 16, 23, 30))
+		for(var/j in list(2, 9, 16, 23, 30))
+			s += "[I.GetPixel(i, j)];"
+	world.log << "[tag] [s]"
+
+/world/New()
+	for(var/d in list(0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12))
+		var/icon/A = icon(gf(), "a")
+		gd = d
+		A.Flip(gd)
+		mapline(A, "FL[d]")
+	for(var/a in list(45, 30, 90))
+		var/icon/T = icon(gf(), "a")
+		gd = a
+		T.Turn(gd)
+		world.log << "TU[a] [full(T)]"
+	var/icon/R = icon(gf(), "a")
+	world.log << "RAW [full(R)]"
+	del(world)

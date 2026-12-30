@@ -1,0 +1,217 @@
+#define TRY(e) if(1) { try { L("[#e] = [S(e)]") } catch(var/exception/xx) { L("[#e] ! [xx.name]") } }
+#define DO(e) if(1) { try { e; L("[#e] ok") } catch(var/exception/xx) { L("[#e] ! [xx.name]") } }
+/proc/L(t)
+	world.log << t
+/proc/S(v)
+	if(isnull(v)) return "null"
+	if(istext(v)) return "'[v]'"
+	if(istype(v,/matrix))
+		var/matrix/M = v
+		return "M([M.a],[M.b],[M.c],[M.d],[M.e],[M.f])"
+	if(islist(v))
+		var/list/l = v
+		. = "list("
+		for(var/i = 1 to l.len) . += (i>1?",":"") + S(l[i])
+		return . + ")"
+	return "[v]"
+var/zero = 0
+/world
+	maxx = 5
+	maxy = 5
+	maxz = 2
+
+/proc/b2_P(pixloc/p)
+	if(isnull(p)) return "null"
+	if(!istype(p, /pixloc)) return S(p)
+	return "pix([p.x],[p.y],[p.z])"
+#define X_b2(e) if(1) { try { L("[#e] = [b2_P(e)]") } catch(var/exception/xx) { L("[#e] ! [xx.name]") } }
+/proc/part_b2()
+	var/pixloc/p = pixloc(40,41,1)
+	var/pixloc/e = pixloc(80,82,2)
+	var/v = null
+	var/vector/v2 = vector(1,1)
+	X_b2(p.Interpolate(e, 0.25))
+	X_b2(p.Interpolate(e, 0.75))
+	X_b2(p.Interpolate(e, 0.5))
+	X_b2(p.Interpolate(e, 0))
+	X_b2(p.Interpolate(e, 1))
+	X_b2(p.Interpolate(e, 2))
+	X_b2(p.Interpolate(e, -1))
+	X_b2(p.Interpolate(e))
+	X_b2(p.Interpolate(e, v))
+	X_b2(p.Interpolate(e, "a"))
+	X_b2(p.Interpolate(v, 1))
+	X_b2(p.Interpolate(5, 1))
+	X_b2(p.Interpolate(v2, 1))
+	X_b2(p.Interpolate(locate(1,1,1), 1))
+	X_b2(p.Interpolate())
+	X_b2(p.Interpolate(p, 0.3333))
+	X_b2(p:Turn(5))
+	X_b2(p:Normalize())
+	X_b2(p:Dot(p))
+	X_b2(p.Copy(1,2))
+
+/proc/b3_P(pixloc/p)
+	var/turf/t = p.loc
+	L("  at [p.x],[p.y],[p.z] loc [isnull(t) ? "null" : "[t.x],[t.y],[t.z]"] step [p.step_x],[p.step_y]")
+/obj/b3_m
+	Move(a,b)
+		. = ..()
+/obj/b3_t
+	bound_width = 32
+/proc/b3_f3(a,b,c)
+	var/list/l
+	l[1] = 5
+/proc/b3_at(atom/movable/o)
+	return "[o.x],[o.y] s[o.step_x],[o.step_y] d[o.dir]"
+/proc/part_b3()
+	L("TILE_MOVER [TILE_MOVER] PASS_MOUSE [PASS_MOUSE]")
+	b3_P(pixloc(-5,40,1))
+	b3_P(pixloc(500,40,1))
+	b3_P(pixloc(161,161,1))
+	b3_P(pixloc(160.5,160.5,1))
+	b3_P(pixloc(0,0,2))
+	b3_P(pixloc(0.5,1,2))
+	b3_P(pixloc(50,-3000,1))
+	var/pixloc/p = pixloc(-5,40,1)
+	p.step_x = 3; b3_P(p)
+	p.x = 700; b3_P(p)
+	p.step_x = 3; b3_P(p)
+	p.loc = locate(2,2,1); b3_P(p)
+	var/obj/b3_t/o = new(locate(2,2,1))
+	DO(o.pixloc = pixloc(-5,40,1)); L(b3_at(o))
+	DO(o.loc = pixloc(-5,40,1)); L(b3_at(o))
+	o.loc = locate(2,2,1)
+	TRY(o.Move(pixloc(-5,40,1))); L(b3_at(o))
+	TRY(o.Move(pixloc(900,40,1))); L(b3_at(o))
+	o.loc = locate(2,2,1); o.step_x = 0; o.step_y = 0
+	o.appearance_flags = TILE_MOVER
+	o.step_x = 12; o.step_y = 12; L(b3_at(o))
+	TRY(step(o,EAST,8)); L(b3_at(o))
+	o.step_x = 12
+	TRY(step(o,EAST,40)); L(b3_at(o))
+	o.step_size = 8
+	TRY(step(o,NORTH)); L(b3_at(o))
+	TRY(step(o,NORTH,64)); L(b3_at(o))
+	TRY(o.Move(o.loc,0,40,0)); L(b3_at(o))
+	TRY(o.Move(o.loc,0,-1,0)); L(b3_at(o))
+	DO(b3_f3(1))
+	new /obj/b3_m(locate(1,1,1))
+	var/obj/b3_m/m = locate()
+	try
+		m.Move(5)
+	catch(var/exception/e)
+		L("[e]"); L(e.desc)
+	m.Move(5, 1)
+
+/obj/l1_b
+/obj/l1_i
+	Del()
+		L("Del [src]")
+		..()
+/obj/l1_t
+	Exit()
+		L("Exit")
+		return 1
+	Exited(m)
+		L("Exited [m]")
+/turf/Exited(m)
+	L("tExited [m]")
+/proc/part_l1()
+	for(var/ty in list(/obj/l1_b, /mob, /obj/l1_t))
+		var/obj/box = new ty(locate(1,1,1))
+		var/obj/l1_i/i = new(box)
+		var/obj/l1_i/j = new(i)
+		var/mob/m = new(box)
+		var/obj/p = new(box)
+		del box
+		L("[ty] [isnull(i)] [isnull(j)] [isnull(m)] [isnull(p)] [isnull(box)]")
+		if(!isnull(m)) L("m in [isnull(m.loc) ? "null" : m.loc]")
+		if(!isnull(p)) L("p in [isnull(p.loc) ? "null" : p.loc]")
+
+/obj/l2_b
+	var/list/events
+	Entered(m)
+		events += "x"
+/proc/l2_f(k)
+	var/turf/sw = locate(1, 1, 1)
+	var/obj/l2_b/box = new(sw)
+	box.events = list()
+	var/obj/l2_b/inner = new(box)
+	inner.events = list()
+	var/obj/item = new(sw)
+	if(k & 1) item.bound_width = 48
+	if(k & 2)
+		item.Move(box)
+	if(k & 4)
+		item.Move(inner)
+	if(k & 8)
+		item.loc = null
+		item.loc = sw
+	item.loc = box
+	L("in [length(box.contents)]")
+	del box
+	L("[k] [isnull(item)] [isnull(inner)]")
+/proc/part_l2()
+	for(var/k in 0 to 15)
+		l2_f(k)
+
+/obj/l3_b
+	var/list/events
+/proc/l3_f(k)
+	var/turf/sw = locate(1, 1, 1)
+	var/obj/l3_b/box = new(sw)
+	var/obj/item = new(box)
+	if(k & 1) box.events = list()
+	if(k & 2) L("in [length(box.contents)]")
+	if(k & 4) L("in [box.contents.len]")
+	if(k & 8) del(box)
+	else del box
+	L("[k] [isnull(item)]")
+/proc/part_l3()
+	for(var/k in 0 to 15)
+		l3_f(k)
+
+/obj/l4_d
+	Del()
+		var/x = src
+		L("Del [name] [isnull(x)]")
+		..()
+var/list/keep = list()
+var/g
+/proc/part_l4()
+	for(var/k in 1 to 6)
+		var/obj/box = k > 3 ? new /obj/l4_d(locate(1,1,1)) : new /obj(locate(1,1,1))
+		box.name = "box"
+		var/obj/mid = k % 2 ? new /obj/l4_d(box) : new /obj(box)
+		mid.name = "mid"
+		var/obj/in1 = k % 3 ? new /obj/l4_d(mid) : new /obj(mid)
+		in1.name = "in1"
+		var/mob/m = new(mid)
+		keep = list(box, mid, in1, m, list(in1), "a" = in1)
+		g = in1
+		m.vars["name"] = "mob"
+		box.tag = "t"
+		mid.tag = "u"
+		var/list/l = mid.contents
+		L("[length(box.contents)] [length(l)]")
+		del(box)
+		L("[k] [isnull(box)] [isnull(mid)] [isnull(in1)] [isnull(m)] g [isnull(g)] l [length(l)] [isnull(locate("u"))]")
+		var/s = ""
+		for(var/i in 1 to keep.len) s += "[isnull(keep[i])] "
+		L("[s] [isnull(keep["a"])]")
+
+/world/New()
+	L("-- b2")
+	part_b2()
+	L("-- b3")
+	part_b3()
+	L("-- l1")
+	part_l1()
+	L("-- l2")
+	part_l2()
+	L("-- l3")
+	part_l3()
+	L("-- l4")
+	part_l4()
+	del(src)

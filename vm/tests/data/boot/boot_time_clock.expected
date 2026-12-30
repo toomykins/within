@@ -1,0 +1,10 @@
+1s block in New: world.time moved 0, timeofday moved 1
+timeofday is a day offset: 1 realtime is the date: 1
+timeofday has 1/16 ds steps: 1
+tick_usage before the first tick: 1
+spawn(0) in New: time 0 usage huge 1
+1s block in a spawn(0): time 0
+sleep(1) after the blocked boot: time 1 usage reset 1
+sleep(1): time 2
+1000 sleep(0) once ticking: time moved 0
+1s block then 3 sleeps: time moved 3 timeofday moved at least 10 1

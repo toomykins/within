@@ -1,0 +1,38 @@
+// What \his and its like speak of, and matrix() of one value.
+/datum/a
+/datum/g
+	var/gender = "female"
+/datum/n
+	var/name = "thing"
+/datum/ng
+	var/name = "thing"
+	var/gender = "female"
+/obj/o
+	name = "box"
+	gender = "male"
+/world/New()
+	var/list/all = list(new /datum/a, new /datum/g, new /datum/n, new /datum/ng, new /obj/o, new /matrix, list(1), 5, "txt", null, new /mutable_appearance, image(null))
+	var/obj/o/O = new
+	for(var/i in 1 to all.len)
+		var/x = all[i]
+		world.log << "[i]: <[x] \his> <[O] [x] \his> <[x] [O] \his> <\the [x] \his> <\a [x] \he>"
+	for(var/v in list(1, "a", null, 0))
+		try
+			var/matrix/m = matrix(v)
+			world.log << "[v]: [m]"
+		catch(var/exception/e)
+			world.log << "[v]: EX [e.name]"
+	for(var/v in list(0,1,2,3,4,5,6,7,8,9,-1,0.5,1.5,64,65,128,129,133,192))
+		try
+			var/matrix/m = matrix(v)
+			world.log << "p[v]: [m.a],[m.b],[m.c],[m.d],[m.e],[m.f]"
+		catch(var/exception/e)
+			world.log << "p[v]: EX [e.name]"
+		try
+			var/matrix/m2 = new /matrix(v)
+			world.log << "n[v]: [m2.a],[m2.b],[m2.c],[m2.d],[m2.e],[m2.f]"
+		catch(var/exception/e2)
+			world.log << "n[v]: EX [e2.name]"
+	var/nul = null
+	world.log << "a: [O] \the [nul] \his / [O] \the [5] \his / \the [5] [O] \his / \the ["txt"] [nul] \his / \the [O] ["txt"] \his / \The [O.type] \his"
+	del(src)

@@ -1,0 +1,113 @@
+runtime error: bad client
+proc name: t1 (/proc/t1)
+  usr: (src)
+  src: null
+  call stack:
+t1()
+world: New()
+runtime error: bad client
+proc name: t2 (/proc/t2)
+  usr: (src)
+  src: null
+  call stack:
+t2()
+world: New()
+alert null -> a
+runtime error: bad client
+proc name: t4 (/proc/t4)
+  usr: (src)
+  src: null
+  call stack:
+t4()
+world: New()
+runtime error: bad client
+proc name: t5 (/proc/t5)
+  usr: (src)
+  src: null
+  call stack:
+t5()
+world: New()
+runtime error: bad client
+proc name: t6 (/proc/t6)
+  usr: (src)
+  src: null
+  call stack:
+t6()
+world: New()
+runtime error: bad client
+proc name: t7 (/proc/t7)
+  usr: (src)
+  src: null
+  call stack:
+t7()
+world: New()
+runtime error: bad client
+proc name: t8 (/proc/t8)
+  usr: (src)
+  src: null
+  call stack:
+t8()
+world: New()
+runtime error: bad resource file
+proc name: t9 (/proc/t9)
+  usr: (src)
+  src: null
+  call stack:
+t9()
+world: New()
+runtime error: bad client
+proc name: t10 (/proc/t10)
+  usr: (src)
+  src: null
+  call stack:
+t10()
+world: New()
+alert text -> OK
+alert num -> OK
+runtime error: bad url
+proc name: t13 (/proc/t13)
+  usr: (src)
+  src: null
+  call stack:
+t13()
+world: New()
+link world ok
+runtime error: bad client
+proc name: t15 (/proc/t15)
+  usr: (src)
+  src: null
+  call stack:
+t15()
+world: New()
+runtime error: bad client
+proc name: t16 (/proc/t16)
+  usr: (src)
+  src: null
+  call stack:
+t16()
+world: New()
+clientless mob outputs ok
+null browse ok
+null output ok
+runtime error: bad client
+proc name: t20 (/proc/t20)
+  usr: (src)
+  src: null
+  call stack:
+t20()
+world: New()
+alert clientless mob -> Yes
+runtime error: bad client
+proc name: t22 (/proc/t22)
+  usr: (src)
+  src: null
+  call stack:
+t22()
+world: New()
+runtime error: bad client
+proc name: t23 (/proc/t23)
+  usr: (src)
+  src: null
+  call stack:
+t23()
+world: New()

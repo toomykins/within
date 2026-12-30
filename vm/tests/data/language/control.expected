@@ -1,0 +1,16 @@
+sw(1) = one
+sw(2) = two-three
+sw(3) = two-three
+sw(5) = four-nine
+sw(9) = four-nine
+sw(10) = other
+sw(a) = ab
+sw(b) = ab
+sw(hello) = hello
+sw(z) = other
+sw(0) = other
+w1 w3 w4 w5 d5 d4 d3 11 13 21 23 
+0 1 0 5 t
+0 3 1 5 f
+y x 0 y t
+fib=610 dot=7

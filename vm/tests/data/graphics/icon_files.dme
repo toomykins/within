@@ -1,0 +1,57 @@
+// GIF icons, and which files count as icons in an icon var, a filter and isicon().
+/proc/kind(what, x)
+	var/obj/o = new
+	o.icon = x
+	var/mutable_appearance/m = new
+	m.icon = x
+	var/image/I = image(x)
+	var/f = filter(type = "alpha", icon = x)
+	var/g = filter(type = "displace", icon = x)
+	var/obj/p = new
+	p.filters += f
+	p.filters += g
+	world.log << "[what]: isicon [isicon(x)] isfile [isfile(x)] obj [isicon(o.icon)] '[o.icon]' ma [isicon(m.icon)] '[m.icon]' image [isicon(I.icon)] '[I.icon]' alpha [isicon(f:icon)] '[f:icon]' [isnull(f:icon)] displace [isicon(g:icon)] '[g:icon]' [isnull(g:icon)] worn [isicon(p.filters[1]:icon)] [isicon(p.filters[2]:icon)] [isnull(p.filters[2]:icon)]"
+/proc/cells(f, frames)
+	var/icon/I = icon(f)
+	for(var/fr in 1 to frames)
+		var/t = ""
+		for(var/y in 1 to 4)
+			for(var/x in 1 to 4)
+				t += "[I.GetPixel(x, y, "", SOUTH, fr) || "-"],"
+			t += " "
+		world.log << "[f] [fr]: [t]"
+/world/New()
+	for(var/f in list('icons/dispt4.gif', 'icons/disp3.gif', 'icons/disp2.gif', 'icons/il.gif', 'icons/local.gif', 'icons/sub.gif', 'icons/delays.gif', 'icons/87.gif', 'icons/big.gif'))
+		cells(f, 4)
+	kind("dmi", 'icons/an.dmi')
+	kind("gif", 'icons/a.gif')
+	kind("bmp", 'icons/a.bmp')
+	kind("png", 'icons/a.png')
+	kind("jpg", 'icons/a.jpg')
+	kind("txt", 'icons/a.txt')
+	kind("gif named dmi", 'icons/gif.dmi')
+	kind("txt named gif", 'icons/text.gif')
+	fcopy('icons/an.dmi', "an.dmi")
+	fcopy('icons/a.gif', "a.gif")
+	fcopy('icons/a.txt', "a.txt")
+	fcopy('icons/an.dmi', "dmi.txt")
+	fcopy('icons/a.txt', "new.gif")
+	var/icon/E = icon('icons/pl.dmi')
+	E.DrawBox("#123456", 1, 1)
+	fcopy(E, "new.dmi")
+	kind("file txt", file("a.txt"))
+	kind("file dmi txt", file("dmi.txt"))
+	kind("file dmi", file("an.dmi"))
+	kind("file gif", file("a.gif"))
+	kind("file new", file("new.dmi"))
+	kind("no file", file("none.dmi"))
+	kind("icon", new /icon('icons/an.dmi'))
+	kind("rsc", fcopy_rsc(new /icon('icons/a.gif')))
+	kind("null", null)
+	kind("text", "x")
+	kind("number", 5)
+	kind("fcopy_rsc gif", fcopy_rsc("a.gif"))
+	kind("fcopy_rsc txt", fcopy_rsc("a.txt"))
+	kind("fcopy_rsc new", fcopy_rsc("new.dmi"))
+	world.log << "END"
+	del(world)

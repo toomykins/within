@@ -1,0 +1,82 @@
+chain: ERR bad arg name 'chain'
+time: ok
+loop: ok
+easing: ok
+flags: ok
+delay: ok
+tag: ok
+alpha: ok
+color: ok
+glide_size: ERR bad arg name 'glide_size'
+infra_luminosity: ok
+layer: ok
+maptext: ok
+maptext_width: ok
+maptext_height: ok
+maptext_x: ok
+maptext_y: ok
+luminosity: ok
+pixel_x: ok
+pixel_y: ok
+pixel_w: ok
+pixel_z: ok
+transform: ok
+dir: ok
+icon: ok
+icon_state: ok
+name: ERR bad arg name 'name'
+density: ERR bad arg name 'density'
+opacity: ERR bad arg name 'opacity'
+plane: ERR bad arg name 'plane'
+mouse_opacity: ERR bad arg name 'mouse_opacity'
+appearance_flags: ERR bad arg name 'appearance_flags'
+blend_mode: ERR bad arg name 'blend_mode'
+filters: ERR bad arg name 'filters'
+vis_flags: ERR bad arg name 'vis_flags'
+render_target: ERR bad arg name 'render_target'
+render_source: ERR bad arg name 'render_source'
+step_x: ERR bad arg name 'step_x'
+step_y: ERR bad arg name 'step_y'
+x: ERR bad arg name 'x'
+y: ERR bad arg name 'y'
+z: ERR bad arg name 'z'
+loc: ERR bad arg name 'loc'
+zz: ERR bad arg name 'zz'
+desc: ERR bad arg name 'desc'
+suffix: ok
+text: ERR bad arg name 'text'
+invisibility: ok
+pixloc: ERR bad arg name 'pixloc'
+pull_x: ERR bad arg name 'pull_x'
+pull_y: ERR bad arg name 'pull_y'
+screen_loc: ERR bad arg name 'screen_loc'
+gender: ERR bad arg name 'gender'
+verbs: ERR bad arg name 'verbs'
+overlays: ERR bad arg name 'overlays'
+underlays: ERR bad arg name 'underlays'
+contents: ERR bad arg name 'contents'
+luminosity: ok
+light_color: ERR bad arg name 'light_color'
+light_power: ERR bad arg name 'light_power'
+light_range: ERR bad arg name 'light_range'
+bound_x: ERR bad arg name 'bound_x'
+bound_y: ERR bad arg name 'bound_y'
+bound_width: ERR bad arg name 'bound_width'
+bound_height: ERR bad arg name 'bound_height'
+animate_movement: ERR bad arg name 'animate_movement'
+particles: ERR bad arg name 'particles'
+mouse_drag_pointer: ERR bad arg name 'mouse_drag_pointer'
+mouse_drop_zone: ERR bad arg name 'mouse_drop_zone'
+mouse_drop_pointer: ERR bad arg name 'mouse_drop_pointer'
+mouse_over_pointer: ERR bad arg name 'mouse_over_pointer'
+vis_contents: ERR bad arg name 'vis_contents'
+type: ERR bad arg name 'type'
+parent_type: ERR bad arg name 'parent_type'
+vars: ERR bad arg name 'vars'
+key: ERR bad arg name 'key'
+ckey: ERR bad arg name 'ckey'
+client: ERR bad arg name 'client'
+see_invisible: ERR bad arg name 'see_invisible'
+sight: ERR bad arg name 'sight'
+weight: ERR bad arg name 'weight'
+health: ERR bad arg name 'health'

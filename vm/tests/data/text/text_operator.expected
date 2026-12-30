@@ -1,0 +1,39 @@
+/datum/tx plain <From Op> the <From Op> a <From Op> add < From Op> len 7
+err type mismatch: 1 + From Op (/datum/tx)
+err2 undefined proc or verb /datum/tx/nothing().
+
+/datum/num plain <dname> the <the dname> a <a dname> add < dname> len 5
+err type mismatch: 1 + dname (/datum/num)
+err2 undefined proc or verb /datum/num/nothing().
+
+/datum/nul plain </datum/nul> the </datum/nul> a </datum/nul> add < /datum/nul> len 10
+err type mismatch: 1 + /datum/nul (/datum/nul)
+err2 undefined proc or verb /datum/nul/nothing().
+
+/obj/tx plain <the from op> the <the from op> a <a from op> add < The from op> len 11
+err type mismatch: 1 + the from op (/obj/tx)
+err2 undefined proc or verb /obj/tx/nothing().
+
+/obj/prop plain <From Op> the <From Op> a <From Op> add < From Op> len 7
+err type mismatch: 1 + From Op (/obj/prop)
+err2 undefined proc or verb /obj/prop/nothing().
+
+/obj/num plain <the oname> the <the oname> a <an oname> add < The oname> len 9
+err type mismatch: 1 + the oname (/obj/num)
+err2 undefined proc or verb /obj/num/nothing().
+
+/obj/nul plain <the oname> the <the oname> a <an oname> add < The oname> len 9
+err type mismatch: 1 + the oname (/obj/nul)
+err2 undefined proc or verb /obj/nul/nothing().
+
+or: the a the b
+add: the b the a
+Add: the a the b
+Insert: the b the a
+runtime error: type mismatch: 1 + the from op (/obj/tx)
+proc name: fail (/proc/fail)
+  usr: (src)
+  src: null
+  call stack:
+fail(the from op (/obj/tx))
+world: New()

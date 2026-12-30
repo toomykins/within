@@ -1,0 +1,16 @@
+"A" = (/obj/stall,/turf/yard,/area/market)
+"B" = (/obj/stall{name = "bakery"},/turf/yard,/area/market)
+"C" = (/obj/stall{goods = list("bread")},/turf/yard,/area/market)
+"D" = (/obj/stall{name = "bakery"; goods = list("bread","rolls","pie")},/turf/yard,/area/market)
+"E" = (/obj/stall{goods = list("bread" = 3,"rolls" = 5); keeper = "Ann"},/turf/yard,/area/market)
+"F" = (/obj/stall{goods = list()},/turf/yard,/area/market)
+"G" = (/obj/stall{dir = 8; goods = list("fish"); pixel_y = -7; keeper = "Bob"},/turf/yard,/area/market)
+"H" = (/obj/stall{pixel_y = 12; name = "forge"},/turf/yard,/area/market)
+"I" = (/obj/stall{goods = list(1,2.5,/obj/stall)},/turf/yard,/area/market)
+"J" = (/obj/stall{goods = list("cloth"); name = "weaver"},/obj/stall{goods = list("dye"); name = "dyer"},/turf/yard,/area/market)
+"o" = (/turf/yard,/area/market)
+
+(1,1,1) = {"
+ABCDEFGHIJ
+oooooooooo
+"}

@@ -1,0 +1,16 @@
+open dir=1: null=none 1=most 2=none 4=none 8=none 5=low 6=none 9=low 10=none
+open dir=2: null=none 1=none 2=most 4=none 8=none 5=none 6=low 9=none 10=low
+open dir=4: null=none 1=none 2=none 4=most 8=none 5=low 6=low 9=none 10=none
+open dir=8: null=none 1=none 2=none 4=none 8=most 5=none 6=none 9=low 10=low
+open dir=5: null=none 1=low 2=none 4=low 8=none 5=most 6=none 9=none 10=none
+open dir=10: null=none 1=none 2=low 4=none 8=low 5=none 6=none 9=none 10=most
+wall N dir=1: null=none 1=none 2=none 4=tiny 8=tiny 5=half 6=none 9=half 10=none
+wall N NE NW dir=1: null=none 1=none 2=none 4=half 8=half 5=none 6=tiny 9=none 10=tiny
+corner SW dir W dir=8: null=tiny 1=most 2=none 4=none 8=none 5=low 6=none 9=none 10=none
+corner SW dir S dir=2: null=tiny 1=none 2=none 4=most 8=none 5=low 6=none 9=none 10=none
+corner SW dir N dir=1: null=none 1=most 2=none 4=tiny 8=none 5=low 6=none 9=none 10=none
+edge W dir W dir=8: null=none 1=half 2=half 4=none 8=none 5=tiny 6=tiny 9=none 10=none
+edge W dir NW dir=9: null=none 1=most 2=tiny 4=tiny 8=none 5=low 6=none 9=none 10=none
+corner NE dir E dir=4: null=tiny 1=none 2=most 4=none 8=none 5=none 6=none 9=none 10=low
+ringed by dense mobs dir=1: null=low 1=none 2=none 4=none 8=none 5=none 6=most 9=none 10=none
+ringed, ref not dense dir=1: null=none 1=most 2=none 4=none 8=none 5=low 6=none 9=low 10=none

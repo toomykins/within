@@ -1,0 +1,43 @@
+
+
+/world
+	mob = /mob/player
+
+/world/IsBanned(key, address, computer_id, type)
+	world.log << "asked about [key]|[address]|[computer_id]|[type]."
+	if(ckey(key) == "banned@ss14")
+		return list("message" = "not you")
+	if(ckey(key) == "patient@ss14")
+		sleep(10)
+
+/mob/player/Login()
+	..()
+	world.log << "in: [key]|[ckey]|[client.address]|[client.computer_id]|[client.connection]."
+	if(findtext(ckey, "aged@") == 1)
+		age()
+	if(ckey == "reboot@ss14" && !fexists("rebooted"))
+		text2file("x", "rebooted")
+		spawn(1)
+			world.Reboot()
+
+/mob/player/proc/age()
+	set waitfor = 0
+	var/tg = "unknown"
+	var/vg = "unknown"
+	var/list/page = world.Export("http://byond.com/members/[ckey]?format=text")
+	if(page && page["CONTENT"])
+		var/text = file2text(page["CONTENT"])
+		var/regex/joined = regex("joined = \"(\\d{4}-\\d{2}-\\d{2})\"")
+		var/regex/name = regex("\\tkey = \"(.+)\"")
+		if(joined.Find(text) && name.Find(text))
+			tg = "[joined.group[1]] [name.group[1]]"
+	page = world.Export("http://www.byond.com/members/[key]?format=text")
+	if(page && ("CONTENT" in page) && page["CONTENT"])
+		var/text = file2text(page["CONTENT"])
+		var/at = findtext(text, "joined") + 10
+		vg = copytext(text, at, at + 10)
+	world.log << "tg: [tg], vg: [vg]."
+
+/world/New()
+	..()
+	world.log << "linked is up"

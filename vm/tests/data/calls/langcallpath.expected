@@ -1,0 +1,58 @@
+/datum/p/proc/f: base1
+/datum/p/proc/f B: base1
+/datum/p/proc/f global: base1
+/datum/p/c/f: c1(base1)
+/datum/p/c/f B: c1(base1)
+/datum/p/c/f global: c1(base1)
+/datum/p/c/d/f: d1(c1(base1))
+/datum/p/c/d/f B: d1(c1(base1))
+/datum/p/c/d/f global: d1(c1(base1))
+/datum/q/proc/f: q1 /datum/p/c/d
+/datum/q/proc/f B: q1 /datum/p
+/datum/q/proc/f global: ! Cannot read null.type
+/proc/glob: glob1 /datum/p/c/d
+/proc/glob B: glob1 /datum/p
+/proc/glob global: glob1 
+/datum/p/proc/g_h: gbase1
+/datum/p/proc/g_h B: gbase1
+/datum/p/proc/g_h global: gbase1
+/datum/p/c/g_h: gc1
+/datum/p/c/g_h B: gc1
+/datum/p/c/g_h global: gc1
+f: d1(c1(base1))
+f B: base1
+f global: ! bad proc
+g_h: gc1
+g_h B: gbase1
+g_h global: ! bad proc
+g h: ! undefined proc or verb /datum/p/c/d/g h().
+
+g h B: ! undefined proc or verb /datum/p/g h().
+
+g h global: ! bad proc
+glob: ! undefined proc or verb /datum/p/c/d/glob().
+
+glob B: ! undefined proc or verb /datum/p/glob().
+
+glob global: ! bad proc
+Other: gc1
+Other B: gbase1
+Other global: ! bad proc
+v: v
+v: sv
+v: sv
+pp: pp
+pp: spp
+w: ! undefined proc or verb /New2().
+
+w: ! Cannot execute 5.New2().
+w: base1
+w: ! library call must use a constant library name or call_ext()
+w: base1
+w: [1,2]
+w: base1
+w: ! undefined proc or verb /datum/p/c/d/().
+
+w: ! undefined proc or verb /datum/p/c/d/().
+
+w: ! bad proc

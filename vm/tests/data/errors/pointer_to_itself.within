@@ -1,0 +1,12 @@
+1 Cannot read null.tag
+1 bad pointer
+2 Cannot modify null.tag.
+2 bad pointer
+3 cannot read from list
+3 bad pointer
+4 cannot write to indexed value in this type of list
+4 bad pointer
+5 Cannot execute null.foo().
+5 bad pointer
+6 Cannot execute null.foo().
+6 bad pointer

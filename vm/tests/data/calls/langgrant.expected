@@ -1,0 +1,73 @@
+fresh: 2 /obj/v1/verb/two /obj/v1/verb/one
+fresh sub: 4 /obj/v1/sub/two /obj/v1/sub/verb/five /obj/v1/verb/two /obj/v1/verb/one
+four: 3 /obj/v1/proc/four /obj/v1/verb/two /obj/v1/verb/one
+three: 4 /obj/v1/proc/three /obj/v1/proc/four /obj/v1/verb/two /obj/v1/verb/one
+four again: 4 /obj/v1/proc/three /obj/v1/proc/four /obj/v1/verb/two /obj/v1/verb/one
+less one: 3 /obj/v1/proc/three /obj/v1/proc/four /obj/v1/verb/two
+one back: 4 /obj/v1/verb/one /obj/v1/proc/three /obj/v1/proc/four /obj/v1/verb/two
+or: 6 /obj/v1/sub/verb/five /mob/verb/mv /obj/v1/verb/one /obj/v1/proc/three /obj/v1/proc/four /obj/v1/verb/two
+list: 3 /obj/v1/proc/three /obj/v1/verb/two /obj/v1/verb/one
+Add: 3 /obj/v1/verb/one /obj/v1/proc/four /obj/v1/proc/three
+Cut 1 2: 2 /obj/v1/proc/four /obj/v1/proc/three
+xor: 0 
+and: 0 
+sub less two: 3 /obj/v1/sub/two /obj/v1/sub/verb/five /obj/v1/verb/one
+new: ok null=0 text=/obj/v1/proc/three path=0 eq=0
+after new: 3 /obj/v1/proc/three /obj/v1/verb/two /obj/v1/verb/one
+names: Nice|words|Cat two|| one||
+new same: ok null=0 text=/obj/v1/proc/three path=0 eq=0
+after same: 3 /obj/v1/proc/three /obj/v1/verb/two /obj/v1/verb/one
+new other desc: ok null=0 text=/obj/v1/proc/three path=0 eq=0
+after other desc: Nice|other|Cat Nice|words|Cat two|| one||
+new name only: ok null=0 text=/obj/v1/proc/three path=0 eq=0
+after name only: Only|third desc|Cat Nice|other|Cat Nice|words|Cat two|| one||
+new desc only: ok null=0 text=/obj/v1/proc/three path=0 eq=0
+after desc only: Third|just desc|Cat Only|third desc|Cat Nice|other|Cat Nice|words|Cat two|| one||
+new plain: ok null=0 text=/obj/v1/proc/three path=0 eq=1
+after plain: Third|third desc|Cat Third|just desc|Cat Only|third desc|Cat Nice|other|Cat Nice|words|Cat two|| one||
+new own name: ok null=0 text=/obj/v1/proc/three path=0 eq=1
+after own name: Third|third desc|Cat Third|just desc|Cat Only|third desc|Cat Nice|other|Cat Nice|words|Cat two|| one||
+new number: ok null=0 text=/obj/v1/proc/three path=0 eq=1
+after number: Third|third desc|Cat Third|just desc|Cat Only|third desc|Cat Nice|other|Cat Nice|words|Cat two|| one||
+new empty: ok null=0 text=/obj/v1/proc/three path=0 eq=0
+after empty: ||Cat Third|third desc|Cat Third|just desc|Cat Only|third desc|Cat Nice|other|Cat Nice|words|Cat two|| one||
+find: 2 1
+less path: ||Cat Third|just desc|Cat Only|third desc|Cat Nice|other|Cat Nice|words|Cat two|| one||
+first: /obj/v1/proc/three eq=0 is=0 is2=0 0
+call first: three the v1 usr=1 arg=x
+call name: three the v1 usr=1 arg=x
+hascall: 1 1
+copied: Nice|words|Cat Nice|other|Cat Only|third desc|Cat Third|just desc|Cat ||Cat two|| one||
+copy less first: Nice|words|Cat Nice|other|Cat Only|third desc|Cat Third|just desc|Cat two|| one||
+new in C: ok null=0 text=/obj/v1/proc/three path=0 eq=0
+C: Nice|words|Cat Nice|other|Cat Only|third desc|Cat Third|just desc|Cat two|| one||
+F: ok null=0 text=/obj/v1/proc/three path=0 eq=0
+F both: Third|third desc|Cat Nice|words|Cat
+F at: 0 1 0 2 1
+F less path: Nice|words|Cat
+F less path again: Nice|words|Cat
+F or path: Third|third desc|Cat Nice|words|Cat
+F two: ok null=0 text=/obj/v1/proc/four path=0 eq=0
+F two: Nice|| Third|third desc|Cat Nice|words|Cat
+F less first: Third|third desc|Cat Nice|words|Cat
+F call: three the v1 usr=1 arg=x
+no args: ok null=0 text=/obj/v1/proc/three path=0 eq=1
+null target: ok null=0 text=/obj/v1/proc/three path=0 eq=0
+text target: EX Invalid location in new/verb(location).
+number target: EX Invalid location in new/verb(location).
+datum target: EX Invalid location in new/verb(location).
+list target: EX Invalid location in new/verb(location).
+type target: EX Invalid location in new/verb(location).
+world target: EX Invalid location in new/verb(location).
+verb path: ok null=0 text=/obj/v1/verb/one path=0 eq=0
+mob verb: ok null=0 text=/mob/verb/mv path=0 eq=1
+datum proc: ok null=0 text=/datum/d/proc/dp path=0 eq=0
+free: ok null=0 text=/proc/free_proc path=0 eq=0
+named: Third|third desc|Cat Free|| Dee|| mv|| Uno|| Nice|words|Cat Nice|other|Cat Only|third desc|Cat Third|just desc|Cat two|| one||
+arglist: Third|third desc|Cat Free|| Dee|| mv|| Uno|| Nice|words|Cat Nice|other|Cat Only|third desc|Cat Third|just desc|Cat two|| one||
+C end: Third|third desc|Cat Free|| Dee|| mv|| Uno|| Nice|words|Cat Nice|other|Cat Only|third desc|Cat Third|just desc|Cat two|| one||
+more: ok null=0 text=/obj/v1/proc/three path=0 eq=0
+C more: More|m|Cat Third|third desc|Cat Free|| Dee|| mv|| Uno|| Nice|words|Cat Nice|other|Cat Only|third desc|Cat Third|just desc|Cat two|| one||
+literal: /obj/v1/proc/four 3
+assign: EX Cannot write to atom.verbs.
+tests: 72

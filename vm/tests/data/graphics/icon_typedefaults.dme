@@ -1,0 +1,29 @@
+// The BUILT-IN appearance vars a type record carries, read back through DM. Three DISTINCT icon files,
+// so the resource ORDINAL in the fused-appearance record cannot be confounded with any other index.
+/obj/one
+	icon = 'a1.dmi'
+	icon_state = "s"
+/obj/two
+	icon = 'b2.dmi'
+/obj/two/sub
+	icon = 'c3.dmi'
+/obj/three
+	icon = 'c3.dmi'
+/obj/plain
+	name = "plain"
+
+/proc/show(atom/A, tag)
+	var/icon/I = icon(A.icon, A.icon_state)
+	world.log << "[tag] icon=[A.icon] isnull=[isnull(A.icon)] state=[A.icon_state] px=[I.GetPixel(3,3)] w=[I.Width()]"
+
+/world/New()
+	show(new /obj/one, "ONE")
+	show(new /obj/two, "TWO")
+	show(new /obj/two/sub, "SUB")
+	show(new /obj/three, "THREE")
+	show(new /obj/plain, "PLAIN")
+	var/obj/one/O = new
+	world.log << "INITIAL i=[initial(O.icon)] null=[isnull(initial(O.icon))]"
+	O.icon = 'c3.dmi'
+	world.log << "ASSIGNED i=[O.icon] initial=[initial(O.icon)]"
+	del(world)

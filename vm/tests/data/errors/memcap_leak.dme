@@ -1,0 +1,17 @@
+// Grows without bound: a list that is never trimmed, held by a global, with a datum per row.
+/datum/row
+	var/payload
+
+var/list/hoard = list()
+
+/proc/grow()
+	var/n = 0
+	while(1)
+		var/datum/row/R = new
+		R.payload = list(n, n + 1, n + 2, "row [n]")
+		hoard += R
+		n++
+
+/world/New()
+	..()
+	grow()

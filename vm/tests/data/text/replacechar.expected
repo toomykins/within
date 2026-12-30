@@ -1,0 +1,14 @@
+basic: HI World HI
+caseless: Hello HI hello
+range: Hello World HI
+range2: Hello World hello
+unicode: hEllo wörld E
+unicode-range: héllo wörld E
+unicode-range2: héll0 wörld é
+regular: hEllo wörld E
+null-needle: HHIeHIlHIlHIoHI HIWHIoHIrHIlHIdHI HIhHIeHIlHIlHIo
+num-args: null
+empty-needle: HHIeHIlHIlHIoHI HIWHIoHIrHIlHIdHI HIhHIeHIlHIlHIo
+same: bbbbbb
+ex: Hello World HI
+ex-unicode: héllo wörld E

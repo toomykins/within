@@ -1,0 +1,18 @@
+
+
+/mob/m
+	var/zz = 1
+/world/New()
+	..()
+	var/mob/m/M = new
+	var/list/names = list("chain", "time", "loop", "easing", "flags", "delay", "tag", "alpha", "color", "glide_size", "infra_luminosity", "layer", "maptext", "maptext_width", "maptext_height", "maptext_x", "maptext_y", "luminosity", "pixel_x", "pixel_y", "pixel_w", "pixel_z", "transform", "dir", "icon", "icon_state", "name", "density", "opacity", "plane", "mouse_opacity", "appearance_flags", "blend_mode", "filters", "vis_flags", "render_target", "render_source", "step_x", "step_y", "x", "y", "z", "loc", "zz", "desc", "suffix", "text", "invisibility", "pixloc", "pull_x", "pull_y", "screen_loc", "gender", "verbs", "overlays", "underlays", "contents", "luminosity", "light_color", "light_power", "light_range", "bound_x", "bound_y", "bound_width", "bound_height", "animate_movement", "particles", "mouse_drag_pointer", "mouse_drop_zone", "mouse_drop_pointer", "mouse_over_pointer", "vis_contents", "type", "parent_type", "vars", "key", "ckey", "client", "see_invisible", "sight", "weight", "health")
+	for(var/n in names)
+		var/list/a = list(M)
+		a[n] = null
+		var/res = "ok"
+		try
+			animate(arglist(a))
+		catch(var/e)
+			res = "ERR [e:name]"
+		world.log << "[n]: [res]"
+	shutdown()

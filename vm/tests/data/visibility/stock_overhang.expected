@@ -1,0 +1,228 @@
+start
+  /area 46: t7,1 t8,1 t7,2 t8,2 t7,3 t8,3 t1,4 t2,4 t3,4 t4,4 t5,4 t6,4 t7,4 t8,4 t1,5 t2,5 t3,5 t4,5 t5,5 t6,5 t7,5 t8,5 t1,6 t2,6 t3,6 t4,6 t5,6 t6,6 t7,6 t8,6 t1,7 t2,7 t3,7 t4,7 t5,7 t6,7 t7,7 t8,7 t1,8 t2,8 t3,8 t4,8 t5,8 t6,8 t7,8 t8,8
+  copy 46 uniq 46
+  objs 0 turfs 46
+  loop copy 46; in; areas 46 46
+  nulls copy live loop 46 46 last the turf big at 0 cut 45 in 
+  /area/a 9: t1,1 t2,1 t3,1 t1,2 t2,2 t3,2 t1,3 t2,3 t3,3
+  copy 9 uniq 9
+  objs 0 turfs 9
+  loop copy 9; in; areas 9 9
+  nulls copy live loop 9 9 last the turf big at 0 cut 8 in 
+  /area/b 9: t4,1 t5,1 t6,1 t4,2 t5,2 t6,2 t4,3 t5,3 t6,3
+  copy 9 uniq 9
+  objs 0 turfs 9
+  raw copy turf[0x1000003] turf[0x1000004] turf[0x1000005] turf[0x100000b] turf[0x100000c] turf[0x100000d] turf[0x1000013] turf[0x1000014] turf[0x1000015]
+  raw live [0x1000003] [0x1000004] [0x1000005] [0x100000b] [0x100000c] [0x100000d] [0x1000013] [0x1000014] [0x1000015]
+  raw loop [0x1000003] [0x1000004] [0x1000005] [0x100000b] [0x100000c] [0x100000d] [0x1000013] [0x1000014] [0x1000015]
+  loop copy 9; in; areas 9 9
+  nulls copy live loop 9 9 last the turf big at 0 cut 8 in 
+big across
+  /area 46: t7,1 t8,1 t7,2 t8,2 t7,3 t8,3 t1,4 t2,4 t3,4 t4,4 t5,4 t6,4 t7,4 t8,4 t1,5 t2,5 t3,5 t4,5 t5,5 t6,5 t7,5 t8,5 t1,6 t2,6 t3,6 t4,6 t5,6 t6,6 t7,6 t8,6 t1,7 t2,7 t3,7 t4,7 t5,7 t6,7 t7,7 t8,7 t1,8 t2,8 t3,8 t4,8 t5,8 t6,8 t7,8 t8,8
+  copy 46 uniq 46
+  objs 0 turfs 46
+  loop copy 46; in big:000; areas 46 46
+  nulls copy live loop 46 46 last the turf big at 0 cut 45 in 
+  /area/a 10: t1,1 t2,1 t3,1 t1,2 t2,2 big t3,2 t1,3 t2,3 t3,3
+  copy 10 uniq 10
+  objs 1 turfs 9
+  loop copy 10; in big:111; areas 10 10
+  nulls copy live loop 10 10 last the turf big at 6 cut 9 in 
+  /area/b 11: t4,1 t5,1 t6,1 t4,2 big t5,2 t6,2 t4,3 t5,3 t6,3
+  copy 11 uniq 11
+  objs 1 turfs 9
+  raw copy turf[0x1000003] turf[0x1000004] turf[0x1000005] turf[0x100000b] big[0x2000000] turf[0x100000c] turf[0x100000d] turf[0x1000013] big[0x2000000] turf[0x1000014] turf[0x1000015]
+  raw live [0x1000003] [0x1000004] [0x1000005] [0x100000b] [0x2000000] [0x100000c] [0x100000d] [0x1000013] [0x2000000] [0x1000014] [0x1000015]
+  raw loop [0x1000003] [0x1000004] [0x1000005] [0x100000b] [0x2000000] [0x100000c] [0x100000d] [0x1000013] [0x1000014] [0x1000015]
+  loop copy 11; in big:001; areas 11 11
+  nulls copy live loop 10 10 last the turf big at 5 cut 10 in 
+neg
+  /area 46: t7,1 t8,1 t7,2 t8,2 t7,3 t8,3 t1,4 t2,4 t3,4 t4,4 t5,4 t6,4 t7,4 t8,4 t1,5 t2,5 t3,5 t4,5 t5,5 t6,5 t7,5 t8,5 t1,6 t2,6 t3,6 t4,6 t5,6 t6,6 t7,6 t8,6 t1,7 t2,7 t3,7 t4,7 t5,7 t6,7 t7,7 t8,7 t1,8 t2,8 t3,8 t4,8 t5,8 t6,8 t7,8 t8,8
+  copy 46 uniq 46
+  objs 0 turfs 46
+  loop copy 46; in big:000 neg:000; areas 46 46
+  nulls copy live loop 46 46 last the turf big at 0 cut 45 in 
+  /area/a 11: t1,1 t2,1 t3,1 t1,2 t2,2 big t3,2 t1,3 t2,3 t3,3 neg
+  copy 11 uniq 11
+  objs 2 turfs 9
+  loop copy 11; in big:111 neg:001; areas 11 11
+  nulls copy live loop 11 11 last the neg big at 6 cut 10 in the neg
+  /area/b 12: t4,1 t5,1 t6,1 t4,2 big t5,2 t6,2 t4,3 neg t5,3 t6,3
+  copy 12 uniq 12
+  objs 2 turfs 9
+  raw copy turf[0x1000003] turf[0x1000004] turf[0x1000005] turf[0x100000b] big[0x2000000] turf[0x100000c] turf[0x100000d] turf[0x1000013] neg[0x2000001] big[0x2000000] turf[0x1000014] turf[0x1000015]
+  raw live [0x1000003] [0x1000004] [0x1000005] [0x100000b] [0x2000000] [0x100000c] [0x100000d] [0x1000013] [0x2000001] [0x2000000] [0x1000014] [0x1000015]
+  raw loop [0x1000003] [0x1000004] [0x1000005] [0x100000b] [0x2000000] [0x100000c] [0x100000d] [0x1000013] [0x2000001] [0x1000014] [0x1000015]
+  loop copy 12; in big:001 neg:111; areas 12 12
+  nulls copy live loop 11 11 last the turf big at 5 cut 11 in the neg
+mob
+  /area 46: t7,1 t8,1 t7,2 t8,2 t7,3 t8,3 t1,4 t2,4 t3,4 t4,4 t5,4 t6,4 t7,4 t8,4 t1,5 t2,5 t3,5 t4,5 t5,5 t6,5 t7,5 t8,5 t1,6 t2,6 t3,6 t4,6 t5,6 t6,6 t7,6 t8,6 t1,7 t2,7 t3,7 t4,7 t5,7 t6,7 t7,7 t8,7 t1,8 t2,8 t3,8 t4,8 t5,8 t6,8 t7,8 t8,8
+  copy 46 uniq 46
+  objs 0 turfs 46
+  loop copy 46; in big:000 neg:000; areas 46 46
+  nulls copy live loop 46 46 last the turf big at 0 cut 45 in 
+  /area/a 12: t1,1 t2,1 t3,1 mob t1,2 t2,2 big t3,2 t1,3 t2,3 t3,3 neg
+  copy 12 uniq 12
+  objs 2 turfs 9
+  loop copy 12; in big:111 neg:001; areas 12 12
+  nulls copy live loop 12 12 last the neg big at 7 cut 11 in the neg
+  /area/b 13: t4,1 mob t5,1 t6,1 t4,2 big t5,2 t6,2 t4,3 neg t5,3 t6,3
+  copy 13 uniq 13
+  objs 2 turfs 9
+  raw copy turf[0x1000003] mob[0x3000000] turf[0x1000004] turf[0x1000005] turf[0x100000b] big[0x2000000] turf[0x100000c] turf[0x100000d] turf[0x1000013] neg[0x2000001] big[0x2000000] turf[0x1000014] turf[0x1000015]
+  raw live [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000000] [0x100000c] [0x100000d] [0x1000013] [0x2000001] [0x2000000] [0x1000014] [0x1000015]
+  raw loop [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000000] [0x100000c] [0x100000d] [0x1000013] [0x2000001] [0x1000014] [0x1000015]
+  loop copy 13; in big:001 neg:111; areas 13 13
+  nulls copy live loop 12 12 last the turf big at 6 cut 12 in the neg
+up
+  /area 49: t7,1 t8,1 t7,2 t8,2 t7,3 t8,3 t1,4 t2,4 t3,4 up t4,4 t5,4 t6,4 t7,4 t8,4 t1,5 t2,5 t3,5 t4,5 t5,5 t6,5 t7,5 t8,5 t1,6 t2,6 t3,6 t4,6 t5,6 t6,6 t7,6 t8,6 t1,7 t2,7 t3,7 t4,7 t5,7 t6,7 t7,7 t8,7 t1,8 t2,8 t3,8 t4,8 t5,8 t6,8 t7,8 t8,8
+  copy 49 uniq 49
+  objs 1 turfs 46
+  loop copy 49; in big:000 neg:000 up:001; areas 49 49
+  nulls copy live loop 47 47 last the turf big at 10 cut 48 in 
+  /area/a 13: t1,1 t2,1 t3,1 mob t1,2 t2,2 big t3,2 t1,3 t2,3 t3,3 up neg
+  copy 13 uniq 13
+  objs 3 turfs 9
+  loop copy 13; in big:111 neg:001 up:111; areas 13 13
+  nulls copy live loop 13 13 last the neg big at 7 cut 12 in the neg
+  /area/b 15: t4,1 mob t5,1 t6,1 t4,2 big t5,2 t6,2 t4,3 neg up t5,3 t6,3
+  copy 15 uniq 15
+  objs 3 turfs 9
+  raw copy turf[0x1000003] mob[0x3000000] turf[0x1000004] turf[0x1000005] turf[0x100000b] big[0x2000000] turf[0x100000c] turf[0x100000d] turf[0x1000013] neg[0x2000001] big[0x2000000] up[0x2000002] turf[0x1000014] up[0x2000002] turf[0x1000015]
+  raw live [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000000] [0x100000c] [0x100000d] [0x1000013] [0x2000001] [0x2000000] [0x2000002] [0x1000014] [0x2000002] [0x1000015]
+  raw loop [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000000] [0x100000c] [0x100000d] [0x1000013] [0x2000001] [0x2000002] [0x1000014] [0x1000015]
+  loop copy 15; in big:001 neg:111 up:001; areas 15 15
+  nulls copy live loop 13 13 last the turf big at 6 cut 14 in the neg
+moved
+  /area 49: t7,1 t8,1 t7,2 t8,2 t7,3 t8,3 t1,4 t2,4 t3,4 up t4,4 t5,4 t6,4 t7,4 t8,4 t1,5 t2,5 t3,5 t4,5 t5,5 t6,5 t7,5 t8,5 t1,6 t2,6 t3,6 t4,6 t5,6 t6,6 t7,6 t8,6 t1,7 t2,7 t3,7 t4,7 t5,7 t6,7 t7,7 t8,7 t1,8 t2,8 t3,8 t4,8 t5,8 t6,8 t7,8 t8,8
+  copy 49 uniq 49
+  objs 1 turfs 46
+  loop copy 49; in big:000 neg:000 up:001; areas 49 49
+  nulls copy live loop 47 47 last the turf big at 10 cut 48 in 
+  /area/a 13: t1,1 big t2,1 t3,1 mob t1,2 t2,2 t3,2 t1,3 t2,3 t3,3 up neg
+  copy 13 uniq 13
+  objs 3 turfs 9
+  loop copy 13; in big:111 neg:001 up:111; areas 13 13
+  nulls copy live loop 13 13 last the neg big at 2 cut 12 in the neg
+  /area/b 13: t4,1 mob t5,1 t6,1 t4,2 t5,2 t6,2 t4,3 neg up t5,3 t6,3
+  copy 13 uniq 13
+  objs 2 turfs 9
+  raw copy turf[0x1000003] mob[0x3000000] turf[0x1000004] turf[0x1000005] turf[0x100000b] turf[0x100000c] turf[0x100000d] turf[0x1000013] neg[0x2000001] up[0x2000002] turf[0x1000014] up[0x2000002] turf[0x1000015]
+  raw live [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x100000c] [0x100000d] [0x1000013] [0x2000001] [0x2000002] [0x1000014] [0x2000002] [0x1000015]
+  raw loop [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x100000c] [0x100000d] [0x1000013] [0x2000001] [0x2000002] [0x1000014] [0x1000015]
+  loop copy 13; in big:000 neg:111 up:001; areas 13 13
+  nulls copy live loop 12 12 last the turf big at 10 cut 12 in the neg
+stepped
+  /area 49: t7,1 t8,1 t7,2 t8,2 t7,3 t8,3 t1,4 t2,4 t3,4 up t4,4 t5,4 t6,4 t7,4 t8,4 t1,5 t2,5 t3,5 t4,5 t5,5 t6,5 t7,5 t8,5 t1,6 t2,6 t3,6 t4,6 t5,6 t6,6 t7,6 t8,6 t1,7 t2,7 t3,7 t4,7 t5,7 t6,7 t7,7 t8,7 t1,8 t2,8 t3,8 t4,8 t5,8 t6,8 t7,8 t8,8
+  copy 49 uniq 49
+  objs 1 turfs 46
+  loop copy 49; in big:000 neg:000 up:001; areas 49 49
+  nulls copy live loop 47 47 last the turf big at 10 cut 48 in 
+  /area/a 13: t1,1 big t2,1 t3,1 mob t1,2 t2,2 t3,2 up t1,3 t2,3 t3,3 neg
+  copy 13 uniq 13
+  objs 3 turfs 9
+  loop copy 13; in big:111 neg:001 up:111; areas 13 13
+  nulls copy live loop 13 13 last the neg big at 2 cut 12 in the neg
+  /area/b 15: t4,1 mob t5,1 t6,1 t4,2 up t5,2 t6,2 t4,3 neg t5,3 t6,3
+  copy 15 uniq 15
+  objs 2 turfs 9
+  raw copy turf[0x1000003] mob[0x3000000] turf[0x1000004] turf[0x1000005] turf[0x100000b] up[0x2000002] turf[0x100000c] up[0x2000002] turf[0x100000d] turf[0x1000013] neg[0x2000001] up[0x2000002] turf[0x1000014] up[0x2000002] turf[0x1000015]
+  raw live [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000002] [0x100000c] [0x2000002] [0x100000d] [0x1000013] [0x2000001] [0x2000002] [0x1000014] [0x2000002] [0x1000015]
+  raw loop [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000002] [0x100000c] [0x100000d] [0x1000013] [0x2000001] [0x1000014] [0x1000015]
+  loop copy 15; in big:000 neg:111 up:001; areas 15 15
+  nulls copy live loop 12 12 last the turf big at 6 cut 14 in the neg
+neg inside
+  /area 49: t7,1 t8,1 t7,2 t8,2 t7,3 t8,3 t1,4 t2,4 t3,4 up t4,4 t5,4 t6,4 t7,4 t8,4 t1,5 t2,5 t3,5 t4,5 t5,5 t6,5 t7,5 t8,5 t1,6 t2,6 t3,6 t4,6 t5,6 t6,6 t7,6 t8,6 t1,7 t2,7 t3,7 t4,7 t5,7 t6,7 t7,7 t8,7 t1,8 t2,8 t3,8 t4,8 t5,8 t6,8 t7,8 t8,8
+  copy 49 uniq 49
+  objs 1 turfs 46
+  loop copy 49; in big:000 neg:000 up:001; areas 49 49
+  nulls copy live loop 47 47 last the turf big at 10 cut 48 in 
+  /area/a 13: t1,1 big t2,1 t3,1 mob t1,2 neg t2,2 t3,2 up t1,3 t2,3 t3,3
+  copy 13 uniq 13
+  objs 3 turfs 9
+  loop copy 13; in big:111 neg:111 up:111; areas 13 13
+  nulls copy live loop 13 13 last the up big at 2 cut 12 in the neg
+  /area/b 14: t4,1 mob t5,1 t6,1 t4,2 up t5,2 t6,2 t4,3 t5,3 t6,3
+  copy 14 uniq 14
+  objs 1 turfs 9
+  raw copy turf[0x1000003] mob[0x3000000] turf[0x1000004] turf[0x1000005] turf[0x100000b] up[0x2000002] turf[0x100000c] up[0x2000002] turf[0x100000d] turf[0x1000013] up[0x2000002] turf[0x1000014] up[0x2000002] turf[0x1000015]
+  raw live [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000002] [0x100000c] [0x2000002] [0x100000d] [0x1000013] [0x2000002] [0x1000014] [0x2000002] [0x1000015]
+  raw loop [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000002] [0x100000c] [0x100000d] [0x1000013] [0x1000014] [0x1000015]
+  loop copy 14; in big:000 neg:000 up:001; areas 14 14
+  nulls copy live loop 11 11 last the turf big at 6 cut 13 in 
+neg box
+  /area 49: t7,1 t8,1 t7,2 t8,2 t7,3 t8,3 t1,4 t2,4 t3,4 up t4,4 t5,4 t6,4 t7,4 t8,4 t1,5 t2,5 t3,5 t4,5 t5,5 t6,5 t7,5 t8,5 t1,6 t2,6 t3,6 t4,6 t5,6 t6,6 t7,6 t8,6 t1,7 t2,7 t3,7 t4,7 t5,7 t6,7 t7,7 t8,7 t1,8 t2,8 t3,8 t4,8 t5,8 t6,8 t7,8 t8,8
+  copy 49 uniq 49
+  objs 1 turfs 46
+  loop copy 49; in big:000 neg:000 up:001; areas 49 49
+  nulls copy live loop 47 47 last the turf big at 10 cut 48 in 
+  /area/a 13: t1,1 big neg t2,1 t3,1 mob t1,2 t2,2 t3,2 up t1,3 t2,3 t3,3
+  copy 13 uniq 13
+  objs 3 turfs 9
+  loop copy 13; in big:111 neg:111 up:111; areas 13 13
+  nulls copy live loop 13 13 last the up big at 2 cut 12 in the neg
+  /area/b 14: t4,1 mob t5,1 t6,1 t4,2 up t5,2 t6,2 t4,3 t5,3 t6,3
+  copy 14 uniq 14
+  objs 1 turfs 9
+  raw copy turf[0x1000003] mob[0x3000000] turf[0x1000004] turf[0x1000005] turf[0x100000b] up[0x2000002] turf[0x100000c] up[0x2000002] turf[0x100000d] turf[0x1000013] up[0x2000002] turf[0x1000014] up[0x2000002] turf[0x1000015]
+  raw live [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000002] [0x100000c] [0x2000002] [0x100000d] [0x1000013] [0x2000002] [0x1000014] [0x2000002] [0x1000015]
+  raw loop [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000002] [0x100000c] [0x100000d] [0x1000013] [0x1000014] [0x1000015]
+  loop copy 14; in big:000 neg:000 up:001; areas 14 14
+  nulls copy live loop 11 11 last the turf big at 6 cut 13 in 
+neg box b
+  /area 49: t7,1 t8,1 t7,2 t8,2 t7,3 t8,3 t1,4 t2,4 t3,4 up t4,4 t5,4 t6,4 t7,4 t8,4 t1,5 t2,5 t3,5 t4,5 t5,5 t6,5 t7,5 t8,5 t1,6 t2,6 t3,6 t4,6 t5,6 t6,6 t7,6 t8,6 t1,7 t2,7 t3,7 t4,7 t5,7 t6,7 t7,7 t8,7 t1,8 t2,8 t3,8 t4,8 t5,8 t6,8 t7,8 t8,8
+  copy 49 uniq 49
+  objs 1 turfs 46
+  loop copy 49; in big:000 neg:000 up:001; areas 49 49
+  nulls copy live loop 47 47 last the turf big at 10 cut 48 in 
+  /area/a 12: t1,1 big t2,1 t3,1 mob t1,2 t2,2 t3,2 up t1,3 t2,3 t3,3
+  copy 12 uniq 12
+  objs 2 turfs 9
+  loop copy 12; in big:111 neg:000 up:111; areas 12 12
+  nulls copy live loop 12 12 last the up big at 2 cut 11 in 
+  /area/b 15: t4,1 mob neg t5,1 t6,1 t4,2 up t5,2 t6,2 t4,3 t5,3 t6,3
+  copy 15 uniq 15
+  objs 2 turfs 9
+  raw copy turf[0x1000003] mob[0x3000000] turf[0x1000004] turf[0x1000005] turf[0x100000b] up[0x2000002] turf[0x100000c] neg[0x2000001] up[0x2000002] turf[0x100000d] turf[0x1000013] up[0x2000002] turf[0x1000014] up[0x2000002] turf[0x1000015]
+  raw live [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000002] [0x100000c] [0x2000001] [0x2000002] [0x100000d] [0x1000013] [0x2000002] [0x1000014] [0x2000002] [0x1000015]
+  raw loop [0x1000003] [0x3000000] [0x2000001] [0x1000004] [0x1000005] [0x100000b] [0x2000002] [0x100000c] [0x100000d] [0x1000013] [0x1000014] [0x1000015]
+  loop copy 15; in big:000 neg:111 up:001; areas 15 15
+  nulls copy live loop 12 12 last the turf big at 6 cut 14 in the neg
+neg box outside
+  /area 50: t7,1 t8,1 t7,2 t8,2 t7,3 t8,3 t1,4 t2,4 t3,4 up neg t4,4 t5,4 t6,4 t7,4 t8,4 t1,5 t2,5 t3,5 t4,5 t5,5 t6,5 t7,5 t8,5 t1,6 t2,6 t3,6 t4,6 t5,6 t6,6 t7,6 t8,6 t1,7 t2,7 t3,7 t4,7 t5,7 t6,7 t7,7 t8,7 t1,8 t2,8 t3,8 t4,8 t5,8 t6,8 t7,8 t8,8
+  copy 50 uniq 50
+  objs 2 turfs 46
+  loop copy 50; in big:000 neg:111 up:001; areas 50 50
+  nulls copy live loop 48 48 last the turf big at 10 cut 49 in the neg
+  /area/a 13: t1,1 big t2,1 t3,1 mob t1,2 t2,2 t3,2 up t1,3 t2,3 t3,3 neg
+  copy 13 uniq 13
+  objs 3 turfs 9
+  loop copy 13; in big:111 neg:001 up:111; areas 13 13
+  nulls copy live loop 13 13 last the neg big at 2 cut 12 in the neg
+  /area/b 16: t4,1 mob t5,1 t6,1 t4,2 up t5,2 t6,2 t4,3 neg t5,3 t6,3
+  copy 16 uniq 16
+  objs 2 turfs 9
+  raw copy turf[0x1000003] mob[0x3000000] turf[0x1000004] turf[0x1000005] turf[0x100000b] up[0x2000002] turf[0x100000c] up[0x2000002] turf[0x100000d] turf[0x1000013] up[0x2000002] neg[0x2000001] turf[0x1000014] up[0x2000002] neg[0x2000001] turf[0x1000015]
+  raw live [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000002] [0x100000c] [0x2000002] [0x100000d] [0x1000013] [0x2000002] [0x2000001] [0x1000014] [0x2000002] [0x2000001] [0x1000015]
+  raw loop [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x2000002] [0x100000c] [0x100000d] [0x1000013] [0x2000001] [0x1000014] [0x1000015]
+  loop copy 16; in big:000 neg:001 up:001; areas 16 16
+  nulls copy live loop 12 12 last the turf big at 6 cut 15 in the neg
+deleted
+  /area 47: t7,1 t8,1 t7,2 t8,2 t7,3 t8,3 t1,4 t2,4 t3,4 neg t4,4 t5,4 t6,4 t7,4 t8,4 t1,5 t2,5 t3,5 t4,5 t5,5 t6,5 t7,5 t8,5 t1,6 t2,6 t3,6 t4,6 t5,6 t6,6 t7,6 t8,6 t1,7 t2,7 t3,7 t4,7 t5,7 t6,7 t7,7 t8,7 t1,8 t2,8 t3,8 t4,8 t5,8 t6,8 t7,8 t8,8
+  copy 47 uniq 47
+  objs 1 turfs 46
+  loop copy 47; in big:000 neg:111; areas 47 47
+  nulls copy live loop 47 47 last the turf big at 0 cut 46 in the neg
+  /area/a 12: t1,1 big t2,1 t3,1 mob t1,2 t2,2 t3,2 t1,3 t2,3 t3,3 neg
+  copy 12 uniq 12
+  objs 2 turfs 9
+  loop copy 12; in big:111 neg:001; areas 12 12
+  nulls copy live loop 12 12 last the neg big at 2 cut 11 in the neg
+  /area/b 12: t4,1 mob t5,1 t6,1 t4,2 t5,2 t6,2 t4,3 neg t5,3 t6,3
+  copy 12 uniq 12
+  objs 1 turfs 9
+  raw copy turf[0x1000003] mob[0x3000000] turf[0x1000004] turf[0x1000005] turf[0x100000b] turf[0x100000c] turf[0x100000d] turf[0x1000013] neg[0x2000001] turf[0x1000014] neg[0x2000001] turf[0x1000015]
+  raw live [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x100000c] [0x100000d] [0x1000013] [0x2000001] [0x1000014] [0x2000001] [0x1000015]
+  raw loop [0x1000003] [0x3000000] [0x1000004] [0x1000005] [0x100000b] [0x100000c] [0x100000d] [0x1000013] [0x2000001] [0x1000014] [0x1000015]
+  loop copy 12; in big:000 neg:001; areas 12 12
+  nulls copy live loop 11 11 last the turf big at 0 cut 11 in the neg

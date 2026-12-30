@@ -1,0 +1,50 @@
+runtime error: Safety violation: tried to use shell()
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(1)
+world: New()
+runtime error: Safety violation: tried to use shell()
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(2)
+world: New()
+runtime error: Safety violation: tried to use shell()
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(3)
+world: New()
+shell ok? -> 0
+runtime error: Safety violation: tried to use external call_ext() or load_ext()
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(5)
+world: New()
+runtime error: Safety violation: tried to use external call_ext() or load_ext()
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(6)
+world: New()
+runtime error: Safety violation: tried to access 'W/../wsx/e2.txt' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(7)
+world: New()
+runtime error: Safety violation: tried to access 'W/../wsx/e.txt' outside of current directory.
+proc name: op (/proc/op)
+  usr: (src)
+  src: null
+  call stack:
+op(8)
+world: New()

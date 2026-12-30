@@ -1,0 +1,249 @@
+/proc/R(n, x)
+	world.log << "R:[n]=[isnull(x) ? "null" : x]"
+/proc/Rq(n, database/query/Q)
+	world.log << "R:[n]: err=[Q.Error()] msg=[Q.ErrorMsg()]"
+/proc/Rd(n, database/D)
+	world.log << "R:[n]: dberr=[D.Error()] dbmsg=[D.ErrorMsg()]"
+/proc/RL(n, x)
+	var/list/L = x
+	if(isnull(L)) world.log << "R:[n]=null"
+	else
+		var/s = ""
+		for(var/k in L)
+			s += "[k]=[isnull(L[k]) ? "null" : L[k]],"
+		world.log << "R:[n]=list([s])"
+
+// A write through a second connection to the same file: locked while a transaction is open on the first.
+/proc/probe_write(n, path)
+	var/database/D = new(path)
+	var/database/query/Q = new("INSERT INTO t VALUES (100)")
+	R("[n]_exec", Q.Execute(D))
+	Rq("[n]", Q)
+
+/proc/mk(path)
+	var/database/D = new(path)
+	var/database/query/Q = new("CREATE TABLE t(a)")
+	Q.Execute(D)
+	Q.Add("INSERT INTO t VALUES (1)")
+	Q.Execute(D)
+	Q.Add("INSERT INTO t VALUES (2)")
+	Q.Execute(D)
+
+/proc/txn(database/D, database/query/Q)
+	Q.Add("BEGIN")
+	Q.Execute(D)
+	Q.Add("INSERT INTO t VALUES (50)")
+	Q.Execute(D)
+
+// A: a query mid-result on a database that is then closed
+/proc/sA()
+	mk("a.db")
+	var/database/DA = new("a.db")
+	var/database/query/QA = new("SELECT a FROM t ORDER BY a")
+	R("A_exec", QA.Execute(DA))
+	R("A_next1", QA.NextRow())
+	DA.Close()
+	Rd("A_closed", DA)
+	R("A_next2", QA.NextRow())
+	Rq("A_next2", QA)
+	RL("A_row", QA.GetRowData())
+	R("A_reset", QA.Reset())
+	Rq("A_reset", QA)
+	R("A_next3", QA.NextRow())
+	R("A_rows", QA.RowsAffected())
+	R("A_reexec", QA.Execute(DA))
+	Rq("A_reexec", QA)
+	DA.Open("a.db")
+	R("A_reopen_next", QA.NextRow())
+	Rq("A_reopen_next", QA)
+	R("A_reopen_exec", QA.Execute(DA))
+	R("A_reopen_next2", QA.NextRow())
+	RL("A_reopen_row", QA.GetRowData())
+
+// B: a query run against a text path
+/proc/sB()
+	mk("b.db")
+	var/database/query/QB = new("BEGIN")
+	R("B_exec", QB.Execute("b.db"))
+	QB.Add("INSERT INTO t VALUES (3)")
+	R("B_ins", QB.Execute("b.db"))
+	probe_write("B_query_alive", "./b.db")
+	QB.Close()
+	probe_write("B_query_closed", "./b.db")
+	QB.Clear()
+	probe_write("B_query_cleared", "./b.db")
+
+// B2: the same, and the query is dropped
+/proc/sB2()
+	mk("b2.db")
+	var/database/query/QB = new("BEGIN")
+	QB.Execute("b2.db")
+	QB.Add("INSERT INTO t VALUES (3)")
+	QB.Execute("b2.db")
+	QB = null
+	probe_write("B2_query_dropped", "./b2.db")
+
+// C: del() of a database a live query ran against
+/proc/sC()
+	mk("c.db")
+	var/database/DC = new("c.db")
+	var/database/query/QC = new
+	txn(DC, QC)
+	del(DC)
+	probe_write("C_db_deleted", "./c.db")
+	R("C_next", QC.NextRow())
+	Rq("C_next", QC)
+	QC.Add("SELECT a FROM t")
+	R("C_exec_deleted", QC.Execute(DC))
+	QC.Close()
+	probe_write("C_query_closed", "./c.db")
+
+// D: database closed while a query that opened a transaction on it lives
+/proc/sD()
+	mk("d.db")
+	var/database/DD = new("d.db")
+	var/database/query/QD = new
+	txn(DD, QD)
+	DD.Close()
+	probe_write("D_closed", "./d.db")
+	QD.Close()
+	probe_write("D_closed_query_closed", "./d.db")
+	DD.Open("d.db")
+	probe_write("D_reopened", "./d.db")
+
+// D2: the transaction opened by a query that is closed first
+/proc/sD2()
+	mk("d2.db")
+	var/database/DD = new("d2.db")
+	var/database/query/QD = new
+	txn(DD, QD)
+	QD.Close()
+	probe_write("D2_query_closed", "./d2.db")
+	DD.Close()
+	probe_write("D2_both_closed", "./d2.db")
+
+// E: two databases on one path, one closed
+/proc/sE()
+	mk("e.db")
+	var/database/D1 = new("e.db")
+	var/database/D2 = new("e.db")
+	var/database/query/QE = new
+	txn(D1, QE)
+	D1.Close()
+	probe_write("E_one_closed", "./e.db")
+	D2.Close()
+	probe_write("E_both_closed", "./e.db")
+
+// F: the query is dropped, the database stays
+/proc/sF()
+	mk("f.db")
+	var/database/DF = new("f.db")
+	var/database/query/QF = new
+	txn(DF, QF)
+	QF = null
+	probe_write("F_query_dropped_db_alive", "./f.db")
+	DF = null
+	probe_write("F_both_dropped", "./f.db")
+
+// G: the database is dropped, the query stays
+/proc/sG()
+	mk("g.db")
+	var/database/DG = new("g.db")
+	var/database/query/QG = new
+	txn(DG, QG)
+	DG = null
+	probe_write("G_db_dropped_query_alive", "./g.db")
+	QG = null
+	probe_write("G_both_dropped", "./g.db")
+
+// H: the query is re-run against a different database
+/proc/sH()
+	mk("h1.db")
+	mk("h2.db")
+	var/database/D1 = new("h1.db")
+	var/database/D2 = new("h2.db")
+	var/database/query/QH = new
+	txn(D1, QH)
+	QH.Add("SELECT a FROM t")
+	QH.Execute(D2)
+	probe_write("H_query_moved_off", "./h1.db")
+	D1 = null
+	probe_write("H_old_db_dropped", "./h1.db")
+
+// A2: a query that has executed but not fetched, on a database that is then closed
+/proc/sA2()
+	mk("a2.db")
+	var/database/DA = new("a2.db")
+	var/database/query/QA = new("UPDATE t SET a = a + 1")
+	R("A2_exec", QA.Execute(DA))
+	R("A2_rows_before", QA.RowsAffected())
+	DA.Close()
+	R("A2_rows_after", QA.RowsAffected())
+	R("A2_next", QA.NextRow())
+	Rq("A2_next", QA)
+	R("A2_cols", QA.Columns())
+	var/database/query/QS = new("SELECT a, a+1 AS b FROM t")
+	DA.Open("a2.db")
+	QS.Execute(DA)
+	DA.Close()
+	RL("A2_select_cols", QS.Columns())
+	R("A2_select_col1", QS.Columns(1))
+
+// I/J/K: how a query lets go of the database it ran on
+/proc/sI()
+	mk("i.db")
+	var/database/DI = new("i.db")
+	var/database/query/QI = new
+	txn(DI, QI)
+	DI = null
+	probe_write("I_db_dropped_query_alive", "./i.db")
+	QI.Close()
+	probe_write("I_query_closed", "./i.db")
+
+/proc/sJ()
+	mk("j.db")
+	var/database/DJ = new("j.db")
+	var/database/query/QJ = new
+	txn(DJ, QJ)
+	DJ = null
+	QJ.Clear()
+	probe_write("J_query_cleared", "./j.db")
+
+/proc/sK()
+	mk("k.db")
+	var/database/DK = new("k.db")
+	var/database/query/QK = new
+	txn(DK, QK)
+	DK = null
+	QK.Add("SELECT 1")
+	probe_write("K_query_added", "./k.db")
+
+/proc/sL()
+	mk("l.db")
+	var/database/DL = new("l.db")
+	var/database/query/QL = new
+	txn(DL, QL)
+	DL = null
+	QL.Add("SELECT 1")
+	QL.Execute("l.db")
+	probe_write("L_query_moved_to_text_path", "./l.db")
+
+/world/New()
+	..()
+	sA()
+	sB()
+	sB2()
+	sC()
+	sD()
+	sD2()
+	sE()
+	sF()
+	sG()
+	sH()
+	sA2()
+	sI()
+	sJ()
+	sK()
+	sL()
+	world.log << "R:DONE"
+	del(src)

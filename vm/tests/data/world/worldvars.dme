@@ -1,0 +1,26 @@
+world/maxx=5
+world/maxy=5
+world/maxz=1
+world/New()
+	..()
+	world.log << "[world.view] [world.sleep_offline] [world.visibility] [world.game_state] [world.map_cpu] [world.timezone]"
+
+
+
+
+	world.sleep_offline=5
+	world.visibility=0
+	world.game_state=1
+	world.status="x"
+	world.name="q"
+	world.mob=/mob
+	world.log << "[world.sleep_offline] [world.visibility] [world.game_state] [world.status] [world.name] [world.mob]"
+	world.visibility=7
+	world.game_state=7
+	world.status=null
+	world.name=null
+	world.hub=5
+	world.version=9
+	world.mob=null
+	world.log << "[world.visibility] [world.game_state] [world.status] [isnull(world.status)] [world.name] [isnull(world.name)] [world.hub] [isnull(world.hub)] [world.version] [world.mob]"
+	del(world)

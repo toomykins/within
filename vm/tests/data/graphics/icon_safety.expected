@@ -1,0 +1,10 @@
+../none.dmi throw Safety violation: tried to access
+../none.dmi filter throw Safety violation: tried to access
+../none.dmi overlays throw Safety violation: tried to access
+../none.dmi rsc throw Safety violation: tried to access
+../none.dmi image throw Safety violation: tried to access
+../none.dmi image named throw Safety violation: tried to access
+../none.dmi list throw Safety violation: tried to access
+../none.dmi Add throw Safety violation: tried to access
+../none.dmi f.icon throw Safety violation: tried to access
+END

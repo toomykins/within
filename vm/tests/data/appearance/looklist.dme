@@ -1,0 +1,162 @@
+/obj/w
+	icon='looks.dmi'
+	icon_state="obj"
+/obj/di
+	icon='looks.dmi'
+	dir=4
+var/n0=0
+/proc/k(x)
+	if(isnull(x)) return "null"
+	if(istext(x)) return "text:[x]"
+	if(isnum(x)) return "num:[x]"
+	if(ispath(x)) return "path:[x]"
+	if(isfile(x)) return "file:[x]"
+	if(istype(x,/mutable_appearance)) return "ma"
+	if(istype(x,/image)) return "image"
+	if(istype(x,/icon)) return "icon"
+	return "other"
+/proc/show(tag,obj/O)
+	var/s="[tag] n=[O.overlays.len]"
+	for(var/i in 1 to O.overlays.len)
+		var/image/I=O.overlays[i]
+		s+=" ([k(I)]"
+		if(k(I)=="other"||k(I)=="image"||k(I)=="ma") s+=" st=[isnull(I.icon_state)?"null":"'[I.icon_state]'"] ic=[isnull(I.icon)?"null":"[I.icon]"] l=[I.layer] d=[I.dir] nm=[isnull(I.name)?"null":I.name] pl=[I.plane]"
+		s+=")"
+	world.log << s
+/proc/T(i)
+	var/obj/O=new/obj/w
+	switch(i)
+		if(1)
+			O.overlays+="a"
+		if(2)
+			O.overlays+=""
+		if(3)
+			O.overlays+=n0
+		if(4)
+			O.overlays+=null
+		if(5)
+			O.overlays+='looks.dmi'
+		if(6)
+			O.overlays+=/obj/di
+		if(7)
+			O.overlays+=new/icon('looks.dmi',"obj")
+		if(8)
+			O.overlays+=new/datum
+		if(9)
+			O.overlays+=file("looks.dmi")
+		if(10)
+			O.overlays+=world
+		if(11)
+			O.overlays+=list("a",null,'looks.dmi',list("b"))
+		if(12)
+			O.overlays=list("a",null,5,"b")
+		if(13)
+			O.overlays="a"
+		if(14)
+			O.overlays='looks.dmi'
+		if(15)
+			O.overlays=/obj/di
+		if(16)
+			O.overlays=image('looks.dmi',"obj")
+		if(17)
+			O.overlays+="a"
+			O.overlays-="a"
+		if(18)
+			O.overlays+="a"
+			O.overlays-=image(null,"a")
+		if(19)
+			O.overlays+='looks.dmi'
+			O.overlays-='looks.dmi'
+		if(20)
+			O.overlays+=/obj/di
+			O.overlays-=/obj/di
+		if(21)
+			O.overlays+=/obj/di
+			O.overlays-=new/obj/di
+		if(22)
+			O.overlays+=/turf
+		if(23)
+			O.overlays+=/datum
+		if(24)
+			O.overlays+=/obj
+		if(25)
+			O.overlays.Add("a","b")
+			O.overlays.Cut(1,2)
+		if(26)
+			O.overlays+="a"
+			O.overlays+="b"
+			O.overlays.Swap(1,2)
+		if(27)
+			O.overlays+="a"
+			O.overlays+="b"
+			O.overlays.Insert(1,"c")
+		if(28)
+			O.overlays|="a"
+			O.overlays|="a"
+		if(29)
+			O.overlays+=new/obj/w
+			O.overlays+="x"
+			O.overlays.len=1
+		if(30)
+			O.overlays+="a"
+			O.overlays[1]="b"
+		if(31)
+			O.overlays+=image('looks.dmi',"obj")
+			O.overlays-="obj"
+		if(32)
+			O.overlays=O
+		if(33)
+			O.overlays+="a"
+			O.overlays+="b"
+			var/list/L=O.overlays.Copy()
+			world.log << "33 [L.len] [k(L[1])]"
+		if(34)
+			O.overlays+="a"
+			world.log << "34 [O.overlays.Find("a")] ["a" in O.overlays] [O.overlays[1]=="a"]"
+		if(35)
+			O.overlays+="a"
+			O.overlays+="a"
+			world.log << "35 [O.overlays[1]==O.overlays[2]]"
+		if(36)
+			O.overlays+="a"
+			var/x=0
+			for(var/q in O.overlays) x+=1
+			world.log << "36 [x]"
+		if(37)
+			O.overlays+="a"
+			var/image/I=O.overlays[1]
+			I.icon_state="z"
+		if(38)
+			O.overlays+="a"
+			world.log << "38 [O.overlays[1]] | [O.overlays.Join(",")]"
+		if(39)
+			O.overlays+="a"
+			O.overlays=O.overlays+"b"
+		if(40)
+			O.overlays+="a"
+			O.overlays=O.overlays-"a"
+		if(41)
+			O.overlays+="a"
+			var/obj/P=new/obj/w
+			P.overlays=O.overlays
+			show("41p",P)
+		if(42)
+			O.overlays+="a"
+			O.overlays-=O.overlays[1]
+		if(43)
+			O.overlays+="a"
+			O.overlays-=O.overlays
+		if(44)
+			O.overlays+=null
+			O.overlays-=null
+		if(45)
+			O.overlays+="a"
+			O.overlays=null
+		if(46)
+			O.overlays=n0
+	show(i,O)
+world/New()
+	for(var/i in 1 to 46)
+		spawn() T(i)
+	sleep(5)
+	del(world)

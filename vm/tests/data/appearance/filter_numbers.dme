@@ -1,0 +1,110 @@
+// The numbers unnamed filters get, and a loose filter added twice.
+/proc/F(n, s, t = "blur")
+	return filter(type = t, size = s, name = n)
+/proc/g(f)
+	try
+		return "[f:size]"
+	catch
+		return "x"
+/proc/say(t)
+	world.log << t
+var/list/h
+/proc/hs(what, obj/o)
+	var/t = "[what]: \["
+	for(var/i in 1 to length(o.filters))
+		t += "[g(o.filters[i])] "
+	t += "] handles"
+	for(var/x in h)
+		t += " [g(x)]"
+	say(t)
+/proc/mk(list/n)
+	var/obj/o = new
+	var/i = 0
+	h = list()
+	for(var/x in n)
+		o.filters += F(x, ++i)
+		h += o.filters[i]
+	return o
+/world/New()
+	var/obj/o = mk(list(null, null, null))
+	hs("three", o)
+	o.filters -= h[1]
+	hs("first out", o)
+	o.filters += F(null, 4)
+	hs("one in", o)
+	h += o.filters[3]
+	o.filters += F(null, 5)
+	hs("one in", o)
+	h += o.filters[4]
+	o.filters -= h[2]
+	o.filters -= h[3]
+	hs("two out", o)
+	o.filters += F(null, 6)
+	h += o.filters[3]
+	hs("one in", o)
+	o.filters = null
+	hs("null", o)
+	o.filters += F(null, 7)
+	hs("one in", o)
+	o.filters += F(null, 8)
+	hs("one in", o)
+	o.filters[1] = F(null, 9)
+	hs("set 1", o)
+	o.filters = list(F(null, 10), F("q", 11), F(null, 12))
+	hs("list", o)
+	o = mk(list("a", null, "b", null))
+	hs("mixed", o)
+	o.filters = null
+	o.filters += F(null, 5)
+	hs("one in", o)
+	o.filters += F("a", 6)
+	hs("a in", o)
+	o.filters += F(null, 7)
+	hs("one in", o)
+	var/obj/o2 = new
+	o2.filters += o.filters[1]
+	o2.filters += F(null, 20)
+	h = list(o2.filters[1], o2.filters[2])
+	hs("another's", o2)
+	o2.filters = null
+	o2.filters += F(null, 21)
+	hs("one in", o2)
+	var/f = F(null, 30)
+	o = mk(list(null))
+	o.filters += f
+	o.filters += f
+	h += o.filters[2]
+	h += o.filters[3]
+	h += f
+	hs("loose twice", o)
+	h[4]:size = 31
+	hs("write", o)
+	f:size = 32
+	hs("loose write", o)
+	o = mk(list("a", null))
+	var/x = o.filters[1]
+	var/y = o.filters[1]
+	say("eq [x == y] [o.filters[1] == x] [x in o.filters] rc [refcount(x)] [refcount(y)] name [o.filters["a"] == x] ref [ref(x) == ref(y)] [o.filters[2] == x]")
+	for(var/z in o.filters)
+		say("in loop [z == x] [refcount(z)]")
+	var/list/L = list()
+	L[x] = 1
+	say("key [L[y]] [L[o.filters[1]]]")
+	o2.filters = null
+	o2.filters += x
+	say("across [o2.filters[1] == x]")
+	o.filters = null
+	say("after [x == y] [refcount(x)]")
+	// the number a new one gets
+	o = mk(list(null, null, null))
+	o.filters -= h[3]
+	o.filters += F(null, 4)
+	hs("last out, one in", o)
+	o.filters -= h[1]
+	o.filters -= h[2]
+	hs("firsts out", o)
+	o.filters -= o.filters[1]
+	o.filters += F(null, 5)
+	hs("all out, one in", o)
+	say("END")
+	del(world)

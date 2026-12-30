@@ -1,0 +1,8 @@
+tick_lag=0.33 fps=30
+sleep(tick_lag) +0.33
+sleep(tick_lag) +0.33
+sleep(tick_lag) +0.33
+sleep(tick_lag) +0.33
+sleep(tick_lag) +0.33
+sleep(tick_lag) +0.33
+spawn(tick_lag) +0.33

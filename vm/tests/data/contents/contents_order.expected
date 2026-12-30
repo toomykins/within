@@ -1,0 +1,17 @@
+turf New sees 0
+turf 1,1: /obj/b(1,1) /obj/a(1,1) /obj/b(1,1) /mob/a(1,1) /mob/b(1,1) 
+turf 2,1: /obj/c(2,1) /obj/b(2,1) /mob/b(2,1) /mob/a(2,1) 
+turf 3,1: /obj/b(3,1) /obj/a(3,1) /mob/a(3,1) 
+turf 4,1: /obj/a(4,1) /obj/b(4,1) /mob/a(4,1) /mob/b(4,1) 
+turf 1,2: /obj/a(1,2) /obj/b(1,2) /mob/a(1,2) /mob/b(1,2) 
+turf 2,2: /obj/b(2,2) /obj/a(2,2) /mob/a(2,2) 
+turf 3,2: /obj/c(3,2) /obj/b(3,2) /mob/b(3,2) /mob/a(3,2) 
+turf 4,2: /obj/b(4,2) /obj/a(4,2) /obj/b(4,2) /mob/a(4,2) /mob/b(4,2) 
+area /area: /turf/s(1,1) /obj/b(1,1) /obj/a(1,1) /obj/b(1,1) /mob/a(1,1) /mob/b(1,1) /turf/s(2,1) /obj/c(2,1) /obj/b(2,1) /mob/b(2,1) /mob/a(2,1) /turf/s(3,2) /obj/c(3,2) /obj/b(3,2) /mob/b(3,2) /mob/a(3,2) /turf/s(4,2) /obj/b(4,2) /obj/a(4,2) /obj/b(4,2) /mob/a(4,2) /mob/b(4,2) 
+area /area/q: /turf/s(3,1) /obj/b(3,1) /obj/a(3,1) /mob/a(3,1) /turf/s(4,1) /obj/a(4,1) /obj/b(4,1) /mob/a(4,1) /mob/b(4,1) /turf/s(1,2) /obj/a(1,2) /obj/b(1,2) /mob/a(1,2) /mob/b(1,2) /turf/s(2,2) /obj/b(2,2) /obj/a(2,2) /mob/a(2,2) 
+world: /mob/a(1,1) /mob/b(1,1) /mob/b(2,1) /mob/a(2,1) /mob/a(3,1) /mob/a(4,1) /mob/b(4,1) /mob/a(1,2) /mob/b(1,2) /mob/a(2,2) /mob/b(3,2) /mob/a(3,2) /mob/a(4,2) /mob/b(4,2) /obj/b(1,1) /obj/a(1,1) /obj/b(1,1) /obj/c(2,1) /obj/b(2,1) /obj/b(3,1) /obj/a(3,1) /obj/a(4,1) /obj/b(4,1) /obj/a(1,2) /obj/b(1,2) /obj/b(2,2) /obj/a(2,2) /obj/c(3,2) /obj/b(3,2) /obj/b(4,2) /obj/a(4,2) /obj/b(4,2) /area(1,1) /area/q(3,1) /turf/s(1,1) /turf/s(2,1) /turf/s(3,1) /turf/s(4,1) /turf/s(1,2) /turf/s(2,2) /turf/s(3,2) /turf/s(4,2) 
+oview: /turf/s(2,1) /area(1,1) /obj/c(2,1) /obj/b(2,1) /mob/b(2,1) /mob/a(2,1) /turf/s(1,1) /obj/b(1,1) /obj/a(1,1) /obj/b(1,1) /mob/a(1,1) /mob/b(1,1) /turf/s(1,2) /area/q(3,1) /obj/a(1,2) /obj/b(1,2) /mob/a(1,2) /mob/b(1,2) /turf/s(2,2) /obj/b(2,2) /obj/a(2,2) /mob/a(2,2) /turf/s(3,1) /obj/b(3,1) /obj/a(3,1) /mob/a(3,1) /turf/s(3,2) /obj/c(3,2) /obj/b(3,2) /mob/b(3,2) /mob/a(3,2) /turf/s(4,1) /obj/a(4,1) /obj/b(4,1) /mob/a(4,1) /mob/b(4,1) /turf/s(4,2) /obj/b(4,2) /obj/a(4,2) /obj/b(4,2) /mob/a(4,2) /mob/b(4,2) 
+after new obj: /obj/b(1,1) /obj/a(1,1) /obj/b(1,1) /obj/a(1,1) /mob/a(1,1) /mob/b(1,1) 
+after new mob: /obj/b(1,1) /obj/a(1,1) /obj/b(1,1) /obj/a(1,1) /mob/a(1,1) /mob/b(1,1) /mob/a(1,1) 
+after new obj: /obj/b(1,1) /obj/a(1,1) /obj/b(1,1) /obj/a(1,1) /obj/b(1,1) /mob/a(1,1) /mob/b(1,1) /mob/a(1,1) 
+for in: /obj/b /obj/a /obj/b /obj/a /obj/b /mob/a /mob/b /mob/a 

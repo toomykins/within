@@ -1,0 +1,27 @@
+T2F1 1
+T2F2 1
+FEXISTS 1 0
+F2T "one\ntwo\n"
+FCOPY 1 "one\ntwo\n"
+FCOPYMISS 0 exists=1 ""
+FLIST ["b.txt","adir/","Zed.txt","sub/","zdir/","a.txt","missdst.txt"]
+FLISTSUB ["b.txt","zz.txt","aa.txt"]
+FLISTNAMED ["b.txt","adir/","Zed.txt","sub/","zdir/","a.txt","missdst.txt"]
+FLISTPFX ["adir/","a.txt"]
+FDEL 1 0 exists=0
+FDELNOSLASH 0 1
+FDELDIR 1 0 1 0
+FCOPYICON 1 exists=1
+READBACK 32x32 #3080c0;#3080c0;#481040;#3080c0;#3080c0;#98104080;#e8b04080;#e8604080;#e8104080; states={"":null}
+ORIG 32x32 #3080c0;#3080c0;#481040;#3080c0;#3080c0;#98104080;#e8b04080;#e8604080;#e8104080;
+FCOPYRES 1
+RES 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080; states={"a":null,"b":null}
+FCOPYRSC null=0 missing=1
+AFTERDEL 1 32x32 #48b040;#486040;#481040;#98b04080;#98604080;#98104080;#e8b04080;#e8604080;#e8104080;
+CLEAN []
+runtime error: bad file
+proc name: New (/world/New)
+  usr: null
+  src: world
+  call stack:
+world: New()

@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.20)
+if(NOT DEFINED PROJECT_NAME OR PROJECT_NAME STREQUAL "")
+  project(within_proto LANGUAGES CXX)
+endif()
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+set(WITHIN_SANITIZE "" CACHE STRING "sanitizers for within_proto targets, e.g. address;undefined")
+option(WITHIN_PROTO_TESTS "build within/proto tests" ON)
+
+add_library(within_proto STATIC messages.cpp resource_msgs.cpp world_msgs.cpp)
+target_include_directories(within_proto PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_options(within_proto PRIVATE -Wall -Wextra)
+
+function(within_proto_sanitize tgt)
+  if(WITHIN_SANITIZE)
+    string(REPLACE ";" "," _san "${WITHIN_SANITIZE}")
+    target_compile_options(${tgt} PRIVATE -fsanitize=${_san} -fno-omit-frame-pointer -fno-sanitize-recover=all)
+    target_link_options(${tgt} PRIVATE -fsanitize=${_san})
+  endif()
+endfunction()
+within_proto_sanitize(within_proto)
+
+if(WITHIN_PROTO_TESTS)
+  if(PROJECT_IS_TOP_LEVEL)
+    enable_testing()
+  endif()
+  add_executable(within_game_vectors_test tests/game_vectors_test.cpp)
+  target_link_libraries(within_game_vectors_test PRIVATE within_proto)
+  within_proto_sanitize(within_game_vectors_test)
+  add_test(NAME within_proto_game_vectors COMMAND within_game_vectors_test ${CMAKE_CURRENT_SOURCE_DIR}/testdata/game-vectors.txt)
+  set_tests_properties(within_proto_game_vectors PROPERTIES SKIP_RETURN_CODE 77 ENVIRONMENT "WITHIN_REQUIRE_DATA=1")
+
+endif()
