@@ -67,11 +67,9 @@ Median user plus system CPU milliseconds from five measured processes per cell. 
 
 DreamDaemon, Within and RustDream loaded the same stock-compiled worlds. DMRun ran the same source with fast headless ticks, a warm parse cache and next-round warming disabled. Each fresh process includes any JIT cost. RustDream printed a secondary discovery diagnostic after selecting the layout automatically and then completed the workloads. The servers differ in their startup, tick and shutdown behavior. These measurements do not establish multiplayer latency, round duration or capacity.
 
-## Live game check
+## Local client sample
 
-One local guest using [Fugue 0.6.1](https://github.com/toomykins/fugue/releases/tag/v0.6.1) joined a stock-compiled /vg/station world at revision `f42ed287` with a 64-bit rust-g library. At round start, job preferences returned the guest to the lobby. The guest joined as an Assistant through the late-join menu, moved east and returned west. The server recorded the movement commands. The client reported zero bad checksums in 5 minutes 59 seconds.
-
-The isolated test used software rendering and no audio output. Twelve runtime messages involved map loading, vault selection, preferences, JSON and the jukebox. Some configuration files, external services and the feedback database were unavailable. The test did not isolate the cause of each message or cover an entire round.
+One local [Fugue 0.6.1](https://github.com/toomykins/fugue/releases/tag/v0.6.1) client joined /vg/station `f42ed287` and verified movement. The client reported zero bad checksums in 5 minutes 59 seconds. The server logged 12 runtime messages. The test did not cover a full round.
 
 ## Inputs
 

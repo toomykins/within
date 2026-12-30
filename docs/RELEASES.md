@@ -60,16 +60,10 @@ build/game/within_join_test "$PACKAGE/within_d" "$PACKAGE/example/hello.dmb"
 
 The test starts the server on loopback, connects a guest, checks the greeting, disconnects and verifies logout and normal shutdown. Record the outcome and the executable hash in the report.
 
-## Game-specific observations
-
-A game can exercise interactions absent from the small test worlds. Keep observations in a separate section of the report. Identify the game revision, map, configuration, client, native extensions, player count, actions and duration. Record runtime messages and any untested steps. Compare runs only when the scenario and environment match.
-
-For timing samples, record the tick budget, number of ticks over budget, peak resident memory and available percentiles. Label per-interval statistics separately from percentiles of the full run. A functional test with a few local clients cannot establish player capacity.
-
 ## Release checklist
 
 1. Record the source revision, binary SHA-256, build options, host CPU, OS, compiler and all comparison revisions. Verify that the extracted package contains the measured executable.
 2. Run the matching stock version and both test orders. Review every changed case ID, including unexpected passes and skips. Repeat discrepancies using `-params "verbose=1&trace=1&exact=1&filter=CASE"`. Keep a reduced regression world for confirmed fixes.
 3. Run at least five measured samples after warm-up. Check the per-run output and ranges. Include each comparison engine that ran successfully. Mark missing measurements and explain changed inputs. Rerun the previous binary on the same host before attributing a change to the new release.
-4. Run the package test above. Document any additional game tests with their scope and limitations.
-5. Copy the reviewed `summary.md`, `cases.txt` and `cpu.txt` into a new directory under `docs/results/`. Include the environment, limits and findings. Keep raw logs local. Add a row using the original order and primary reference above. Link the report from the release notes. Do not copy previous results forward as new measurements.
+4. Run the package test above. For optional game tests, summarize the scope, measurements and limitations. Keep troubleshooting notes and gameplay logs local.
+5. Copy the reviewed `summary.md`, `cases.txt` and `cpu.txt` into a new directory under `docs/results/`. Include the environment, limits and findings. Keep raw logs local. Add a row to the table using the original order and primary reference. Link the report from the release notes. Do not copy previous results forward as new measurements.
