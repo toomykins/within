@@ -629,6 +629,17 @@ bool description(std::span<const uint8_t> bytes, std::string& out) { return read
 
 bool parse(std::span<const uint8_t> bytes, Data& d) {
     d = Data();
+    if (decodeJpeg && bytes.size() >= 2 && bytes[0] == 0xff && bytes[1] == 0xd8) {
+        CellPtr cell = decodeJpeg(bytes);
+        if (!cell) return false;
+        d.w = cell->w;
+        d.h = cell->h;
+        d.unsized = true;  // Pixel reads work even though Width() and Height() report zero.
+        cell->pack();
+        d.states.emplace_back();
+        d.states[0].cells.push_back(std::move(cell));
+        return true;
+    }
     if (bytes.size() >= 4 && bytes[0] >= 2 && bytes[0] <= 4 && bytes[1] == 'D' && bytes[2] == 'M' && bytes[3] == 'I')
         return parseLegacy(bytes, d);
     if (bytes.size() >= 6 && (!std::memcmp(bytes.data(), "GIF87a", 6) || !std::memcmp(bytes.data(), "GIF89a", 6)))

@@ -1,0 +1,18 @@
+divide null=0 result=2
+assign null=0 result=2
+error Undefined operation: generator(\"num\", 4, 4, UNIFO... / generator(\"num\", 2, 2, UNIFO... (/generator)
+divide null=1 result=
+error Undefined operation: generator(\"num\", 4, 4, UNIFO... /= generator(\"num\", 2, 2, UNIFO... (/generator)
+assign null=0 result=4
+error Division by zero
+divide null=1 result=
+error Division by zero
+assign null=0 result=4
+error Undefined operation: generator(\"num\", 4, 4, UNIFO... / null
+divide null=1 result=
+error Undefined operation: generator(\"num\", 4, 4, UNIFO... /= null
+assign null=0 result=4
+error Undefined operation: generator(\"num\", 4, 4, UNIFO... / "hello"
+divide null=1 result=
+error Undefined operation: generator(\"num\", 4, 4, UNIFO... /= "hello"
+assign null=0 result=4

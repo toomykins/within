@@ -9,6 +9,7 @@
 | `proto/` | Typed messages with their encoders and decoders |
 | `game/` | The connection between a world and its clients: the tick, sessions, and the view and its updates |
 | `netclient/` | `world.Export`, by means of `curl` |
+| `jpeg/` | Optional JPEG pixel decoder installed by the host |
 | `sqlitedb/` | `/database`, by means of SQLite |
 
 `core` and `dmb` do not depend on the other components. `vm` accesses a player's client only through the interface in

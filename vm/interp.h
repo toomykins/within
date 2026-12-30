@@ -71,7 +71,7 @@ struct Enum {
     bool liveWorld = false;   // `in world`: walks the live tables, so an atom made during the loop is visited
     uint8_t stage = 0;        // liveWorld: 0 mobs, 1 objs, 2 areas, 3 turfs
     uint32_t cursor = 0;      // liveWorld: next id in the stage's table, or next turf of the grid
-    uint32_t flag = 0;        // liveWorld: the loop variable's coarse class mask
+    uint32_t flag = 0;        // the loop variable's coarse class mask
 };
 
 // One proc activation. A header, then `nslots` Values (args then locals), then the operand stack. The

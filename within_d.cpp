@@ -34,6 +34,9 @@
 #include "security.h"
 #include "tools/options.h"
 #include "tools/ss13.h"
+#ifdef WITHIN_HAVE_JPEG
+#include "jpeg/jpeg.h"
+#endif
 #ifdef WITHIN_HAVE_NETCLIENT
 #include "netclient/netclient.h"
 #endif
@@ -390,6 +393,9 @@ std::string logTo(const std::string& name, const std::string& dmb, const std::st
 }  // namespace
 
 int main(int argc, char** argv) {
+#ifdef WITHIN_HAVE_JPEG
+    jpeg::install();
+#endif
     Options opt("within_d", kUsage, argc, argv);
     game::Config cfg;
     bool hubVerify = false;

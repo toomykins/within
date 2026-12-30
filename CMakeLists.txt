@@ -75,6 +75,11 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/game/CMakeLists.txt AND TARGET within_vm A
   endif()
 endif()
 
+option(WITHIN_JPEG "Enable JPEG pixel reads when libjpeg is installed" ON)
+if(WITHIN_JPEG AND TARGET within_vm)
+  add_subdirectory(jpeg)
+endif()
+
 if(BUILD_TESTING)
   function(within_add_test name)
     add_executable(${name} ${ARGN})

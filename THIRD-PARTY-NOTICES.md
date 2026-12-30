@@ -6,6 +6,7 @@ described below.
 
 ## Dependencies not included in this repository
 
+* **libjpeg**, optional, used to read JPEG pixels. On Ubuntu this is [libjpeg-turbo](https://libjpeg-turbo.org/).
 * **SQLite** (`libsqlite3`), optional, used for `/database`. Public domain: https://www.sqlite.org/copyright.html
 * **curl**, run as a separate program for `world.Export`. curl licence: https://curl.se/docs/copyright.html
 * The system's C and C++ standard libraries and POSIX threads.

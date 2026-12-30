@@ -8,6 +8,13 @@ of a small world, its output on DreamDaemon and its output on Within.
 `ctest --test-dir build` runs all tests. Tests must not require a BYOND installation, internet access or the files of a
 game.
 
+On Linux with Clang 18, the Debug build with `-DWITHIN_SANITIZE=ON` can exhaust an 8 MiB stack while testing nested
+savefile imports. The following command runs the suite with a 64 MiB stack for the test process and its children.
+
+```bash
+(ulimit -s 65536 && ctest --test-dir build --output-on-failure --no-tests=error)
+```
+
 The directories under `vm/tests/data` group test worlds by subject. Each world has a DreamMaker project (`.dme`), its
 compiled world (`.dmb`) and, where applicable, the output that DreamDaemon 516.1684 wrote to `world.log` (`.expected`).
 Keep all source files, resources and expected output in the same subject directory. The filenames used by the world

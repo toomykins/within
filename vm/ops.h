@@ -212,7 +212,7 @@ bool readFileText(const std::string& path, std::string& out);
 Status generatorConstruct(Interp& in, Frame& f, const Value& obj, const std::vector<Value>& pos);
 Status generatorMethod(Interp& in, Frame& f, const Value& recv, const std::string& name, std::vector<Value>& args,
                        Value& out, bool& handled);
-bool generatorArith(Interp& in, int kind, const Value& a, const Value& b, bool compound, Value& out);
+bool generatorArith(Interp& in, Frame& f, int kind, const Value& a, const Value& b, bool compound, Value& out);
 bool generatorNeg(Interp& in, const Value& v, Value& out);
 
 // /icon (builtins_icon.cpp).

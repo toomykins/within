@@ -574,6 +574,7 @@ Status opSetMode(Interp& in, Frame& f, const Ins& i) {
             e.items = std::move(each);
         }
     if (flag) {
+        e.flag = flag;
         std::vector<Value> kept;
         for (Value& v : e.items)
             if (classMatches(in, v, flag)) kept.push_back(std::move(v));
@@ -628,6 +629,9 @@ bool nextOfType(Interp& in, Enum& e, Value& out) {
     return false;
 }
 
+// Removing an entry leaves the snapshot intact, but del() clears references even in saved pairs.
+bool deletedEntry(const Value& v) { return v.isHeap() && !v.isString() && !v.isList() && v.datum()->deleted(); }
+
 Status opModeDispatch(Interp& in, Frame& f, const Ins&) {
     if (!f.enums || f.enums->empty()) return in.defect(f, "MODE-dispatch with no active enumerator");
     Enum& e = f.enums->back();
@@ -643,14 +647,20 @@ Status opModeDispatch(Interp& in, Frame& f, const Ins&) {
         }
         return Status::Ok;
     }
-    if (e.pos < e.items.size()) {
-        f.push(e.items[e.pos++]);
+    while (e.pos < e.items.size()) {
+        const Value& v = e.items[e.pos++];
+        if (deletedEntry(v)) {
+            if (e.flag) continue;  // null does not match a class mask
+            f.push(Value());
+        } else {
+            f.push(v);
+        }
         f.condFlag = true;
-    } else {
-        f.push(Value());
-        f.condFlag = false;
-        f.enums->pop_back();
+        return Status::Ok;
     }
+    f.push(Value());
+    f.condFlag = false;
+    f.enums->pop_back();
     return Status::Ok;
 }
 
@@ -681,7 +691,7 @@ Status opAssocFetch(Interp& in, Frame& f, const Ins& i) {
                     e.vals.push_back(l->role() == List::kVars ? in.varsEntry(l, k) : l->assocGet(k));
             }
         }
-        if (e.pos && e.pos <= e.vals.size()) val = e.vals[e.pos - 1];
+        if (e.pos && e.pos <= e.vals.size() && !deletedEntry(e.vals[e.pos - 1])) val = e.vals[e.pos - 1];
     }
     return in.storeRef(f, *f.code, static_cast<int32_t>(i.a), std::move(val));
 }

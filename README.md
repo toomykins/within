@@ -44,11 +44,11 @@ An optional bridge for Space Station 14 clients is planned for a subsequent rele
 ## Building
 
 The build requires a C++20 compiler, CMake 3.20 or later, and Ninja. The SQLite
-development files are optional; `/database` is unavailable without them. `world.Export` runs `curl` as a separate
-program.
+development files enable `/database`. The libjpeg development files enable JPEG pixel reads, which can be
+disabled with `-DWITHIN_JPEG=OFF`. Both libraries are optional. `world.Export` runs `curl` as a separate program.
 
 ```bash
-sudo apt-get install build-essential cmake ninja-build libsqlite3-dev curl
+sudo apt-get install build-essential cmake ninja-build libsqlite3-dev libjpeg-dev curl
 cmake -G Ninja -S . -B build
 ninja -C build
 ctest --test-dir build --output-on-failure

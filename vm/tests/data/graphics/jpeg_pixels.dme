@@ -1,0 +1,10 @@
+/proc/pixels(icon/picture)
+    world.log << "size [picture.Width()] x [picture.Height()]"
+    for(var/point in list(list(1,1),list(16,8),list(0,0),list(17,9)))
+        var/p = picture.GetPixel(point[1],point[2])
+        world.log << "[point[1]] [point[2]] null=[isnull(p)] rgb=[p]"
+
+/world/New()
+    ..()
+    pixels(icon('icons/a.jpg'))
+    del(world)

@@ -1,0 +1,24 @@
+/world/Error(exception/e)
+    world.log << "error [e.name]"
+
+/proc/divide(rhs)
+    var/generator/g = generator("num", 4, 4)
+    try
+        var/generator/h = g / rhs
+        world.log << "divide null=[isnull(h)] result=[h?.Rand()]"
+    catch(var/exception/e)
+        world.log << "caught [e.name]"
+    try
+        g /= rhs
+        world.log << "assign null=[isnull(g)] result=[g?.Rand()]"
+    catch(var/exception/e2)
+        world.log << "caught assignment [e2.name]"
+
+/world/New()
+    ..()
+    divide(2)
+    divide(generator("num", 2, 2))
+    divide(0)
+    divide(null)
+    divide("hello")
+    del(world)

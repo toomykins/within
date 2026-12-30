@@ -25,6 +25,9 @@
 #include "program.h"
 #include "security.h"
 #include "ss13.h"
+#ifdef WITHIN_HAVE_JPEG
+#include "jpeg/jpeg.h"
+#endif
 #ifdef WITHIN_HAVE_NETCLIENT
 #include "netclient/netclient.h"
 #endif
@@ -159,6 +162,9 @@ constexpr const char* kUsage =
     "  -boot                           the default action; accepted and ignored\n";
 
 int main(int argc, char** argv) {
+#ifdef WITHIN_HAVE_JPEG
+    jpeg::install();
+#endif
     Options opt("within_vmrun", kUsage, argc, argv);
     int64_t ticks = 100000;
     bool stats = false, vars = false, tasksAtEnd = false, tickStats = false;

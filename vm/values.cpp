@@ -276,7 +276,7 @@ Status arith(Interp& in, Frame& f, ArithKind k, const Value& a0, const Value& b,
             matrixArith(in, f, static_cast<int>(k), a0, b, compound, out, ms))
             return ms;
         if (iconArith(in, f, static_cast<int>(k), compound, a0, b, out, ms)) return ms;
-        if (generatorArith(in, static_cast<int>(k), a0, b, compound, out)) return Status::Ok;
+        if (generatorArith(in, f, static_cast<int>(k), a0, b, compound, out)) return Status::Ok;
     }
     // A datum on the left dispatches to its own operator proc: `+=` prefers operator+= and falls back to operator+.
     if (a0.isHeap() && !a0.isString() && !a0.isList()) {

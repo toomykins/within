@@ -1258,7 +1258,7 @@ bool generatorNeg(Interp& in, const Value& v, Value& out) {
 }
 
 // A generator on the left of + - * / makes a new one, or changes the left one if the operator is compound.
-bool generatorArith(Interp& in, int kind, const Value& a, const Value& b, bool compound, Value& out) {
+bool generatorArith(Interp& in, Frame& f, int kind, const Value& a, const Value& b, bool compound, Value& out) {
     const Gen* g = generatorOf(in, a);
     if (!g) return false;
     const Gen* r = generatorOf(in, b);
@@ -1269,7 +1269,19 @@ bool generatorArith(Interp& in, int kind, const Value& a, const Value& b, bool c
     n.kind = g->kind;
     n.op = kind == AK_ADD ? '+' : kind == AK_SUB ? '-' : kind == AK_DIV ? '/' : '*';
     if (square) r = g;
-    if (kind == AK_DIV && (!b.isNumber() || b.num() == 0)) return true;
+    if (kind == AK_DIV && (!b.isNumber() || b.num() == 0)) {
+        // The native operator reports the error and returns to the caller's try block.
+        std::string message = "Division by zero";
+        if (!b.isNumber()) {
+            std::string shown = faultText(generatorShown(in, *g));
+            if (shown.size() > 30) shown.replace(30, std::string::npos, "...");
+            message = "Undefined operation: " + shown + (compound ? " /= " : " / ") + in.dmOperand(b);
+        }
+        if (compound) out = a;
+        ++in.stats.faults;
+        in.reportFault(&f, message);
+        return true;
+    }
     n.nodes = g->nodes + 1 + (r ? r->nodes : 0);
     if (n.nodes > kMaxGeneratorNodes) return true;
     if (!r && !generatorOperand(in, b, n)) return true;

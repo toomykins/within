@@ -1,0 +1,20 @@
+/datum/item delete=0 sleep=0 null=0
+visits=3 len=2
+/datum/item delete=0 sleep=1 null=0
+visits=3 len=2
+/datum/item delete=1 sleep=0 null=1
+visits=3 len=3
+/datum/item delete=1 sleep=1 null=1
+visits=3 len=3
+/obj/item delete=0 sleep=0 null=0
+visits=3 len=2
+/obj/item delete=0 sleep=1 null=0
+visits=3 len=2
+/obj/item delete=1 sleep=0 null=1
+visits=3 len=3
+/obj/item delete=1 sleep=1 null=1
+visits=3 len=3
+one=0
+two=1
+three=0
+typed null=0

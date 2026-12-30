@@ -30,6 +30,9 @@
 #include "opcodes.h"
 #include "program.h"
 #include "text.h"
+#ifdef WITHIN_HAVE_JPEG
+#include "jpeg/jpeg.h"
+#endif
 #ifdef WITHIN_HAVE_NETCLIENT
 #include "netclient/netclient.h"
 #endif
@@ -542,7 +545,20 @@ TEST(world_config_and_system_type) {
     unsetenv("WITHIN_TEST_UNSET");
     world("world/worldcfg");
 }
+TEST(generator_division) { world("language/gen_divide"); }
+#ifdef WITHIN_HAVE_JPEG
+TEST(jpeg_read_pixels) {
+    jpeg::install();
+    // A failed decode must leave the VM usable for the next icon.
+    const uint8_t header[] = {0xff, 0xd8};
+    vm::icon::Data image;
+    CHECK(!vm::icon::parse(header, image));
+    CHECK(image.states.empty());
+    world("graphics/jpeg_pixels");
+}
+#endif
 TEST(world_lists) { world("lists/lists"); }
+TEST(world_iterator_delete) { world("lists/iterator_delete"); }
 TEST(world_control) { world("language/control"); }
 TEST(world_calls) { world("calls/calls"); }
 TEST(world_errors) { world("errors/errors"); }

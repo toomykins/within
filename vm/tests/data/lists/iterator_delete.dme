@@ -1,0 +1,42 @@
+// Removing an entry leaves the saved iteration value alone. Deleting its datum clears it.
+/datum/item
+/obj/item
+
+/proc/visit(kind, erase, pause)
+    var/item = new kind
+    var/list/items = list("before", item, "after")
+    var/n = 0
+    for(var/x in items)
+        n++
+        if(n == 1)
+            if(erase)
+                del(item)
+            else
+                items -= item
+            if(pause)
+                sleep(1)
+        if(n == 2)
+            world.log << "[kind] delete=[erase] sleep=[pause] null=[isnull(x)]"
+    world.log << "visits=[n] len=[items.len]"
+
+/world/New()
+    ..()
+    for(var/k in list(/datum/item, /obj/item))
+        visit(k, 0, 0)
+        visit(k, 0, 1)
+        visit(k, 1, 0)
+        visit(k, 1, 1)
+    var/datum/item/D = new
+    var/list/assoc = list("one" = 1, "two" = D, "three" = 3)
+    for(var/key, value in assoc)
+        if(key == "one")
+            del(D)
+        world.log << "[key]=[isnull(value)]"
+    var/obj/item/A = new
+    var/obj/item/B = new
+    var/list/typed = list(A, B)
+    for(var/obj/item/O in typed)
+        if(O == A)
+            del(B)
+        world.log << "typed null=[isnull(O)]"
+    del(world)

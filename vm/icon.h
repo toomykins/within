@@ -59,6 +59,9 @@ private:
 };
 using CellPtr = std::shared_ptr<Cell>;
 
+// An optional decoder installed by the host before loading a world.
+inline CellPtr (*decodeJpeg)(std::span<const uint8_t>) = nullptr;
+
 struct State {
     std::string name;
     int dirs = 1, frames = 1;
