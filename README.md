@@ -14,6 +14,10 @@ in every world: names from its built-in library and, in many cases, a few short 
 
 ## Project status
 
+[Within 0.1.0 for Linux x86-64](https://github.com/toomykins/within/releases/tag/v0.1.0) is an experimental
+prerelease. The archive includes a small example world and instructions for running it locally. See the
+[compatibility results, CPU timings and two-player game test](docs/results/0.1.0/summary.md).
+
 Within is at an early stage of development. It runs [/vg/station](https://github.com/vgstation-coders/vgstation13), a
 large Space Station 13 codebase, and test rounds have been played with [Fugue](https://github.com/toomykins/fugue) as
 the client. It has not yet been used to host a public server. Differences from DreamDaemon should be expected; the most

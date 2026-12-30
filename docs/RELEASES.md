@@ -4,6 +4,7 @@ Each release records the server build, compatibility with DreamDaemon, CPU time 
 
 | Build | Reference | Cases retained | Live check | Report |
 |---|---|---:|---|---|
+| [0.1.0](https://github.com/toomykins/within/releases/tag/v0.1.0) · experimental | 516.1684 | 810 / 810 | Two Assistants exchanged a toolbox and one reconnected | [Results and limitations](results/0.1.0/summary.md) |
 | [33549a3](https://github.com/toomykins/within/tree/33549a3ab8d0c8d289f616da2a84792bf5f26442) · initial baseline | 516.1684 | 810 / 810 | Joined as Assistant and moved | [Results and limitations](results/33549a3/summary.md) |
 
 ## Reading the numbers
