@@ -1,0 +1,17 @@
+// Chunks of work with a sleep between; see tight.dme.
+/proc/bump(x)
+	return x + 1
+
+/proc/work(n)
+	var/s = 0
+	for(var/i = 1 to n)
+		s = bump(s)
+	return s
+
+/world/New()
+	var/r
+	for(var/k = 1 to 30)
+		r = work(300000)
+		sleep(1)
+	world.log << "RESULT=[r]"
+	del(src)

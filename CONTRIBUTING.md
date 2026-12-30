@@ -46,3 +46,8 @@ to `devEnv()` in the code. They have no effect in other builds.
 
 Within is developed in a separate repository and published here. Accepted changes are transferred to that repository with
 attribution to their author.
+
+## Release verification
+
+For each release, follow the [measurement checklist](docs/RELEASES.md#release-checklist) and link the new report in
+the release notes. The comparison tool and its tests are documented in [Release measurements](docs/RELEASES.md).

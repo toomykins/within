@@ -24,3 +24,5 @@ jobs:
           ninja -C build -j2
       - name: Test
         run: ctest --test-dir build --no-tests=error --output-on-failure
+      - name: Test release measurement checks
+        run: python3 -B tools/test_measure.py

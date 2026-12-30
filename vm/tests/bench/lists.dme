@@ -1,0 +1,19 @@
+// Chunks of work with a sleep between; see tight.dme.
+/proc/work(n)
+	var/list/L = list()
+	for(var/i = 1 to n)
+		L += i
+	var/s = 0
+	for(var/x in L)
+		s += x
+	for(var/i = 1 to L.len)
+		s += L[i]
+	return s
+
+/world/New()
+	var/r
+	for(var/k = 1 to 30)
+		r = work(100000)
+		sleep(1)
+	world.log << "RESULT=[r]"
+	del(src)

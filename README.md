@@ -120,6 +120,7 @@ A world specified with `-dmb` or `-worlddir` listens on 127.0.0.1 only, unless a
 
 ## Further documentation
 
+* [Release measurements](docs/RELEASES.md) for DM compatibility, CPU time and live server checks
 * [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the structure of the code
 * [CONTRIBUTING.md](CONTRIBUTING.md): testing, and reporting differences from DreamDaemon
 * [SECURITY.md](SECURITY.md): considerations before making a server reachable by others
