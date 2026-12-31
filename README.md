@@ -14,9 +14,9 @@ in every world: names from its built-in library and, in many cases, a few short 
 
 ## Project status
 
-[Within 0.1.0 for Linux x86-64](https://github.com/toomykins/within/releases/tag/v0.1.0) is an experimental
+[Within 0.1.1 for Linux x86-64](https://github.com/toomykins/within/releases/tag/v0.1.1) is an experimental
 prerelease. The archive includes a small example world and instructions for running it locally. See the
-[compatibility results, CPU timings and two-player game test](docs/results/0.1.0/summary.md).
+[compatibility results, CPU timings and a game sample](docs/results/0.1.1/summary.md).
 
 Within is at an early stage of development. It runs [/vg/station](https://github.com/vgstation-coders/vgstation13), a
 large Space Station 13 codebase, and test rounds have been played with [Fugue](https://github.com/toomykins/fugue) as
@@ -31,9 +31,8 @@ An optional bridge for Space Station 14 clients is planned for a subsequent rele
 ### Known limitations
 
 * Only Linux on x86-64 is supported.
-* Players with a BYOND account are treated as guests unless the server runs with `-hub-verify`, in which case
-  `hub.byond.com` certifies each of them, or unless a trusted bridge identifies them (`-bridge-secret`). Please read
-  [SECURITY.md](SECURITY.md) before opening a port.
+* Players with a BYOND account are certified by `hub.byond.com`, as with DreamDaemon. While it cannot be reached, only
+  guests can join. Please read [SECURITY.md](SECURITY.md) before opening a port.
 * Worlds are not announced on the BYOND hub, so players must be given the server's address. Within reports this at
   startup unless `-invisible` is given.
 * Savefiles are stored on disk beside the world in DreamDaemon's own format. Each server can read files written by the
@@ -42,7 +41,8 @@ An optional bridge for Space Station 14 clients is planned for a subsequent rele
   built for DreamDaemon are 32-bit and must be rebuilt.
 * The `_dm_db_*` procs, which DreamDaemon provides for MySQL, do not establish a connection. `/database`, which uses
   SQLite, is supported.
-* DM code runs on a single thread. Networking runs on a separate thread.
+* DM code runs on a single thread. Networking runs on a separate thread, and `del()` uses up to seven more to find the
+  references that remain.
 * Within does not compile DM. DreamMaker is required for that purpose.
 
 ## Building
@@ -97,7 +97,7 @@ signal SIGUSR1 reboots the world.
 | `-invisible`, `-public`, `-private` | Sets `world.visibility`; there is no other effect |
 | `-once` | Exits when the last player has left |
 | `-quiet`, `-nologdates`, `-verbose`, `-core`, `-version` | As in DreamDaemon |
-| `-close`, `-map-threads N`, `-nowebclient`, `-webclient`, `-profile`, `-trace`, `-unsafe_diag` | Accepted without effect; a message states this |
+| `-close`, `-map-threads N`, `-nowebclient`, `-webclient`, `-trace`, `-unsafe_diag`, `-profile` without a file | Accepted without effect; a message states this |
 | `-cgi`, `-console`, `-home`, `-suid`, `-suidself` | Refused |
 
 ### Additional options
@@ -105,10 +105,11 @@ signal SIGUSR1 reboots the world.
 | Option | Description |
 |---|---|
 | `-listen HOST:PORT`, `-addr HOST` | The address on which to listen. IPv6 is supported (`[::]:PORT`) |
-| `-hub-verify` | Has `hub.byond.com` certify each login with a BYOND account, and refuses those it does not certify |
+| `-no-hub-verify` | Lets remote players with a BYOND account in as guests. By default `hub.byond.com` certifies each of them, and those it does not certify are refused (`-hub-verify`) |
 | `-bridge-secret FILE` | Accepts player identities from a bridge that knows the secret in FILE. The world's requests to byond.com about those players are answered locally |
 | `-memlimit auto\|off\|NN%\|SIZE` | The limit on resident memory. `auto`, the default, is 70% of the machine's memory |
 | `-worldlog off\|stderr\|stdout\|FILE`, `-worldlog-rate N` | The destination of the world's output, and the maximum number of lines per second |
+| `-profile FILE` | Writes a CPU profile of the server by DM procedure and instruction. `tools/dmprofile.py` reads it. The word after `-profile` is taken as the file, so a port or a world there is refused; as the last argument, or before another option, `-profile` has no effect |
 | `-no-export-net` | Prevents `world.Export` from making network requests |
 | `-dmb FILE`, `-rsc FILE`, `-worlddir DIR` | Specifies the world and its resources by name, or the directory that contains a single world |
 

@@ -4,6 +4,7 @@ The table compares Within on the same [naptime server suite](https://github.com/
 
 | Build | Reference | Stock passes retained | FAIL | ERROR | XFAIL | XPASS | Report |
 |---|---|---:|---:|---:|---:|---:|---|
+| [0.1.1](https://github.com/toomykins/within/releases/tag/v0.1.1) · experimental | 516.1684 | 810 / 810 | 0 | 1 | 161 | 32 | [Results](results/0.1.1/summary.md) |
 | [0.1.0](https://github.com/toomykins/within/releases/tag/v0.1.0) · experimental | 516.1684 | 810 / 810 | 0 | 1 | 154 | 39 | [Results](results/0.1.0/summary.md) |
 | [33549a3](https://github.com/toomykins/within/tree/33549a3ab8d0c8d289f616da2a84792bf5f26442) · baseline | 516.1684 | 810 / 810 | 2 | 1 | 152 | 39 | [Results](results/33549a3/summary.md) |
 
@@ -11,7 +12,7 @@ The table compares Within on the same [naptime server suite](https://github.com/
 
 A retained case is one that passes on DreamDaemon and on the other server with the same sequence of check locations and outcomes. Only cases that stock passes enter the denominator. This lets two servers be compared even when one reports a different engine version and the suite classifies known failures differently. Passing a check can still allow multiple valid values.
 
-The remaining columns count cases that naptime classifies as failures (FAIL), errors (ERROR), expected failures (XFAIL) and unexpected passes (XPASS) on Within. These counts cover the full suite. In 0.1.0, two failures became expected failures because the results now match DreamDaemon. The error concerns a case that also fails on DreamDaemon, so it falls outside the 810 passing cases.
+The remaining columns count cases that naptime classifies as failures (FAIL), errors (ERROR), expected failures (XFAIL) and unexpected passes (XPASS) on Within. These counts cover the full suite. In 0.1.0, two failures became expected failures because the results now match DreamDaemon. In 0.1.1, seven unexpected passes did so for the same reason. The error concerns a case that also fails on DreamDaemon, so it falls outside the 810 passing cases.
 
 Compare rows that use the same reference build and suite revision. An unexpected pass can differ from behavior a game relies on. Each report lists skipped, unsupported and unavailable cases separately.
 
@@ -32,7 +33,7 @@ ctest --test-dir build --output-on-failure --no-tests=error
 python3 -B tools/test_measure.py
 STOCK=/opt/byond
 CPU=6
-PREVIOUS=docs/results/33549a3/cases.txt
+PREVIOUS=docs/results/0.1.0/cases.txt
 OUTPUT=../results-$(git rev-parse --short HEAD)
 python3 tools/measure.py --within build/within_d --byond "$STOCK" \
   --naptime ../naptime --previous "$PREVIOUS" --cpu "$CPU" --out "$OUTPUT"
