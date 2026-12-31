@@ -1,0 +1,245 @@
+/datum/y r1
+  0 ERROR Cannot read .s line 
+  0 | proc name: r1 (/datum/y/proc/r1)
+  0 |   usr: null
+  0 |   src: 
+  0 |   call stack:
+  0 | r1()
+  0 | world: New()
+  0 | 
+  0 got null
+  0 tick
+/datum/y r2
+  1 ERROR Cannot modify null.s. line 
+  1 | proc name: r2 (/datum/y/proc/r2)
+  1 |   usr: null
+  1 |   src: 
+  1 |   call stack:
+  1 | r2()
+  1 | world: New()
+  1 | 
+  1 got null
+  1 tick
+/datum/y r3
+  2 ERROR Cannot read .type line 
+  2 | proc name: r3 (/datum/y/proc/r3)
+  2 |   usr: null
+  2 |   src: 
+  2 |   call stack:
+  2 | r3()
+  2 | world: New()
+  2 | 
+  2 got null
+  2 tick
+/datum/y r4
+  3 ERROR Cannot read .vars line 
+  3 | proc name: r4 (/datum/y/proc/r4)
+  3 |   usr: null
+  3 |   src: 
+  3 |   call stack:
+  3 | r4()
+  3 | world: New()
+  3 | 
+  3 got null
+  3 tick
+/datum/y r5
+  4 ERROR Cannot read .s line 
+  4 | proc name: r5 (/datum/y/proc/r5)
+  4 |   usr: null
+  4 |   src: 
+  4 |   call stack:
+  4 | r5()
+  4 | world: New()
+  4 | 
+  4 got null
+  4 tick
+/datum/y r6
+  5 1 1 1 0 0 0 0 0 1 0 1
+  5 got 0
+  5 tick
+/datum/y r7
+  6 ERROR Cannot read .s line 
+  6 | proc name: r7 (/datum/y/proc/r7)
+  6 |   usr: null
+  6 |   src: 
+  6 |   call stack:
+  6 | r7()
+  6 | world: New()
+  6 | 
+  6 got null
+  6 tick
+/datum/y r8
+  7 ERROR Cannot read .v line 
+  7 | proc name: r8 (/datum/y/proc/r8)
+  7 |   usr: null
+  7 |   src: 
+  7 |   call stack:
+  7 | r8()
+  7 | world: New()
+  7 | 
+  7 got null
+  7 tick
+/datum/y r9
+  8 ERROR Cannot read .s line 
+  8 | proc name: r9 (/datum/y/proc/r9)
+  8 |   usr: null
+  8 |   src: 
+  8 |   call stack:
+  8 | r9()
+  8 | world: New()
+  8 | 
+  8 got null
+  8 tick
+/datum/y r10
+  9 ERROR Cannot execute .r1(). line 
+  9 | proc name: r10 (/datum/y/proc/r10)
+  9 |   usr: null
+  9 |   src: 
+  9 |   call stack:
+  9 | r10()
+  9 | world: New()
+  9 | 
+  9 got null
+  9 tick
+/datum/y r11
+  10 ERROR Cannot execute .r1(). line 
+  10 | proc name: r11 (/datum/y/proc/r11)
+  10 |   usr: null
+  10 |   src: 
+  10 |   call stack:
+  10 | r11()
+  10 | world: New()
+  10 | 
+  10 got null
+  10 tick
+/datum/y r12
+  11 got 1
+  11 tick
+/datum/y r13
+  12 got null
+  12 tick
+/datum/y r14
+BUG: Del(ref type=34)
+  13 ERROR bad del line 
+  13 | proc name: r14 (/datum/y/proc/r14)
+  13 |   usr: null
+  13 |   src: 
+  13 |   call stack:
+  13 | r14()
+  13 | world: New()
+  13 | 
+  13 got null
+  13 tick
+/datum/y r15
+  14 ERROR type mismatch: 0 +  line 
+  14 | proc name: r15 (/datum/y/proc/r15)
+  14 |   usr: null
+  14 |   src: 
+  14 |   call stack:
+  14 | r15()
+  14 | world: New()
+  14 | 
+  14 got null
+  14 tick
+/datum/y r16
+  15 ERROR Cannot read .v line 
+  15 | proc name: r16 (/datum/y/proc/r16)
+  15 |   usr: null
+  15 |   src: 
+  15 |   call stack:
+  15 | r16()
+  15 | world: New()
+  15 | 
+  15 got null
+  15 tick
+/obj/x r1
+  16 ERROR Cannot read .s line 
+  16 | proc name: r1 (/obj/x/proc/r1)
+  16 |   usr: null
+  16 |   src: 
+  16 |   call stack:
+  16 | r1()
+  16 | world: New()
+  16 | 
+  16 got null
+  16 tick
+/obj/x r2
+  17 ERROR Cannot read .loc line 
+  17 | proc name: r2 (/obj/x/proc/r2)
+  17 |   usr: null
+  17 |   src: 
+  17 |   call stack:
+  17 | r2()
+  17 | world: New()
+  17 | 
+  17 got null
+  17 tick
+/obj/x r3
+  18 ERROR Cannot modify null.loc. line 
+  18 | proc name: r3 (/obj/x/proc/r3)
+  18 |   usr: null
+  18 |   src: 
+  18 |   call stack:
+  18 | r3()
+  18 | world: New()
+  18 | 
+  18 got null
+  18 tick
+/obj/x r4
+  19 ERROR Cannot read .name line 
+  19 | proc name: r4 (/obj/x/proc/r4)
+  19 |   usr: null
+  19 |   src: 
+  19 |   call stack:
+  19 | r4()
+  19 | world: New()
+  19 | 
+  19 got null
+  19 tick
+/obj/x r5
+  20 ERROR Cannot read .loc line 
+  20 | proc name: r5 (/obj/x/proc/r5)
+  20 |   usr: null
+  20 |   src: 
+  20 |   call stack:
+  20 | r5()
+  20 | world: New()
+  20 | 
+  20 got null
+  20 tick
+/obj/x r6
+  21 got null
+  21 tick
+/obj/x r7
+  22 done
+  22 got null
+  22 tick
+/obj/x r8
+  23 ERROR Cannot read .contents line 
+  23 | proc name: r8 (/obj/x/proc/r8)
+  23 |   usr: null
+  23 |   src: 
+  23 |   call stack:
+  23 | r8()
+  23 | world: New()
+  23 | 
+  23 got null
+  23 tick
+/obj/x r9
+  24 ERROR Cannot modify null.icon_state. line 
+  24 | proc name: r9 (/obj/x/proc/r9)
+  24 | 
+  24 got null
+  24 tick
+/obj/x r10
+  25 on
+  25 on2
+  25 got null
+  25 tick
+/obj/x r11
+  26 ERROR Cannot read .contents line 
+  26 | proc name: r11 (/obj/x/proc/r11)
+  26 | 
+  26 got null
+  26 tick
+end

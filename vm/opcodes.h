@@ -5,8 +5,8 @@
 namespace within::vm {
 
 inline constexpr uint16_t kOpUnknown = 0x1ff;
-inline constexpr uint16_t kNoTarget = 1;    // where a branch to no instruction leads, and the end of a body
-inline constexpr uint16_t kNoOperands = 2;  // the stack holds fewer operands than the instruction takes
+inline constexpr uint8_t kNoTarget = 1;    // where a branch to no instruction leads, and the end of a body
+inline constexpr uint8_t kNoOperands = 2;  // the stack holds fewer operands than the instruction takes
 
 enum Op : uint16_t {
     OP_END = 0x00,

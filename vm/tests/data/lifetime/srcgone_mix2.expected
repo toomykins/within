@@ -1,0 +1,1594 @@
+round 0
+  0 /datum p3 49 in the c
+  0 t9 null
+  0 /datum p1 48 in the c
+  0 t3 the c u null
+  0 new 47
+  0 /datum/a p3 46 in /datum/a
+  0 t54
+  0.2 /datum/a p2 45 in /datum/a
+  0.2 /datum p5 44 in /datum/a
+  0.2 t33
+  0.2 /datum p4 43 in the c
+  0.2 t14
+  0.2 /datum p1 42 in /datum/a
+  0.2 t3 /datum/a u null
+  0.2 new 41
+  0.2 /datum/a p3 40 in /datum/a
+  0.2 t54
+  0.2 t56 /datum/a u The d
+  0.2 /datum p3 39 in /datum/a
+  0.2 t9 null
+  0.2 /datum p1 38 in /datum/a
+  0.2 t3 /datum/a u The d
+  0.2 new 37
+  0.2 /datum/a p3 36 in /datum/a
+  0.2 t54
+  0.4 t50 got t36
+  0.4 t52 /datum/a /datum/a
+  0.4 /datum p2 35 in /datum/a
+  0.4 t6 /datum/a
+  0.4 t6 null
+  0.4 t6 /datum/a
+  0.4 new 34
+  0.4 /datum p1 33 in /datum/a
+  0.4 t3 /datum/a u null
+  0.4 new 32
+  0.4 /datum/a p3 31 in /datum/a
+  0.4 t54
+  0.4 t56 /datum/a u The d
+  0.4 /datum p3 30 in /datum/a
+  0.4 t9 null
+  0.4 /datum p1 29 in /datum/a
+  0.4 t3 /datum/a u The d
+  0.4 new 28
+  0.4 /datum/a p3 27 in /datum/a
+  0.4 t54
+  0.4 t56 /datum/a u The d
+  0.4 /datum p3 26 in /datum/a
+  0.4 t9 null
+  0.4 /datum p1 25 in /datum/a
+  0.4 t3 /datum/a u The d
+  0.4 new 24
+  0.4 /datum/a p3 23 in /datum/a
+  0.4 t54
+  0.6 t56 /datum/a u The d
+  0.6 /datum p3 22 in /datum/a
+  0.6 t9 null
+  0.6 /datum p1 21 in /datum/a
+  0.6 t3 /datum/a u The d
+  0.6 new 20
+  0.6 /datum/a p3 19 in /datum/a
+  0.6 t54
+  0.6 t56 /datum/a u The d
+  0.6 /datum p3 18 in /datum/a
+  0.6 t9 null
+  0.6 /datum p1 17 in /datum/a
+  0.6 t3 /datum/a u The d
+  0.6 new 16
+  0.6 /datum/a p3 15 in /datum/a
+  0.6 t54
+  0.6 t56 /datum/a u The d
+  0.6 /datum p3 14 in /datum/a
+  0.6 t9 null
+  0.6 /datum p1 13 in /datum/a
+  0.6 t3 /datum/a u The d
+  0.6 new 12
+  0.6 /datum/a p3 11 in /datum/a
+  0.6 t54
+  0.8 t56 /datum/a u The d
+  0.8 /datum p3 10 in /datum/a
+  0.8 t9 null
+  0.8 /datum p1 9 in /datum/a
+  0.8 t3 /datum/a u The d
+  0.8 new 8
+  0.8 /datum/a p3 7 in /datum/a
+  0.8 t54
+  0.8 t56 /datum/a u The d
+  0.8 /datum p3 6 in /datum/a
+  0.8 t9 null
+  0.8 /datum p1 5 in /datum/a
+  0.8 t3 /datum/a u The d
+  0.8 new 4
+  0.8 /datum/a p3 3 in /datum/a
+  0.8 t54
+  0.8 t56 /datum/a u The d
+  0.8 /datum p3 2 in /datum/a
+  0.8 t9 null
+  0.8 /datum p1 1 in /datum/a
+  0.8 t3 /datum/a u The d
+  0.8 new 0
+  0.8 release t110
+  0.8 t109 got null
+  0.8 t114
+  0.8 release t110
+  0.8 t109 got null
+  0.8 t114
+  0.8 release t110
+  0.8 t109 got null
+  0.8 t114
+  0.8 release t110
+  0.8 t109 got null
+  0.8 t114
+  0.8 release t110
+  0.8 t109 got null
+  0.8 t114
+  0 r0.0 ends null
+  0.8 release t110
+  0.8 t109 got null
+  0.8 t114
+  0.8 release t110
+  0.8 t109 got null
+  0.8 t114
+  0.8 release t110
+  0.8 t109 got null
+  0.8 t114
+  0.8 t5
+  0.8 t108
+  0.2 r0.1 ends null
+  0.8 release t110
+  0.8 t109 got null
+  0.8 t114
+  0.8 release t110
+  0.8 t109 got null
+  0.8 t114
+  0.8 release t110
+  0.8 t109 got null
+  0.8 t114
+  0.8 release t110
+  0.8 t109 got null
+  0.8 t114
+  0.8 t17 got t4
+runtime error: 
+  0.2 r0.2 ends null
+  1.6 t23 null
+  5 /datum/a null null null null null
+round 1
+  5 /datum/a p3 49 in /datum/a
+  5 t54
+  5 /obj/c p2 48 in the c
+  5 t85 null
+  5.2 t56 /datum/a u null
+  5.2 /datum p3 47 in /datum/a
+  5.2 t9 null
+  5.2 /datum p1 46 in /datum/a
+  5.2 t3 /datum/a u null
+  5.2 new 45
+  5.2 /datum p3 44 in the c
+  5.2 t9 null
+  5.2 /datum p1 43 in the c
+  5.2 t3 the c u The d
+  5.2 new 42
+  5.2 /datum p3 41 in the c
+  5.2 t9 null
+  5.2 /datum p1 40 in the c
+  5.2 t3 the c u The d
+  5.2 new 39
+  5.2 /datum p3 38 in the c
+  5.2 t9 null
+  5.2 /datum p1 37 in the c
+  5.2 t3 the c u The d
+  5.2 new 36
+  5.2 /datum p3 35 in the c
+  5.2 t9 null
+  5.2 /datum p1 34 in the c
+  5.2 t3 the c u The d
+  5.2 new 33
+  5.2 /datum p3 32 in the c
+  5.2 t9 null
+  5.2 /datum p1 31 in the c
+  5.2 t3 the c u The d
+  5.2 new 30
+  5.2 /datum p3 29 in the c
+  5.2 t9 null
+  5.2 /datum p1 28 in the c
+  5.2 t3 the c u The d
+  5.2 new 27
+  5.2 /datum p3 26 in the c
+  5.2 t9 null
+  5.2 /datum p1 25 in the c
+  5.2 t3 the c u The d
+  5.2 new 24
+  5.2 /datum p3 23 in the c
+  5.2 t9 null
+  5.2 /datum p1 22 in the c
+  5.2 t3 the c u The d
+  5.2 new 21
+  5.2 /datum p3 20 in the c
+  5.2 t9 null
+  5.2 /datum p1 19 in the c
+  5.2 t3 the c u The d
+  5.2 new 18
+  5.2 /datum p3 17 in the c
+  5.2 t9 null
+  5.2 /datum p1 16 in the c
+  5.2 t3 the c u The d
+  5.2 new 15
+  5.2 /datum p3 14 in the c
+  5.2 t9 null
+  5.2 /datum p1 13 in the c
+  5.2 t3 the c u The d
+  5.2 new 12
+  5.2 /datum p3 11 in the c
+  5.2 t9 null
+  5.2 /datum p1 10 in the c
+  5.2 t3 the c u The d
+  5.2 new 9
+  5.2 /datum p3 8 in the c
+  5.2 t9 null
+  5.2 /datum p1 7 in the c
+  5.2 t3 the c u The d
+  5.2 new 6
+  5.2 /datum p3 5 in the c
+  5.2 t9 null
+  5.2 /datum p1 4 in the c
+  5.2 t3 the c u The d
+  5.2 new 3
+  5.2 /datum p3 2 in the c
+  5.2 t9 null
+  5.2 /datum p1 1 in the c
+  5.2 t3 the c u The d
+  5.2 new 0
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 release t110
+  5.2 t109 got null
+  5.2 t114
+  5.2 t5
+  5.2 t10
+  5.2 t11 /datum/a u null
+  5.2 t12 /datum/a u null
+  5 r1.0 ends null
+  5 r1.1 ends null
+  10 /datum/a null null null null The d
+round 2
+  10 /datum/b p2 49 in /datum/b
+  10 t65
+  10 /datum p2 48 in /datum/b
+  10 t6 The c
+  10 t6 /datum/b
+  10 t6 /datum/b
+  10 new 47
+  10 /datum p1 46 in /datum/a
+  10 t3 /datum/a u /datum/b
+  10 new 45
+  10 /datum p3 44 in the c
+  10 t9 null
+  10 /datum p1 43 in the c
+  10 t3 the c u The d
+  10 new 42
+  10 /datum p3 41 in the c
+  10 t9 null
+  10 /datum p1 40 in the c
+  10 t3 the c u The d
+  10 new 39
+  10 /datum p3 38 in the c
+  10 t9 null
+  10 /datum p1 37 in the c
+  10 t3 the c u The d
+  10 new 36
+  10 /datum p3 35 in the c
+  10 t9 null
+  10 /datum p1 34 in the c
+  10 t3 the c u The d
+  10 new 33
+  10 /datum p3 32 in the c
+  10 t9 null
+  10 /datum p1 31 in the c
+  10 t3 the c u The d
+  10 new 30
+  10 /datum p3 29 in the c
+  10 t9 null
+  10 /datum p1 28 in the c
+  10 t3 the c u The d
+  10 new 27
+  10 /datum p3 26 in the c
+  10 t9 null
+  10 /datum p1 25 in the c
+  10 t3 the c u The d
+  10 new 24
+  10 /datum p3 23 in the c
+  10 t9 null
+  10 /datum p1 22 in the c
+  10 t3 the c u The d
+  10 new 21
+  10 /datum p3 20 in the c
+  10 t9 null
+  10 /datum p1 19 in the c
+  10 t3 the c u The d
+  10 new 18
+  10 /datum p3 17 in the c
+  10 t9 null
+  10 /datum p1 16 in the c
+  10 t3 the c u The d
+  10 new 15
+  10 /datum p3 14 in the c
+  10 t9 null
+  10 /datum p1 13 in the c
+  10 t3 the c u The d
+  10 new 12
+  10 /datum p3 11 in the c
+  10 t9 null
+  10 /datum p1 10 in the c
+  10 t3 the c u The d
+  10 new 9
+  10 /datum p3 8 in the c
+  10 t9 null
+  10 /datum p1 7 in the c
+  10 t3 the c u The d
+  10 new 6
+  10 /datum p3 5 in the c
+  10 t9 null
+  10 /datum p1 4 in the c
+  10 t3 the c u The d
+  10 new 3
+  10 /datum p3 2 in the c
+  10 t9 null
+  10 /datum p1 1 in the c
+  10 t3 the c u The d
+  10 new 0
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 release t110
+  10 t109 got null
+  10 t114
+  10 t5
+  10 t108
+  10 t8
+  10 t79 after super
+  10 r2.0 ends null
+  10 r2.2 ends null
+  10.4 t63
+  10.4 t64 /datum/b u The c
+  15 null null /datum/a null null The d
+round 3
+  15 /datum p5 49 in /datum/a
+  15 t33
+  15 r3.0 ends null
+  15 /datum/a p0 48 in /datum/a
+  15 /datum/a p0 47 in /datum/a
+  15 r3.1 ends 1
+  15 /datum/a p2 46 in /datum/a
+  15 /datum p5 45 in /datum/a
+  15 t33
+  15.2 t50 got t36
+  15 r3.2 ends null
+  20 null /datum/a null null null null
+round 4
+  20.2 /datum/a p2 49 in /datum/a
+  20.2 /datum p5 48 in the c
+  20.2 t33
+  20.2 /datum p0 47 in the c
+  20.2 t1 the c u null
+  20.2 t2 the c u null
+  20.2 r4.1 ends null
+  20.2 /datum/a p3 46 in /datum/a
+  20.2 t54
+  20.2 r4.0 ends null
+  20.4 t56 /datum/a u null
+  20.4 /datum p3 45 in /datum/a
+  20.4 t9 null
+  20.4 /datum p1 44 in /datum/a
+  20.4 t3 /datum/a u null
+  20.4 new 43
+  20.4 /datum p3 42 in the c
+  20.4 t9 null
+  20.4 /datum p1 41 in the c
+  20.4 t3 the c u The d
+  20.4 new 40
+  20.4 /datum p3 39 in the c
+  20.4 t9 null
+  20.4 /datum p1 38 in the c
+  20.4 t3 the c u The d
+  20.4 new 37
+  20.4 /datum p3 36 in the c
+  20.4 t9 null
+  20.4 /datum p1 35 in the c
+  20.4 t3 the c u The d
+  20.4 new 34
+  20.4 /datum p3 33 in the c
+  20.4 t9 null
+  20.4 /datum p1 32 in the c
+  20.4 t3 the c u The d
+  20.4 new 31
+  20.4 /datum p3 30 in the c
+  20.4 t9 null
+  20.4 /datum p1 29 in the c
+  20.4 t3 the c u The d
+  20.4 new 28
+  20.4 /datum p3 27 in the c
+  20.4 t9 null
+  20.4 /datum p1 26 in the c
+  20.4 t3 the c u The d
+  20.4 new 25
+  20.4 /datum p3 24 in the c
+  20.4 t9 null
+  20.4 /datum p1 23 in the c
+  20.4 t3 the c u The d
+  20.4 new 22
+  20.4 /datum p3 21 in the c
+  20.4 t9 null
+  20.4 /datum p1 20 in the c
+  20.4 t3 the c u The d
+  20.4 new 19
+  20.4 /datum p3 18 in the c
+  20.4 t9 null
+  20.4 /datum p1 17 in the c
+  20.4 t3 the c u The d
+  20.4 new 16
+  20.4 /datum p3 15 in the c
+  20.4 t9 null
+  20.4 /datum p1 14 in the c
+  20.4 t3 the c u The d
+  20.4 new 13
+  20.4 /datum p3 12 in the c
+  20.4 t9 null
+  20.4 /datum p1 11 in the c
+  20.4 t3 the c u The d
+  20.4 new 10
+  20.4 /datum p3 9 in the c
+  20.4 t9 null
+  20.4 /datum p1 8 in the c
+  20.4 t3 the c u The d
+  20.4 new 7
+  20.4 /datum p3 6 in the c
+  20.4 t9 null
+  20.4 /datum p1 5 in the c
+  20.4 t3 the c u The d
+  20.4 new 4
+  20.4 /datum p3 3 in the c
+  20.4 t9 null
+  20.4 /datum p1 2 in the c
+  20.4 t3 the c u The d
+  20.4 new 1
+  20.4 /datum p3 0 in the c
+  20.4 t9 null
+  20.4 t10
+  20.4 t11 the c u The d
+  20.4 t12 the c u The d
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 release t110
+  20.4 t109 got null
+  20.4 t114
+  20.4 t5
+  20.4 t10
+  20.4 t11 /datum/a u null
+  20.4 t12 /datum/a u null
+  20.2 r4.2 ends null
+  25 /datum/a null null null null The d
+round 5
+  25 /datum p1 49 in the c
+  25 t3 the c u null
+  25 new 48
+  25 /datum p3 47 in the d
+  25 t9 null
+  25 /datum p1 46 in the d
+  25 t3 the d u The d
+  25 new 45
+  25 /datum p3 44 in the d
+  25 t9 null
+  25 /datum p1 43 in the d
+  25 t3 the d u The d
+  25 new 42
+  25 /datum p3 41 in the d
+  25 t9 null
+  25 /datum p1 40 in the d
+  25 t3 the d u The d
+  25 new 39
+  25 /datum p3 38 in the d
+  25 t9 null
+  25 /datum p1 37 in the d
+  25 t3 the d u The d
+  25 new 36
+  25 /datum p3 35 in the d
+  25 t9 null
+  25 /datum p1 34 in the d
+  25 t3 the d u The d
+  25 new 33
+  25 /datum p3 32 in the d
+  25 t9 null
+  25 /datum p1 31 in the d
+  25 t3 the d u The d
+  25 new 30
+  25 /datum p3 29 in the d
+  25 t9 null
+  25 /datum p1 28 in the d
+  25 t3 the d u The d
+  25 new 27
+  25 /datum p3 26 in the d
+  25 t9 null
+  25 /datum p1 25 in the d
+  25 t3 the d u The d
+  25 new 24
+  25 /datum p3 23 in the d
+  25 t9 null
+  25 /datum p1 22 in the d
+  25 t3 the d u The d
+  25 new 21
+  25 /datum p3 20 in the d
+  25 t9 null
+  25 /datum p1 19 in the d
+  25 t3 the d u The d
+  25 new 18
+  25 /datum p3 17 in the d
+  25 t9 null
+  25 /datum p1 16 in the d
+  25 t3 the d u The d
+  25 new 15
+  25 /datum p3 14 in the d
+  25 t9 null
+  25 /datum p1 13 in the d
+  25 t3 the d u The d
+  25 new 12
+  25 /datum p3 11 in the d
+  25 t9 null
+  25 /datum p1 10 in the d
+  25 t3 the d u The d
+  25 new 9
+  25 /datum p3 8 in the d
+  25 t9 null
+  25 /datum p1 7 in the d
+  25 t3 the d u The d
+  25 new 6
+  25 /datum p3 5 in the d
+  25 t9 null
+  25 /datum p1 4 in the d
+  25 t3 the d u The d
+  25 new 3
+  25 /datum p3 2 in the d
+  25 t9 null
+  25 /datum p1 1 in the d
+  25 t3 the d u The d
+  25 new 0
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 release t110
+  25 t109 got null
+  25 t114
+  25 t5
+  25 r5.0 ends 
+  25.2 r5.2 ends null
+  30 /datum/a null The d null null The d
+round 6
+  30 /datum p1 49 in /datum/b
+  30 t3 /datum/b u null
+  30 new 48
+  30 /datum p3 47 in /datum/b
+  30 t9 null
+  30 /datum p1 46 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 45
+  30 /datum p3 44 in /datum/b
+  30 t9 null
+  30 /datum p1 43 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 42
+  30 /datum p3 41 in /datum/b
+  30 t9 null
+  30 /datum p1 40 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 39
+  30 /datum p3 38 in /datum/b
+  30 t9 null
+  30 /datum p1 37 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 36
+  30 /datum p3 35 in /datum/b
+  30 t9 null
+  30 /datum p1 34 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 33
+  30 /datum p3 32 in /datum/b
+  30 t9 null
+  30 /datum p1 31 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 30
+  30 /datum p3 29 in /datum/b
+  30 t9 null
+  30 /datum p1 28 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 27
+  30 /datum p3 26 in /datum/b
+  30 t9 null
+  30 /datum p1 25 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 24
+  30 /datum p3 23 in /datum/b
+  30 t9 null
+  30 /datum p1 22 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 21
+  30 /datum p3 20 in /datum/b
+  30 t9 null
+  30 /datum p1 19 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 18
+  30 /datum p3 17 in /datum/b
+  30 t9 null
+  30 /datum p1 16 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 15
+  30 /datum p3 14 in /datum/b
+  30 t9 null
+  30 /datum p1 13 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 12
+  30 /datum p3 11 in /datum/b
+  30 t9 null
+  30 /datum p1 10 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 9
+  30 /datum p3 8 in /datum/b
+  30 t9 null
+  30 /datum p1 7 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 6
+  30 /datum p3 5 in /datum/b
+  30 t9 null
+  30 /datum p1 4 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 3
+  30 /datum p3 2 in /datum/b
+  30 t9 null
+  30 /datum p1 1 in /datum/b
+  30 t3 /datum/b u The d
+  30 new 0
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+  30 release t110
+  30 t109 got null
+  30 t114
+runtime error: Cannot execute null.p1().
+proc name: New (/world/New)
+  usr: null
+  src: world
+  call stack:
+world: New()
+  30.2 r6.0 ends null
+  30.2 r6.2 ends null
+  35 /datum/a null The c null null /datum/a
+round 7
+  35 /datum/a p0 49 in /datum/a
+  35 /datum/a p0 48 in /datum/a
+  35 r7.2 ends 1
+  35.2 /mob/d p5 47 in the d
+  35.2 t102
+  35.2 /datum p0 46 in /datum/b
+  35.2 t1 /datum/b u null
+  35.2 t2 /datum/b u null
+  35.2 t105 got null
+  35.2 /datum p5 45 in the d
+  35.2 t33
+  35.2 r7.0 ends null
+  35.2 /datum/a p2 44 in /datum/a
+  35.2 /datum p5 43 in /datum/a
+  35.2 t33
+  35.4 t50 got t36
+  35.4 t52 /datum/a /datum/a
+  35.4 /datum p2 42 in /datum/a
+  35.4 t6 /datum/a
+  35.4 t6 null
+  35.4 t6 /datum/a
+  35.4 new 41
+  35.4 /datum p1 40 in /datum/a
+  35.4 t3 /datum/a u null
+  35.4 new 39
+  35.4 /datum/a p3 38 in /datum/a
+  35.4 t54
+  35.6 t56 /datum/a u The d
+  35.6 /datum p3 37 in /datum/a
+  35.6 t9 null
+  35.6 /datum p1 36 in /datum/a
+  35.6 t3 /datum/a u The d
+  35.6 new 35
+  35.6 /datum/a p3 34 in /datum/a
+  35.6 t54
+  35.8 t56 /datum/a u The d
+  35.8 /datum p3 33 in /datum/a
+  35.8 t9 null
+  35.8 /datum p1 32 in /datum/a
+  35.8 t3 /datum/a u The d
+  35.8 new 31
+  35.8 /datum/a p3 30 in /datum/a
+  35.8 t54
+  36 t56 /datum/a u The d
+  36 /datum p3 29 in /datum/a
+  36 t9 null
+  36 /datum p1 28 in /datum/a
+  36 t3 /datum/a u The d
+  36 new 27
+  36 /datum/a p3 26 in /datum/a
+  36 t54
+  36.2 t56 /datum/a u The d
+  36.2 /datum p3 25 in /datum/a
+  36.2 t9 null
+  36.2 /datum p1 24 in /datum/a
+  36.2 t3 /datum/a u The d
+  36.2 new 23
+  36.2 /datum/a p3 22 in /datum/a
+  36.2 t54
+  36.4 t56 /datum/a u The d
+  36.4 /datum p3 21 in /datum/a
+  36.4 t9 null
+  36.4 /datum p1 20 in /datum/a
+  36.4 t3 /datum/a u The d
+  36.4 new 19
+  36.4 /datum/a p3 18 in /datum/a
+  36.4 t54
+  36.6 t56 /datum/a u The d
+  36.6 /datum p3 17 in /datum/a
+  36.6 t9 null
+  36.6 /datum p1 16 in /datum/a
+  36.6 t3 /datum/a u The d
+  36.6 new 15
+  36.6 /datum/a p3 14 in /datum/a
+  36.6 t54
+  36.8 t56 /datum/a u The d
+  36.8 /datum p3 13 in /datum/a
+  36.8 t9 null
+  36.8 /datum p1 12 in /datum/a
+  36.8 t3 /datum/a u The d
+  36.8 new 11
+  36.8 /datum/a p3 10 in /datum/a
+  36.8 t54
+  37 t56 /datum/a u The d
+  37 /datum p3 9 in /datum/a
+  37 t9 null
+  37 /datum p1 8 in /datum/a
+  37 t3 /datum/a u The d
+  37 new 7
+  37 /datum/a p3 6 in /datum/a
+  37 t54
+  37.2 t56 /datum/a u The d
+  37.2 /datum p3 5 in /datum/a
+  37.2 t9 null
+  37.2 /datum p1 4 in /datum/a
+  37.2 t3 /datum/a u The d
+  37.2 new 3
+  37.2 /datum/a p3 2 in /datum/a
+  37.2 t54
+  37.4 t56 /datum/a u The d
+  37.4 /datum p3 1 in /datum/a
+  37.4 t9 null
+  37.4 /datum p1 0 in /datum/a
+  37.4 t3 /datum/a u The d
+  37.4 t5
+  37.4 t10
+  37.4 t11 /datum/a u The d
+  37.4 t12 /datum/a u The d
+  37.4 release t110
+  37.4 t109 got null
+  37.4 t114
+  37.4 release t110
+  37.4 t109 got null
+  37.4 t114
+  37.4 release t110
+  37.4 t109 got null
+  37.4 t114
+  37.4 release t110
+  37.4 t109 got null
+  37.4 t114
+  37.4 release t110
+  37.4 t109 got null
+  37.4 t114
+  37.4 release t110
+  37.4 t109 got null
+  37.4 t114
+  37.4 release t110
+  37.4 t109 got null
+  37.4 t114
+  37.4 release t110
+  37.4 t109 got null
+  37.4 t114
+  37.4 release t110
+  37.4 t109 got null
+  37.4 t114
+  37.4 release t110
+  37.4 t109 got null
+  37.4 t114
+  37.4 t5
+  37.4 t108
+  35.2 r7.1 ends null
+  40 /datum/a null null null null The d
+round 8
+  40 /datum p1 49 in the d
+  40 t3 the d u null
+  40 new 48
+  40 /datum p3 47 in the d
+  40 t9 null
+  40 /datum p1 46 in the d
+  40 t3 the d u The d
+  40 new 45
+  40 /datum p3 44 in the d
+  40 t9 null
+  40 /datum p1 43 in the d
+  40 t3 the d u The d
+  40 new 42
+  40 /datum p3 41 in the d
+  40 t9 null
+  40 /datum p1 40 in the d
+  40 t3 the d u The d
+  40 new 39
+  40 /datum p3 38 in the d
+  40 t9 null
+  40 /datum p1 37 in the d
+  40 t3 the d u The d
+  40 new 36
+  40 /datum p3 35 in the d
+  40 t9 null
+  40 /datum p1 34 in the d
+  40 t3 the d u The d
+  40 new 33
+  40 /datum p3 32 in the d
+  40 t9 null
+  40 /datum p1 31 in the d
+  40 t3 the d u The d
+  40 new 30
+  40 /datum p3 29 in the d
+  40 t9 null
+  40 /datum p1 28 in the d
+  40 t3 the d u The d
+  40 new 27
+  40 /datum p3 26 in the d
+  40 t9 null
+  40 /datum p1 25 in the d
+  40 t3 the d u The d
+  40 new 24
+  40 /datum p3 23 in the d
+  40 t9 null
+  40 /datum p1 22 in the d
+  40 t3 the d u The d
+  40 new 21
+  40 /datum p3 20 in the d
+  40 t9 null
+  40 /datum p1 19 in the d
+  40 t3 the d u The d
+  40 new 18
+  40 /datum p3 17 in the d
+  40 t9 null
+  40 /datum p1 16 in the d
+  40 t3 the d u The d
+  40 new 15
+  40 /datum p3 14 in the d
+  40 t9 null
+  40 /datum p1 13 in the d
+  40 t3 the d u The d
+  40 new 12
+  40 /datum p3 11 in the d
+  40 t9 null
+  40 /datum p1 10 in the d
+  40 t3 the d u The d
+  40 new 9
+  40 /datum p3 8 in the d
+  40 t9 null
+  40 /datum p1 7 in the d
+  40 t3 the d u The d
+  40 new 6
+  40 /datum p3 5 in the d
+  40 t9 null
+  40 /datum p1 4 in the d
+  40 t3 the d u The d
+  40 new 3
+  40 /datum p3 2 in the d
+  40 t9 null
+  40 /datum p1 1 in the d
+  40 t3 the d u The d
+  40 new 0
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 release t110
+  40 t109 got null
+  40 t114
+  40 t5
+  40 r8.0 ends 
+  40.2 r8.2 ends null
+  45 /datum/a null /datum/b null null The d
+round 9
+  45 /datum p5 49 in /datum/b
+  45 t33
+  45 /datum p3 48 in the d
+  45 t9 null
+  45 /datum p1 47 in the d
+  45 t3 the d u null
+  45 new 46
+  45 /datum p3 45 in /datum/b
+  45 t9 null
+  45 /datum p1 44 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 43
+  45 /datum p3 42 in /datum/b
+  45 t9 null
+  45 /datum p1 41 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 40
+  45 /datum p3 39 in /datum/b
+  45 t9 null
+  45 /datum p1 38 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 37
+  45 /datum p3 36 in /datum/b
+  45 t9 null
+  45 /datum p1 35 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 34
+  45 /datum p3 33 in /datum/b
+  45 t9 null
+  45 /datum p1 32 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 31
+  45 /datum p3 30 in /datum/b
+  45 t9 null
+  45 /datum p1 29 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 28
+  45 /datum p3 27 in /datum/b
+  45 t9 null
+  45 /datum p1 26 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 25
+  45 /datum p3 24 in /datum/b
+  45 t9 null
+  45 /datum p1 23 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 22
+  45 /datum p3 21 in /datum/b
+  45 t9 null
+  45 /datum p1 20 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 19
+  45 /datum p3 18 in /datum/b
+  45 t9 null
+  45 /datum p1 17 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 16
+  45 /datum p3 15 in /datum/b
+  45 t9 null
+  45 /datum p1 14 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 13
+  45 /datum p3 12 in /datum/b
+  45 t9 null
+  45 /datum p1 11 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 10
+  45 /datum p3 9 in /datum/b
+  45 t9 null
+  45 /datum p1 8 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 7
+  45 /datum p3 6 in /datum/b
+  45 t9 null
+  45 /datum p1 5 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 4
+  45 /datum p3 3 in /datum/b
+  45 t9 null
+  45 /datum p1 2 in /datum/b
+  45 t3 /datum/b u The d
+  45 new 1
+  45 /datum p3 0 in /datum/b
+  45 t9 null
+  45 t10
+  45 t11 /datum/b u The d
+  45 t12 /datum/b u The d
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 release t110
+  45 t109 got null
+  45 t114
+  45 t5
+  45 t10
+  45 t11 the d u null
+  45 t12 the d u null
+  45 r9.2 ends null
+  45 r9.1 ends null
+  45.2 r9.0 ends null
+  50 /datum/a null null null null The d
+round 10
+  50 /datum p3 49 in /datum/b
+  50 t9 null
+  50 /datum p1 48 in /datum/b
+  50 t3 /datum/b u null
+  50 new 47
+  50 /datum p3 46 in /datum/b
+  50 t9 null
+  50 /datum p1 45 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 44
+  50 /datum p3 43 in /datum/b
+  50 t9 null
+  50 /datum p1 42 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 41
+  50 /datum p3 40 in /datum/b
+  50 t9 null
+  50 /datum p1 39 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 38
+  50 /datum p3 37 in /datum/b
+  50 t9 null
+  50 /datum p1 36 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 35
+  50 /datum p3 34 in /datum/b
+  50 t9 null
+  50 /datum p1 33 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 32
+  50 /datum p3 31 in /datum/b
+  50 t9 null
+  50 /datum p1 30 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 29
+  50 /datum p3 28 in /datum/b
+  50 t9 null
+  50 /datum p1 27 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 26
+  50 /datum p3 25 in /datum/b
+  50 t9 null
+  50 /datum p1 24 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 23
+  50 /datum p3 22 in /datum/b
+  50 t9 null
+  50 /datum p1 21 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 20
+  50 /datum p3 19 in /datum/b
+  50 t9 null
+  50 /datum p1 18 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 17
+  50 /datum p3 16 in /datum/b
+  50 t9 null
+  50 /datum p1 15 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 14
+  50 /datum p3 13 in /datum/b
+  50 t9 null
+  50 /datum p1 12 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 11
+  50 /datum p3 10 in /datum/b
+  50 t9 null
+  50 /datum p1 9 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 8
+  50 /datum p3 7 in /datum/b
+  50 t9 null
+  50 /datum p1 6 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 5
+  50 /datum p3 4 in /datum/b
+  50 t9 null
+  50 /datum p1 3 in /datum/b
+  50 t3 /datum/b u The d
+  50 new 2
+  50 /datum p3 1 in /datum/b
+  50 t9 null
+  50 /datum p1 0 in /datum/b
+  50 t3 /datum/b u The d
+  50 t5
+  50 t10
+  50 t11 /datum/b u The d
+  50 t12 /datum/b u The d
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 release t110
+  50 t109 got null
+  50 t114
+  50 t5
+  50 t10
+  50 t11 /datum/b u null
+  50 t12 /datum/b u null
+  50 r10.0 ends null
+  50 r10.2 ends null
+  55 /datum/a null /datum/a null null The d
+round 11
+  55.2 /datum p4 49 in the c
+  55.2 t14
+  55.2 /datum/b p4 48 in /datum/b
+  55.2 t80 /datum/b u null
+  55.2 t81 /datum/b u null
+  55.2 /datum p3 47 in /datum/b
+  55.2 t9 null
+  55.2 /datum p1 46 in /datum/b
+  55.2 t3 /datum/b u null
+  55.2 new 45
+  55.2 /datum/a p3 44 in /datum/a
+  55.2 t54
+  55.2 /datum p4 43 in /datum/a
+  55.2 t14
+  55.2 /datum/b p4 42 in /datum/b
+  55.2 t80 /datum/b u null
+  55.2 t81 /datum/b u null
+  55.2 /datum p3 41 in /datum/b
+  55.2 t9 null
+  55.2 /datum p1 40 in /datum/b
+  55.2 t3 /datum/b u null
+  55.2 new 39
+  55.2 /datum/a p3 38 in /datum/a
+  55.2 t54
+  55.2 /datum p0 37 in /datum/b
+  55.2 t1 /datum/b u null
+  55.2 t2 /datum/b u null
+  55.2 r11.2 ends null
+  55.4 t56 /datum/a u The d
+  55.4 /datum p3 36 in /datum/a
+  55.4 t9 null
+  55.4 /datum p1 35 in /datum/a
+  55.4 t3 /datum/a u The d
+  55.4 new 34
+  55.4 /datum/a p3 33 in /datum/a
+  55.4 t54
+  55.4 t56 /datum/a u The d
+  55.4 /datum p3 32 in /datum/a
+  55.4 t9 null
+  55.4 /datum p1 31 in /datum/a
+  55.4 t3 /datum/a u The d
+  55.4 new 30
+  55.4 /datum/a p3 29 in /datum/a
+  55.4 t54
+  55.6 t56 /datum/a u The d
+  55.6 /datum p3 28 in /datum/a
+  55.6 t9 null
+  55.6 /datum p1 27 in /datum/a
+  55.6 t3 /datum/a u The d
+  55.6 new 26
+  55.6 /datum/a p3 25 in /datum/a
+  55.6 t54
+  55.6 t56 /datum/a u The d
+  55.6 /datum p3 24 in /datum/a
+  55.6 t9 null
+  55.6 /datum p1 23 in /datum/a
+  55.6 t3 /datum/a u The d
+  55.6 new 22
+  55.6 /datum/a p3 21 in /datum/a
+  55.6 t54
+  55.8 t56 /datum/a u The d
+  55.8 /datum p3 20 in /datum/a
+  55.8 t9 null
+  55.8 /datum p1 19 in /datum/a
+  55.8 t3 /datum/a u The d
+  55.8 new 18
+  55.8 /datum/a p3 17 in /datum/a
+  55.8 t54
+  55.8 t56 /datum/a u The d
+  55.8 /datum p3 16 in /datum/a
+  55.8 t9 null
+  55.8 /datum p1 15 in /datum/a
+  55.8 t3 /datum/a u The d
+  55.8 new 14
+  55.8 /datum/a p3 13 in /datum/a
+  55.8 t54
+  56 t56 /datum/a u The d
+  56 /datum p3 12 in /datum/a
+  56 t9 null
+  56 /datum p1 11 in /datum/a
+  56 t3 /datum/a u The d
+  56 new 10
+  56 /datum/a p3 9 in /datum/a
+  56 t54
+  56 t56 /datum/a u The d
+  56 /datum p3 8 in /datum/a
+  56 t9 null
+  56 /datum p1 7 in /datum/a
+  56 t3 /datum/a u The d
+  56 new 6
+  56 /datum/a p3 5 in /datum/a
+  56 t54
+  56.2 t56 /datum/a u The d
+  56.2 /datum p3 4 in /datum/a
+  56.2 t9 null
+  56.2 /datum p1 3 in /datum/a
+  56.2 t3 /datum/a u The d
+  56.2 new 2
+  56.2 /datum/a p3 1 in /datum/a
+  56.2 t54
+  56.2 t56 /datum/a u The d
+  56.2 /datum p3 0 in /datum/a
+  56.2 t9 null
+  56.2 t10
+  56.2 t11 /datum/a u The d
+  56.2 t12 /datum/a u The d
+  56.2 release t110
+  56.2 t109 got null
+  56.2 t114
+  56.2 release t110
+  56.2 t109 got null
+  56.2 t114
+  56.2 release t110
+  56.2 t109 got null
+  56.2 t114
+  56.2 release t110
+  56.2 t109 got null
+  56.2 t114
+  56.2 release t110
+  56.2 t109 got null
+  56.2 t114
+  56.2 t5
+  56.2 t10
+  56.2 t11 /datum/b u null
+  56.2 t12 /datum/b u null
+  56.2 t82 got null
+  55.2 r11.1 ends null
+  56.2 release t110
+  56.2 t109 got null
+  56.2 t114
+  56.2 release t110
+  56.2 t109 got null
+  56.2 t114
+  56.2 release t110
+  56.2 t109 got null
+  56.2 t114
+  56.2 release t110
+  56.2 t109 got null
+  56.2 t114
+  56.2 release t110
+  56.2 t109 got null
+  56.2 t114
+  56.2 release t110
+  56.2 t109 got null
+  56.2 t114
+  56.2 t5
+  56.2 t10
+  56.2 t11 /datum/b u null
+  56.2 t12 /datum/b u null
+  56.2 t82 got null
+  56.2 t15 got null
+  55.2 r11.0 ends null
+  57 t23 null
+  60 /datum/a null null null null null
+end

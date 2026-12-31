@@ -375,8 +375,8 @@ void Interp::memoryReport(FILE* out, const MemPhases& ph) {
         for (auto& [w, v] : sleeping_) sleepingTasks += v.size();
         size_t pool = 0, pooled = 0;
         for (size_t w = 0; w < framePool_.size(); ++w) {
-            pooled += framePool_[w].size();
-            pool += framePool_[w].size() * (w * 8 + 16);
+            pooled += framePool_[w].count;
+            pool += framePool_[w].count * (w * 8 + 16);
         }
         rep.add("task records", tasks_.size(), tasks_.size() * (sizeof(Task) + 64), true,
                 std::to_string(live) + " unfinished, " + std::to_string(sleepingTasks) + " sleeping");

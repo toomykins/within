@@ -31,16 +31,16 @@ issue.
 ## Player identity
 
 * **Connections from `127.0.0.1` are trusted.** Such a client is accepted under any name it gives, with or without
-  `-hub-verify`, as in DreamDaemon. Behind a tunnel or proxy on the same machine, every player appears to connect from
+  `-no-hub-verify`, as in DreamDaemon. Behind a tunnel or proxy on the same machine, every player appears to connect from
   this address and could assume any key, including that of a staff member. Player connections must therefore not be routed
   through one.
-* **Other players are identified only with `-hub-verify`.** `hub.byond.com` then certifies each account login, as it does
-  for DreamDaemon. Within sends it the player's key, address and machine digest. Logins that are not certified are
-  refused. While the hub is unreachable, remote players with an account cannot join; guests can. The connection to the
-  hub is not encrypted.
-* **Without `-hub-verify`, a player with an account is treated as a guest.** The login is a credential that would allow
-  its holder to log in elsewhere as that player. Within derives the guest number from it and logs no more than a short
-  fingerprint.
+* **Other players with an account are certified by `hub.byond.com`,** as they are for DreamDaemon. Within sends it the
+  player's key, address and machine digest. Logins that are not certified are refused. While the hub is unreachable,
+  remote players with an account cannot join; guests can. The connection to the hub is not encrypted.
+* **With `-no-hub-verify`, a player with an account is treated as a guest,** and the hub is never contacted. This suits
+  a server without internet access. Staff ranks and bans that go by key do not work for such players. The login is a
+  credential that would allow its holder to log in elsewhere as that player. Within derives the guest number from it and
+  logs no more than a short fingerprint.
 * **Guest identities are not reliable.** A guest can claim the number of another and thereby take that player's place in
   the round. Bans and staff privileges should not be based on a guest key.
 

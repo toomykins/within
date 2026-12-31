@@ -1,0 +1,58 @@
+/proc/k1 it: 1
+/proc/k1 null: ERROR Cannot modify null.w.
+/proc/k2 it: 1 12
+/proc/k2 null: ERROR Cannot read null.v
+/proc/k3 it: 12
+/proc/k3 null: ERROR Cannot modify null.v.
+/proc/k4 it: 7
+/proc/k4 null: ERROR Cannot modify null.v.
+/proc/k5 it: 1 2
+/proc/k5 null: ERROR Cannot read null.v
+  between
+/proc/k6 it: 12
+/proc/k6 null: ERROR Cannot modify null.v.
+/proc/k7 it: 14 14
+/proc/k7 null: ERROR Cannot read null.v
+/proc/k8 it: 0 2
+/proc/k8 null: ERROR Cannot read null.w
+/proc/k9 it: 0 2 1
+/proc/k9 null: ERROR Cannot read null.l
+/proc/two it: 100 102 2
+/proc/two null: ERROR Cannot modify null.v.
+/proc/chain it: 5 1
+/proc/chain null: ERROR Cannot read null.kid
+/proc/chain2 it: 2 2
+/proc/chain2 null: ERROR Cannot read null.kid
+/proc/elem it: 9 1
+/proc/elem null: ERROR Cannot read null.l
+/proc/elem2 it: 9 4 9
+/proc/elem2 null: ERROR Cannot read null.l
+/proc/later it: 50 60 2
+/proc/later null: ERROR Cannot read null.w
+/proc/null1 it: 2 0
+/proc/null1 null: ERROR Cannot read null.w
+/proc/null2 it: 0
+/proc/null2 null: ERROR Cannot modify null.w.
+own it: 12 2 2
+own null: 12 2 2
+other it: 13 2 1
+other null: ERROR Cannot modify null.v.
+null3 it: 2 0
+null3 null: ERROR Cannot read null.w
+null4 it: 2 2 0
+null4 null: 2  0
+null5 it: 2
+null5 null: ERROR Cannot modify null.v.
+hud x 4
+/proc/n1 it: 0
+/proc/n1 null: 0
+/proc/n2 it: 9 4
+/proc/n2 null: ERROR Cannot read null.deep
+/proc/n3 it: 4 4
+/proc/n3 null: ERROR Cannot read null.other
+/proc/n4 it: 4 44
+/proc/n4 null: ERROR Cannot read null.other
+/proc/n5 it: 4 94
+/proc/n5 null: ERROR Cannot read null.deep
+/proc/n6 it: 11 12
+/proc/n6 null: ERROR Cannot modify null.other.

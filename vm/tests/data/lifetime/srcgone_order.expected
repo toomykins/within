@@ -1,0 +1,68 @@
+order of waking
+  1 deleted
+  1 said before
+  1 3 back, 3.
+  1 said between
+  1 1 back, 1.
+  1 5 back, 5.
+  1 said after
+  1 slept 0
+  1 3 back again
+  1 1 back again
+  1 5 back again
+  4 6 went on
+  4 6 back, 6.
+  4 6 back again
+  6 4 went on
+  6 4 back, 4.
+  6 4 back again
+  8 2 went on
+  8 2 back, 2.
+  8 2 back again
+due in the same tick
+  14 first in tick
+  14 deleted
+  14 said spawned first
+  14 2 back, 2.
+  14 2 back again
+  15 1 went on
+  15 1 back, 1.
+  15 3 went on
+  15 3 back, 3.
+  15 1 back again
+  15 3 back again
+a due one ahead kills those after it
+  21 killer
+  21 1 back, 1.
+  21 2 back, 2.
+  21 3 went on
+  21 3 back, 3.
+  21 1 back again
+  21 2 back again
+  21 3 back again
+ready ones
+  25 said ready
+  25 deleted
+  25 1 went on
+  25 1 back, 1.
+  25 2 back, 2.
+  25 3 went on
+  25 3 back, 3.
+  25 1 back again
+  25 2 back again
+  25 3 back again
+one task, twice
+  29 deleted
+  29 ERROR Cannot execute null.nap(). line 
+  29 | proc name: New (/world/New)
+  29 |   usr: null
+  29 |   src: world
+  29 |   call stack:
+  29 | world: New()
+  29 | 
+killed by one killed
+  35 a deleted
+  35 b deleted
+  35 slept
+  35 after b
+end

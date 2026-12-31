@@ -1,0 +1,112 @@
+limit 397 Maximum recursion level reached (pe
+limit 397 Maximum recursion level reached (pe
+3628800
+  Del x
+into
+runtime error: Cannot modify null.name.
+proc name: uncaught (/proc/uncaught)
+  usr: (src)
+  src: null
+  call stack:
+uncaught(lone (/datum/a))
+world: New()
+runtime error: Cannot execute null.who().
+proc name: outer (/proc/outer)
+  usr: (src)
+  src: null
+  call stack:
+outer(lone (/datum/a))
+world: New()
+kept
+user 4
+8 /mob/player the one
+Cannot read null.name
+  Del lone
+1 a:first(1,2,2)
+  Del second
+2 gone
+3 a:first(3,2,2)
+  Del first
+4 c:b:a:third(,4!,2)
+runtime error: cannot append to list
+proc name: who (/datum/a/e/who)
+  usr: null
+  src: held (/datum/a/e)
+  call stack:
+held (/datum/a/e): who("g", 1)
+call held()
+gone()
+world: New()
+
+  Del held
+c:b:a:third(,g!,2)
+  Del third
+1
+/proc/call_who: a:1(p,2,2) b:a:2(p,2,2) c:b:a:3(,p!,2) <special list may not be cut> <cannot append to list> z(p) <Cannot execute null.who().> <undefined proc or verb /list/who().
+> <Cannot execute "text".who().> <Cannot execute 7.who().> <Cannot execute /datum/a (/datum/a).who().> b:a:8(p,2,2)
+/proc/call_named: a:1(ex,why,2) b:a:2(ex,why,2) c:b:a:3(why,ex!,2) <bad arg name 'y'> <type mismatch: "why" += 1> <bad arg name 'y'> <Cannot execute null.who().> <undefined proc or verb /list/who().
+> <Cannot execute "text".who().> <Cannot execute 7.who().> <Cannot execute /datum/a (/datum/a).who().> b:a:8(ex,why,2)
+/proc/call_none: a:1(,2,2) b:a:2(,2,2) c:b:a:3(,!,2) <special list may not be cut> <cannot append to list> z() <Cannot execute null.who().> <undefined proc or verb /list/who().
+> <Cannot execute "text".who().> <Cannot execute 7.who().> <Cannot execute /datum/a (/datum/a).who().> b:a:8(,2,2)
+/proc/call_many: a:1(1,2,4) b:a:2(1,2,4) c:b:a:3(2,1!,2) <special list may not be cut> <cannot append to list> z(1) <Cannot execute null.who().> <undefined proc or verb /list/who().
+> <Cannot execute "text".who().> <Cannot execute 7.who().> <Cannot execute /datum/a (/datum/a).who().> b:a:8(1,2,4)
+/proc/call_next: c:b:a:3(,n!,2) <Cannot execute null.who().> <Cannot execute null.who().> <Cannot execute null.who().> <Cannot execute null.who().> <undefined variable /datum/z/var/next> <Cannot read null.next> <undefined variable list/var/next> <Cannot read "text".next> <Cannot read 7.next> <Cannot execute null.who().> <Cannot execute null.who().>
+/proc/read_extra: <undefined variable /datum/a/var/extra> e e e <undefined variable /datum/a/e/var/extra> z <Cannot read null.extra> <undefined variable list/var/extra> <Cannot read "text".extra> <Cannot read 7.extra> null e
+/proc/read_name: 1 2 3 d 5 z <Cannot read null.name> <undefined variable list/var/name> <Cannot read "text".name> <Cannot read 7.name> a 8
+/proc/read_len: <undefined variable /datum/a/var/len> <undefined variable /datum/a/b/var/len> <undefined variable /datum/a/b/c/var/len> <undefined variable /datum/a/b/c/d/var/len> <undefined variable /datum/a/e/var/len> own len <Cannot read null.len> 3 <Cannot read "text".len> <Cannot read 7.len> null <undefined variable /datum/a/b/var/len>
+/proc/read_items_len: 2 2 2 2 2 <undefined variable /datum/z/var/items> <Cannot read null.items> <undefined variable list/var/items> <Cannot read "text".items> <Cannot read 7.items> <Cannot read null.len> 2
+/proc/write_num: null null null null null <Undefined variable /datum/z/var/num
+> <Cannot modify null.num.> <undefined variable list/var/num> <Cannot modify text.num.> <Cannot modify null.num.> <Cannot modify /datum/a.num.> null
+/proc/bump_num: 3 3 3 3 3 <undefined variable /datum/z/var/num> <Cannot read null.num> <undefined variable list/var/num> <Cannot read "text".num> <Cannot read 7.num> <Cannot modify /datum/a.num.> 3
+/proc/call_who: a:1(p,2,2) b:a:2(p,2,2) c:b:a:3(,p!,2) <special list may not be cut> <cannot append to list> z(p) <Cannot execute null.who().> <undefined proc or verb /list/who().
+> <Cannot execute "text".who().> <Cannot execute 7.who().> <Cannot execute /datum/a (/datum/a).who().> b:a:8(p,2,2)
+/proc/call_named: a:1(ex,why,2) b:a:2(ex,why,2) c:b:a:3(why,ex!,2) <bad arg name 'y'> <type mismatch: "why" += 1> <bad arg name 'y'> <Cannot execute null.who().> <undefined proc or verb /list/who().
+> <Cannot execute "text".who().> <Cannot execute 7.who().> <Cannot execute /datum/a (/datum/a).who().> b:a:8(ex,why,2)
+/proc/call_none: a:1(,2,2) b:a:2(,2,2) c:b:a:3(,!,2) <special list may not be cut> <cannot append to list> z() <Cannot execute null.who().> <undefined proc or verb /list/who().
+> <Cannot execute "text".who().> <Cannot execute 7.who().> <Cannot execute /datum/a (/datum/a).who().> b:a:8(,2,2)
+/proc/call_many: a:1(1,2,4) b:a:2(1,2,4) c:b:a:3(2,1!,2) <special list may not be cut> <cannot append to list> z(1) <Cannot execute null.who().> <undefined proc or verb /list/who().
+> <Cannot execute "text".who().> <Cannot execute 7.who().> <Cannot execute /datum/a (/datum/a).who().> b:a:8(1,2,4)
+/proc/call_next: c:b:a:3(,n!,2) <Cannot execute null.who().> <Cannot execute null.who().> <Cannot execute null.who().> <Cannot execute null.who().> <undefined variable /datum/z/var/next> <Cannot read null.next> <undefined variable list/var/next> <Cannot read "text".next> <Cannot read 7.next> <Cannot execute null.who().> <Cannot execute null.who().>
+/proc/read_extra: <undefined variable /datum/a/var/extra> e e e <undefined variable /datum/a/e/var/extra> z <Cannot read null.extra> <undefined variable list/var/extra> <Cannot read "text".extra> <Cannot read 7.extra> null e
+/proc/read_name: 1 2 3 d 5 z <Cannot read null.name> <undefined variable list/var/name> <Cannot read "text".name> <Cannot read 7.name> a 8
+/proc/read_len: <undefined variable /datum/a/var/len> <undefined variable /datum/a/b/var/len> <undefined variable /datum/a/b/c/var/len> <undefined variable /datum/a/b/c/d/var/len> <undefined variable /datum/a/e/var/len> own len <Cannot read null.len> 3 <Cannot read "text".len> <Cannot read 7.len> null <undefined variable /datum/a/b/var/len>
+/proc/read_items_len: 2 2 2 2 2 <undefined variable /datum/z/var/items> <Cannot read null.items> <undefined variable list/var/items> <Cannot read "text".items> <Cannot read 7.items> <Cannot read null.len> 2
+/proc/write_num: null null null null null <Undefined variable /datum/z/var/num
+> <Cannot modify null.num.> <undefined variable list/var/num> <Cannot modify text.num.> <Cannot modify null.num.> <Cannot modify /datum/a.num.> null
+/proc/bump_num: 3 3 3 3 3 <undefined variable /datum/z/var/num> <Cannot read null.num> <undefined variable list/var/num> <Cannot read "text".num> <Cannot read 7.num> <Cannot modify /datum/a.num.> 3
+(,,3,3) (2,1,,3) (1,2,3,4) (1,,5,3) (,,,3) (y,,x,3)
+2+ 1 2 2+ | + 1 2 + | b+ 1 2 b+
+/ | 1/ / | 1/2 2/ /
+/proc/call_held: <Cannot execute null.who().>
+/proc/held_name: <Cannot read null.name>
+/proc/call_held: b:a:2(g,2,2) b:a:2(g,2,2)
+2 3 3
+4 1 0 1
+after t1 1
+  Del t1
+t2 kept
+t2 let go
+  Del t2
+b:a:t3(in,2,2)
+  Del t3
+  Del t5
+t5 gone
+  Del t4
+  Del t6
+/proc/read_x: 2,1,1 0,0,0 2,1,1 <undefined variable /datum/z/var/y> 1,1,1 <Cannot read null.x> <Cannot read "text".x>
+/proc/read_loc: The one The thing The area own loc null <Cannot read null.loc> <undefined variable list/var/loc>
+/proc/read_type: /obj/thing /obj/thing/special /turf/one /datum/z /area <Cannot read null.type> /list <Cannot read null.type>
+/proc/read_x: 0,0,0 0,0,0
+/proc/read_loc: null The thing
+/proc/read_mark: 1 1 1 1 1 1
+/proc/read_x: <Cannot read null.x> 0,0,0
+181 1 text 36 20
+0 59
+letting go
+  Del 5
+  Del d
+  Del 2
+  Del 1
+  Del 3
+done
+  Del 8

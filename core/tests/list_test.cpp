@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <chrono>
 #include <random>
 #include <vector>
@@ -71,6 +72,33 @@ TEST(each_slot_counts) {
     CHECK_EQ(dmRefcount(d), uint32_t(3));
     outer.list()->cut(0, 2);
     CHECK_EQ(dmRefcount(d), uint32_t(1));
+}
+
+TEST(sweep_only_notifies_lists_that_lose_a_reference) {
+    Heap h;
+    Value target = h.newList(), elements = h.newList(), values = h.newList(), other = h.newList();
+    elements.list()->append(target);
+    elements.list()->append(target);
+    values.list()->assocSet(N(1), target);
+    other.list()->assocSet(N(1), N(2));
+    elements.list()->hook();
+    values.list()->track();
+    other.list()->track();
+
+    std::vector<const List*> touched;
+    h.hooks.ctx = &touched;
+    h.hooks.listTouched = [](void* ctx, const List* l) { static_cast<std::vector<const List*>*>(ctx)->push_back(l); };
+    // Keep an extra root so the sweep has to visit every list, regardless of table order.
+    Value root = target;
+    h.sweepReferences(target.ptr(), 1);
+    h.hooks = {};
+    CHECK_EQ(touched.size(), size_t(2));
+    CHECK_EQ(std::count(touched.begin(), touched.end(), elements.list()), 1);
+    CHECK_EQ(std::count(touched.begin(), touched.end(), values.list()), 1);
+    CHECK(elements.list()->at(0).isNull() && elements.list()->at(1).isNull());
+    CHECK(values.list()->assocHas(N(1)) && values.list()->assocGet(N(1)).isNull());
+    CHECK_EQ(other.list()->assocGet(N(1)).num(), 2.0f);
+    CHECK_EQ(target.ptr()->rc, 2u);
 }
 
 TEST(assoc_key_counts_once_value_counts_once) {

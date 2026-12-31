@@ -21,6 +21,7 @@ void Interp::startWorld() {
 
 bool Interp::stepTick(const std::function<void()>* commands) {
     if (ended()) return false;
+    cutTurfs_.clear();
     if (!bootTick_) beginTick();
     bool answered = commands == nullptr;
     while (!endNow_) {

@@ -46,6 +46,9 @@ public:
     // Instances made so far. A type made in bulk (a map's turfs) gets the room its instances will need up front, see
     // Datum::growBag.
     uint32_t made = 0;
+    // The VM's number and traits of the type, here where a read of a var has the type at hand.
+    uint32_t vmIndex = ~uint32_t(0);
+    uint8_t vmTraits = 0;
 
 private:
     struct Own {
@@ -81,6 +84,20 @@ public:
 
     // Instance value if written, else the type default. A pending or shared list is made first.
     const Value& get(uint16_t slot) const;
+    // The same for a slot the type has, or null where get() has a list to make. `hint` is where the slot was, or would
+    // go, among the written ones the last time, and is set when that no longer holds.
+    const Value* at(uint16_t slot, uint8_t& hint) const {
+        if (!mayHold(slot)) return &type_->defaultAt(slot);
+        const uint16_t* s = slots();
+        uint32_t i = hint;
+        if (i > n_ || (i < n_ && s[i] < slot) || (i && s[i - 1] >= slot)) [[unlikely]] {
+            for (i = 0; i < n_ && s[i] < slot;) ++i;
+            hint = static_cast<uint8_t>(i < 0xff ? i : 0xff);
+        }
+        if (i == n_ || s[i] != slot) return &type_->defaultAt(slot);
+        const Value* v = vals() + i;
+        return isMarker(v->bits()) ? nullptr : v;
+    }
     // The bits get() would read, without making a pending list.
     uint64_t peekBits(uint16_t slot) const;
     // As get, but a shared list stays shared: the immutable list itself comes back (never write to it, never hand it
@@ -124,8 +141,12 @@ public:
     // overlay too, which otherwise faces as its wearer does).
     static constexpr uint32_t kDirSet = 32, kDirFixed = 64;
     uint32_t dirState() const { return flags_ & (kDirSet | kDirFixed); }
-    void setDirState(uint32_t s) { flags_ = (flags_ & ~(kDirSet | kDirFixed)) | s; }
-    void noteDir(uint32_t s) { flags_ |= s; }
+    void setDirState(uint32_t s) {
+        if (s == dirState()) return;
+        noteChanged();
+        flags_ = (flags_ & ~(kDirSet | kDirFixed)) | s;
+    }
+    void noteDir(uint32_t s) { setDirState(dirState() | s); }
     // A static appearance: shared by everything that wears the look and never written again.
     void freeze() { flags_ |= kFrozen; }
     bool frozen() const { return flags_ & kFrozen; }
@@ -135,9 +156,6 @@ public:
         noteChanged();
         flags_ ^= kOnScreen;
     }
-    // A sleeping or queued task has this as a frame's src (it may have gone since): del() looks for those tasks.
-    void park() { flags_ |= kParked; }
-    bool parked() const { return flags_ & kParked; }
     void noteGone() {
         if (flags_ & (kAnimated | kFrozen)) [[unlikely]]
             reportGone();
@@ -152,7 +170,8 @@ public:
 
     // The VM keeps what two atom vars decide, by tile: `opacity` for sight and `luminosity` for light. A write to either
     // slot of an atom, a retype and an atom's teardown reach HeapHooks::atomVarTouched, which knows the tile. watchEpoch
-    // is bumped by what can touch any tile (a del() sweep), so a cache can tell that all of it may be stale.
+    // is bumped by what clears vars without that hook (a del() sweep, for each thing it finds holding the target), so a
+    // cache can tell that all of it may be stale.
     static inline uint16_t watchSlot = 0xffff, lightSlot = 0xffff;
     static inline uint64_t watchEpoch = 0;
     void atomVarTouched();
@@ -160,7 +179,11 @@ public:
 private:
     friend class Heap;
     static constexpr uint32_t kDeleted = 1, kWatched = 2;
-    static constexpr uint32_t kAnimated = 16, kFrozen = 128, kParked = 256, kOnScreen = 512;
+    // The top half of flags_ has a bit for each written slot, by its number modulo 16: most reads of a default see there
+    // that the slot is not among the written ones, without a look at the bag. A bit may outlive its slot.
+    static constexpr uint32_t writtenBit(uint16_t slot) { return 0x10000u << (slot & 15); }
+    bool mayHold(uint16_t slot) const { return flags_ & writtenBit(slot); }
+    static constexpr uint32_t kAnimated = 16, kFrozen = 128, kOnScreen = 512;
     void reportChanged();
     void reportGone();
 

@@ -64,7 +64,6 @@ struct ViewOpts {
     int loX = 5, hiX = 5, loY = 5, hiY = 5;
     Atom* center = nullptr;
     bool ok = false;
-    bool nothing = false;  // a size below one tile
     bool badSize = false;  // a text that is no "WxH"
     bool sized = false;    // the call names a size
     bool client = false;   // given a client: its view and its eye count, and its own mob is not listed
@@ -157,6 +156,7 @@ ViewOpts resolveView(Interp& in, Frame& f, const Value& a, const Value& b) {
     worldExtent(in, o);
     Atom* center = nullptr;
     const Value* client = nullptr;
+    bool nothing = false;  // a size below one tile
     for (const Value* v : {&a, &b}) {
         int w = 0, h = 0;
         if (v->isNumber())
@@ -167,10 +167,8 @@ ViewOpts resolveView(Interp& in, Frame& f, const Value& a, const Value& b) {
             o.badSize = true;
         else if (v->isHeap() && v->tag() == Tag::Client)
             client = v;
-        if (o.hiX < 0 || o.hiY < 0 || o.loX < 0 || o.loY < 0 || (v->isString() && (w <= 0 || h <= 0)))
-            o.nothing = true;
-        else if (Atom* at = in.atomOf(*v))
-            center = at;
+        if (o.hiX < 0 || o.hiY < 0 || o.loX < 0 || o.loY < 0 || (v->isString() && (w <= 0 || h <= 0))) nothing = true;
+        if (Atom* at = in.atomOf(*v)) center = at;
     }
     if (client) {
         if (center) o.badSize = true;
@@ -182,7 +180,7 @@ ViewOpts resolveView(Interp& in, Frame& f, const Value& a, const Value& b) {
     if (!center) return o;
     o.center = center;
     Atom* t = turfOf(in, center);
-    if (!t) return o;
+    if (!t || nothing) return o;
     in.coordsOf(t, o.cx, o.cy, o.cz);
     o.settle();
     o.ok = true;
@@ -424,103 +422,170 @@ const SightGrid& sightMap(Interp& in, const ViewOpts& o, bool lit, int seeInDark
     return g;
 }
 
-// What an atom holds, objs before mobs, but for `excluded` and what is more invisible than `unseen`, `self` never being
-// that. `dark`: only what glows further than that in infrared, or all of the kinds in `kinds` if anything does.
-void emitHeld(Interp& in, List* out, Atom* holder, const Atom* excluded, const Unseen& unseen,
-              const Atom* self = nullptr, int dark = -1, int kinds = 0, bool clear = true) {
-    const uint16_t inv = sightSlots(in).invisibility;
-    bool glows = false;
-    if (dark >= 0 && kinds)
-        if (List* c = in.contentsOf(holder, false))
-            for (const Value& v : *c)
-                if (Atom* m = in.atomOf(v)) glows = glows || intAt(m, sightSlots(in).infra) > dark;
-    if (List* c = in.contentsOf(holder, false))
-        for (int pass = 0; pass < 3; ++pass)  // last what stands elsewhere and reaches over this turf
-            for (const Value& v : *c) {
-                Atom* m = in.atomOf(v);
-                if (!m || m == excluded || !in.prog.types[m->vmFlags]->movable) continue;
-                if ((m->loc != holder ? 2 : m->tag() == Tag::Mob ? 1 : 0) != pass) continue;
-                if (dark >= 0 && !(clear && intAt(m, sightSlots(in).infra) > dark) &&
-                    !(glows && (kinds & (m->tag() == Tag::Mob ? kSeeMobs : kSeeObjs))))
-                    continue;
-                if (m != self && intAt(m, inv) > (m->tag() == Tag::Mob ? unseen.mob : unseen.obj)) continue;
-                if (in.reachesOver(m) && out->indexOf(v) >= 0) continue;
-                out->append(v);
-            }
+// The kinds of atom a loop's class mask names.
+constexpr uint32_t kMobs = 0x1, kObjs = 0x2, kTurfs = 0x20, kAreas = 0x100, kAtoms = kMobs | kObjs | kTurfs | kAreas;
+
+uint32_t kindOf(Tag t) {
+    return t == Tag::Obj ? kObjs : t == Tag::Mob ? kMobs : t == Tag::Turf ? kTurfs : t == Tag::Area ? kAreas : 0;
 }
 
-// `unseen`: what is more invisible than this is left out.
-void emitTurf(Interp& in, List* out, Atom* turf, const ViewOpts& o, bool excludeCenter, std::vector<Atom*>* seenAreas,
-              const Unseen& unseen, const Atom* self) {
-    const uint16_t inv = sightSlots(in).invisibility;
-    if (excludeCenter && o.center && o.center->tag() == Tag::Turf && turf == o.center) return;
-    if (!(excludeCenter && turf == o.center) && intAt(turf, inv) <= unseen.turf) out->append(Value::of(turf));
-    if (seenAreas) {
-        Atom* a = turf->loc;
-        if (a && a->tag() == Tag::Area && std::find(seenAreas->begin(), seenAreas->end(), a) == seenAreas->end()) {
-            seenAreas->push_back(a);
-            if (!(excludeCenter && a == o.center)) out->append(Value::of(a));
-        }
+// What a loop goes over, filled as a list is.
+struct LoopItems {
+    std::vector<Value>& v;
+    void append(const Value& x) { v.push_back(x); }
+    void insert(uint32_t i, const Value& x) { v.insert(v.begin() + i, x); }
+    uint32_t size() const { return uint32_t(v.size()); }
+    int64_t indexOf(const Value& x) const {
+        for (size_t i = 0; i < v.size(); ++i)
+            if (v[i].bits() == x.bits()) return int64_t(i);
+        return -1;
     }
-    emitHeld(in, out, turf, excludeCenter ? o.center : nullptr, unseen, self);
-}
+};
 
-// `typed`: for a loop over objs or mobs, which passes over what the centre is inside of.
-Value gatherRings(Interp& in, const ViewOpts& o, bool los, bool excludeCenter, bool typed = false) {
-    Value res = in.heap.newList();
+// One view(), oview(), range() or orange(), written to a List or to LoopItems.
+template <class Out>
+struct Rings {
+    Interp& in;
+    Out& out;
+    const ViewOpts& o;
+    const bool los, excludeCenter;
+    const uint32_t kinds;  // those to list
+    const bool typed;      // for a loop over objs or mobs, which passes over what the centre is inside of
     const SightSlots& sl = sightSlots(in);
-    const bool eyes = los && o.center && o.center->tag() == Tag::Mob;
-    const int sight = eyes ? intAt(o.center, sl.sight) : 0;
-    const Unseen unseen = eyes ? Unseen(intAt(o.center, sl.seeInvisible), sight) : Unseen();
-    if (!o.center) return res;
-    List* out = res.list();
-    std::vector<Atom*> seen;
-    const bool movable = in.prog.types[o.center->vmFlags]->movable;
-    Atom* loc = o.center->loc;
-    const bool inside = movable && loc && loc->tag() != Tag::Turf;
-    if (sight & kBlind) {
-        if (inside && !typed) out->append(Value::of(loc));
-        if (!excludeCenter && (!loc || (inside && (sight & kSeeSelf)))) out->append(Value::of(o.center));
-        return res;
+    Unseen unseen{};
+    const Atom* self = nullptr;  // listed however invisible
+    bool overhangs = false;      // something was listed that stands on another turf
+    std::vector<Atom*> areas{};  // those listed
+
+    void add(Atom* a) {
+        if (kinds & kindOf(a->tag())) out.append(Value::of(a));
     }
-    // view() and range() of a movable lead with what the centre holds, ahead of its tile; oview() and orange() leave
-    // the centre and what it holds out. What other atoms hold is not listed.
-    if (!excludeCenter && movable) emitHeld(in, out, o.center, nullptr, unseen);
-    // Inside a movable, that and what it holds is all there is, whatever the size; nowhere at all, only the centre.
-    if (inside) {
-        if (!typed) out->append(Value::of(loc));
-        emitHeld(in, out, loc, excludeCenter ? o.center : nullptr, unseen, sight & kSeeSelf ? o.center : nullptr);
-        return res;
-    }
-    if (movable && !loc) {
-        if (!excludeCenter) out->append(Value::of(o.center));
-        return res;
-    }
-    if (!o.ok || (los && o.apart())) return res;
-    const bool all = (sight & kSeeAll) == kSeeAll;  // neither walls nor the dark hide anything
-    const SightGrid* grid =
-        los && !all ? &sightMap(in, o, true, eyes ? intAt(o.center, sl.seeInDark) : 0, sight & kSeeThru) : nullptr;
-    // Seeing in infrared shows what glows on tiles that are too dark.
-    const bool infrared = grid && eyes && intAt(o.center, sl.seeInfrared);
-    const SightGrid* clear = infrared ? &sightMap(in, o, false, 0, sight & kSeeThru) : nullptr;
-    const int maxR = std::max(o.dist, o.distY);
-    for (int r = 0; r <= maxR; ++r)
-        for (int dx = -std::min(r, o.loX); dx <= std::min(r, o.hiX); ++dx) {
-            for (int dy = -r; dy <= r; dy += std::abs(dx) == r ? 1 : 2 * r) {
-                if (!o.reaches(dx, dy)) continue;
-                Atom* t = in.turfAt(o.cx + dx, o.cy + dy, o.cz);
-                if (!t) continue;
-                if (grid && !grid->sees(o, dx, dy)) {
-                    if (!clear || (t->loc && intAt(t->loc, sl.luminosity) > 0)) continue;
-                    const uint32_t from = out->size();
-                    emitHeld(in, out, t, excludeCenter ? o.center : nullptr, unseen,
-                             sight & kSeeSelf ? o.center : nullptr, r, sight, clear->sees(o, dx, dy));
-                    if ((sight & kSeeTurfs) && out->size() > from) out->insert(from, Value::of(t));
+
+    // What an atom holds, objs before mobs, and last what stands elsewhere and reaches over this turf; but for
+    // `excluded` and what is too invisible. `dark`: only what glows further than that in infrared, or all of the kinds
+    // in `sight` if anything does.
+    void held(Atom* holder, const Atom* excluded, int dark = -1, int sight = 0, bool clear = true) {
+        List* c = in.contentsOf(holder, false);
+        if (!c) return;
+        bool glows = false;
+        if (dark >= 0 && sight)
+            for (const Value& v : *c)
+                if (Atom* m = in.atomOf(v)) glows = glows || intAt(m, sl.infra) > dark;
+        bool later[3] = {true, false, false};
+        for (int pass = 0; pass < 3; ++pass) {
+            if (!later[pass]) continue;
+            for (const Value& v : *c) {
+                const bool mob = v.tag() == Tag::Mob;
+                if (!(mob || v.tag() == Tag::Obj) || !(kinds & (mob ? kMobs : kObjs))) continue;
+                Atom* m = static_cast<Atom*>(v.datum());
+                if (const int at = m->loc != holder ? 2 : mob ? 1 : 0; at != pass) {
+                    later[at] = true;
                     continue;
                 }
-                emitTurf(in, out, t, o, excludeCenter, &seen, unseen, sight & kSeeSelf ? o.center : nullptr);
+                if (m == excluded) continue;
+                if (dark >= 0 && !(clear && intAt(m, sl.infra) > dark) &&
+                    !(glows && (sight & (mob ? kSeeMobs : kSeeObjs))))
+                    continue;
+                if (m != self && intAt(m, sl.invisibility) > (mob ? unseen.mob : unseen.obj)) continue;
+                if ((pass == 2 || overhangs) && in.reachesOver(m) && out.indexOf(v) >= 0) continue;
+                overhangs = overhangs || pass == 2;
+                out.append(v);
             }
         }
+    }
+
+    // The turf's area if it is to be listed: at the first of its turfs that is not too invisible to be listed itself.
+    Atom* newArea(const Atom* turf) {
+        Atom* a = turf->loc;
+        if (!(kinds & kAreas) || !a || a->tag() != Tag::Area) return nullptr;
+        if (std::find(areas.begin(), areas.end(), a) != areas.end()) return nullptr;
+        if (intAt(turf, sl.invisibility) > unseen.turf) return nullptr;
+        areas.push_back(a);
+        return a;
+    }
+
+    void turf(Atom* t) {
+        if (excludeCenter && t == o.center) return;
+        if ((kinds & kTurfs) && intAt(t, sl.invisibility) <= unseen.turf) out.append(Value::of(t));
+        if (Atom* a = newArea(t)) out.append(Value::of(a));
+        held(t, excludeCenter ? o.center : nullptr);
+    }
+
+    bool holdsAny(Atom* holder) const {
+        if (const List* c = in.contentsOf(holder, false))
+            for (const Value& v : *c)
+                if (kinds & kindOf(v.tag())) return true;
+        return false;
+    }
+
+    void gather() {
+        if (!o.center) return;
+        if (o.center->tag() == Tag::Area) {  // all that is in it, whatever the size
+            add(o.center);
+            const Value there = in.contentsView(o.center);
+            for (const Value& v : *there.list())
+                if (kinds & kindOf(v.tag())) out.append(v);
+            return;
+        }
+        const bool eyes = los && o.center->tag() == Tag::Mob;
+        const int sight = eyes ? intAt(o.center, sl.sight) : 0;
+        if (eyes) unseen = Unseen(intAt(o.center, sl.seeInvisible), sight);
+        const bool movable = o.center->tag() == Tag::Obj || o.center->tag() == Tag::Mob;
+        Atom* loc = o.center->loc;
+        const bool inside = movable && loc && loc->tag() != Tag::Turf;
+        if (sight & kBlind) {
+            if (inside && !typed) add(loc);
+            if (!excludeCenter && (!loc || (inside && (sight & kSeeSelf)))) add(o.center);
+            return;
+        }
+        // view() and range() of a movable lead with what the centre holds, ahead of its tile; oview() and orange()
+        // leave the centre and what it holds out. What other atoms hold is not listed.
+        if (!excludeCenter && movable) held(o.center, nullptr);
+        if (sight & kSeeSelf) self = o.center;
+        // Inside a movable, that and what it holds is all there is, whatever the size; nowhere at all, only the centre.
+        if (inside) {
+            if (!typed) add(loc);
+            return held(loc, excludeCenter ? o.center : nullptr);
+        }
+        if (movable && !loc) {
+            if (!excludeCenter) add(o.center);
+            return;
+        }
+        if (!o.ok || (los && o.apart())) return;
+        const bool all = (sight & kSeeAll) == kSeeAll;  // neither walls nor the dark hide anything
+        const SightGrid* grid = nullptr;
+        auto sees = [&](int dx, int dy) {
+            if (!grid) grid = &sightMap(in, o, true, eyes ? intAt(o.center, sl.seeInDark) : 0, sight & kSeeThru);
+            return grid->sees(o, dx, dy);
+        };
+        // Seeing in infrared shows what glows on tiles that are too dark.
+        const SightGrid* clear = los && !all && eyes && intAt(o.center, sl.seeInfrared)
+                                     ? &sightMap(in, o, false, 0, sight & kSeeThru)
+                                     : nullptr;
+        const bool ground = kinds & (kTurfs | kAreas);
+        const int maxR = std::max(o.dist, o.distY);
+        for (int r = 0; r <= maxR; ++r)
+            for (int dx = -std::min(r, o.loX); dx <= std::min(r, o.hiX); ++dx)
+                for (int dy = -r; dy <= r; dy += std::abs(dx) == r ? 1 : 2 * r) {
+                    if (!o.reaches(dx, dy)) continue;
+                    Atom* t = in.turfAt(o.cx + dx, o.cy + dy, o.cz);
+                    if (!t || (!ground && !holdsAny(t))) continue;
+                    if (!los || all || sees(dx, dy)) {
+                        turf(t);
+                    } else if (clear && !(t->loc && intAt(t->loc, sl.luminosity) > 0)) {
+                        const uint32_t from = out.size();
+                        held(t, excludeCenter ? o.center : nullptr, r, sight, clear->sees(o, dx, dy));
+                        if (!(sight & kSeeTurfs) || !ground || out.size() == from) continue;
+                        out.insert(from, Value::of(t));
+                        if (Atom* a = newArea(t)) out.insert(from + 1, Value::of(a));
+                    }
+                }
+    }
+};
+
+Value ringList(Interp& in, const ViewOpts& o, bool los, bool excludeCenter) {
+    Value res = in.heap.newList();
+    Rings<List>{in, *res.list(), o, los, excludeCenter, kAtoms, false}.gather();
     return res;
 }
 
@@ -549,7 +614,8 @@ Value gatherMobs(Interp& in, const ViewOpts& o, bool excludeCenter, bool viewers
     };
     if (viewers && !excludeCenter && o.center->tag() == Tag::Obj) within(o.center);
     if (!o.ok || !(centerTurf || onTile)) {
-        if (viewers && !centerTurf && o.center->loc && o.center->loc->tag() != Tag::Area) within(o.center->loc);
+        const Atom* holder = centerTurf ? nullptr : o.center->loc;
+        if (viewers && holder && holder->tag() != Tag::Area && holder->tag() != Tag::Turf) within(o.center->loc);
         return res;
     }
     const int invisibility = viewers ? intAt(o.center, sl.invisibility) : 0;
@@ -748,12 +814,8 @@ Status opViewLike(Interp& in, Frame& f, const Ins&) {
     Value b = f.pop(), a = f.pop();
     ViewOpts o = resolveView(in, f, a, b);
     if (o.badSize) return in.raise(f, "invalid view size");
-    if (o.nothing) {
-        f.push(makeList(in));
-        return Status::Ok;
-    }
     if (o.client) lookFromEye(in, o, a, b);
-    f.push(gatherRings(in, o, Los, ExcludeCenter || o.client));
+    f.push(ringList(in, o, Los, ExcludeCenter || o.client));
     return Status::Ok;
 }
 
@@ -762,10 +824,6 @@ Status opViewers(Interp& in, Frame& f, const Ins&) {
     Value b = f.pop(), a = f.pop();
     ViewOpts o = resolveView(in, f, a, b);
     if (o.badSize) return in.raise(f, "invalid view size");
-    if (o.nothing) {
-        f.push(makeList(in));
-        return Status::Ok;
-    }
     f.push(gatherMobs(in, o, ExcludeCenter && !o.client, Viewers));
     return Status::Ok;
 }
@@ -1027,12 +1085,26 @@ Value Interp::locsOf(Atom* a) {
     return l;
 }
 
-Value viewList(Interp& in, Frame& f, int kind, const Value& a, const Value& b, bool typed) {
+Status viewLoop(Interp& in, Frame& f, int kind, const Value& a, const Value& b, uint32_t mask, bool typed,
+                std::vector<Value>& items) {
     ViewOpts o = resolveView(in, f, a, b);
+    if (o.badSize) return in.raise(f, "invalid view size");
+    const uint32_t kinds = mask ? mask & kAtoms : kAtoms;
+    if (!kinds) return Status::Ok;
     const bool other = (kind & 1) && !(kind >= 4 && o.client);
-    if (kind >= 4) return gatherMobs(in, o, other, kind < 6);
+    if (kind >= 4) {
+        const Value mobs = gatherMobs(in, o, other, kind < 6);
+        if (kinds & kMobs) items.assign(mobs.list()->begin(), mobs.list()->end());
+        return Status::Ok;
+    }
     if (o.client) lookFromEye(in, o, a, b);
-    return gatherRings(in, o, kind < 2, other || o.client, typed);
+    LoopItems out{items};
+    // Whether a turf seen by what glows on it is listed depends on things of every kind.
+    const bool whole = kind < 2 && o.center && o.center->tag() == Tag::Mob && (kinds & (kTurfs | kAreas)) &&
+                       intAt(o.center, sightSlots(in).seeInfrared);
+    Rings<LoopItems>{in, out, o, kind < 2, other || o.client, whole ? kAtoms : kinds, typed}.gather();
+    if (whole) std::erase_if(items, [&](const Value& v) { return !(kinds & kindOf(v.tag())); });
+    return Status::Ok;
 }
 
 Value blockList(Interp& in, const Value* v, int n) {

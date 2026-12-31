@@ -1,0 +1,100 @@
+f1
+  0 in1 del 2
+  0 f1 loc null src The in1
+  0 o The in1 o2 null b null
+f2
+  0 in1 del 1
+  0 in1 del 1
+  0 in1 del 2
+  0 o null o2 null b null
+f3
+  0 outer usr null
+  0 in1 del 1
+  0 in1 del 2
+  0 outer usr null
+  0 o null o2 null b null
+f4
+  1 in1 del 1
+  1 in1 del 2
+  1 o null o2 null b null
+f5
+  1 outer usr The in1
+  1 in1 del 1
+  1 in1 del 2
+  1 outer usr null
+  1 o null o2 null b null
+others
+  1 in1 del 1
+  1 viausr null null
+  1 in1 del 1
+  1 holder null
+  1 null
+fr
+  1 on1
+  1 ready
+  2 tick
+  3 nap went on
+  3 fr returned fr.
+up
+  13 on1
+  13 ready
+  14 tick
+  15 nap went on
+  15 up got fr.
+  15 up returned up.
+up2
+  25 ready
+  26 tick
+  26 on1
+  28 nap went on
+  28 up2 got fr.
+  28 up2 returned up2.
+res
+  38 ready
+  39 tick
+  39 on1
+  41 nap went on
+  41 res returned res.
+res2
+  51 ready
+  52 tick
+  52 on1
+  54 nap went on
+  54 res2 returned res2.
+ct
+  64 ready
+  65 tick
+  66 caught one
+  68 nap went on
+  68 ct returned ct.
+ct2
+  78 caught one
+  78 ready
+  79 tick
+  80 nap went on
+  80 ct2 returned ct2.
+nw
+  90 on1
+  90 nw returned nw.
+  90 ready
+  91 tick
+  92 nap went on
+frnw
+  100 frnw returned frnw.
+  100 ready
+  101 tick
+  102 nnw went on
+fr3
+  110 ready
+  111 tick
+  112 nap went on
+  112 deep went on
+  112 fr3 returned fr3.
+m1
+  122 m1b src /datum/x o null
+  122 ready
+  123 tick
+  124 nap went on
+  124 m1b went on
+  124 m1 returned m1.
+end

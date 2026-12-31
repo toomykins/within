@@ -164,7 +164,7 @@ void combineOperator(Interp& in, List* l, const Value& rhs) {
         int64_t have = 0;
         for (const Value& x : *l) have += sameKey(x, e);
         have += int64_t(std::count_if(add.begin(), add.end(), [&](const Pair& p) { return sameKey(p.key, e); }));
-        if (have < countOf(r, e)) add.push_back(pairOf(rl, e));
+        if (have < (vis ? 1 : countOf(r, e))) add.push_back(pairOf(rl, e));
     }
     for (const Pair& p : add) {
         if (vis && !in.visTakes(l, p.key)) continue;
@@ -265,7 +265,7 @@ Status opLGet(Interp& in, Frame& f, const Ins&) {
     Value idx = f.pop();
     Value lv = f.pop();
     if (lv.isString()) {
-        if (!idx.isNumber()) return in.raise(f, "cannot read from list");
+        if (!idx.isNumber()) return in.raise(f, "bad index");
         int64_t p = truncInt(idx);
         std::string_view s = lv.str()->view();
         if (p < 1 || p > static_cast<int64_t>(s.size())) return in.raise(f, "list index out of bounds");
@@ -355,9 +355,10 @@ Status opLSet(Interp& in, Frame& f, const Ins&) {
         alistSet(l, idx, std::move(val));
         return Status::Ok;
     }
-    if (l->contentsView() && !idx.isNumber()) return in.raise(f, "bad index");
-    if (l->role() == List::kOverlays || l->role() == List::kVerbs || l->contentsView())
+    if (l->role() == List::kOverlays || l->role() == List::kVerbs || l->role() == List::kUnique || l->contentsView()) {
+        if (!idx.isNumber() && (l->role() == List::kUnique || l->contentsView())) return in.raise(f, "bad index");
         return in.raise(f, "cannot write to indexed value in this type of list");
+    }
     if (l->role() == List::kFilters) {  // in the place of the one there; anything but a filter only takes it out
         int64_t p = idx.isNumber() ? truncInt(idx) : l->indexOf(in.filterNamed(l, idx)) + 1;
         if (idx.isNumber() && (p < 1 || p > static_cast<int64_t>(l->size())))
@@ -520,8 +521,14 @@ Status opSetMode(Interp& in, Frame& f, const Ins& i) {
         case 0x12: {
             Value b = f.pop(), a = f.pop();
             static const int kind[] = {0, 0, 0, 0, 0, 0, 0, 0, 1 /*8*/, 0, 0, 0, 0, 2 /*d*/, 3 /*e*/, 4 /*f*/, 5, 6, 7};
-            coll = viewList(in, f, kind[mode], a, b, flag && !(flag & 0x120));
-            break;
+            const bool typed = flag && !(flag & 0x100);
+            if (flag & 0x4000) flag = 0;
+            Enum e;
+            e.flag = flag;
+            if (Status s = viewLoop(in, f, kind[mode], a, b, flag, typed, e.items); s != Status::Ok) return s;
+            if (!f.enums) f.enums = new std::vector<Enum>();
+            f.enums->push_back(std::move(e));
+            return Status::Ok;
         }
         default: return in.defect(f, "SET-MODE sub-mode %#x is not implemented", mode);
     }
@@ -620,11 +627,9 @@ bool nextOfType(Interp& in, Enum& e, Value& out) {
         auto* d = static_cast<Datum*>(tab.get(e.cursor++));
         if (!d || d->deleted()) continue;
         if (d->vmAux && int(d->vmFlags) == in.prog.matrixType) continue;  // a type's transform, which is no object
-        for (int c = int(d->vmFlags); c >= 0; c = in.prog.types[size_t(c)]->parent)
-            if (uint32_t(c) == e.assoc.immediateId()) {
-                out = Value::of(d);
-                return true;
-            }
+        if (!in.prog.isA(int(d->vmFlags), int(e.assoc.immediateId()))) continue;
+        out = Value::of(d);
+        return true;
     }
     return false;
 }

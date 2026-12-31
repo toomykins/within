@@ -6,6 +6,7 @@
 #include <array>
 #include <atomic>
 #include <chrono>
+#include <cstdlib>
 #include <deque>
 #include <functional>
 #include <optional>
@@ -254,9 +255,23 @@ struct Session {
         uint16_t ver = 0;
         std::vector<VisItem> vis = {};  // the vis_contents last sent
         uint64_t built = 0;             // Game::Look::stamp of the build the client last heard
+        bool holds = false;             // it had a vis_contents then
+        bool mints = false;             // it was told by a number that follows Game::mint_
+        const void* sigAt = nullptr;    // same lifetime as ViewEnt::sigAt
+        uint64_t sigGen = 0;
     };
     friend const void* keyOf(const ScreenEnt& e) { return e.key; }
     Keyed<ScreenEnt> screen;
+    // Whether client.screen, or the look of a thing on it, may have changed since screenDrive() last went through it, and
+    // the clocks it read then.
+    struct ScreenSeen {
+        bool stale = true;
+        bool whole = false;  // it came to its end
+        bool holds = true;   // a thing on it has a vis_contents
+        bool mints = false;
+        size_t mint = 0;
+        uint64_t freed = 0, dirAt = 0;
+    } screenSeen;
     // usr.contents as the client last heard it: the obj and the slot and appearance it was bound under.
     struct InvEnt {
         const void* key = nullptr;
@@ -279,6 +294,9 @@ struct Session {
     friend const void* keyOf(const ImgSent& e) { return e.key; }
     Keyed<ImgSent> images;
     uint32_t nextImageId = 0;
+    // client.images as Game::knownTo_ has it: what is in the list, and what left it since the client was last told.
+    std::vector<uint64_t> imagesIn;
+    std::vector<const void*> imagesLeft;
     // The turf cells of `win` as last heard, one signature each, row by row.
     std::vector<uint64_t> cellSig;
     // The cells a refresh gave a new appearance since `win` was sent, by their index in it: the id each now has.
@@ -330,14 +348,49 @@ struct Session {
     friend const void* keyOf(const VisObj& e) { return e.key; }
     Keyed<VisObj> visObjs;
     std::vector<uint32_t> visRemote;
-    std::map<uint32_t, uint64_t>
-        remoteSig;  // by flat cell: the look of each turf out of the window that a holder names
-    std::map<uint32_t, std::vector<VisItem>> visTurfItems;
+    // What the client was told of a turf that shows something or is named by a holder, by flat cell. Such a turf is in
+    // the window, where refreshTurfs() sees its changes, or in visRemote.
+    struct VisTurf {
+        std::vector<VisItem> items;
+        uint64_t sig = 0;  // Game::turfSig then
+    };
+    std::map<uint32_t, VisTurf> visTurfItems;
+    std::vector<uint32_t> visTurfCells;         // ordered keys of visTurfItems, rebuilt after a membership change
     std::unordered_set<uint32_t> visTurfNames;  // the slots of the objects visTurfItems names, when known
     bool visTurfNamesKnown = false;
-    std::vector<Atom*> visTurfPending;
-    std::vector<OutFrame> afterCells;  // frames that follow the tick's cell refresh
-    bool emptyInView = false;          // an object flick leaves an empty object update on the tick after it
+    std::vector<uint32_t> visTurfPending;  // by flat cell
+    std::vector<OutFrame> afterCells;      // frames that follow the tick's cell refresh
+    bool emptyInView = false;              // an object flick leaves an empty object update on the tick after it
+    // The last walk of the view, while `view` is what it left: from where, and the clocks it read. Game::viewDiff().
+    struct Walk {
+        bool stands = false;
+        bool holds = false;  // something in view has a vis_contents
+        const void* mob = nullptr;
+        int x0 = 0, y0 = 0, x1 = 0, y1 = 0, z = 0;
+        uint64_t map = 0, at = 0, dirAt = 0;  // Game::tilesGen_, tileClock_ and dirSideGen_
+        size_t mint = 0;                      // of Game::mint_
+        bool sameEye(const Walk& o) const {
+            return mob == o.mob && x0 == o.x0 && y0 == o.y0 && x1 == o.x1 && y1 == o.y1 && z == o.z && map == o.map;
+        }
+    } walk;
+    // What refreshTurfs() last compared: how far it had read Game::turfLog_, and the clocks. Good for the window it was
+    // done on, with its areas and the areas' looks.
+    struct Ground {
+        bool done = false;                  // for every cell of `win`
+        bool loose = false, mints = false;  // something cannot be kept, or follows mint_
+        uint64_t at = 0, map = 0, areas = 0, areaLooks = 0, dirAt = 0;
+        size_t mint = 0;
+        long tick = -1;
+    } ground;
+    // The tiles nameTurfs() reads that name a turf outside of them, for the eye they were found for and with
+    // Game::turfLog_ read up to `at`. Looked for once the eye has stood still for a tick.
+    struct Naming {
+        bool known = false;
+        int x0 = 0, y0 = 0, x1 = 0, y1 = 0, z = 0;
+        long since = 0;  // the tick the eye came there
+        uint64_t at = 0, map = 0;
+        std::vector<uint32_t> out;
+    } naming;
     // While a tick's diff runs, its frames wait here so the object-array updates can go out as one.
     bool hold = false;
     std::vector<OutFrame> held;
@@ -480,6 +533,7 @@ private:
     friend struct Init;
     // ---- init.cpp ----
     struct Layout;
+    struct SigEntry;
     void loadSkin();
     uint64_t turfKindSig(Atom* t);
     Bytes turfFlyweight(uint32_t appid, int type, Atom* rep,
@@ -508,10 +562,12 @@ private:
     const dmb::Appearance* findApprType(std::string path) const;
     Bytes floorAppearance(uint32_t appid) const;
     Atom* registryArea() const;
-    uint64_t areaSig(Atom* area);
+    uint64_t areaSig(Atom* area, const SigEntry** from = nullptr);
+    uint64_t areaSigRaw(Atom* area);
     uint32_t areaIndexAt(int x, int y, int z) const;
     Atom* areaByIndex(uint32_t index);
     AreaBinds bindAreas(Session& s, const std::set<uint32_t>& which, std::vector<Bytes>& looks);
+    void watchArea(uint32_t index);
     Bytes areaAppearance(uint32_t appid, const std::function<uint32_t(const Bytes&)>* sink, Atom* area = nullptr);
     ApprAttrs attrsFor(const dmb::Appearance* a) const;
     void liveLook(const Value& obj, const dmb::Appearance* ap, ApprArgs& a);
@@ -615,7 +671,10 @@ private:
     std::vector<Session*> sessionsFor(const Value& recv);
     void sendUi(Session& s, uint16_t type, const Bytes& body);
     void flushEarly(Session& s);
-    bool fileBytes(const Value& file, std::string& name, Bytes& data, uint32_t& resId, uint8_t& kind, bool& compiled);
+    bool fileBytes(const Value& file, std::string& name, Bytes& data, uint32_t& resId, uint8_t& kind, bool& compiled,
+                   std::string* large = nullptr);
+    bool largeFile(const std::string& path, RscFile& f);
+    bool largeCopy(const std::string& path, Minted& m);
     bool pushFile(const Value& recv, const Value& file, const std::string& params, const std::string* name = nullptr);
     uint32_t askControl(const Value& target, const std::string& control, const std::string& params, bool exists);
     bool resourceOrdinal(const Value& file, std::string& defName, uint32_t& ord, uint32_t& resId, uint8_t& kind,
@@ -630,6 +689,14 @@ private:
         uint8_t kind = 0;
         size_t size = 0;
     };
+    static FileNote::Stamp stampOf(const struct stat& f);
+    struct LargeFile {
+        FileNote::Stamp stamp;
+        bool stands = false;  // the file was old enough for its stamp to be trusted
+        uint32_t id = 0;
+        std::weak_ptr<const OpenFile> open;
+    };
+    std::unordered_map<std::string, LargeFile> large_;     // the large files the world pushed, by path
     std::unordered_map<std::string, FileNote> fileNotes_;  // what resourceOrdinal() found, by file name
     std::unordered_map<uint32_t, uint32_t> refAt_;         // resource id -> its first place in resourceRefs
     std::unordered_map<uint32_t, uint32_t> mintAt_;        // resource id -> its place in mint_
@@ -737,14 +804,16 @@ private:
     // ---- vis.cpp ----
     void visDrive(Session& s);
     uint16_t visSlotOf(const ObjType* type);
-    bool holdsVis(Atom* t);
+    const List* visContents(const Datum* holder);
+    bool holdsVis(Atom* t) { return visContents(t) != nullptr; }
     std::vector<VisItem> visItemsOf(Session& s, const Value& holder, proto::InView08& m,
                                     std::vector<proto::CellRefreshRec>& d8);
-    void visWindow(Session& s, proto::InView08& m, std::vector<proto::CellRefreshRec>& d8);
+    bool visWindow(Session& s, proto::InView08& m, std::vector<proto::CellRefreshRec>& d8);
     void visRestateTurfs(Session& s, const std::vector<uint32_t>& cells);
-    void visForgetTurfs(Session& s, std::vector<proto::CellRefreshRec>& d8);
+    bool visForgetTurfs(Session& s, std::vector<proto::CellRefreshRec>& d8);
+    void visNamed(Session& s);
     void visTurfRecord(Session& s, Atom* t, proto::InView08& m, std::vector<proto::CellRefreshRec>& d8);
-    std::map<const ObjType*, uint16_t> visSlots_;
+    std::unordered_map<const ObjType*, uint16_t> visSlots_;
     void animPrelude(Session& s);
     static void animTrim(Session::AnimRun& r, float now, bool parallel);
     void sendClose(Session& s, const Session::AnimRun& r);
@@ -774,6 +843,7 @@ private:
         const ObjType* type = nullptr;
         std::vector<Session::AnimRun> runs;  // one; its steps' from and to index `looks`
         std::vector<ApprArgs> looks;         // overlays and underlays index the entries before
+        bool image = false;
     };
     using ChainAdd = std::function<void(std::vector<Session::AnimRun>& runs, uint32_t from, uint32_t to)>;
     uint32_t chainLook(const Value& target, std::vector<ApprArgs>& looks);
@@ -792,6 +862,13 @@ private:
     Seen seenBy(Session& s, const Value& atom);
     void flickOn(Session& s, const Seen& seen, const Value& atom, const Value& what);
     void screenDrive(Session& s);
+    std::vector<Value> screenThings(const Value& list);
+    // The object an entry of `screen` or `visObjs` is about, or null when it is gone.
+    template <typename Ent>
+    Value liveKey(const Ent& e) {
+        HeapObject* at = heap_.byId(Tag(e.tag >> 24), e.tag & 0xffffff);
+        return at && at == e.key ? Value::of(at) : Value();
+    }
     void contentsDrive(Session& s);
     void imageDrive(Session& s, bool creates);
     Session::ImgSent imageEmit(Session& s, const Value& img, const Session::ImgSent* prev);
@@ -809,7 +886,8 @@ private:
     uint64_t turfSig(Atom* t);
     bool turfWears(Atom* t);
     uint64_t turfSigRaw(Atom* t);
-    uint64_t turfSigCached(Atom* t);
+    struct TurfSeen;
+    uint64_t turfSigCached(Atom* t, TurfSeen& seen);
     uint64_t atomSig(const Value& obj, bool withPixel = true, bool withVis = false);
     uint64_t atomSigRaw(const Value& obj, bool withPixel, bool withVis);
     static uint64_t dirSig(const Datum* d);
@@ -845,10 +923,56 @@ private:
         bool near(int x, int y, int lz) const { return lz == z && x >= x0 && x <= x1 && y >= y0 && y <= y1; }
     } named_;
     void nameFrom(Atom* holder);
-    void nameTurfs(Session& s, int eyeX, int eyeY, int cz);
+    void nameTurfs(Session& s, int eyeX, int eyeY, int cz, bool screenTold = false);
+    bool turfsNameNone(Session& s);
+    bool namesOut(uint32_t cell);
+    std::vector<const Atom*> namesOfRaw(const Value& holder);
     Atom* turfOfCell(uint32_t cell) const;
+    // An eye that is on nothing keeps the place it had, which can be on a level the map no longer has, and world.maxx or
+    // world.maxy of 0 leaves a map without tiles.
+    bool onLevel(int z) const { return z >= 1 && z <= interp_->maxZ() && interp_->maxX() >= 1 && interp_->maxY() >= 1; }
     void placedAround(const Session& s, int eyeX, int eyeY, int cz, const Atom* exclude, std::vector<Placed>& out);
+    void placedOn(Atom* turf, int x, int y, int z, const Atom* exclude, std::vector<Placed>& out);
     std::vector<Placed> placed_;  // the walk under way, kept for its storage
+    // When what stands on a tile last changed: its contents, or what the client is told of a thing there (its
+    // SigEntry). All the clients share it, and a walk of a view that did not move looks only at the tiles that changed
+    // since the one before. A change is seen once; the next walk over the tile watches it again.
+    struct TileMark {
+        uint64_t changed : 62;  // tileClock_ then
+        uint64_t watched : 1;
+        uint64_t mint : 1;  // a thing there is told by a number that follows mint_
+    };
+    struct FreeMarks {
+        void operator()(TileMark* m) const { std::free(m); }
+    };
+    std::unique_ptr<TileMark[], FreeMarks> tiles_;  // by flat cell; the pages of places no one has seen stay untouched
+    size_t tilesN_ = 0;
+    uint64_t tilesOf_ = 0;   // Interp::gridGen() then
+    uint64_t tilesGen_ = 0;  // moves when the map's size was changed
+    uint64_t tileClock_ = 1;
+    // Watched tiles that never held a thing: they have no list to watch, and are looked at when one was made somewhere.
+    std::vector<uint32_t> bareTiles_;
+    uint64_t bareAt_ = 0;  // List::hooks then
+    void tileChanged(uint32_t cell) {
+        tiles_[cell].watched = 0;
+        tiles_[cell].changed = ++tileClock_ & (~0ull >> 2);
+    }
+    // The tiles whose turf's look, or what it names by way of vis_contents, may be another, in the order that was
+    // reported. Each client reads on from where it was; what all have read goes before the next tick.
+    std::vector<uint32_t> turfLog_;
+    uint64_t turfLogFrom_ = 0;         // the number of its first entry
+    std::vector<uint32_t> turfAgain_;  // turfSig() had answered for these already: reported again in the next tick
+    uint64_t areasMoved_ = 1;          // moves when a turf goes from one area to another
+    uint64_t areaLooks_ = 1;           // moves when the look of an area may have changed
+    uint64_t turfLogEnd() const { return turfLogFrom_ + turfLog_.size(); }
+    long served_ = -1;  // the tick refreshTurfs() last ran in
+    void turfChanged(uint32_t cell);
+    void turfLogStep();
+    void mapSync();
+    void tilesSync();
+    void tileWatch(uint32_t cell);
+    void tileThing(uint32_t cell, const SigEntry* e);
+    std::vector<uint8_t> dirty_;  // the tiles of the window a walk looks at, by row
     EyeMobRec introduceMob(Session& s, const Value& o);
     void eyeJump(Session& s, int x, int y, int z, bool reset, std::vector<std::pair<uint32_t, uint16_t>>& gone,
                  std::vector<EyeMobRec>& recs);
@@ -924,7 +1048,14 @@ private:
     };
     const SigSlots& sigSlotsOf(const ObjType* type);
     std::map<const ObjType*, SigSlots> sigSlots_;
-    std::vector<std::pair<long, uint64_t>> sigCache_;  // per turf: the tick a signature was taken on, and it
+    // Per turf: its signature and the tick that was taken on, + 1; whether it follows mint_, or cannot be kept at all.
+    struct TurfSeen {
+        uint64_t at : 62;
+        uint64_t mint : 1, loose : 1;
+        uint64_t sig;
+    };
+    uint64_t seenAt() const { return uint64_t(tick_ + 1); }
+    std::vector<TurfSeen> sigCache_;
 
     // ---- sigcache.cpp: signatures kept while what they were read from stands ----
     // An atom's signatures, built by reading its vars and the lists, datums and icons they reach. Every object
@@ -953,11 +1084,19 @@ private:
     }
     Bytes apprFrame(uint32_t id) const;
     Look scratchLook_;
+    // The look animate() has just built of its target for the clients, when that wears nothing: chainLook() takes it.
+    struct {
+        const void* of = nullptr;
+        LookKind kind = kLookAtom;
+        bool wanted = false;
+        ApprArgs args;
+    } fresh_;
     struct SigEntry {
-        uint8_t have = 0;  // kHave* bits: which of the parts below are built
+        uint16_t have = 0;  // kHave* bits: which of the parts below are built
         std::string ov;
-        uint64_t sig[4] = {};  // atomSig, by withPixel | withVis << 1
-        uint64_t turf = 0;
+        uint64_t sig[4] = {};            // atomSig, by withPixel | withVis << 1
+        uint64_t turf = 0;               // turfSig, or areaSig of an area
+        std::vector<const Atom*> names;  // the turfs its vis_contents names, itself or by way of what it shows
         uint64_t pose = 0;    // a stamp naming the state the facing, offset, overlays and sig[0] were read from
         uint64_t ovHash = 0;  // of ov, and of the icon_state
         uint64_t iconHash = 0;
@@ -966,6 +1105,11 @@ private:
         std::shared_ptr<Worn> worn;
         uint8_t dir = 2;     // dirOf
         int16_t px[4] = {};  // readPixels
+        // What to tell of a change: the TileMark of the tile it stands on, turfLog_ for a turf's own tile (`cell` is
+        // either, + 1), or areaLooks_.
+        enum class Is : uint8_t { Thing, Turf, Area } is = Is::Thing;
+        uint32_t cell = 0;
+        bool shown = false;  // it was built for a screen: knownTo_ has the sessions to tell of a change
         bool mintDep = false;
         size_t mintAt = 0;
         uint64_t dirAt = 0;
@@ -977,13 +1121,18 @@ private:
         }
     };
     // kHaveSig << (withPixel | withVis << 1) for the four atomSigs
-    static constexpr uint8_t kHaveOv = 1, kHaveSig = 2, kHaveTurf = 32, kHavePose = 64;
+    static constexpr uint16_t kHaveOv = 1, kHaveSig = 2, kHaveTurf = 32, kHavePose = 64, kHaveArea = 128,
+                              kHaveNames = 256;
     struct SigBuild;
     SigEntry* sigEntry(const Value& obj);
-    SigEntry* sigParts(const Value& obj, uint8_t parts);
-    void sigBuildPart(const Value& obj, SigEntry& e, uint8_t part);
-    void sigVerifyPart(const Value& obj, const SigEntry& e, uint8_t part);
-    void sigDrain();
+    SigEntry* sigParts(const Value& obj, uint16_t parts);
+    void sigBuildPart(const Value& obj, SigEntry& e, uint16_t part);
+    void sigVerifyPart(const Value& obj, const SigEntry& e, uint16_t part);
+    void entryChanged(const void* key, const SigEntry& e);
+    void sigDrain() {
+        if (!heap_.watchLog().empty()) sigDrainLog();
+    }
+    void sigDrainLog();
     bool sigCommit(SigBuild& b, const void* key, SigEntry& e);
     bool sigVerifying();
     struct Pose {
@@ -1003,8 +1152,8 @@ private:
     void sigSweep();
     // How many clients' screens each thing is on, by its id word.
     std::unordered_map<uint32_t, uint32_t> onScreens_;
-    void screenGain(const Value& obj);
-    void screenLose(uint32_t word);
+    void screenGain(Session& s, const Value& obj);
+    void screenLose(Session& s, const Session::ScreenEnt& e);
     uint64_t sigGen_ = 1;  // moves when entries are erased from sigEntries_; a change alone resets one in place
     uint64_t walkNo_ = 0;
     void noteRead(const Value& v) const {
@@ -1013,6 +1162,20 @@ private:
         sigRec_->push_back(v.ptr());
     }
     void sigMismatch(const char* what, const Value& obj);
+    void watchFor(const HeapObject* o, const void* key);
+    // The sessions that may know a thing other than by its place on the map, by the thing's address: an entry for each
+    // that has it in `screen` or `visObjs`, and for each whose client.images holds it or did when the client was last
+    // told. It only says whom to ask: an entry too many is harmless, one too few leaves a client out.
+    std::unordered_multimap<const void*, Session*> knownTo_;
+    void knownLose(const void* key, const Session& s);
+    void knownForget(Session& s);
+    void imagesSync();
+    void imagesSettle(Session& s);
+    void mayKnow(const Value& atom, std::vector<Session*>& out);
+    std::unordered_map<const void*, Session*> imagesOf_;   // the sessions whose client.images is followed
+    std::unordered_map<const void*, Session*> screensOf_;  // the sessions by the address of their `screen`
+    void screenStale(const void* thing);
+    std::vector<Session*> imagesStale_;  // those whose list may differ from `imagesIn`
     void auditView(Session& s);  // WITHIN_VIEW_AUDIT=1: compares what each tracked atom was sent with a fresh build
     int audit_ = -1;
     uint64_t auditCount_[4] = {0, 0, 0, 0};
@@ -1030,8 +1193,8 @@ private:
         std::vector<OutFrame> frames;
     };
     bool chainSpent(const Session::AnimRun& r) const;
-    std::vector<PreState> pre_;          // what animate() found, taken before it set the target's vars
-    std::vector<const Session*> blind_;  // the live sessions it found not seeing the target, in session order
+    std::vector<PreState> pre_;    // what animate() found, taken before it set the target's vars
+    std::vector<Session*> seers_;  // the sessions it found seeing the target, in session order
     const HeapObject* begunFor_ = nullptr;
     double tickSec() const;
     // The world's compiled interface: the resource id the 0xef frame names and the .dmf text 0xaf carries.
@@ -1053,9 +1216,10 @@ private:
         uint8_t kind = 0;
         std::string name;
         Bytes data;
-        std::string given = {};  // a player's file: where its bytes are, `data` stays empty
-        size_t size = 0;         // and how many
-        uint32_t made = 0;       // when it was added
+        std::string given = {};                     // a player's file: where its bytes are, `data` stays empty
+        size_t size = 0;                            // and how many
+        uint32_t made = 0;                          // when it was added
+        std::shared_ptr<const OpenFile> open = {};  // a large file: the copy that has its bytes, `size` of them
     };
     std::vector<Minted> mint_;
     std::string givenDir_;  // made for the first file a player gives, gone with the world

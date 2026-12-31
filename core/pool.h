@@ -62,7 +62,8 @@ private:
     };
 
     void grow() {
-        char* c = static_cast<char*>(std::malloc(blockSize_ * perChunk_));
+        // Room behind the last block for a read of 16 bytes that starts in it.
+        char* c = static_cast<char*>(std::malloc(blockSize_ * perChunk_ + 16));
         if (!c) throw std::bad_alloc();
         chunks_.push_back(c);
         bump_ = c;

@@ -159,10 +159,12 @@ Bytes encodeAttrs(const ApprAttrs& a) {
     return b;
 }
 
-thread_local ApprArgs* apprTap = nullptr;
+constinit thread_local ApprArgs* apprTap = nullptr;
+constinit thread_local ApprArgs* apprKeep = nullptr;
 
 Bytes atomAppearance(const ApprArgs& a) {
     if (apprTap) *apprTap = a;
+    if (apprKeep) *apprKeep = a;
     Bytes b;
     put32(b, a.appid);
     putStr(b, a.name);

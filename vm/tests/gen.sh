@@ -14,7 +14,7 @@ resolve() {
 
 skip() {
   case "$1" in
-    loginplace_*|reconnect|client_bounds) echo "needs a connected client" ;;
+    loginplace_*|reconnect|client_bounds|varsites_client|client_lists) echo "needs a connected client" ;;
     worldcfg) echo "reads variables that its test sets" ;;
     world_export_net) echo "needs the web servers that its test starts" ;;
     world_export|world_export_yield) echo "makes stock ask the BYOND hub" ;;
@@ -30,6 +30,10 @@ generate() (
   why=$(skip "$n")
   if [ -n "$why" ]; then echo "$n: skipped, it $why" >&2; exit 0; fi
   "$WITHIN_BYOND/bin/DreamMaker" "$n.dme" >/dev/null
+  # `argument += x` becomes a push of the argument: ADDA (0x45) of a var-ref of kind 0xffd9 to PUSHVAR (0x33)
+  [ "$n" = range_altered ] && python3 -c 'import sys
+b = open(sys.argv[1], "rb").read()
+open(sys.argv[1], "wb").write(b.replace(b"\x45\0\xd9\xff", b"\x33\0\xd9\xff"))' "$n.dmb"
   : > "$n.stock.log"
   case "$n" in
     icon_files|icon_export)  # these write files; the texts inside the .dmi files icon_export leaves are recorded too

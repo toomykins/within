@@ -1,0 +1,19 @@
+/datum/outer with a list: null null null 0 - null
+/obj/box with a list: null null null 0 - null
+contents: null null null 0 - null
+contents of contents: null null null 0 - null
+a sleeping proc's src: null null null 2 null null
+eight sleeping frames: null null null 2 null null
+a sleeping loop: null null null 2 null null
+loop, left 0: null null null 2 null null
+round 1: null
+round 2: null
+round 3: null
+round 4: null
+nested loops: null null null 2 null null
+pair SET SET
+pair SET null SET null 2
+pair null SET
+pair null null null null 2
+pairs: null null null 2 null null
+end

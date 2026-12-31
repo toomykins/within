@@ -1,6 +1,7 @@
 #include "list.h"
 
 #include <algorithm>
+#include <bit>
 #include <malloc.h>
 
 #include <cstdlib>
@@ -11,6 +12,10 @@
 
 #include "assoc.h"
 #include "heap.h"
+
+#ifdef __SSE2__
+#include <emmintrin.h>
+#endif
 
 namespace within {
 
@@ -241,11 +246,33 @@ void List::resize(uint32_t n) {
     while (len_ < n) append(Value());
 }
 
+#ifdef __SSE2__
+namespace {
+// One 64-bit word looked for among four: bit i is set where the i-th is it.
+struct Four {
+    __m128i want;
+    explicit Four(uint64_t b) : want(_mm_set1_epi64x(static_cast<long long>(b))) {}
+    uint32_t in(const uint64_t* at) const {
+        const __m128i a = _mm_cmpeq_epi32(want, _mm_loadu_si128(reinterpret_cast<const __m128i*>(at)));
+        const __m128i b = _mm_cmpeq_epi32(want, _mm_loadu_si128(reinterpret_cast<const __m128i*>(at + 2)));
+        const __m128 low = _mm_shuffle_ps(_mm_castsi128_ps(a), _mm_castsi128_ps(b), _MM_SHUFFLE(2, 0, 2, 0));
+        const __m128 high = _mm_shuffle_ps(_mm_castsi128_ps(a), _mm_castsi128_ps(b), _MM_SHUFFLE(3, 1, 3, 1));
+        return static_cast<uint32_t>(_mm_movemask_ps(_mm_and_ps(low, high)));
+    }
+};
+}  // namespace
+#endif
+
 int64_t List::indexOf(const Value& v) const {
     if (assoc_ && assoc_->find(v.bits()) < 0) return -1;
     const uint64_t b = v.bits();
     const uint64_t* d = mem_ + head_;
-    for (uint32_t i = 0; i < len_; ++i)
+    uint32_t i = 0;
+#ifdef __SSE2__
+    for (const Four want(b); len_ - i >= 8; i += 8)
+        if (const uint32_t hits = want.in(d + i) | want.in(d + i + 4) << 4) return i + std::countr_zero(hits);
+#endif
+    for (; i < len_; ++i)
         if (d[i] == b) return i;
     return -1;
 }
@@ -255,7 +282,10 @@ int64_t List::lastIndexOf(const Value& v) const {
     const uint64_t b = v.bits();
     const uint64_t* d = mem_ + head_;
     const uint64_t* p = d + len_;
-    while (p - d >= 4 && !((p[-1] == b) | (p[-2] == b) | (p[-3] == b) | (p[-4] == b))) p -= 4;
+#ifdef __SSE2__
+    for (const Four want(b); p - d >= 8; p -= 8)
+        if (const uint32_t hits = want.in(p - 8) | want.in(p - 4) << 4) return p - 9 + std::bit_width(hits) - d;
+#endif
     while (p != d)
         if (*--p == b) return p - d;
     return -1;
@@ -293,8 +323,6 @@ void List::assocSet(const Value& key, Value value) {
 }
 
 void List::eachSlot(void (*fn)(void* ctx, Value& slot), void* ctx) {
-    if (flags_ & (kTracked | kHooked)) [[unlikely]]
-        trackedTouched();
     Value* d = data();
     uint32_t lost = 0;
     for (uint32_t i = 0; i < len_; ++i) {

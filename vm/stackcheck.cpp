@@ -227,8 +227,8 @@ bool stackEffect(const Code& c, const Ins& i, int64_t& pops, int64_t& pushes) {
         case 0xc1: pops = i.c & 0x40 ? 5 : 4; return true;
         case OP_AND:
         case OP_OR:
-        case 0x13d:
-        case 0x13e:  // the value stays when it branches
+        case 0x13d:  // the value stays when it branches
+        case 0x13e:
             pops = 1;
             pushes = 0;
             return true;
@@ -256,7 +256,11 @@ void checkStack(Code& c) {
     std::vector<int64_t> depth(n, -1);  // the fewest operands an instruction is reached with
     std::vector<uint8_t> lowered(n, 0);
     std::vector<uint32_t> work;
+    int64_t most = 0;
+    c.regular = !c.defect;
     const auto reach = [&](uint32_t at, int64_t d) {
+        most = std::max(most, d);
+        if (at < n && depth[at] >= 0 && depth[at] != d) c.regular = false;
         if (at >= n || (depth[at] >= 0 && depth[at] <= d)) return;
         // A loop that takes more than it puts back would lower it a step a round.
         if (depth[at] >= 0 && ++lowered[at] > 8) d = 0;
@@ -293,9 +297,11 @@ void checkStack(Code& c) {
             i.op = kOpUnknown;
             i.aux = kNoOperands;
             c.defect = true;
+            c.regular = false;
             continue;
         }
         const int64_t d = depth[at] - pops + pushes;
+        most = std::max(most, d);
         switch (i.op) {
             case OP_JZ:
             case OP_JMP:
@@ -306,11 +312,11 @@ void checkStack(Code& c) {
             case OP_JFL:
             case OP_SPAWN:  // the block starts with a copy of the stack
             case 0x12e:
-            case 0x12f: reach(i.a, d); break;
+            case 0x12f:
+            case 0x13e: reach(i.a, d); break;
             case OP_AND:
             case OP_OR:
             case 0x13d:
-            case 0x13e:
             case 0x12c: reach(i.a, d + 1); break;  // the value, or what a catch block receives
             case OP_FORRANGE:
             case OP_FORSTEP: reach(i.b, d); break;
@@ -322,6 +328,8 @@ void checkStack(Code& c) {
         }
         if (falls(i.op)) reach(at + 1, d);
     }
+    c.regular = c.regular && most < 0x10000;
+    c.maxStack = c.regular ? static_cast<uint32_t>(most) : 0;
 }
 
 }  // namespace within::vm

@@ -157,16 +157,24 @@ void Interp::endClient(Value client) {
                      [&](const Value& v) { return v.identical(client); }) != endingClients_.end())
         return;  // del(src) in its own Del()
     endingClients_.push_back(client);
+    if (host) host->clientEnded(client);  // its player is told nothing more
     try {
         callIfAny(*this, client, "Del", Value());
     } catch (const RebootUnwind&) {}
-    if (host) host->clientEnded(client);
     disconnectClient(client);
     endingClients_.erase(std::find_if(endingClients_.begin(), endingClients_.end(),
                                       [&](const Value& v) { return v.identical(client); }));
-    const uint32_t outer = std::exchange(extraHolds, 1);
-    destroyDatum(client.datum());
-    extraHolds = outer;
+    destroyDatum(client.datum(), 1);
+}
+
+// The player of a deleted mob goes with it. The client has no mob then, and no Logout() is run.
+void Interp::endPlayerOf(Atom* mob) {
+    const Value gone = Value::of(mob);
+    for (const Value& c : std::vector<Value>(clients.begin(), clients.end())) {
+        if (c.datum()->deleted() || getVar(*this, c, "mob").bits() != gone.bits()) continue;
+        setVar(*this, c, "mob", Value());
+        endClient(c);
+    }
 }
 
 void Interp::disconnectClient(const Value& client) {

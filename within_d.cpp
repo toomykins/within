@@ -31,6 +31,7 @@
 #include "memberpages.h"
 #include "memcap.h"
 #include "net/link.h"
+#include "profile.h"
 #include "security.h"
 #include "tools/options.h"
 #include "tools/ss13.h"
@@ -214,8 +215,8 @@ constexpr const char* kHelp =
     "  -verbose                a line for each step of a connection\n"
     "  -core                   allow a core dump\n"
     "  -version                print the version and stop\n"
-    "  Taken, with a line that says they do nothing: -close, -map-threads N, -nowebclient, -profile, -trace,\n"
-    "  -unsafe_diag, -webclient\n"
+    "  Taken, with a line that says they do nothing: -close, -map-threads N, -nowebclient, -trace,\n"
+    "  -unsafe_diag, -webclient, and -profile without a FILE (see -help dev)\n"
     "  Refused: -cgi, -console, -home, -suid, -suidself\n"
     "\n"
     "Options of within's own:\n"
@@ -225,9 +226,10 @@ constexpr const char* kHelp =
     "  -worldlog off|stderr|stdout|FILE[,...]   where the world's output goes (default stderr)\n"
     "  -worldlog-rate N        at most N lines of it a second (default 500; 0: no limit)\n"
     "  -no-export-net          no world.Export() to other machines\n"
-    "  -hub-verify             give remote account players their real BYOND name by certifying each login with\n"
-    "                          hub.byond.com, as DreamDaemon does (outbound only; no hub registration needed).\n"
-    "                          One it does not certify is refused. From 127.0.0.1 any name is believed regardless.\n"
+    "  -no-hub-verify          remote players with a BYOND account join as guests. The default, -hub-verify, has\n"
+    "                          hub.byond.com certify each of them, as DreamDaemon does, and refuses the others;\n"
+    "                          while it cannot be reached, only guests can join. From 127.0.0.1 any name is\n"
+    "                          believed in either case\n"
     "  -bridge-secret FILE     believe a bridge that knows the secret in FILE, 32 characters or more, when it says "
     "who\n"
     "                          its players are and where they come from. Only its owner may be able to read FILE.\n"
@@ -244,6 +246,8 @@ constexpr const char* kHelpDev =
     "  -tickmetrics DUR        report the time ticks take\n"
     "  -memlog DUR             report the memory in use\n"
     "  -stall DUR              print the stack of a tick that takes longer\n"
+    "  -profile FILE           write a CPU profile by DM proc and instruction, for within/tools/dmprofile.py;\n"
+    "                          the word after -profile is always its file, never the world or the port\n"
     "  -textlog                log the text sent to clients\n"
     "  -v                      the same as -verbose\n"
     "  -tickms MS              wall time of a tick (default: the world's own tick_lag)\n"
@@ -260,7 +264,7 @@ constexpr Ignored kIgnored[] = {
     {"-map-threads", true, "the map is sent from one thread"},
     {"-nowebclient", false, "there is no webclient"},
     {"-webclient", false, "there is no webclient"},
-    {"-profile", false, "there is no profiler"},
+    {"-profile", false, "the profiler of within is -profile FILE"},
     {"-trace", false, "there is no trace log"},
     {"-unsafe_diag", false, "SIGUSR2 is never held back"},
 };
@@ -398,11 +402,11 @@ int main(int argc, char** argv) {
 #endif
     Options opt("within_d", kUsage, argc, argv);
     game::Config cfg;
-    bool hubVerify = false;
+    bool hubVerify = true;
     cfg.linkSecret = vm::takeSecretEnv("WITHIN_BRIDGE_SECRET");
     bool linked = !cfg.linkSecret.empty();
     cfg.logText = false;
-    std::string world, dir, worldLog = "stderr", topicFile, logFile, secretFile;
+    std::string world, dir, worldLog = "stderr", topicFile, logFile, secretFile, profilePath;
     std::vector<std::string> notes;
     std::vector<uint16_t> ports;
     double stallAfter = 0;
@@ -486,6 +490,8 @@ int main(int argc, char** argv) {
             cfg.guestCkey = opt.text();
         else if (opt.flag("-hub-verify"))
             hubVerify = true;
+        else if (opt.flag("-no-hub-verify"))
+            hubVerify = false;
         else if (opt.value("-tickms"))
             cfg.tickMs = int(opt.whole(0, 60000));
         else if (opt.value("-runtimes"))
@@ -502,6 +508,8 @@ int main(int argc, char** argv) {
             logRate = int(opt.whole(0, INT32_MAX));
         else if (opt.value("-topic-file"))
             topicFile = opt.text();
+        else if (opt.flag("-profile") && opt.hasValue() && opt.value("-profile"))
+            profilePath = opt.profileFile();
         else if (opt.value("-stall"))
             stallAfter = opt.duration();
         else if (opt.flag("-textlog"))
@@ -591,10 +599,10 @@ int main(int argc, char** argv) {
         }
     }
 
-    if (hubVerify) {
+    if (hubVerify)
         cfg.hubHost = "hub.byond.com";
-        stamp(stderr, "hub-verify: remote account logins are certified against hub.byond.com");
-    }
+    else
+        stamp(stderr, "-no-hub-verify: remote players with a BYOND account are guests here");
 
     uint64_t memLimit = 0;
     {
@@ -815,6 +823,10 @@ int main(int argc, char** argv) {
         return true;
     };
     if (!load()) return 1;
+    if (std::string why; !profilePath.empty() && !vm::profile::start(profilePath, why)) {
+        std::fprintf(stderr, "within_d: -profile %s\n", why.c_str());
+        return 1;
+    }
     vm::memCapStart(memLimit, []() -> vm::Interp* {
         game::Game* cur = gGame;
         return cur ? &cur->interp() : nullptr;
@@ -900,6 +912,7 @@ int main(int argc, char** argv) {
         stamp(stderr, "world rebooted, loaded in " +
                           fmtDur(std::chrono::duration<double, std::micro>(Clock::now() - began).count()));
     }
+    vm::profile::stop();
     done = true;
     if (dog.joinable()) dog.join();
     if (memEvery > 0 && gGame) memLine("end");

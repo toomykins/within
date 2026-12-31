@@ -896,9 +896,9 @@ const DmString* procNameOf(Interp& in, const Value& v) {
 }
 
 // A path names one proc, which runs with that src whatever its type is and whatever its type overrides. Text is looked
-// up on the type.
+// up on the type. The caller waits for a proc named by path only when its arguments come as a list.
 Status callNamed(Interp& in, Frame& f, Value recv, const Value& name, const DmString* nm, std::vector<Value>& args,
-                 const Value& spread) {
+                 const Value& spread, bool listed) {
     if (in.pointed(recv)) {
         Value at;
         if (Status s = in.derefFully(f, recv, at); s != Status::Ok) return s;
@@ -908,11 +908,14 @@ Status callNamed(Interp& in, Frame& f, Value recv, const Value& name, const DmSt
     if (nm && !name.isString()) {
         ProcInfo* p = in.prog.procAt(name.immediateId());
         if (Status s = bindNamed(in, f, p, args, spread); s != Status::Ok) return s;
-        return callProc(in, f, p, recv, args);
+        if (!listed) return callNoWait(in, f, p, recv, args);
+        in.nextByName = true;
+        return begunByName(in, f, callProc(in, f, p, recv, args));
     }
     if (!nm) nm = in.str("").str();
     if (recv.isNull()) return in.raise(f, "Cannot execute null.%s().", std::string(nm->view()).c_str());
-    return callMember(in, f, std::move(recv), nm, args, spread, true);
+    in.nextByName = true;
+    return begunByName(in, f, callMember(in, f, std::move(recv), nm, args, spread, true));
 }
 
 // call(obj, "name")(args): [recv][name][args...]
@@ -920,7 +923,7 @@ Status opCallNamed(Interp& in, Frame& f, const Ins& i) {
     std::vector<Value> args = takeArgs(f, i.a, nullptr);
     Value name = f.pop(), recv = f.pop();
     const DmString* nm = procNameOf(in, name);
-    return callNamed(in, f, std::move(recv), name, nm, args, Value());
+    return callNamed(in, f, std::move(recv), name, nm, args, Value(), false);
 }
 Status opCallNamedArglist(Interp& in, Frame& f, const Ins&) {
     Value al = f.pop(), name = f.pop(), recv = f.pop();
@@ -928,7 +931,7 @@ Status opCallNamedArglist(Interp& in, Frame& f, const Ins&) {
     if (al.isList())
         for (const Value& v : *al.list()) args.push_back(v);
     const DmString* nm = procNameOf(in, name);
-    return callNamed(in, f, std::move(recv), name, nm, args, al);
+    return callNamed(in, f, std::move(recv), name, nm, args, al, true);
 }
 // call("/proc/path")(args): [name][args...]
 Status opCallName(Interp& in, Frame& f, const Ins& i) {

@@ -1,0 +1,1368 @@
+round 0
+  0 /datum/a p2 49 in /datum/a
+  0 /datum/a p2 48 in /datum/a
+  0 /datum/a p2 47 in /datum/a
+  0 /datum/a p2 46 in /datum/a
+  0 /datum/a p2 45 in /datum/a
+  0 /datum/a p2 44 in /datum/a
+  0 /datum/a p2 43 in /datum/a
+  0 /datum/a p2 42 in /datum/a
+  0 /datum/a p2 41 in /datum/a
+  0 /datum/a p2 40 in /datum/a
+  0 /datum/a p2 39 in /datum/a
+  0 /datum/a p2 38 in /datum/a
+  0 /datum/a p2 37 in /datum/a
+  0 /datum/a p2 36 in /datum/a
+  0 /datum/a p2 35 in /datum/a
+  0 /datum/a p2 34 in /datum/a
+  0 /datum/a p2 33 in /datum/a
+  0 /datum/a p2 32 in /datum/a
+  0 /datum/a p2 31 in /datum/a
+  0 /datum/a p2 30 in /datum/a
+  0 /datum/a p2 29 in /datum/a
+  0 /datum/a p2 28 in /datum/a
+  0 /datum/a p2 27 in /datum/a
+  0 /datum/a p2 26 in /datum/a
+  0 /datum/a p2 25 in /datum/a
+  0 /datum/a p2 24 in /datum/a
+  0 /datum/a p2 23 in /datum/a
+  0 /datum/a p2 22 in /datum/a
+  0 /datum/a p2 21 in /datum/a
+  0 /datum/a p2 20 in /datum/a
+  0 /datum/a p2 19 in /datum/a
+  0 /datum/a p2 18 in /datum/a
+  0 /datum/a p2 17 in /datum/a
+  0 /datum/a p2 16 in /datum/a
+  0 /datum/a p2 15 in /datum/a
+  0 /datum/a p2 14 in /datum/a
+  0 /datum/a p2 13 in /datum/a
+  0 /datum/a p2 12 in /datum/a
+  0 /datum/a p2 11 in /datum/a
+  0 /datum/a p2 10 in /datum/a
+  0 /datum/a p2 9 in /datum/a
+  0 /datum/a p2 8 in /datum/a
+  0 /datum/a p2 7 in /datum/a
+  0 /datum/a p2 6 in /datum/a
+  0 /datum/a p2 5 in /datum/a
+  0 /datum/a p2 4 in /datum/a
+  0 /datum/a p2 3 in /datum/a
+  0 /datum/a p2 2 in /datum/a
+  0 /datum/a p2 1 in /datum/a
+  0 /datum/a p2 0 in /datum/a
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 t39
+  0 t41 null
+  0 r0.1 ends null
+  0 r0.2 ends null
+  0.2 r0.0 ends null
+  5 The d /datum/a The c /datum/a null The c
+round 1
+  5 /datum p2 49 in the c
+  5 t17 the c u /datum/b
+  5 r1.0 ends null
+  5 /datum p2 48 in the c
+  5 t17 the c u null
+  5 r1.1 ends null
+  5.2 /datum/b p2 47 in /datum/b
+  5.2 r1.2 ends null
+  10 The c The c /datum/b null The d The c
+round 2
+  10 /datum p5 49 in /datum/b
+  10 /datum p5 48 in /datum/b
+  10 r2.0 ends t30
+  10 /obj/c p3 47 in the c
+  10 /datum p1 46 in the c
+  10 /datum/b p1 45 in /datum/b
+  10 t11 got null
+  10 release t72
+  10 r2.1 ends null
+  10 /datum p5 44 in the c
+  10 /datum p5 43 in the c
+  10 r2.2 ends t30
+  10.2 t58 /datum/b u /datum/a
+  15 /datum/b null The c The c null /datum/a
+round 3
+  15 /datum p5 49 in the c
+  15 /datum p5 48 in the c
+  15 r3.0 ends t30
+  15 /datum/b p2 47 in /datum/b
+  15.2 /datum/a p4 46 in /datum/a
+  15.2 /datum/a p4 45 in /datum/a
+  15.2 r3.2 ends t55
+  15 r3.1 ends null
+  20 The c /datum/b /datum/a /datum/b /datum/a /datum/a
+round 4
+  20 /mob/d p2 49 in the d
+  20 /mob/d p2 48 in the d
+  20 r4.1 ends The d
+  20.2 /datum p4 47 in the c
+  20.2 /datum p2 46 in the c
+  20.2 t17 the c u /datum/b
+  20.2 t26 got null
+  20.2 t28 the c u null
+  20.2 r4.0 ends null
+  20.2 /datum p2 45 in the c
+  20.2 t17 the c u null
+  20.2 r4.2 ends null
+  25 null The d The c null The d The c
+round 5
+  25 /datum p3 49 in /datum/b
+  25 /datum/a p0 48 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 47 in /datum/b
+  25 /datum/a p0 46 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 45 in /datum/b
+  25 /datum/a p0 44 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 43 in /datum/b
+  25 /datum/a p0 42 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 41 in /datum/b
+  25 /datum/a p0 40 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 39 in /datum/b
+  25 /datum/a p0 38 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 37 in /datum/b
+  25 /datum/a p0 36 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 35 in /datum/b
+  25 /datum/a p0 34 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 33 in /datum/b
+  25 /datum/a p0 32 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 31 in /datum/b
+  25 /datum/a p0 30 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 29 in /datum/b
+  25 /datum/a p0 28 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 27 in /datum/b
+  25 /datum/a p0 26 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 25 in /datum/b
+  25 /datum/a p0 24 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 23 in /datum/b
+  25 /datum/a p0 22 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 21 in /datum/b
+  25 /datum/a p0 20 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 19 in /datum/b
+  25 /datum/a p0 18 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 17 in /datum/b
+  25 /datum/a p0 16 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 15 in /datum/b
+  25 /datum/a p0 14 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 13 in /datum/b
+  25 /datum/a p0 12 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 11 in /datum/b
+  25 /datum/a p0 10 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 9 in /datum/b
+  25 /datum/a p0 8 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 7 in /datum/b
+  25 /datum/a p0 6 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 5 in /datum/b
+  25 /datum/a p0 4 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 3 in /datum/b
+  25 /datum/a p0 2 in /datum/a
+  25 t32 /datum/b
+  25 /datum p3 1 in /datum/b
+  25 /datum/a p0 0 in /datum/a
+  25 t32 /datum/b
+  25 t33 got null
+  25 t32 The d
+  25 t33 got null
+  25 t32 /datum/b
+  25 t33 got null
+  25 t35 /datum/a u null
+  25 t36
+  25 t37 got null
+  25 t19 got null
+  25.2 r5.1 ends null
+  25.2 r5.2 ends null
+  25.2 release t23
+  25.2 t22 got null
+  25.2 t24 got null
+  25.2 t33 got null
+  25.2 t32 The d
+  25.2 t33 got null
+  25.2 t32 /datum/b
+  25.2 t33 got null
+  25.2 t35 /datum/a u null
+  25.2 t36
+  25.2 t37 got null
+  25.2 t19 got null
+  25.4 release t23
+  25.4 t22 got null
+  25.4 t24 got null
+  25.4 t33 got null
+  25.4 t32 The d
+  25.4 t33 got null
+  25.4 t32 /datum/b
+  25.4 t33 got null
+  25.4 t35 /datum/a u null
+  25.4 t36
+  25.4 t37 got null
+  25.4 t19 got null
+  25.6 release t23
+  25.6 t22 got null
+  25.6 t24 got null
+  25.6 t33 got null
+  25.6 t32 The d
+  25.6 t33 got null
+  25.6 t32 /datum/b
+  25.6 t33 got null
+  25.6 t35 /datum/a u null
+  25.6 t36
+  25.6 t37 got null
+  25.6 t19 got null
+  25.8 release t23
+  25.8 t22 got null
+  25.8 t24 got null
+  25.8 t33 got null
+  25.8 t32 The d
+  25.8 t33 got null
+  25.8 t32 /datum/b
+  25.8 t33 got null
+  25.8 t35 /datum/a u null
+  25.8 t36
+  25.8 t37 got null
+  25.8 t19 got null
+  26 release t23
+  26 t22 got null
+  26 t24 got null
+  26 t33 got null
+  26 t32 The d
+  26 t33 got null
+  26 t32 /datum/b
+  26 t33 got null
+  26 t35 /datum/a u null
+  26 t36
+  26 t37 got null
+  26 t19 got null
+  26.2 release t23
+  26.2 t22 got null
+  26.2 t24 got null
+  26.2 t33 got null
+  26.2 t32 The d
+  26.2 t33 got null
+  26.2 t32 /datum/b
+  26.2 t33 got null
+  26.2 t35 /datum/a u null
+  26.2 t36
+  26.2 t37 got null
+  26.2 t19 got null
+  26.4 release t23
+  26.4 t22 got null
+  26.4 t24 got null
+  26.4 t33 got null
+  26.4 t32 The d
+  26.4 t33 got null
+  26.4 t32 /datum/b
+  26.4 t33 got null
+  26.4 t35 /datum/a u null
+  26.4 t36
+  26.4 t37 got null
+  26.4 t19 got null
+  26.6 release t23
+  26.6 t22 got null
+  26.6 t24 got null
+  26.6 t33 got null
+  26.6 t32 The d
+  26.6 t33 got null
+  26.6 t32 /datum/b
+  26.6 t33 got null
+  26.6 t35 /datum/a u null
+  26.6 t36
+  26.6 t37 got null
+  26.6 t19 got null
+  26.8 release t23
+  26.8 t22 got null
+  26.8 t24 got null
+  26.8 t33 got null
+  26.8 t32 The d
+  26.8 t33 got null
+  26.8 t32 /datum/b
+  26.8 t33 got null
+  26.8 t35 /datum/a u null
+  26.8 t36
+  26.8 t37 got null
+  26.8 t19 got null
+  27 release t23
+  27 t22 got null
+  27 t24 got null
+  27 t33 got null
+  27 t32 The d
+  27 t33 got null
+  27 t32 /datum/b
+  27 t33 got null
+  27 t35 /datum/a u null
+  27 t36
+  27 t37 got null
+  27 t19 got null
+  27.2 release t23
+  27.2 t22 got null
+  27.2 t24 got null
+  27.2 t33 got null
+  27.2 t32 The d
+  27.2 t33 got null
+  27.2 t32 /datum/b
+  27.2 t33 got null
+  27.2 t35 /datum/a u null
+  27.2 t36
+  27.2 t37 got null
+  27.2 t19 got null
+  27.4 release t23
+  27.4 t22 got null
+  27.4 t24 got null
+  27.4 t33 got null
+  27.4 t32 The d
+  27.4 t33 got null
+  27.4 t32 /datum/b
+  27.4 t33 got null
+  27.4 t35 /datum/a u null
+  27.4 t36
+  27.4 t37 got null
+  27.4 t19 got null
+  27.6 release t23
+  27.6 t22 got null
+  27.6 t24 got null
+  27.6 t33 got null
+  27.6 t32 The d
+  27.6 t33 got null
+  27.6 t32 /datum/b
+  27.6 t33 got null
+  27.6 t35 /datum/a u null
+  27.6 t36
+  27.6 t37 got null
+  27.6 t19 got null
+  27.8 release t23
+  27.8 t22 got null
+  27.8 t24 got null
+  27.8 t33 got null
+  27.8 t32 The d
+  27.8 t33 got null
+  27.8 t32 /datum/b
+  27.8 t33 got null
+  27.8 t35 /datum/a u null
+  27.8 t36
+  27.8 t37 got null
+  27.8 t19 got null
+  28 release t23
+  28 t22 got null
+  28 t24 got null
+  28 t33 got null
+  28 t32 The d
+  28 t33 got null
+  28 t32 /datum/b
+  28 t33 got null
+  28 t35 /datum/a u null
+  28 t36
+  28 t37 got null
+  28 t19 got null
+  28.2 release t23
+  28.2 t22 got null
+  28.2 t24 got null
+  28.2 t33 got null
+  28.2 t32 The d
+  28.2 t33 got null
+  28.2 t32 /datum/b
+  28.2 t33 got null
+  28.2 t35 /datum/a u null
+  28.2 t36
+  28.2 t37 got null
+  28.2 t19 got null
+  28.4 release t23
+  28.4 t22 got null
+  28.4 t24 got null
+  28.4 t33 got null
+  28.4 t32 The d
+  28.4 t33 got null
+  28.4 t32 /datum/b
+  28.4 t33 got null
+  28.4 t35 /datum/a u null
+  28.4 t36
+  28.4 t37 got null
+  28.4 t19 got null
+  28.6 release t23
+  28.6 t22 got null
+  28.6 t24 got null
+  28.6 t33 got null
+  28.6 t32 The d
+  28.6 t33 got null
+  28.6 t32 /datum/b
+  28.6 t33 got null
+  28.6 t35 /datum/a u null
+  28.6 t36
+  28.6 t37 got null
+  28.6 t19 got null
+  28.8 release t23
+  28.8 t22 got null
+  28.8 t24 got null
+  28.8 t33 got null
+  28.8 t32 The d
+  28.8 t33 got null
+  28.8 t32 /datum/b
+  28.8 t33 got null
+  28.8 t35 /datum/a u null
+  28.8 t36
+  28.8 t37 got null
+  28.8 t19 got null
+  29 release t23
+  29 t22 got null
+  29 t24 got null
+  29 t33 got null
+  29 t32 The d
+  29 t33 got null
+  29 t32 /datum/b
+  29 t33 got null
+  29 t35 /datum/a u null
+  29 t36
+  29 t37 got null
+  29 t19 got null
+  29.2 release t23
+  29.2 t22 got null
+  29.2 t24 got null
+  29.2 t33 got null
+  29.2 t32 The d
+  29.2 t33 got null
+  29.2 t32 /datum/b
+  29.2 t33 got null
+  29.2 t35 /datum/a u null
+  29.2 t36
+  29.2 t37 got null
+  29.2 t19 got null
+  29.4 release t23
+  29.4 t22 got null
+  29.4 t24 got null
+  29.4 t33 got null
+  29.4 t32 The d
+  29.4 t33 got null
+  29.4 t32 /datum/b
+  29.4 t33 got null
+  29.4 t35 /datum/a u null
+  29.4 t36
+  29.4 t37 got null
+  29.4 t19 got null
+  29.6 release t23
+  29.6 t22 got null
+  29.6 t24 got null
+  29.6 t33 got null
+  29.6 t32 The d
+  29.6 t33 got null
+  29.6 t32 /datum/b
+  29.6 t33 got null
+  29.6 t35 /datum/a u null
+  29.6 t36
+  29.6 t37 got null
+  29.6 t19 got null
+  29.8 release t23
+  29.8 t22 got null
+  29.8 t24 got null
+  29.8 t33 got null
+  29.8 t32 The d
+  29.8 t33 got null
+  29.8 t32 /datum/b
+  29.8 t33 got null
+  29.8 t35 /datum/a u null
+  29.8 t36
+  29.8 t37 got null
+  29.8 t19 got null
+  30 The c The d /datum/b /datum/a /datum/a /datum/b
+round 6
+  30 /datum/a p3 49 in /datum/a
+  30 /datum p5 48 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 47 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 46 in /datum/a
+  30 /datum p5 45 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 44 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 43 in /datum/a
+  30 /datum p5 42 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 41 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 40 in /datum/a
+  30 /datum p5 39 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 38 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 37 in /datum/a
+  30 /datum p5 36 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 35 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 34 in /datum/a
+  30 /datum p5 33 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 32 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 31 in /datum/a
+  30 /datum p5 30 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 29 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 28 in /datum/a
+  30 /datum p5 27 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 26 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 25 in /datum/a
+  30 /datum p5 24 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 23 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 22 in /datum/a
+  30 /datum p5 21 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 20 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 19 in /datum/a
+  30 /datum p5 18 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 17 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 16 in /datum/a
+  30 /datum p5 15 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 14 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 13 in /datum/a
+  30 /datum p5 12 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 11 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 10 in /datum/a
+  30 /datum p5 9 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 8 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 7 in /datum/a
+  30 /datum p5 6 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 5 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 4 in /datum/a
+  30 /datum p5 3 in /datum/a
+  30 t47 got t30
+  30 /datum/a p0 2 in /datum/a
+  30 t32 /datum/a
+  30 /datum/a p3 1 in /datum/a
+  30 /datum p5 0 in /datum/a
+  30 t47 got t30
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 t33 got null
+  30 t32 The c
+  30 t33 got null
+  30 t32 /datum/a
+  30 t33 got null
+  30 t35 /datum/a u null
+  30 t36
+  30 t37 got null
+  30 t49
+  30 t54 after super
+  30 release t23
+  30 t22 got null
+  30 t24 got null
+  25 r5.0 ends null
+  30 r6.0 ends null
+  30 r6.1 ends null
+  30.2 r6.2 ends null
+  35 The c The c /datum/a /datum/a /datum/a The d
+round 7
+  35 /datum p5 49 in /datum/a
+  35 /datum p5 48 in /datum/a
+  35 r7.0 ends t30
+  35.2 /datum p0 47 in the c
+  35.2 t1 /datum/a
+  35.2 r7.1 ends null
+  35.2 /datum p4 46 in the c
+  35.2 /datum p2 45 in the c
+  35.2 t17 the c u The c
+  35.2 t26 got null
+  35.2 t28 the c u null
+  35.2 r7.2 ends null
+  40 null null The c null The c The c
+round 8
+  40 /datum/b p2 49 in /datum/b
+  40 /datum p5 48 in /datum/a
+  40 /datum p5 47 in /datum/a
+  40 r8.1 ends t30
+  40 /datum p5 46 in the c
+  40 /datum p5 45 in the c
+  40 r8.2 ends t30
+  40 r8.0 ends null
+  45 /datum/b /datum/a The c The d /datum/b /datum/a
+round 9
+  45 /datum/a p3 49 in /datum/a
+  45 /datum p5 48 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 47 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 46 in /datum/a
+  45 /datum p5 45 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 44 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 43 in /datum/a
+  45 /datum p5 42 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 41 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 40 in /datum/a
+  45 /datum p5 39 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 38 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 37 in /datum/a
+  45 /datum p5 36 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 35 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 34 in /datum/a
+  45 /datum p5 33 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 32 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 31 in /datum/a
+  45 /datum p5 30 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 29 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 28 in /datum/a
+  45 /datum p5 27 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 26 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 25 in /datum/a
+  45 /datum p5 24 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 23 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 22 in /datum/a
+  45 /datum p5 21 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 20 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 19 in /datum/a
+  45 /datum p5 18 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 17 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 16 in /datum/a
+  45 /datum p5 15 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 14 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 13 in /datum/a
+  45 /datum p5 12 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 11 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 10 in /datum/a
+  45 /datum p5 9 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 8 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 7 in /datum/a
+  45 /datum p5 6 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 5 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 4 in /datum/a
+  45 /datum p5 3 in /datum/b
+  45 t47 got t30
+  45 /datum/a p0 2 in /datum/a
+  45 t32 /datum/a
+  45 /datum/a p3 1 in /datum/a
+  45 /datum p5 0 in /datum/b
+  45 t47 got t30
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 t33 got null
+  45 t32 /datum/a
+  45 t33 got null
+  45 t32 /datum/b
+  45 t33 got null
+  45 t35 /datum/a u null
+  45 t36
+  45 t37 got null
+  45 t49
+  45 t54 after super
+  45 r9.1 ends null
+  45 r9.2 ends null
+  45.2 r9.0 ends null
+  50 The c /datum/a /datum/b The d The c The d
+round 10
+  50 /datum/b p1 49 in /datum/b
+  50 r10.1 ends null
+  50 /datum p1 48 in /datum/a
+  50 /datum p1 47 in the c
+  50 /datum p1 46 in the c
+  50 /datum p1 45 in the c
+  50 /datum p1 44 in the c
+  50 /datum p1 43 in the c
+  50 /datum p1 42 in the c
+  50 /datum p1 41 in the c
+  50 /datum p1 40 in the c
+  50 /datum p1 39 in the c
+  50 /datum p1 38 in the c
+  50 /datum p1 37 in the c
+  50 /datum p1 36 in the c
+  50 /datum p1 35 in the c
+  50 /datum p1 34 in the c
+  50 /datum p1 33 in the c
+  50 /datum p1 32 in the c
+  50 /datum p1 31 in the c
+  50 /datum p1 30 in the c
+  50 /datum p1 29 in the c
+  50 /datum p1 28 in the c
+  50 /datum p1 27 in the c
+  50 /datum p1 26 in the c
+  50 /datum p1 25 in the c
+  50 /datum p1 24 in the c
+  50 /datum p1 23 in the c
+  50 /datum p1 22 in the c
+  50 /datum p1 21 in the c
+  50 /datum p1 20 in the c
+  50 /datum p1 19 in the c
+  50 /datum p1 18 in the c
+  50 /datum p1 17 in the c
+  50 /datum p1 16 in the c
+  50 /datum p1 15 in the c
+  50 /datum p1 14 in the c
+  50 /datum p1 13 in the c
+  50 /datum p1 12 in the c
+  50 /datum p1 11 in the c
+  50 /datum p1 10 in the c
+  50 /datum p1 9 in the c
+  50 /datum p1 8 in the c
+  50 /datum p1 7 in the c
+  50 /datum p1 6 in the c
+  50 /datum p1 5 in the c
+  50 /datum p1 4 in the c
+  50 /datum p1 3 in the c
+  50 /datum p1 2 in the c
+  50 /datum p1 1 in the c
+  50 /datum p1 0 in the c
+  50 t11 got null
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 t11 got t13
+  50 r10.2 ends 
+  50.2 r10.0 ends null
+  55 The c null /datum/a The d null The d
+round 11
+  55 /datum/a p2 49 in /datum/a
+  55 /datum/a p2 48 in /datum/a
+  55 /datum/a p2 47 in /datum/a
+  55 /datum/a p2 46 in /datum/a
+  55 /datum/a p2 45 in /datum/a
+  55 /datum/a p2 44 in /datum/a
+  55 /datum/a p2 43 in /datum/a
+  55 /datum/a p2 42 in /datum/a
+  55 /datum/a p2 41 in /datum/a
+  55 /datum/a p2 40 in /datum/a
+  55 /datum/a p2 39 in /datum/a
+  55 /datum/a p2 38 in /datum/a
+  55 /datum/a p2 37 in /datum/a
+  55 /datum/a p2 36 in /datum/a
+  55 /datum/a p2 35 in /datum/a
+  55 /datum/a p2 34 in /datum/a
+  55 /datum/a p2 33 in /datum/a
+  55 /datum/a p2 32 in /datum/a
+  55 /datum/a p2 31 in /datum/a
+  55 /datum/a p2 30 in /datum/a
+  55 /datum/a p2 29 in /datum/a
+  55 /datum/a p2 28 in /datum/a
+  55 /datum/a p2 27 in /datum/a
+  55 /datum/a p2 26 in /datum/a
+  55 /datum/a p2 25 in /datum/a
+  55 /datum/a p2 24 in /datum/a
+  55 /datum/a p2 23 in /datum/a
+  55 /datum/a p2 22 in /datum/a
+  55 /datum/a p2 21 in /datum/a
+  55 /datum/a p2 20 in /datum/a
+  55 /datum/a p2 19 in /datum/a
+  55 /datum/a p2 18 in /datum/a
+  55 /datum/a p2 17 in /datum/a
+  55 /datum/a p2 16 in /datum/a
+  55 /datum/a p2 15 in /datum/a
+  55 /datum/a p2 14 in /datum/a
+  55 /datum/a p2 13 in /datum/a
+  55 /datum/a p2 12 in /datum/a
+  55 /datum/a p2 11 in /datum/a
+  55 /datum/a p2 10 in /datum/a
+  55 /datum/a p2 9 in /datum/a
+  55 /datum/a p2 8 in /datum/a
+  55 /datum/a p2 7 in /datum/a
+  55 /datum/a p2 6 in /datum/a
+  55 /datum/a p2 5 in /datum/a
+  55 /datum/a p2 4 in /datum/a
+  55 /datum/a p2 3 in /datum/a
+  55 /datum/a p2 2 in /datum/a
+  55 /datum/a p2 1 in /datum/a
+  55 /datum/a p2 0 in /datum/a
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 t39
+  55 t41 null
+  55 r11.0 ends null
+  55.2 r11.1 ends null
+  55.2 r11.2 ends null
+  60 /datum/a The c /datum/b /datum/a null The c
+end

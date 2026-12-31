@@ -1,0 +1,2900 @@
+== mob, 2
+view any 34: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view atom 34: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view movable 11: bag pet b me a s b y m b x
+view obj 6: bag b a s b b
+view obj/a 3: bag a s
+view mob 5: pet me y m x
+view mob/x 4: pet me y x
+view turf 21: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view wall 4: W3/7 W4/7 W5/7 W6/7
+view area 2: area:lit area:two
+view obj as anything 34: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view as mob|obj 11: bag pet b me a s b y m b x
+view as turf 21: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view as area|obj 8: bag area:lit b a s b area:two b
+view as num|text 0:
+view list any 34: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view list obj 6: bag b a s b b
+view list mob 5: pet me y m x
+view list turf 21: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view list area 2: area:lit area:two
+oview any 31: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview atom 31: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview movable 8: b a s b y m b x
+oview obj 5: b a s b b
+oview obj/a 2: a s
+oview mob 3: y m x
+oview mob/x 2: y x
+oview turf 21: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview wall 4: W3/7 W4/7 W5/7 W6/7
+oview area 2: area:lit area:two
+oview obj as anything 31: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview as mob|obj 8: b a s b y m b x
+oview as turf 21: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview as area|obj 7: area:lit b a s b area:two b
+oview as num|text 0:
+oview list any 31: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview list obj 5: b a s b b
+oview list mob 3: y m x
+oview list turf 21: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview list area 2: area:lit area:two
+range any 41: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+range atom 41: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+range movable 13: bag pet b me hid ghost a s b y m b x
+range obj 7: bag b hid a s b b
+range obj/a 4: bag hid a s
+range mob 6: pet me ghost y m x
+range mob/x 4: pet me y x
+range turf 25: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7
+range wall 4: W3/7 W4/7 W5/7 W6/7
+range area 3: area:lit area:two area:dark
+range obj as anything 41: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+range as mob|obj 13: bag pet b me hid ghost a s b y m b x
+range as turf 25: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7
+range as area|obj 10: bag area:lit b hid a s b area:two b area:dark
+range as num|text 0:
+range list any 41: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+range list obj 7: bag b hid a s b b
+range list mob 6: pet me ghost y m x
+range list turf 25: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7
+range list area 3: area:lit area:two area:dark
+orange any 38: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+orange atom 38: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+orange movable 10: b hid ghost a s b y m b x
+orange obj 6: b hid a s b b
+orange obj/a 3: hid a s
+orange mob 4: ghost y m x
+orange mob/x 2: y x
+orange turf 25: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7
+orange wall 4: W3/7 W4/7 W5/7 W6/7
+orange area 3: area:lit area:two area:dark
+orange obj as anything 38: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+orange as mob|obj 10: b hid ghost a s b y m b x
+orange as turf 25: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7
+orange as area|obj 9: area:lit b hid a s b area:two b area:dark
+orange as num|text 0:
+orange list any 38: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+orange list obj 6: b hid a s b b
+orange list mob 4: ghost y m x
+orange list turf 25: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7
+orange list area 3: area:lit area:two area:dark
+viewers 5: ghost y m me x
+oviewers x 2: y x
+viewers obj 0:
+hearers 5: ghost y m me x
+ohearers any 4: ghost y m x
+== mob, 0
+view any 6: bag pet T5/5 area:lit b me
+view atom 6: bag pet T5/5 area:lit b me
+view movable 4: bag pet b me
+view obj 2: bag b
+view obj/a 1: bag
+view mob 2: pet me
+view mob/x 2: pet me
+view turf 1: T5/5
+view wall 0:
+view area 1: area:lit
+view obj as anything 6: bag pet T5/5 area:lit b me
+view as mob|obj 4: bag pet b me
+view as turf 1: T5/5
+view as area|obj 3: bag area:lit b
+view as num|text 0:
+view list any 6: bag pet T5/5 area:lit b me
+view list obj 2: bag b
+view list mob 2: pet me
+view list turf 1: T5/5
+view list area 1: area:lit
+oview any 3: T5/5 area:lit b
+oview atom 3: T5/5 area:lit b
+oview movable 1: b
+oview obj 1: b
+oview obj/a 0:
+oview mob 0:
+oview mob/x 0:
+oview turf 1: T5/5
+oview wall 0:
+oview area 1: area:lit
+oview obj as anything 3: T5/5 area:lit b
+oview as mob|obj 1: b
+oview as turf 1: T5/5
+oview as area|obj 2: area:lit b
+oview as num|text 0:
+oview list any 3: T5/5 area:lit b
+oview list obj 1: b
+oview list mob 0:
+oview list turf 1: T5/5
+oview list area 1: area:lit
+range any 6: bag pet T5/5 area:lit b me
+range atom 6: bag pet T5/5 area:lit b me
+range movable 4: bag pet b me
+range obj 2: bag b
+range obj/a 1: bag
+range mob 2: pet me
+range mob/x 2: pet me
+range turf 1: T5/5
+range wall 0:
+range area 1: area:lit
+range obj as anything 6: bag pet T5/5 area:lit b me
+range as mob|obj 4: bag pet b me
+range as turf 1: T5/5
+range as area|obj 3: bag area:lit b
+range as num|text 0:
+range list any 6: bag pet T5/5 area:lit b me
+range list obj 2: bag b
+range list mob 2: pet me
+range list turf 1: T5/5
+range list area 1: area:lit
+orange any 3: T5/5 area:lit b
+orange atom 3: T5/5 area:lit b
+orange movable 1: b
+orange obj 1: b
+orange obj/a 0:
+orange mob 0:
+orange mob/x 0:
+orange turf 1: T5/5
+orange wall 0:
+orange area 1: area:lit
+orange obj as anything 3: T5/5 area:lit b
+orange as mob|obj 1: b
+orange as turf 1: T5/5
+orange as area|obj 2: area:lit b
+orange as num|text 0:
+orange list any 3: T5/5 area:lit b
+orange list obj 1: b
+orange list mob 0:
+orange list turf 1: T5/5
+orange list area 1: area:lit
+viewers 1: me
+oviewers x 0:
+viewers obj 0:
+hearers 1: me
+ohearers any 0:
+== mob, 5x3
+view any 25: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/4 T3/5 T3/6 T7/6
+view atom 25: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/4 T3/5 T3/6 T7/6
+view movable 11: bag pet b me a s b y m b x
+view obj 6: bag b a s b b
+view obj/a 3: bag a s
+view mob 5: pet me y m x
+view mob/x 4: pet me y x
+view turf 12: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/4 T3/5 T3/6 T7/6
+view wall 0:
+view area 2: area:lit area:two
+view obj as anything 25: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/4 T3/5 T3/6 T7/6
+view as mob|obj 11: bag pet b me a s b y m b x
+view as turf 12: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/4 T3/5 T3/6 T7/6
+view as area|obj 8: bag area:lit b a s b area:two b
+view as num|text 0:
+view list any 25: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/4 T3/5 T3/6 T7/6
+view list obj 6: bag b a s b b
+view list mob 5: pet me y m x
+view list turf 12: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/4 T3/5 T3/6 T7/6
+view list area 2: area:lit area:two
+oview any 22: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/4 T3/5 T3/6 T7/6
+oview atom 22: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/4 T3/5 T3/6 T7/6
+oview movable 8: b a s b y m b x
+oview obj 5: b a s b b
+oview obj/a 2: a s
+oview mob 3: y m x
+oview mob/x 2: y x
+oview turf 12: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/4 T3/5 T3/6 T7/6
+oview wall 0:
+oview area 2: area:lit area:two
+oview obj as anything 22: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/4 T3/5 T3/6 T7/6
+oview as mob|obj 8: b a s b y m b x
+oview as turf 12: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/4 T3/5 T3/6 T7/6
+oview as area|obj 7: area:lit b a s b area:two b
+oview as num|text 0:
+oview list any 22: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/4 T3/5 T3/6 T7/6
+oview list obj 5: b a s b b
+oview list mob 3: y m x
+oview list turf 12: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/4 T3/5 T3/6 T7/6
+oview list area 2: area:lit area:two
+range any 31: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 area:dark T7/5 T7/6
+range atom 31: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 area:dark T7/5 T7/6
+range movable 13: bag pet b me hid ghost a s b y m b x
+range obj 7: bag b hid a s b b
+range obj/a 4: bag hid a s
+range mob 6: pet me ghost y m x
+range mob/x 4: pet me y x
+range turf 15: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 T7/5 T7/6
+range wall 0:
+range area 3: area:lit area:two area:dark
+range obj as anything 31: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 area:dark T7/5 T7/6
+range as mob|obj 13: bag pet b me hid ghost a s b y m b x
+range as turf 15: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 T7/5 T7/6
+range as area|obj 10: bag area:lit b hid a s b area:two b area:dark
+range as num|text 0:
+range list any 31: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 area:dark T7/5 T7/6
+range list obj 7: bag b hid a s b b
+range list mob 6: pet me ghost y m x
+range list turf 15: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 T7/5 T7/6
+range list area 3: area:lit area:two area:dark
+orange any 28: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 area:dark T7/5 T7/6
+orange atom 28: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 area:dark T7/5 T7/6
+orange movable 10: b hid ghost a s b y m b x
+orange obj 6: b hid a s b b
+orange obj/a 3: hid a s
+orange mob 4: ghost y m x
+orange mob/x 2: y x
+orange turf 15: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 T7/5 T7/6
+orange wall 0:
+orange area 3: area:lit area:two area:dark
+orange obj as anything 28: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 area:dark T7/5 T7/6
+orange as mob|obj 10: b hid ghost a s b y m b x
+orange as turf 15: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 T7/5 T7/6
+orange as area|obj 9: area:lit b hid a s b area:two b area:dark
+orange as num|text 0:
+orange list any 28: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 area:dark T7/5 T7/6
+orange list obj 6: b hid a s b b
+orange list mob 4: ghost y m x
+orange list turf 15: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/4 T3/5 T3/6 T7/4 T7/5 T7/6
+orange list area 3: area:lit area:two area:dark
+viewers 5: ghost y m me x
+oviewers x 2: y x
+viewers obj 0:
+hearers 5: ghost y m me x
+ohearers any 4: ghost y m x
+== mob, 4x2
+view any 18: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T5/4 T6/4 x T3/4 T3/5
+view atom 18: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T5/4 T6/4 x T3/4 T3/5
+view movable 10: bag pet b me a s b y m x
+view obj 5: bag b a s b
+view obj/a 3: bag a s
+view mob 5: pet me y m x
+view mob/x 4: pet me y x
+view turf 7: T5/5 T4/4 T4/5 T5/4 T6/4 T3/4 T3/5
+view wall 0:
+view area 1: area:lit
+view obj as anything 18: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T5/4 T6/4 x T3/4 T3/5
+view as mob|obj 10: bag pet b me a s b y m x
+view as turf 7: T5/5 T4/4 T4/5 T5/4 T6/4 T3/4 T3/5
+view as area|obj 6: bag area:lit b a s b
+view as num|text 0:
+view list any 18: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T5/4 T6/4 x T3/4 T3/5
+view list obj 5: bag b a s b
+view list mob 5: pet me y m x
+view list turf 7: T5/5 T4/4 T4/5 T5/4 T6/4 T3/4 T3/5
+view list area 1: area:lit
+oview any 15: T5/5 area:lit b T4/4 T4/5 a s b y m T5/4 T6/4 x T3/4 T3/5
+oview atom 15: T5/5 area:lit b T4/4 T4/5 a s b y m T5/4 T6/4 x T3/4 T3/5
+oview movable 7: b a s b y m x
+oview obj 4: b a s b
+oview obj/a 2: a s
+oview mob 3: y m x
+oview mob/x 2: y x
+oview turf 7: T5/5 T4/4 T4/5 T5/4 T6/4 T3/4 T3/5
+oview wall 0:
+oview area 1: area:lit
+oview obj as anything 15: T5/5 area:lit b T4/4 T4/5 a s b y m T5/4 T6/4 x T3/4 T3/5
+oview as mob|obj 7: b a s b y m x
+oview as turf 7: T5/5 T4/4 T4/5 T5/4 T6/4 T3/4 T3/5
+oview as area|obj 5: area:lit b a s b
+oview as num|text 0:
+oview list any 15: T5/5 area:lit b T4/4 T4/5 a s b y m T5/4 T6/4 x T3/4 T3/5
+oview list obj 4: b a s b
+oview list mob 3: y m x
+oview list turf 7: T5/5 T4/4 T4/5 T5/4 T6/4 T3/4 T3/5
+oview list area 1: area:lit
+range any 21: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T5/4 T6/4 x T6/5 T3/4 T3/5
+range atom 21: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T5/4 T6/4 x T6/5 T3/4 T3/5
+range movable 12: bag pet b me hid ghost a s b y m x
+range obj 6: bag b hid a s b
+range obj/a 4: bag hid a s
+range mob 6: pet me ghost y m x
+range mob/x 4: pet me y x
+range turf 8: T5/5 T4/4 T4/5 T5/4 T6/4 T6/5 T3/4 T3/5
+range wall 0:
+range area 1: area:lit
+range obj as anything 21: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T5/4 T6/4 x T6/5 T3/4 T3/5
+range as mob|obj 12: bag pet b me hid ghost a s b y m x
+range as turf 8: T5/5 T4/4 T4/5 T5/4 T6/4 T6/5 T3/4 T3/5
+range as area|obj 7: bag area:lit b hid a s b
+range as num|text 0:
+range list any 21: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T5/4 T6/4 x T6/5 T3/4 T3/5
+range list obj 6: bag b hid a s b
+range list mob 6: pet me ghost y m x
+range list turf 8: T5/5 T4/4 T4/5 T5/4 T6/4 T6/5 T3/4 T3/5
+range list area 1: area:lit
+orange any 18: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T5/4 T6/4 x T6/5 T3/4 T3/5
+orange atom 18: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T5/4 T6/4 x T6/5 T3/4 T3/5
+orange movable 9: b hid ghost a s b y m x
+orange obj 5: b hid a s b
+orange obj/a 3: hid a s
+orange mob 4: ghost y m x
+orange mob/x 2: y x
+orange turf 8: T5/5 T4/4 T4/5 T5/4 T6/4 T6/5 T3/4 T3/5
+orange wall 0:
+orange area 1: area:lit
+orange obj as anything 18: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T5/4 T6/4 x T6/5 T3/4 T3/5
+orange as mob|obj 9: b hid ghost a s b y m x
+orange as turf 8: T5/5 T4/4 T4/5 T5/4 T6/4 T6/5 T3/4 T3/5
+orange as area|obj 6: area:lit b hid a s b
+orange as num|text 0:
+orange list any 18: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T5/4 T6/4 x T6/5 T3/4 T3/5
+orange list obj 5: b hid a s b
+orange list mob 4: ghost y m x
+orange list turf 8: T5/5 T4/4 T4/5 T5/4 T6/4 T6/5 T3/4 T3/5
+orange list area 1: area:lit
+viewers 5: ghost y m me x
+oviewers x 2: y x
+viewers obj 0:
+hearers 5: ghost y m me x
+ohearers any 4: ghost y m x
+size -1: 1, 2, 2, 0, 0, 0, 0, 1
+size -1, view and range 4: bag pet bag pet
+size 0x0: 1, 2, 2, 0, 0, 0, 0, 1
+size 0x0, view and range 4: bag pet bag pet
+size 3x0: 1, 2, 2, 0, 0, 0, 0, 1
+size ab: invalid view size, invalid view size, invalid view size, invalid view size, invalid view size, invalid view size, invalid view size, invalid view size
+size 3: invalid view size, invalid view size, invalid view size, invalid view size, invalid view size, invalid view size, invalid view size, invalid view size
+size 1.7: 6, 21, 21, 9, 21, 5, 5, 7
+size 1.7, view and range 45: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+size null: 6, 48, 48, 49, 66, 6, 6, 9
+size null, view and range 117: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8 bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+a turf, size -1: 0, 0, 0, 0, 0, 0, 0, 0
+a turf, size -1, view and range 0:
+an obj, size -1: 0, 0, 0, 0, 0, 0, 0, 0
+an obj, size -1, view and range 0:
+a bag, size -1: 2, 4, 4, 0, 2, 0, 0, 2
+a bag, size -1, view and range 8: inbag me bag pet inbag me bag pet
+an area, size -1: 1, 11, 11, 9, 11, 0, 0, 1
+an area, size -1, view and range 22: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6 area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+a turf, size 0x0: 0, 0, 0, 0, 0, 0, 0, 0
+a turf, size 0x0, view and range 0:
+an obj, size 0x0: 0, 0, 0, 0, 0, 0, 0, 0
+an obj, size 0x0, view and range 0:
+a bag, size 0x0: 2, 4, 4, 0, 2, 0, 0, 2
+a bag, size 0x0, view and range 8: inbag me bag pet inbag me bag pet
+an area, size 0x0: 1, 11, 11, 9, 11, 0, 0, 1
+an area, size 0x0, view and range 22: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6 area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+a turf, size 0: 1, 4, 4, 0, 0, 1, 1, 1
+a turf, size 0, view and range 8: T5/5 area:lit b me T5/5 area:lit b me
+an obj, size 0: 3, 7, 7, 1, 6, 2, 2, 3
+an obj, size 0, view and range 14: T4/5 area:lit a s b y m T4/5 area:lit a s b y m
+a bag, size 0: 2, 4, 4, 0, 2, 0, 0, 2
+a bag, size 0, view and range 8: inbag me bag pet inbag me bag pet
+an area, size 0: 1, 11, 11, 9, 11, 0, 0, 1
+an area, size 0, view and range 22: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6 area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+a turf, size 4: 6, 68, 68, 80, 96, 6, 6, 8
+a turf, size 4, view and range 167: T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8 T1/1 T1/2 T1/3 T1/4 T1/5 T1/6 T1/7 T1/8 T2/1 T3/1 T4/1 T5/1 T6/1 T7/9 T8/9 T9/6 T9/7 T9/8 T9/9 T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8 T1/1 T1/2 T1/3 T1/4 T1/5 T1/6 T1/7 T1/8 T1/9 T2/1 T2/9 T3/1 T3/9 T4/1 T4/9 T5/1 T5/9 T6/1 T6/9 T7/1 T7/9 T8/1 T8/9 T9/1 T9/2 T9/3 T9/4 T9/5 T9/6 T9/7 T9/8 T9/9
+an obj, size 4: 6, 64, 64, 72, 89, 6, 6, 8
+an obj, size 4, view and range 154: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b T2/3 T2/4 T2/5 T2/6 T2/7 T3/3 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 T6/4 x T6/5 T6/6 W6/7 T1/2 T1/3 T1/4 T1/5 T1/6 T1/7 T1/8 T2/2 T2/8 T3/2 T4/2 T5/2 T6/2 T7/6 T7/7 T1/1 T1/9 T2/1 T2/9 T3/1 T4/1 T5/1 T6/1 T8/6 T8/7 T8/8 T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b T2/3 T2/4 T2/5 T2/6 T2/7 T3/3 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 T6/4 x T6/5 T6/6 W6/7 T1/2 T1/3 T1/4 T1/5 T1/6 T1/7 T1/8 T2/2 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 area:dark T7/3 T7/4 T7/5 T7/6 T7/7 T7/8 T1/1 T1/9 T2/1 T2/9 T3/1 T3/9 T4/1 T4/9 T5/1 T5/9 T6/1 T6/9 T7/1 T7/9 T8/1 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8 T8/9
+a bag, size 4: 2, 4, 4, 0, 2, 0, 0, 2
+a bag, size 4, view and range 8: inbag me bag pet inbag me bag pet
+an area, size 4: 1, 11, 11, 9, 11, 0, 0, 1
+an area, size 4, view and range 22: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6 area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+an unseen area: 1, 11, 11, 9, 11, 0, 0, 1
+an unseen area, view and range 22: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6 area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+== infrared in the light, 2
+view any 34: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view atom 34: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view movable 11: bag pet b me a s b y m b x
+view obj 6: bag b a s b b
+view obj/a 3: bag a s
+view mob 5: pet me y m x
+view mob/x 4: pet me y x
+view turf 21: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view wall 4: W3/7 W4/7 W5/7 W6/7
+view area 2: area:lit area:two
+view obj as anything 34: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view as mob|obj 11: bag pet b me a s b y m b x
+view as turf 21: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view as area|obj 8: bag area:lit b a s b area:two b
+view as num|text 0:
+view list any 34: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view list obj 6: bag b a s b b
+view list mob 5: pet me y m x
+view list turf 21: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+view list area 2: area:lit area:two
+oview any 31: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview atom 31: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview movable 8: b a s b y m b x
+oview obj 5: b a s b b
+oview obj/a 2: a s
+oview mob 3: y m x
+oview mob/x 2: y x
+oview turf 21: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview wall 4: W3/7 W4/7 W5/7 W6/7
+oview area 2: area:lit area:two
+oview obj as anything 31: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview as mob|obj 8: b a s b y m b x
+oview as turf 21: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview as area|obj 7: area:lit b a s b area:two b
+oview as num|text 0:
+oview list any 31: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview list obj 5: b a s b b
+oview list mob 3: y m x
+oview list turf 21: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7
+oview list area 2: area:lit area:two
+range any 41: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+range atom 41: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+range movable 13: bag pet b me hid ghost a s b y m b x
+range obj 7: bag b hid a s b b
+range obj/a 4: bag hid a s
+range mob 6: pet me ghost y m x
+range mob/x 4: pet me y x
+range turf 25: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7
+range wall 4: W3/7 W4/7 W5/7 W6/7
+range area 3: area:lit area:two area:dark
+range obj as anything 41: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+range as mob|obj 13: bag pet b me hid ghost a s b y m b x
+range as turf 25: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7
+range as area|obj 10: bag area:lit b hid a s b area:two b area:dark
+range as num|text 0:
+range list any 41: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+range list obj 7: bag b hid a s b b
+range list mob 6: pet me ghost y m x
+range list turf 25: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7
+range list area 3: area:lit area:two area:dark
+orange any 38: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+orange atom 38: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+orange movable 10: b hid ghost a s b y m b x
+orange obj 6: b hid a s b b
+orange obj/a 3: hid a s
+orange mob 4: ghost y m x
+orange mob/x 2: y x
+orange turf 25: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7
+orange wall 4: W3/7 W4/7 W5/7 W6/7
+orange area 3: area:lit area:two area:dark
+orange obj as anything 38: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+orange as mob|obj 10: b hid ghost a s b y m b x
+orange as turf 25: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7
+orange as area|obj 9: area:lit b hid a s b area:two b area:dark
+orange as num|text 0:
+orange list any 38: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7
+orange list obj 6: b hid a s b b
+orange list mob 4: ghost y m x
+orange list turf 25: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7
+orange list area 3: area:lit area:two area:dark
+viewers 5: ghost y m me x
+oviewers x 2: y x
+viewers obj 0:
+hearers 5: ghost y m me x
+ohearers any 4: ghost y m x
+== obj, 1
+view any 4: inbag me bag pet
+view atom 4: inbag me bag pet
+view movable 3: inbag bag pet
+view obj 2: inbag bag
+view obj/a 1: bag
+view mob 1: pet
+view mob/x 1: pet
+view turf 0:
+view wall 0:
+view area 0:
+view obj as anything 4: inbag me bag pet
+view as mob|obj 3: inbag bag pet
+view as turf 0:
+view as area|obj 2: inbag bag
+view as num|text 0:
+view list any 4: inbag me bag pet
+view list obj 2: inbag bag
+view list mob 2: me pet
+view list turf 0:
+view list area 0:
+oview any 2: me pet
+oview atom 2: me pet
+oview movable 1: pet
+oview obj 0:
+oview obj/a 0:
+oview mob 1: pet
+oview mob/x 1: pet
+oview turf 0:
+oview wall 0:
+oview area 0:
+oview obj as anything 2: me pet
+oview as mob|obj 1: pet
+oview as turf 0:
+oview as area|obj 0:
+oview as num|text 0:
+oview list any 2: me pet
+oview list obj 0:
+oview list mob 2: me pet
+oview list turf 0:
+oview list area 0:
+range any 4: inbag me bag pet
+range atom 4: inbag me bag pet
+range movable 3: inbag bag pet
+range obj 2: inbag bag
+range obj/a 1: bag
+range mob 1: pet
+range mob/x 1: pet
+range turf 0:
+range wall 0:
+range area 0:
+range obj as anything 4: inbag me bag pet
+range as mob|obj 3: inbag bag pet
+range as turf 0:
+range as area|obj 2: inbag bag
+range as num|text 0:
+range list any 4: inbag me bag pet
+range list obj 2: inbag bag
+range list mob 2: me pet
+range list turf 0:
+range list area 0:
+orange any 2: me pet
+orange atom 2: me pet
+orange movable 1: pet
+orange obj 0:
+orange obj/a 0:
+orange mob 1: pet
+orange mob/x 1: pet
+orange turf 0:
+orange wall 0:
+orange area 0:
+orange obj as anything 2: me pet
+orange as mob|obj 1: pet
+orange as turf 0:
+orange as area|obj 0:
+orange as num|text 0:
+orange list any 2: me pet
+orange list obj 0:
+orange list mob 2: me pet
+orange list turf 0:
+orange list area 0:
+viewers 0:
+oviewers x 0:
+viewers obj 0:
+hearers 0:
+ohearers any 0:
+== obj on a tile, 1
+view any 21: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+view atom 21: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+view movable 10: a s b y m hid ghost b me b
+view obj 6: a s b hid b b
+view obj/a 3: a s hid
+view mob 4: y m ghost me
+view mob/x 2: y me
+view turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+view wall 0:
+view area 2: area:lit area:two
+view obj as anything 21: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+view as mob|obj 10: a s b y m hid ghost b me b
+view as turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+view as area|obj 8: area:lit a s b area:two hid b b
+view as num|text 0:
+view list any 21: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+view list obj 6: a s b hid b b
+view list mob 4: y m ghost me
+view list turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+view list area 2: area:lit area:two
+oview any 20: T4/5 area:lit a b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+oview atom 20: T4/5 area:lit a b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+oview movable 9: a b y m hid ghost b me b
+oview obj 5: a b hid b b
+oview obj/a 2: a hid
+oview mob 4: y m ghost me
+oview mob/x 2: y me
+oview turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+oview wall 0:
+oview area 2: area:lit area:two
+oview obj as anything 20: T4/5 area:lit a b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+oview as mob|obj 9: a b y m hid ghost b me b
+oview as turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+oview as area|obj 7: area:lit a b area:two hid b b
+oview as num|text 0:
+oview list any 20: T4/5 area:lit a b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+oview list obj 5: a b hid b b
+oview list mob 4: y m ghost me
+oview list turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+oview list area 2: area:lit area:two
+range any 21: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+range atom 21: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+range movable 10: a s b y m hid ghost b me b
+range obj 6: a s b hid b b
+range obj/a 3: a s hid
+range mob 4: y m ghost me
+range mob/x 2: y me
+range turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+range wall 0:
+range area 2: area:lit area:two
+range obj as anything 21: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+range as mob|obj 10: a s b y m hid ghost b me b
+range as turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+range as area|obj 8: area:lit a s b area:two hid b b
+range as num|text 0:
+range list any 21: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+range list obj 6: a s b hid b b
+range list mob 4: y m ghost me
+range list turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+range list area 2: area:lit area:two
+orange any 20: T4/5 area:lit a b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+orange atom 20: T4/5 area:lit a b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+orange movable 9: a b y m hid ghost b me b
+orange obj 5: a b hid b b
+orange obj/a 2: a hid
+orange mob 4: y m ghost me
+orange mob/x 2: y me
+orange turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+orange wall 0:
+orange area 2: area:lit area:two
+orange obj as anything 20: T4/5 area:lit a b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+orange as mob|obj 9: a b y m hid ghost b me b
+orange as turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+orange as area|obj 7: area:lit a b area:two hid b b
+orange as num|text 0:
+orange list any 20: T4/5 area:lit a b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 T5/5 b me T5/6 b
+orange list obj 5: a b hid b b
+orange list mob 4: y m ghost me
+orange list turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+orange list area 2: area:lit area:two
+viewers 4: ghost y m me
+oviewers x 2: y me
+viewers obj 0:
+hearers 4: ghost y m me
+ohearers any 4: ghost y m me
+== turf, 1
+view any 22: T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+view atom 22: T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+view movable 11: b me hid ghost a s b y m b x
+view obj 6: b hid a s b b
+view obj/a 3: hid a s
+view mob 5: me ghost y m x
+view mob/x 3: me y x
+view turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+view wall 0:
+view area 2: area:lit area:two
+view obj as anything 22: T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+view as mob|obj 11: b me hid ghost a s b y m b x
+view as turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+view as area|obj 8: area:lit b hid a s b area:two b
+view as num|text 0:
+view list any 22: T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+view list obj 6: b hid a s b b
+view list mob 5: me ghost y m x
+view list turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+view list area 2: area:lit area:two
+oview any 19: T4/4 area:lit hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+oview atom 19: T4/4 area:lit hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+oview movable 9: hid ghost a s b y m b x
+oview obj 5: hid a s b b
+oview obj/a 3: hid a s
+oview mob 4: ghost y m x
+oview mob/x 2: y x
+oview turf 8: T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+oview wall 0:
+oview area 2: area:lit area:two
+oview obj as anything 19: T4/4 area:lit hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+oview as mob|obj 9: hid ghost a s b y m b x
+oview as turf 8: T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+oview as area|obj 7: area:lit hid a s b area:two b
+oview as num|text 0:
+oview list any 19: T4/4 area:lit hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+oview list obj 5: hid a s b b
+oview list mob 4: ghost y m x
+oview list turf 8: T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+oview list area 2: area:lit area:two
+range any 22: T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+range atom 22: T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+range movable 11: b me hid ghost a s b y m b x
+range obj 6: b hid a s b b
+range obj/a 3: hid a s
+range mob 5: me ghost y m x
+range mob/x 3: me y x
+range turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range wall 0:
+range area 2: area:lit area:two
+range obj as anything 22: T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+range as mob|obj 11: b me hid ghost a s b y m b x
+range as turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range as area|obj 8: area:lit b hid a s b area:two b
+range as num|text 0:
+range list any 22: T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+range list obj 6: b hid a s b b
+range list mob 5: me ghost y m x
+range list turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range list area 2: area:lit area:two
+orange any 19: T4/4 area:lit hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+orange atom 19: T4/4 area:lit hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+orange movable 9: hid ghost a s b y m b x
+orange obj 5: hid a s b b
+orange obj/a 3: hid a s
+orange mob 4: ghost y m x
+orange mob/x 2: y x
+orange turf 8: T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange wall 0:
+orange area 2: area:lit area:two
+orange obj as anything 19: T4/4 area:lit hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+orange as mob|obj 9: hid ghost a s b y m b x
+orange as turf 8: T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange as area|obj 7: area:lit hid a s b area:two b
+orange as num|text 0:
+orange list any 19: T4/4 area:lit hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+orange list obj 5: hid a s b b
+orange list mob 4: ghost y m x
+orange list turf 8: T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange list area 2: area:lit area:two
+viewers 5: ghost y m me x
+oviewers x 2: y x
+viewers obj 0:
+hearers 5: ghost y m me x
+ohearers any 4: ghost y m x
+== area, 1
+view any 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+view atom 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+view movable 1: b
+view obj 1: b
+view obj/a 0:
+view mob 0:
+view mob/x 0:
+view turf 9: T1/6 T2/6 T3/6 T4/6 T5/6 T6/6 T7/6 T8/6 T9/6
+view wall 0:
+view area 1: area:two
+view obj as anything 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+view as mob|obj 1: b
+view as turf 9: T1/6 T2/6 T3/6 T4/6 T5/6 T6/6 T7/6 T8/6 T9/6
+view as area|obj 2: area:two b
+view as num|text 0:
+view list any 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+view list obj 1: b
+view list mob 0:
+view list turf 9: T1/6 T2/6 T3/6 T4/6 T5/6 T6/6 T7/6 T8/6 T9/6
+view list area 1: area:two
+oview any 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+oview atom 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+oview movable 1: b
+oview obj 1: b
+oview obj/a 0:
+oview mob 0:
+oview mob/x 0:
+oview turf 9: T1/6 T2/6 T3/6 T4/6 T5/6 T6/6 T7/6 T8/6 T9/6
+oview wall 0:
+oview area 1: area:two
+oview obj as anything 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+oview as mob|obj 1: b
+oview as turf 9: T1/6 T2/6 T3/6 T4/6 T5/6 T6/6 T7/6 T8/6 T9/6
+oview as area|obj 2: area:two b
+oview as num|text 0:
+oview list any 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+oview list obj 1: b
+oview list mob 0:
+oview list turf 9: T1/6 T2/6 T3/6 T4/6 T5/6 T6/6 T7/6 T8/6 T9/6
+oview list area 1: area:two
+range any 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+range atom 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+range movable 1: b
+range obj 1: b
+range obj/a 0:
+range mob 0:
+range mob/x 0:
+range turf 9: T1/6 T2/6 T3/6 T4/6 T5/6 T6/6 T7/6 T8/6 T9/6
+range wall 0:
+range area 1: area:two
+range obj as anything 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+range as mob|obj 1: b
+range as turf 9: T1/6 T2/6 T3/6 T4/6 T5/6 T6/6 T7/6 T8/6 T9/6
+range as area|obj 2: area:two b
+range as num|text 0:
+range list any 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+range list obj 1: b
+range list mob 0:
+range list turf 9: T1/6 T2/6 T3/6 T4/6 T5/6 T6/6 T7/6 T8/6 T9/6
+range list area 1: area:two
+orange any 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+orange atom 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+orange movable 1: b
+orange obj 1: b
+orange obj/a 0:
+orange mob 0:
+orange mob/x 0:
+orange turf 9: T1/6 T2/6 T3/6 T4/6 T5/6 T6/6 T7/6 T8/6 T9/6
+orange wall 0:
+orange area 1: area:two
+orange obj as anything 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+orange as mob|obj 1: b
+orange as turf 9: T1/6 T2/6 T3/6 T4/6 T5/6 T6/6 T7/6 T8/6 T9/6
+orange as area|obj 2: area:two b
+orange as num|text 0:
+orange list any 11: area:two T1/6 T2/6 T3/6 T4/6 T5/6 b T6/6 T7/6 T8/6 T9/6
+orange list obj 1: b
+orange list mob 0:
+orange list turf 9: T1/6 T2/6 T3/6 T4/6 T5/6 T6/6 T7/6 T8/6 T9/6
+orange list area 1: area:two
+viewers 0:
+oviewers x 0:
+viewers obj 0:
+hearers 0:
+ohearers any 0:
+== nowhere, 1
+view any 1: x
+view atom 1: x
+view movable 1: x
+view obj 0:
+view obj/a 0:
+view mob 1: x
+view mob/x 1: x
+view turf 0:
+view wall 0:
+view area 0:
+view obj as anything 1: x
+view as mob|obj 1: x
+view as turf 0:
+view as area|obj 0:
+view as num|text 0:
+view list any 1: x
+view list obj 0:
+view list mob 1: x
+view list turf 0:
+view list area 0:
+oview any 0:
+oview atom 0:
+oview movable 0:
+oview obj 0:
+oview obj/a 0:
+oview mob 0:
+oview mob/x 0:
+oview turf 0:
+oview wall 0:
+oview area 0:
+oview obj as anything 0:
+oview as mob|obj 0:
+oview as turf 0:
+oview as area|obj 0:
+oview as num|text 0:
+oview list any 0:
+oview list obj 0:
+oview list mob 0:
+oview list turf 0:
+oview list area 0:
+range any 1: x
+range atom 1: x
+range movable 1: x
+range obj 0:
+range obj/a 0:
+range mob 1: x
+range mob/x 1: x
+range turf 0:
+range wall 0:
+range area 0:
+range obj as anything 1: x
+range as mob|obj 1: x
+range as turf 0:
+range as area|obj 0:
+range as num|text 0:
+range list any 1: x
+range list obj 0:
+range list mob 1: x
+range list turf 0:
+range list area 0:
+orange any 0:
+orange atom 0:
+orange movable 0:
+orange obj 0:
+orange obj/a 0:
+orange mob 0:
+orange mob/x 0:
+orange turf 0:
+orange wall 0:
+orange area 0:
+orange obj as anything 0:
+orange as mob|obj 0:
+orange as turf 0:
+orange as area|obj 0:
+orange as num|text 0:
+orange list any 0:
+orange list obj 0:
+orange list mob 0:
+orange list turf 0:
+orange list area 0:
+viewers 0:
+oviewers x 0:
+viewers obj 0:
+hearers 0:
+ohearers any 0:
+== sees 15, 1
+view any 23: bag pet T5/5 area:lit b me T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+view atom 23: bag pet T5/5 area:lit b me T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+view movable 12: bag pet b me hid a s b y m b x
+view obj 7: bag b hid a s b b
+view obj/a 4: bag hid a s
+view mob 5: pet me y m x
+view mob/x 4: pet me y x
+view turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+view wall 0:
+view area 2: area:lit area:two
+view obj as anything 23: bag pet T5/5 area:lit b me T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+view as mob|obj 12: bag pet b me hid a s b y m b x
+view as turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+view as area|obj 9: bag area:lit b hid a s b area:two b
+view as num|text 0:
+view list any 23: bag pet T5/5 area:lit b me T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+view list obj 7: bag b hid a s b b
+view list mob 5: pet me y m x
+view list turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+view list area 2: area:lit area:two
+oview any 20: T5/5 area:lit b T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+oview atom 20: T5/5 area:lit b T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+oview movable 9: b hid a s b y m b x
+oview obj 6: b hid a s b b
+oview obj/a 3: hid a s
+oview mob 3: y m x
+oview mob/x 2: y x
+oview turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+oview wall 0:
+oview area 2: area:lit area:two
+oview obj as anything 20: T5/5 area:lit b T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+oview as mob|obj 9: b hid a s b y m b x
+oview as turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+oview as area|obj 8: area:lit b hid a s b area:two b
+oview as num|text 0:
+oview list any 20: T5/5 area:lit b T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+oview list obj 6: b hid a s b b
+oview list mob 3: y m x
+oview list turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+oview list area 2: area:lit area:two
+range any 24: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+range atom 24: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+range movable 13: bag pet b me hid ghost a s b y m b x
+range obj 7: bag b hid a s b b
+range obj/a 4: bag hid a s
+range mob 6: pet me ghost y m x
+range mob/x 4: pet me y x
+range turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range wall 0:
+range area 2: area:lit area:two
+range obj as anything 24: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+range as mob|obj 13: bag pet b me hid ghost a s b y m b x
+range as turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range as area|obj 9: bag area:lit b hid a s b area:two b
+range as num|text 0:
+range list any 24: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+range list obj 7: bag b hid a s b b
+range list mob 6: pet me ghost y m x
+range list turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range list area 2: area:lit area:two
+orange any 21: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+orange atom 21: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+orange movable 10: b hid ghost a s b y m b x
+orange obj 6: b hid a s b b
+orange obj/a 3: hid a s
+orange mob 4: ghost y m x
+orange mob/x 2: y x
+orange turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange wall 0:
+orange area 2: area:lit area:two
+orange obj as anything 21: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+orange as mob|obj 10: b hid ghost a s b y m b x
+orange as turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange as area|obj 8: area:lit b hid a s b area:two b
+orange as num|text 0:
+orange list any 21: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6
+orange list obj 6: b hid a s b b
+orange list mob 4: ghost y m x
+orange list turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange list area 2: area:lit area:two
+viewers 5: ghost y m me x
+oviewers x 2: y x
+viewers obj 0:
+hearers 5: ghost y m me x
+ohearers any 4: ghost y m x
+== sight 1, 3
+view any 0:
+view atom 0:
+view movable 0:
+view obj 0:
+view obj/a 0:
+view mob 0:
+view mob/x 0:
+view turf 0:
+view wall 0:
+view area 0:
+view obj as anything 0:
+view as mob|obj 0:
+view as turf 0:
+view as area|obj 0:
+view as num|text 0:
+view list any 0:
+view list obj 0:
+view list mob 0:
+view list turf 0:
+view list area 0:
+oview any 0:
+oview atom 0:
+oview movable 0:
+oview obj 0:
+oview obj/a 0:
+oview mob 0:
+oview mob/x 0:
+oview turf 0:
+oview wall 0:
+oview area 0:
+oview obj as anything 0:
+oview as mob|obj 0:
+oview as turf 0:
+oview as area|obj 0:
+oview as num|text 0:
+oview list any 0:
+oview list obj 0:
+oview list mob 0:
+oview list turf 0:
+oview list area 0:
+range any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range atom 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range movable 17: bag pet b me hid ghost a s b y m b x a m x s
+range obj 9: bag b hid a s b b a s
+range obj/a 6: bag hid a s a s
+range mob 8: pet me ghost y m x m x
+range mob/x 5: pet me y x x
+range turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range wall 4: W3/7 W4/7 W5/7 W6/7
+range area 3: area:lit area:two area:dark
+range obj as anything 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range as mob|obj 17: bag pet b me hid ghost a s b y m b x a m x s
+range as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range as area|obj 12: bag area:lit b hid a s b area:two b area:dark a s
+range as num|text 0:
+range list any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range list obj 9: bag b hid a s b b a s
+range list mob 8: pet me ghost y m x m x
+range list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range list area 3: area:lit area:two area:dark
+orange any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange atom 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange movable 14: b hid ghost a s b y m b x a m x s
+orange obj 8: b hid a s b b a s
+orange obj/a 5: hid a s a s
+orange mob 6: ghost y m x m x
+orange mob/x 3: y x x
+orange turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange wall 4: W3/7 W4/7 W5/7 W6/7
+orange area 3: area:lit area:two area:dark
+orange obj as anything 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange as mob|obj 14: b hid ghost a s b y m b x a m x s
+orange as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange as area|obj 11: area:lit b hid a s b area:two b area:dark a s
+orange as num|text 0:
+orange list any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange list obj 8: b hid a s b b a s
+orange list mob 6: ghost y m x m x
+orange list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange list area 3: area:lit area:two area:dark
+viewers 5: ghost y m x x
+oviewers x 3: y x x
+viewers obj 0:
+hearers 6: ghost y m me x x
+ohearers any 5: ghost y m x x
+== sight 4, 3
+view any 49: bag pet T5/5 area:lit b me T4/4 ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view atom 49: bag pet T5/5 area:lit b me T4/4 ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view movable 12: bag pet b me ghost a s b y m b x
+view obj 6: bag b a s b b
+view obj/a 3: bag a s
+view mob 6: pet me ghost y m x
+view mob/x 4: pet me y x
+view turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view wall 4: W3/7 W4/7 W5/7 W6/7
+view area 2: area:lit area:two
+view obj as anything 49: bag pet T5/5 area:lit b me T4/4 ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view as mob|obj 12: bag pet b me ghost a s b y m b x
+view as turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view as area|obj 8: bag area:lit b a s b area:two b
+view as num|text 0:
+view list any 49: bag pet T5/5 area:lit b me T4/4 ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view list obj 6: bag b a s b b
+view list mob 6: pet me ghost y m x
+view list turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view list area 2: area:lit area:two
+oview any 46: T5/5 area:lit b T4/4 ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview atom 46: T5/5 area:lit b T4/4 ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview movable 9: b ghost a s b y m b x
+oview obj 5: b a s b b
+oview obj/a 2: a s
+oview mob 4: ghost y m x
+oview mob/x 2: y x
+oview turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview wall 4: W3/7 W4/7 W5/7 W6/7
+oview area 2: area:lit area:two
+oview obj as anything 46: T5/5 area:lit b T4/4 ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview as mob|obj 9: b ghost a s b y m b x
+oview as turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview as area|obj 7: area:lit b a s b area:two b
+oview as num|text 0:
+oview list any 46: T5/5 area:lit b T4/4 ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview list obj 5: b a s b b
+oview list mob 4: ghost y m x
+oview list turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview list area 2: area:lit area:two
+range any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range atom 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range movable 17: bag pet b me hid ghost a s b y m b x a m x s
+range obj 9: bag b hid a s b b a s
+range obj/a 6: bag hid a s a s
+range mob 8: pet me ghost y m x m x
+range mob/x 5: pet me y x x
+range turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range wall 4: W3/7 W4/7 W5/7 W6/7
+range area 3: area:lit area:two area:dark
+range obj as anything 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range as mob|obj 17: bag pet b me hid ghost a s b y m b x a m x s
+range as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range as area|obj 12: bag area:lit b hid a s b area:two b area:dark a s
+range as num|text 0:
+range list any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range list obj 9: bag b hid a s b b a s
+range list mob 8: pet me ghost y m x m x
+range list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range list area 3: area:lit area:two area:dark
+orange any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange atom 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange movable 14: b hid ghost a s b y m b x a m x s
+orange obj 8: b hid a s b b a s
+orange obj/a 5: hid a s a s
+orange mob 6: ghost y m x m x
+orange mob/x 3: y x x
+orange turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange wall 4: W3/7 W4/7 W5/7 W6/7
+orange area 3: area:lit area:two area:dark
+orange obj as anything 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange as mob|obj 14: b hid ghost a s b y m b x a m x s
+orange as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange as area|obj 11: area:lit b hid a s b area:two b area:dark a s
+orange as num|text 0:
+orange list any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange list obj 8: b hid a s b b a s
+orange list mob 6: ghost y m x m x
+orange list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange list area 3: area:lit area:two area:dark
+viewers 6: ghost y m me x x
+oviewers x 3: y x x
+viewers obj 0:
+hearers 6: ghost y m me x x
+ohearers any 5: ghost y m x x
+== sight 8, 3
+view any 49: bag pet T5/5 area:lit b me T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view atom 49: bag pet T5/5 area:lit b me T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view movable 12: bag pet b me hid a s b y m b x
+view obj 7: bag b hid a s b b
+view obj/a 4: bag hid a s
+view mob 5: pet me y m x
+view mob/x 4: pet me y x
+view turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view wall 4: W3/7 W4/7 W5/7 W6/7
+view area 2: area:lit area:two
+view obj as anything 49: bag pet T5/5 area:lit b me T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view as mob|obj 12: bag pet b me hid a s b y m b x
+view as turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view as area|obj 9: bag area:lit b hid a s b area:two b
+view as num|text 0:
+view list any 49: bag pet T5/5 area:lit b me T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view list obj 7: bag b hid a s b b
+view list mob 5: pet me y m x
+view list turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view list area 2: area:lit area:two
+oview any 46: T5/5 area:lit b T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview atom 46: T5/5 area:lit b T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview movable 9: b hid a s b y m b x
+oview obj 6: b hid a s b b
+oview obj/a 3: hid a s
+oview mob 3: y m x
+oview mob/x 2: y x
+oview turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview wall 4: W3/7 W4/7 W5/7 W6/7
+oview area 2: area:lit area:two
+oview obj as anything 46: T5/5 area:lit b T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview as mob|obj 9: b hid a s b y m b x
+oview as turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview as area|obj 8: area:lit b hid a s b area:two b
+oview as num|text 0:
+oview list any 46: T5/5 area:lit b T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview list obj 6: b hid a s b b
+oview list mob 3: y m x
+oview list turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview list area 2: area:lit area:two
+range any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range atom 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range movable 17: bag pet b me hid ghost a s b y m b x a m x s
+range obj 9: bag b hid a s b b a s
+range obj/a 6: bag hid a s a s
+range mob 8: pet me ghost y m x m x
+range mob/x 5: pet me y x x
+range turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range wall 4: W3/7 W4/7 W5/7 W6/7
+range area 3: area:lit area:two area:dark
+range obj as anything 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range as mob|obj 17: bag pet b me hid ghost a s b y m b x a m x s
+range as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range as area|obj 12: bag area:lit b hid a s b area:two b area:dark a s
+range as num|text 0:
+range list any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range list obj 9: bag b hid a s b b a s
+range list mob 8: pet me ghost y m x m x
+range list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range list area 3: area:lit area:two area:dark
+orange any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange atom 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange movable 14: b hid ghost a s b y m b x a m x s
+orange obj 8: b hid a s b b a s
+orange obj/a 5: hid a s a s
+orange mob 6: ghost y m x m x
+orange mob/x 3: y x x
+orange turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange wall 4: W3/7 W4/7 W5/7 W6/7
+orange area 3: area:lit area:two area:dark
+orange obj as anything 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange as mob|obj 14: b hid ghost a s b y m b x a m x s
+orange as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange as area|obj 11: area:lit b hid a s b area:two b area:dark a s
+orange as num|text 0:
+orange list any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange list obj 8: b hid a s b b a s
+orange list mob 6: ghost y m x m x
+orange list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange list area 3: area:lit area:two area:dark
+viewers 6: ghost y m me x x
+oviewers x 3: y x x
+viewers obj 0:
+hearers 6: ghost y m me x x
+ohearers any 5: ghost y m x x
+== sight 16, 3
+view any 49: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view atom 49: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view movable 11: bag pet b me a s b y m b x
+view obj 6: bag b a s b b
+view obj/a 3: bag a s
+view mob 5: pet me y m x
+view mob/x 4: pet me y x
+view turf 36: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view wall 4: W3/7 W4/7 W5/7 W6/7
+view area 2: area:lit area:two
+view obj as anything 49: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view as mob|obj 11: bag pet b me a s b y m b x
+view as turf 36: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view as area|obj 8: bag area:lit b a s b area:two b
+view as num|text 0:
+view list any 49: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view list obj 6: bag b a s b b
+view list mob 5: pet me y m x
+view list turf 36: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view list area 2: area:lit area:two
+oview any 46: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview atom 46: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview movable 8: b a s b y m b x
+oview obj 5: b a s b b
+oview obj/a 2: a s
+oview mob 3: y m x
+oview mob/x 2: y x
+oview turf 36: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview wall 4: W3/7 W4/7 W5/7 W6/7
+oview area 2: area:lit area:two
+oview obj as anything 46: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview as mob|obj 8: b a s b y m b x
+oview as turf 36: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview as area|obj 7: area:lit b a s b area:two b
+oview as num|text 0:
+oview list any 46: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview list obj 5: b a s b b
+oview list mob 3: y m x
+oview list turf 36: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview list area 2: area:lit area:two
+range any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range atom 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range movable 17: bag pet b me hid ghost a s b y m b x a m x s
+range obj 9: bag b hid a s b b a s
+range obj/a 6: bag hid a s a s
+range mob 8: pet me ghost y m x m x
+range mob/x 5: pet me y x x
+range turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range wall 4: W3/7 W4/7 W5/7 W6/7
+range area 3: area:lit area:two area:dark
+range obj as anything 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range as mob|obj 17: bag pet b me hid ghost a s b y m b x a m x s
+range as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range as area|obj 12: bag area:lit b hid a s b area:two b area:dark a s
+range as num|text 0:
+range list any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range list obj 9: bag b hid a s b b a s
+range list mob 8: pet me ghost y m x m x
+range list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range list area 3: area:lit area:two area:dark
+orange any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange atom 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange movable 14: b hid ghost a s b y m b x a m x s
+orange obj 8: b hid a s b b a s
+orange obj/a 5: hid a s a s
+orange mob 6: ghost y m x m x
+orange mob/x 3: y x x
+orange turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange wall 4: W3/7 W4/7 W5/7 W6/7
+orange area 3: area:lit area:two area:dark
+orange obj as anything 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange as mob|obj 14: b hid ghost a s b y m b x a m x s
+orange as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange as area|obj 11: area:lit b hid a s b area:two b area:dark a s
+orange as num|text 0:
+orange list any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange list obj 8: b hid a s b b a s
+orange list mob 6: ghost y m x m x
+orange list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange list area 3: area:lit area:two area:dark
+viewers 6: ghost y m me x x
+oviewers x 3: y x x
+viewers obj 0:
+hearers 6: ghost y m me x x
+ohearers any 5: ghost y m x x
+== sight 28, 3
+view any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+view atom 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+view movable 17: bag pet b me hid ghost a s b y m b x a m x s
+view obj 9: bag b hid a s b b a s
+view obj/a 6: bag hid a s a s
+view mob 8: pet me ghost y m x m x
+view mob/x 5: pet me y x x
+view turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+view wall 4: W3/7 W4/7 W5/7 W6/7
+view area 3: area:lit area:two area:dark
+view obj as anything 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+view as mob|obj 17: bag pet b me hid ghost a s b y m b x a m x s
+view as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+view as area|obj 12: bag area:lit b hid a s b area:two b area:dark a s
+view as num|text 0:
+view list any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+view list obj 9: bag b hid a s b b a s
+view list mob 8: pet me ghost y m x m x
+view list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+view list area 3: area:lit area:two area:dark
+oview any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+oview atom 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+oview movable 14: b hid ghost a s b y m b x a m x s
+oview obj 8: b hid a s b b a s
+oview obj/a 5: hid a s a s
+oview mob 6: ghost y m x m x
+oview mob/x 3: y x x
+oview turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+oview wall 4: W3/7 W4/7 W5/7 W6/7
+oview area 3: area:lit area:two area:dark
+oview obj as anything 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+oview as mob|obj 14: b hid ghost a s b y m b x a m x s
+oview as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+oview as area|obj 11: area:lit b hid a s b area:two b area:dark a s
+oview as num|text 0:
+oview list any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+oview list obj 8: b hid a s b b a s
+oview list mob 6: ghost y m x m x
+oview list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+oview list area 3: area:lit area:two area:dark
+range any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range atom 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range movable 17: bag pet b me hid ghost a s b y m b x a m x s
+range obj 9: bag b hid a s b b a s
+range obj/a 6: bag hid a s a s
+range mob 8: pet me ghost y m x m x
+range mob/x 5: pet me y x x
+range turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range wall 4: W3/7 W4/7 W5/7 W6/7
+range area 3: area:lit area:two area:dark
+range obj as anything 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range as mob|obj 17: bag pet b me hid ghost a s b y m b x a m x s
+range as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range as area|obj 12: bag area:lit b hid a s b area:two b area:dark a s
+range as num|text 0:
+range list any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range list obj 9: bag b hid a s b b a s
+range list mob 8: pet me ghost y m x m x
+range list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range list area 3: area:lit area:two area:dark
+orange any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange atom 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange movable 14: b hid ghost a s b y m b x a m x s
+orange obj 8: b hid a s b b a s
+orange obj/a 5: hid a s a s
+orange mob 6: ghost y m x m x
+orange mob/x 3: y x x
+orange turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange wall 4: W3/7 W4/7 W5/7 W6/7
+orange area 3: area:lit area:two area:dark
+orange obj as anything 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange as mob|obj 14: b hid ghost a s b y m b x a m x s
+orange as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange as area|obj 11: area:lit b hid a s b area:two b area:dark a s
+orange as num|text 0:
+orange list any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange list obj 8: b hid a s b b a s
+orange list mob 6: ghost y m x m x
+orange list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange list area 3: area:lit area:two area:dark
+viewers 6: ghost y m me x x
+oviewers x 3: y x x
+viewers obj 0:
+hearers 6: ghost y m me x x
+ohearers any 5: ghost y m x x
+== sight 32, 3
+view any 48: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view atom 48: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view movable 11: bag pet b me a s b y m b x
+view obj 6: bag b a s b b
+view obj/a 3: bag a s
+view mob 5: pet me y m x
+view mob/x 4: pet me y x
+view turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view wall 4: W3/7 W4/7 W5/7 W6/7
+view area 2: area:lit area:two
+view obj as anything 48: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view as mob|obj 11: bag pet b me a s b y m b x
+view as turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view as area|obj 8: bag area:lit b a s b area:two b
+view as num|text 0:
+view list any 48: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view list obj 6: bag b a s b b
+view list mob 5: pet me y m x
+view list turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view list area 2: area:lit area:two
+oview any 45: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview atom 45: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview movable 8: b a s b y m b x
+oview obj 5: b a s b b
+oview obj/a 2: a s
+oview mob 3: y m x
+oview mob/x 2: y x
+oview turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview wall 4: W3/7 W4/7 W5/7 W6/7
+oview area 2: area:lit area:two
+oview obj as anything 45: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview as mob|obj 8: b a s b y m b x
+oview as turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview as area|obj 7: area:lit b a s b area:two b
+oview as num|text 0:
+oview list any 45: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview list obj 5: b a s b b
+oview list mob 3: y m x
+oview list turf 35: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview list area 2: area:lit area:two
+range any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range atom 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range movable 17: bag pet b me hid ghost a s b y m b x a m x s
+range obj 9: bag b hid a s b b a s
+range obj/a 6: bag hid a s a s
+range mob 8: pet me ghost y m x m x
+range mob/x 5: pet me y x x
+range turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range wall 4: W3/7 W4/7 W5/7 W6/7
+range area 3: area:lit area:two area:dark
+range obj as anything 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range as mob|obj 17: bag pet b me hid ghost a s b y m b x a m x s
+range as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range as area|obj 12: bag area:lit b hid a s b area:two b area:dark a s
+range as num|text 0:
+range list any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range list obj 9: bag b hid a s b b a s
+range list mob 8: pet me ghost y m x m x
+range list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range list area 3: area:lit area:two area:dark
+orange any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange atom 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange movable 14: b hid ghost a s b y m b x a m x s
+orange obj 8: b hid a s b b a s
+orange obj/a 5: hid a s a s
+orange mob 6: ghost y m x m x
+orange mob/x 3: y x x
+orange turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange wall 4: W3/7 W4/7 W5/7 W6/7
+orange area 3: area:lit area:two area:dark
+orange obj as anything 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange as mob|obj 14: b hid ghost a s b y m b x a m x s
+orange as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange as area|obj 11: area:lit b hid a s b area:two b area:dark a s
+orange as num|text 0:
+orange list any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange list obj 8: b hid a s b b a s
+orange list mob 6: ghost y m x m x
+orange list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange list area 3: area:lit area:two area:dark
+viewers 6: ghost y m me x x
+oviewers x 3: y x x
+viewers obj 0:
+hearers 6: ghost y m me x x
+ohearers any 5: ghost y m x x
+== sight 512, 3
+view any 55: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+view atom 55: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+view movable 13: bag pet b me a s b y m b x a m
+view obj 7: bag b a s b b a
+view obj/a 4: bag a s a
+view mob 6: pet me y m x m
+view mob/x 4: pet me y x
+view turf 40: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+view wall 4: W3/7 W4/7 W5/7 W6/7
+view area 2: area:lit area:two
+view obj as anything 55: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+view as mob|obj 13: bag pet b me a s b y m b x a m
+view as turf 40: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+view as area|obj 9: bag area:lit b a s b area:two b a
+view as num|text 0:
+view list any 55: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+view list obj 7: bag b a s b b a
+view list mob 6: pet me y m x m
+view list turf 40: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+view list area 2: area:lit area:two
+oview any 52: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+oview atom 52: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+oview movable 10: b a s b y m b x a m
+oview obj 6: b a s b b a
+oview obj/a 3: a s a
+oview mob 4: y m x m
+oview mob/x 2: y x
+oview turf 40: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+oview wall 4: W3/7 W4/7 W5/7 W6/7
+oview area 2: area:lit area:two
+oview obj as anything 52: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+oview as mob|obj 10: b a s b y m b x a m
+oview as turf 40: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+oview as area|obj 8: area:lit b a s b area:two b a
+oview as num|text 0:
+oview list any 52: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+oview list obj 6: b a s b b a
+oview list mob 4: y m x m
+oview list turf 40: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/8 T8/6 T8/7 T8/8
+oview list area 2: area:lit area:two
+range any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range atom 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range movable 17: bag pet b me hid ghost a s b y m b x a m x s
+range obj 9: bag b hid a s b b a s
+range obj/a 6: bag hid a s a s
+range mob 8: pet me ghost y m x m x
+range mob/x 5: pet me y x x
+range turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range wall 4: W3/7 W4/7 W5/7 W6/7
+range area 3: area:lit area:two area:dark
+range obj as anything 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range as mob|obj 17: bag pet b me hid ghost a s b y m b x a m x s
+range as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range as area|obj 12: bag area:lit b hid a s b area:two b area:dark a s
+range as num|text 0:
+range list any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range list obj 9: bag b hid a s b b a s
+range list mob 8: pet me ghost y m x m x
+range list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range list area 3: area:lit area:two area:dark
+orange any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange atom 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange movable 14: b hid ghost a s b y m b x a m x s
+orange obj 8: b hid a s b b a s
+orange obj/a 5: hid a s a s
+orange mob 6: ghost y m x m x
+orange mob/x 3: y x x
+orange turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange wall 4: W3/7 W4/7 W5/7 W6/7
+orange area 3: area:lit area:two area:dark
+orange obj as anything 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange as mob|obj 14: b hid ghost a s b y m b x a m x s
+orange as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange as area|obj 11: area:lit b hid a s b area:two b area:dark a s
+orange as num|text 0:
+orange list any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange list obj 8: b hid a s b b a s
+orange list mob 6: ghost y m x m x
+orange list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange list area 3: area:lit area:two area:dark
+viewers 6: ghost y m me x x
+oviewers x 3: y x x
+viewers obj 0:
+hearers 6: ghost y m me x x
+ohearers any 5: ghost y m x x
+== sight 24, 3
+view any 50: bag pet T5/5 area:lit b me T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view atom 50: bag pet T5/5 area:lit b me T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view movable 12: bag pet b me hid a s b y m b x
+view obj 7: bag b hid a s b b
+view obj/a 4: bag hid a s
+view mob 5: pet me y m x
+view mob/x 4: pet me y x
+view turf 36: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view wall 4: W3/7 W4/7 W5/7 W6/7
+view area 2: area:lit area:two
+view obj as anything 50: bag pet T5/5 area:lit b me T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view as mob|obj 12: bag pet b me hid a s b y m b x
+view as turf 36: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view as area|obj 9: bag area:lit b hid a s b area:two b
+view as num|text 0:
+view list any 50: bag pet T5/5 area:lit b me T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view list obj 7: bag b hid a s b b
+view list mob 5: pet me y m x
+view list turf 36: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+view list area 2: area:lit area:two
+oview any 47: T5/5 area:lit b T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview atom 47: T5/5 area:lit b T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview movable 9: b hid a s b y m b x
+oview obj 6: b hid a s b b
+oview obj/a 3: hid a s
+oview mob 3: y m x
+oview mob/x 2: y x
+oview turf 36: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview wall 4: W3/7 W4/7 W5/7 W6/7
+oview area 2: area:lit area:two
+oview obj as anything 47: T5/5 area:lit b T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview as mob|obj 9: b hid a s b y m b x
+oview as turf 36: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview as area|obj 8: area:lit b hid a s b area:two b
+oview as num|text 0:
+oview list any 47: T5/5 area:lit b T4/4 hid T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview list obj 6: b hid a s b b
+oview list mob 3: y m x
+oview list turf 36: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T3/2 T4/2 T5/2 T6/2 T7/8 T8/6 T8/7 T8/8
+oview list area 2: area:lit area:two
+range any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range atom 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range movable 17: bag pet b me hid ghost a s b y m b x a m x s
+range obj 9: bag b hid a s b b a s
+range obj/a 6: bag hid a s a s
+range mob 8: pet me ghost y m x m x
+range mob/x 5: pet me y x x
+range turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range wall 4: W3/7 W4/7 W5/7 W6/7
+range area 3: area:lit area:two area:dark
+range obj as anything 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range as mob|obj 17: bag pet b me hid ghost a s b y m b x a m x s
+range as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range as area|obj 12: bag area:lit b hid a s b area:two b area:dark a s
+range as num|text 0:
+range list any 69: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+range list obj 9: bag b hid a s b b a s
+range list mob 8: pet me ghost y m x m x
+range list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+range list area 3: area:lit area:two area:dark
+orange any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange atom 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange movable 14: b hid ghost a s b y m b x a m x s
+orange obj 8: b hid a s b b a s
+orange obj/a 5: hid a s a s
+orange mob 6: ghost y m x m x
+orange mob/x 3: y x x
+orange turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange wall 4: W3/7 W4/7 W5/7 W6/7
+orange area 3: area:lit area:two area:dark
+orange obj as anything 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange as mob|obj 14: b hid ghost a s b y m b x a m x s
+orange as turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange as area|obj 11: area:lit b hid a s b area:two b area:dark a s
+orange as num|text 0:
+orange list any 66: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 T5/6 b T6/4 x T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 area:dark T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 a m T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 x T8/5 s T8/6 T8/7 T8/8
+orange list obj 8: b hid a s b b a s
+orange list mob 6: ghost y m x m x
+orange list turf 49: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6 T3/3 T3/4 T3/5 T3/6 W3/7 T4/3 W4/7 T5/3 W5/7 T6/3 W6/7 T7/3 T7/4 T7/5 T7/6 T7/7 T2/2 T2/3 T2/4 T2/5 T2/6 T2/7 T2/8 T3/2 T3/8 T4/2 T4/8 T5/2 T5/8 T6/2 T6/8 T7/2 T7/8 T8/2 T8/3 T8/4 T8/5 T8/6 T8/7 T8/8
+orange list area 3: area:lit area:two area:dark
+viewers 6: ghost y m me x x
+oviewers x 3: y x x
+viewers obj 0:
+hearers 6: ghost y m me x x
+ohearers any 5: ghost y m x x
+== in the dark, 2
+view any 11: bag pet T8/3 area:dark me T6/1 area:lit T6/2 T6/3 T6/4 x
+view atom 11: bag pet T8/3 area:dark me T6/1 area:lit T6/2 T6/3 T6/4 x
+view movable 4: bag pet me x
+view obj 1: bag
+view obj/a 1: bag
+view mob 3: pet me x
+view mob/x 3: pet me x
+view turf 5: T8/3 T6/1 T6/2 T6/3 T6/4
+view wall 0:
+view area 2: area:dark area:lit
+view obj as anything 11: bag pet T8/3 area:dark me T6/1 area:lit T6/2 T6/3 T6/4 x
+view as mob|obj 4: bag pet me x
+view as turf 5: T8/3 T6/1 T6/2 T6/3 T6/4
+view as area|obj 3: bag area:dark area:lit
+view as num|text 0:
+view list any 11: bag pet T8/3 area:dark me T6/1 area:lit T6/2 T6/3 T6/4 x
+view list obj 1: bag
+view list mob 3: pet me x
+view list turf 5: T8/3 T6/1 T6/2 T6/3 T6/4
+view list area 2: area:dark area:lit
+oview any 8: T8/3 area:dark T6/1 area:lit T6/2 T6/3 T6/4 x
+oview atom 8: T8/3 area:dark T6/1 area:lit T6/2 T6/3 T6/4 x
+oview movable 1: x
+oview obj 0:
+oview obj/a 0:
+oview mob 1: x
+oview mob/x 1: x
+oview turf 5: T8/3 T6/1 T6/2 T6/3 T6/4
+oview wall 0:
+oview area 2: area:dark area:lit
+oview obj as anything 8: T8/3 area:dark T6/1 area:lit T6/2 T6/3 T6/4 x
+oview as mob|obj 1: x
+oview as turf 5: T8/3 T6/1 T6/2 T6/3 T6/4
+oview as area|obj 2: area:dark area:lit
+oview as num|text 0:
+oview list any 8: T8/3 area:dark T6/1 area:lit T6/2 T6/3 T6/4 x
+oview list obj 0:
+oview list mob 1: x
+oview list turf 5: T8/3 T6/1 T6/2 T6/3 T6/4
+oview list area 2: area:dark area:lit
+range any 28: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s T9/1 T9/5
+range atom 28: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s T9/1 T9/5
+range movable 6: bag pet me x x s
+range obj 2: bag s
+range obj/a 2: bag s
+range mob 4: pet me x x
+range mob/x 4: pet me x x
+range turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range wall 0:
+range area 2: area:dark area:lit
+range obj as anything 28: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s T9/1 T9/5
+range as mob|obj 6: bag pet me x x s
+range as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range as area|obj 4: bag area:dark area:lit s
+range as num|text 0:
+range list any 28: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s T9/1 T9/5
+range list obj 2: bag s
+range list mob 4: pet me x x
+range list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range list area 2: area:dark area:lit
+orange any 25: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s T9/1 T9/5
+orange atom 25: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s T9/1 T9/5
+orange movable 3: x x s
+orange obj 1: s
+orange obj/a 1: s
+orange mob 2: x x
+orange mob/x 2: x x
+orange turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange wall 0:
+orange area 2: area:dark area:lit
+orange obj as anything 25: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s T9/1 T9/5
+orange as mob|obj 3: x x s
+orange as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange as area|obj 3: area:dark area:lit s
+orange as num|text 0:
+orange list any 25: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s T9/1 T9/5
+orange list obj 1: s
+orange list mob 2: x x
+orange list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange list area 2: area:dark area:lit
+viewers 1: me
+oviewers x 0:
+viewers obj 0:
+hearers 3: x me x
+ohearers any 2: x x
+== infrared, 2
+view any 10: bag pet warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+view atom 10: bag pet warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+view movable 5: bag pet warm x lamp
+view obj 2: bag lamp
+view obj/a 2: bag lamp
+view mob 3: pet warm x
+view mob/x 3: pet warm x
+view turf 4: T6/1 T6/2 T6/3 T6/4
+view wall 0:
+view area 1: area:lit
+view obj as anything 10: bag pet warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+view as mob|obj 5: bag pet warm x lamp
+view as turf 4: T6/1 T6/2 T6/3 T6/4
+view as area|obj 3: bag area:lit lamp
+view as num|text 0:
+view list any 10: bag pet warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+view list obj 2: bag lamp
+view list mob 3: pet warm x
+view list turf 4: T6/1 T6/2 T6/3 T6/4
+view list area 1: area:lit
+oview any 8: warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+oview atom 8: warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+oview movable 3: warm x lamp
+oview obj 1: lamp
+oview obj/a 1: lamp
+oview mob 2: warm x
+oview mob/x 2: warm x
+oview turf 4: T6/1 T6/2 T6/3 T6/4
+oview wall 0:
+oview area 1: area:lit
+oview obj as anything 8: warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+oview as mob|obj 3: warm x lamp
+oview as turf 4: T6/1 T6/2 T6/3 T6/4
+oview as area|obj 2: area:lit lamp
+oview as num|text 0:
+oview list any 8: warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+oview list obj 1: lamp
+oview list mob 2: warm x
+oview list turf 4: T6/1 T6/2 T6/3 T6/4
+oview list area 1: area:lit
+range any 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range atom 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range movable 8: bag pet me x warm x s lamp
+range obj 3: bag s lamp
+range obj/a 3: bag s lamp
+range mob 5: pet me x warm x
+range mob/x 5: pet me x warm x
+range turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range wall 0:
+range area 2: area:dark area:lit
+range obj as anything 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range as mob|obj 8: bag pet me x warm x s lamp
+range as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range as area|obj 5: bag area:dark area:lit s lamp
+range as num|text 0:
+range list any 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range list obj 3: bag s lamp
+range list mob 5: pet me x warm x
+range list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range list area 2: area:dark area:lit
+orange any 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange atom 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange movable 5: x warm x s lamp
+orange obj 2: s lamp
+orange obj/a 2: s lamp
+orange mob 3: x warm x
+orange mob/x 3: x warm x
+orange turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange wall 0:
+orange area 2: area:dark area:lit
+orange obj as anything 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange as mob|obj 5: x warm x s lamp
+orange as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange as area|obj 4: area:dark area:lit s lamp
+orange as num|text 0:
+orange list any 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange list obj 2: s lamp
+orange list mob 3: x warm x
+orange list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange list area 2: area:dark area:lit
+viewers 0:
+oviewers x 0:
+viewers obj 0:
+hearers 4: x me x warm
+ohearers any 3: x x warm
+== infrared, sight 4, 2
+view any 10: bag pet warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+view atom 10: bag pet warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+view movable 5: bag pet warm x lamp
+view obj 2: bag lamp
+view obj/a 2: bag lamp
+view mob 3: pet warm x
+view mob/x 3: pet warm x
+view turf 4: T6/1 T6/2 T6/3 T6/4
+view wall 0:
+view area 1: area:lit
+view obj as anything 10: bag pet warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+view as mob|obj 5: bag pet warm x lamp
+view as turf 4: T6/1 T6/2 T6/3 T6/4
+view as area|obj 3: bag area:lit lamp
+view as num|text 0:
+view list any 10: bag pet warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+view list obj 2: bag lamp
+view list mob 3: pet warm x
+view list turf 4: T6/1 T6/2 T6/3 T6/4
+view list area 1: area:lit
+oview any 8: warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+oview atom 8: warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+oview movable 3: warm x lamp
+oview obj 1: lamp
+oview obj/a 1: lamp
+oview mob 2: warm x
+oview mob/x 2: warm x
+oview turf 4: T6/1 T6/2 T6/3 T6/4
+oview wall 0:
+oview area 1: area:lit
+oview obj as anything 8: warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+oview as mob|obj 3: warm x lamp
+oview as turf 4: T6/1 T6/2 T6/3 T6/4
+oview as area|obj 2: area:lit lamp
+oview as num|text 0:
+oview list any 8: warm T6/1 area:lit T6/2 T6/3 T6/4 x lamp
+oview list obj 1: lamp
+oview list mob 2: warm x
+oview list turf 4: T6/1 T6/2 T6/3 T6/4
+oview list area 1: area:lit
+range any 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range atom 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range movable 8: bag pet me x warm x s lamp
+range obj 3: bag s lamp
+range obj/a 3: bag s lamp
+range mob 5: pet me x warm x
+range mob/x 5: pet me x warm x
+range turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range wall 0:
+range area 2: area:dark area:lit
+range obj as anything 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range as mob|obj 8: bag pet me x warm x s lamp
+range as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range as area|obj 5: bag area:dark area:lit s lamp
+range as num|text 0:
+range list any 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range list obj 3: bag s lamp
+range list mob 5: pet me x warm x
+range list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range list area 2: area:dark area:lit
+orange any 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange atom 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange movable 5: x warm x s lamp
+orange obj 2: s lamp
+orange obj/a 2: s lamp
+orange mob 3: x warm x
+orange mob/x 3: x warm x
+orange turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange wall 0:
+orange area 2: area:dark area:lit
+orange obj as anything 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange as mob|obj 5: x warm x s lamp
+orange as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange as area|obj 4: area:dark area:lit s lamp
+orange as num|text 0:
+orange list any 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange list obj 2: s lamp
+orange list mob 3: x warm x
+orange list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange list area 2: area:dark area:lit
+viewers 1: me
+oviewers x 0:
+viewers obj 0:
+hearers 4: x me x warm
+ohearers any 3: x x warm
+== infrared, sight 8, 2
+view any 11: bag pet warm T6/1 area:lit T6/2 T6/3 T6/4 x s lamp
+view atom 11: bag pet warm T6/1 area:lit T6/2 T6/3 T6/4 x s lamp
+view movable 6: bag pet warm x s lamp
+view obj 3: bag s lamp
+view obj/a 3: bag s lamp
+view mob 3: pet warm x
+view mob/x 3: pet warm x
+view turf 4: T6/1 T6/2 T6/3 T6/4
+view wall 0:
+view area 1: area:lit
+view obj as anything 11: bag pet warm T6/1 area:lit T6/2 T6/3 T6/4 x s lamp
+view as mob|obj 6: bag pet warm x s lamp
+view as turf 4: T6/1 T6/2 T6/3 T6/4
+view as area|obj 4: bag area:lit s lamp
+view as num|text 0:
+view list any 11: bag pet warm T6/1 area:lit T6/2 T6/3 T6/4 x s lamp
+view list obj 3: bag s lamp
+view list mob 3: pet warm x
+view list turf 4: T6/1 T6/2 T6/3 T6/4
+view list area 1: area:lit
+oview any 9: warm T6/1 area:lit T6/2 T6/3 T6/4 x s lamp
+oview atom 9: warm T6/1 area:lit T6/2 T6/3 T6/4 x s lamp
+oview movable 4: warm x s lamp
+oview obj 2: s lamp
+oview obj/a 2: s lamp
+oview mob 2: warm x
+oview mob/x 2: warm x
+oview turf 4: T6/1 T6/2 T6/3 T6/4
+oview wall 0:
+oview area 1: area:lit
+oview obj as anything 9: warm T6/1 area:lit T6/2 T6/3 T6/4 x s lamp
+oview as mob|obj 4: warm x s lamp
+oview as turf 4: T6/1 T6/2 T6/3 T6/4
+oview as area|obj 3: area:lit s lamp
+oview as num|text 0:
+oview list any 9: warm T6/1 area:lit T6/2 T6/3 T6/4 x s lamp
+oview list obj 2: s lamp
+oview list mob 2: warm x
+oview list turf 4: T6/1 T6/2 T6/3 T6/4
+oview list area 1: area:lit
+range any 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range atom 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range movable 8: bag pet me x warm x s lamp
+range obj 3: bag s lamp
+range obj/a 3: bag s lamp
+range mob 5: pet me x warm x
+range mob/x 5: pet me x warm x
+range turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range wall 0:
+range area 2: area:dark area:lit
+range obj as anything 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range as mob|obj 8: bag pet me x warm x s lamp
+range as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range as area|obj 5: bag area:dark area:lit s lamp
+range as num|text 0:
+range list any 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range list obj 3: bag s lamp
+range list mob 5: pet me x warm x
+range list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range list area 2: area:dark area:lit
+orange any 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange atom 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange movable 5: x warm x s lamp
+orange obj 2: s lamp
+orange obj/a 2: s lamp
+orange mob 3: x warm x
+orange mob/x 3: x warm x
+orange turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange wall 0:
+orange area 2: area:dark area:lit
+orange obj as anything 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange as mob|obj 5: x warm x s lamp
+orange as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange as area|obj 4: area:dark area:lit s lamp
+orange as num|text 0:
+orange list any 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange list obj 2: s lamp
+orange list mob 3: x warm x
+orange list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange list area 2: area:dark area:lit
+viewers 0:
+oviewers x 0:
+viewers obj 0:
+hearers 4: x me x warm
+ohearers any 3: x x warm
+== infrared, sight 16, 2
+view any 14: bag pet T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+view atom 14: bag pet T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+view movable 5: bag pet warm x lamp
+view obj 2: bag lamp
+view obj/a 2: bag lamp
+view mob 3: pet warm x
+view mob/x 3: pet warm x
+view turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+view wall 0:
+view area 2: area:dark area:lit
+view obj as anything 14: bag pet T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+view as mob|obj 5: bag pet warm x lamp
+view as turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+view as area|obj 4: bag area:dark area:lit lamp
+view as num|text 0:
+view list any 14: bag pet T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+view list obj 2: bag lamp
+view list mob 3: pet warm x
+view list turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+view list area 2: area:dark area:lit
+oview any 12: T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+oview atom 12: T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+oview movable 3: warm x lamp
+oview obj 1: lamp
+oview obj/a 1: lamp
+oview mob 2: warm x
+oview mob/x 2: warm x
+oview turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+oview wall 0:
+oview area 2: area:dark area:lit
+oview obj as anything 12: T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+oview as mob|obj 3: warm x lamp
+oview as turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+oview as area|obj 3: area:dark area:lit lamp
+oview as num|text 0:
+oview list any 12: T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+oview list obj 1: lamp
+oview list mob 2: warm x
+oview list turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+oview list area 2: area:dark area:lit
+range any 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range atom 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range movable 8: bag pet me x warm x s lamp
+range obj 3: bag s lamp
+range obj/a 3: bag s lamp
+range mob 5: pet me x warm x
+range mob/x 5: pet me x warm x
+range turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range wall 0:
+range area 2: area:dark area:lit
+range obj as anything 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range as mob|obj 8: bag pet me x warm x s lamp
+range as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range as area|obj 5: bag area:dark area:lit s lamp
+range as num|text 0:
+range list any 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range list obj 3: bag s lamp
+range list mob 5: pet me x warm x
+range list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range list area 2: area:dark area:lit
+orange any 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange atom 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange movable 5: x warm x s lamp
+orange obj 2: s lamp
+orange obj/a 2: s lamp
+orange mob 3: x warm x
+orange mob/x 3: x warm x
+orange turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange wall 0:
+orange area 2: area:dark area:lit
+orange obj as anything 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange as mob|obj 5: x warm x s lamp
+orange as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange as area|obj 4: area:dark area:lit s lamp
+orange as num|text 0:
+orange list any 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange list obj 2: s lamp
+orange list mob 3: x warm x
+orange list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange list area 2: area:dark area:lit
+viewers 0:
+oviewers x 0:
+viewers obj 0:
+hearers 4: x me x warm
+ohearers any 3: x x warm
+== infrared, sight 24, 2
+view any 15: bag pet T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 s lamp
+view atom 15: bag pet T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 s lamp
+view movable 6: bag pet warm x s lamp
+view obj 3: bag s lamp
+view obj/a 3: bag s lamp
+view mob 3: pet warm x
+view mob/x 3: pet warm x
+view turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+view wall 0:
+view area 2: area:dark area:lit
+view obj as anything 15: bag pet T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 s lamp
+view as mob|obj 6: bag pet warm x s lamp
+view as turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+view as area|obj 5: bag area:dark area:lit s lamp
+view as num|text 0:
+view list any 15: bag pet T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 s lamp
+view list obj 3: bag s lamp
+view list mob 3: pet warm x
+view list turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+view list area 2: area:dark area:lit
+oview any 13: T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 s lamp
+oview atom 13: T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 s lamp
+oview movable 4: warm x s lamp
+oview obj 2: s lamp
+oview obj/a 2: s lamp
+oview mob 2: warm x
+oview mob/x 2: warm x
+oview turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+oview wall 0:
+oview area 2: area:dark area:lit
+oview obj as anything 13: T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 s lamp
+oview as mob|obj 4: warm x s lamp
+oview as turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+oview as area|obj 4: area:dark area:lit s lamp
+oview as num|text 0:
+oview list any 13: T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 s lamp
+oview list obj 2: s lamp
+oview list mob 2: warm x
+oview list turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+oview list area 2: area:dark area:lit
+range any 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range atom 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range movable 8: bag pet me x warm x s lamp
+range obj 3: bag s lamp
+range obj/a 3: bag s lamp
+range mob 5: pet me x warm x
+range mob/x 5: pet me x warm x
+range turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range wall 0:
+range area 2: area:dark area:lit
+range obj as anything 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range as mob|obj 8: bag pet me x warm x s lamp
+range as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range as area|obj 5: bag area:dark area:lit s lamp
+range as num|text 0:
+range list any 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range list obj 3: bag s lamp
+range list mob 5: pet me x warm x
+range list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range list area 2: area:dark area:lit
+orange any 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange atom 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange movable 5: x warm x s lamp
+orange obj 2: s lamp
+orange obj/a 2: s lamp
+orange mob 3: x warm x
+orange mob/x 3: x warm x
+orange turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange wall 0:
+orange area 2: area:dark area:lit
+orange obj as anything 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange as mob|obj 5: x warm x s lamp
+orange as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange as area|obj 4: area:dark area:lit s lamp
+orange as num|text 0:
+orange list any 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange list obj 2: s lamp
+orange list mob 3: x warm x
+orange list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange list area 2: area:dark area:lit
+viewers 0:
+oviewers x 0:
+viewers obj 0:
+hearers 4: x me x warm
+ohearers any 3: x x warm
+== infrared, sight 20, 2
+view any 14: bag pet T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+view atom 14: bag pet T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+view movable 5: bag pet warm x lamp
+view obj 2: bag lamp
+view obj/a 2: bag lamp
+view mob 3: pet warm x
+view mob/x 3: pet warm x
+view turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+view wall 0:
+view area 2: area:dark area:lit
+view obj as anything 14: bag pet T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+view as mob|obj 5: bag pet warm x lamp
+view as turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+view as area|obj 4: bag area:dark area:lit lamp
+view as num|text 0:
+view list any 14: bag pet T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+view list obj 2: bag lamp
+view list mob 3: pet warm x
+view list turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+view list area 2: area:dark area:lit
+oview any 12: T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+oview atom 12: T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+oview movable 3: warm x lamp
+oview obj 1: lamp
+oview obj/a 1: lamp
+oview mob 2: warm x
+oview mob/x 2: warm x
+oview turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+oview wall 0:
+oview area 2: area:dark area:lit
+oview obj as anything 12: T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+oview as mob|obj 3: warm x lamp
+oview as turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+oview as area|obj 3: area:dark area:lit lamp
+oview as num|text 0:
+oview list any 12: T9/3 area:dark warm T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T8/5 lamp
+oview list obj 1: lamp
+oview list mob 2: warm x
+oview list turf 7: T9/3 T6/1 T6/2 T6/3 T6/4 T6/5 T8/5
+oview list area 2: area:dark area:lit
+range any 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range atom 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range movable 8: bag pet me x warm x s lamp
+range obj 3: bag s lamp
+range obj/a 3: bag s lamp
+range mob 5: pet me x warm x
+range mob/x 5: pet me x warm x
+range turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range wall 0:
+range area 2: area:dark area:lit
+range obj as anything 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range as mob|obj 8: bag pet me x warm x s lamp
+range as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range as area|obj 5: bag area:dark area:lit s lamp
+range as num|text 0:
+range list any 30: bag pet T8/3 area:dark me T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+range list obj 3: bag s lamp
+range list mob 5: pet me x warm x
+range list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+range list area 2: area:dark area:lit
+orange any 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange atom 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange movable 5: x warm x s lamp
+orange obj 2: s lamp
+orange obj/a 2: s lamp
+orange mob 3: x warm x
+orange mob/x 3: x warm x
+orange turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange wall 0:
+orange area 2: area:dark area:lit
+orange obj as anything 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange as mob|obj 5: x warm x s lamp
+orange as turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange as area|obj 4: area:dark area:lit s lamp
+orange as num|text 0:
+orange list any 27: T8/3 area:dark T7/2 T7/3 T7/4 T8/2 T8/4 x T9/2 T9/3 warm T9/4 T6/1 area:lit T6/2 T6/3 T6/4 x T6/5 T7/1 T7/5 T8/1 T8/5 s lamp T9/1 T9/5
+orange list obj 2: s lamp
+orange list mob 3: x warm x
+orange list turf 20: T8/3 T7/2 T7/3 T7/4 T8/2 T8/4 T9/2 T9/3 T9/4 T6/1 T6/2 T6/3 T6/4 T6/5 T7/1 T7/5 T8/1 T8/5 T9/1 T9/5
+orange list area 2: area:dark area:lit
+viewers 1: me
+oviewers x 0:
+viewers obj 0:
+hearers 4: x me x warm
+ohearers any 3: x x warm
+== in a locker, 2
+view any 6: bag pet locker coat mate me
+view atom 6: bag pet locker coat mate me
+view movable 5: bag pet coat mate me
+view obj 2: bag coat
+view obj/a 1: bag
+view mob 3: pet mate me
+view mob/x 3: pet mate me
+view turf 0:
+view wall 0:
+view area 0:
+view obj as anything 6: bag pet locker coat mate me
+view as mob|obj 5: bag pet coat mate me
+view as turf 0:
+view as area|obj 3: bag locker coat
+view as num|text 0:
+view list any 6: bag pet locker coat mate me
+view list obj 3: bag locker coat
+view list mob 3: pet mate me
+view list turf 0:
+view list area 0:
+oview any 3: locker coat mate
+oview atom 3: locker coat mate
+oview movable 2: coat mate
+oview obj 1: coat
+oview obj/a 0:
+oview mob 1: mate
+oview mob/x 1: mate
+oview turf 0:
+oview wall 0:
+oview area 0:
+oview obj as anything 3: locker coat mate
+oview as mob|obj 2: coat mate
+oview as turf 0:
+oview as area|obj 2: locker coat
+oview as num|text 0:
+oview list any 3: locker coat mate
+oview list obj 2: locker coat
+oview list mob 1: mate
+oview list turf 0:
+oview list area 0:
+range any 6: bag pet locker coat mate me
+range atom 6: bag pet locker coat mate me
+range movable 5: bag pet coat mate me
+range obj 2: bag coat
+range obj/a 1: bag
+range mob 3: pet mate me
+range mob/x 3: pet mate me
+range turf 0:
+range wall 0:
+range area 0:
+range obj as anything 6: bag pet locker coat mate me
+range as mob|obj 5: bag pet coat mate me
+range as turf 0:
+range as area|obj 3: bag locker coat
+range as num|text 0:
+range list any 6: bag pet locker coat mate me
+range list obj 3: bag locker coat
+range list mob 3: pet mate me
+range list turf 0:
+range list area 0:
+orange any 3: locker coat mate
+orange atom 3: locker coat mate
+orange movable 2: coat mate
+orange obj 1: coat
+orange obj/a 0:
+orange mob 1: mate
+orange mob/x 1: mate
+orange turf 0:
+orange wall 0:
+orange area 0:
+orange obj as anything 3: locker coat mate
+orange as mob|obj 2: coat mate
+orange as turf 0:
+orange as area|obj 2: locker coat
+orange as num|text 0:
+orange list any 3: locker coat mate
+orange list obj 2: locker coat
+orange list mob 1: mate
+orange list turf 0:
+orange list area 0:
+viewers 0:
+oviewers x 0:
+viewers obj 0:
+hearers 0:
+ohearers any 0:
+== in a locker, SEE_SELF, 2
+view any 6: bag pet locker coat mate me
+view atom 6: bag pet locker coat mate me
+view movable 5: bag pet coat mate me
+view obj 2: bag coat
+view obj/a 1: bag
+view mob 3: pet mate me
+view mob/x 3: pet mate me
+view turf 0:
+view wall 0:
+view area 0:
+view obj as anything 6: bag pet locker coat mate me
+view as mob|obj 5: bag pet coat mate me
+view as turf 0:
+view as area|obj 3: bag locker coat
+view as num|text 0:
+view list any 6: bag pet locker coat mate me
+view list obj 3: bag locker coat
+view list mob 3: pet mate me
+view list turf 0:
+view list area 0:
+oview any 3: locker coat mate
+oview atom 3: locker coat mate
+oview movable 2: coat mate
+oview obj 1: coat
+oview obj/a 0:
+oview mob 1: mate
+oview mob/x 1: mate
+oview turf 0:
+oview wall 0:
+oview area 0:
+oview obj as anything 3: locker coat mate
+oview as mob|obj 2: coat mate
+oview as turf 0:
+oview as area|obj 2: locker coat
+oview as num|text 0:
+oview list any 3: locker coat mate
+oview list obj 2: locker coat
+oview list mob 1: mate
+oview list turf 0:
+oview list area 0:
+range any 6: bag pet locker coat mate me
+range atom 6: bag pet locker coat mate me
+range movable 5: bag pet coat mate me
+range obj 2: bag coat
+range obj/a 1: bag
+range mob 3: pet mate me
+range mob/x 3: pet mate me
+range turf 0:
+range wall 0:
+range area 0:
+range obj as anything 6: bag pet locker coat mate me
+range as mob|obj 5: bag pet coat mate me
+range as turf 0:
+range as area|obj 3: bag locker coat
+range as num|text 0:
+range list any 6: bag pet locker coat mate me
+range list obj 3: bag locker coat
+range list mob 3: pet mate me
+range list turf 0:
+range list area 0:
+orange any 3: locker coat mate
+orange atom 3: locker coat mate
+orange movable 2: coat mate
+orange obj 1: coat
+orange obj/a 0:
+orange mob 1: mate
+orange mob/x 1: mate
+orange turf 0:
+orange wall 0:
+orange area 0:
+orange obj as anything 3: locker coat mate
+orange as mob|obj 2: coat mate
+orange as turf 0:
+orange as area|obj 2: locker coat
+orange as num|text 0:
+orange list any 3: locker coat mate
+orange list obj 2: locker coat
+orange list mob 1: mate
+orange list turf 0:
+orange list area 0:
+viewers 1: me
+oviewers x 0:
+viewers obj 0:
+hearers 0:
+ohearers any 0:
+in a locker, size -1: 2, 6, 6, 0, 3, 1, 1, 2
+in a locker, size -1, view and range 12: bag pet locker coat mate me bag pet locker coat mate me
+== in a locker, blind, 2
+view any 1: locker
+view atom 1: locker
+view movable 0:
+view obj 0:
+view obj/a 0:
+view mob 0:
+view mob/x 0:
+view turf 0:
+view wall 0:
+view area 0:
+view obj as anything 1: locker
+view as mob|obj 0:
+view as turf 0:
+view as area|obj 1: locker
+view as num|text 0:
+view list any 1: locker
+view list obj 1: locker
+view list mob 0:
+view list turf 0:
+view list area 0:
+oview any 1: locker
+oview atom 1: locker
+oview movable 0:
+oview obj 0:
+oview obj/a 0:
+oview mob 0:
+oview mob/x 0:
+oview turf 0:
+oview wall 0:
+oview area 0:
+oview obj as anything 1: locker
+oview as mob|obj 0:
+oview as turf 0:
+oview as area|obj 1: locker
+oview as num|text 0:
+oview list any 1: locker
+oview list obj 1: locker
+oview list mob 0:
+oview list turf 0:
+oview list area 0:
+range any 6: bag pet locker coat mate me
+range atom 6: bag pet locker coat mate me
+range movable 5: bag pet coat mate me
+range obj 2: bag coat
+range obj/a 1: bag
+range mob 3: pet mate me
+range mob/x 3: pet mate me
+range turf 0:
+range wall 0:
+range area 0:
+range obj as anything 6: bag pet locker coat mate me
+range as mob|obj 5: bag pet coat mate me
+range as turf 0:
+range as area|obj 3: bag locker coat
+range as num|text 0:
+range list any 6: bag pet locker coat mate me
+range list obj 3: bag locker coat
+range list mob 3: pet mate me
+range list turf 0:
+range list area 0:
+orange any 3: locker coat mate
+orange atom 3: locker coat mate
+orange movable 2: coat mate
+orange obj 1: coat
+orange obj/a 0:
+orange mob 1: mate
+orange mob/x 1: mate
+orange turf 0:
+orange wall 0:
+orange area 0:
+orange obj as anything 3: locker coat mate
+orange as mob|obj 2: coat mate
+orange as turf 0:
+orange as area|obj 2: locker coat
+orange as num|text 0:
+orange list any 3: locker coat mate
+orange list obj 2: locker coat
+orange list mob 1: mate
+orange list turf 0:
+orange list area 0:
+viewers 0:
+oviewers x 0:
+viewers obj 0:
+hearers 0:
+ohearers any 0:
+== overhang, 1
+view any 24: bag pet T5/5 area:lit b me big T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+view atom 24: bag pet T5/5 area:lit b me big T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+view movable 14: bag pet b me big a s b y m locker b x giant
+view obj 8: bag b big a s b locker b
+view obj/a 5: bag big a s locker
+view mob 6: pet me y m x giant
+view mob/x 5: pet me y x giant
+view turf 8: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6
+view wall 0:
+view area 2: area:lit area:two
+view obj as anything 24: bag pet T5/5 area:lit b me big T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+view as mob|obj 14: bag pet b me big a s b y m locker b x giant
+view as turf 8: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6
+view as area|obj 10: bag area:lit b big a s b area:two locker b
+view as num|text 0:
+view list any 24: bag pet T5/5 area:lit b me big T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+view list obj 8: bag b big a s b locker b
+view list mob 6: pet me y m x giant
+view list turf 8: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6
+view list area 2: area:lit area:two
+oview any 21: T5/5 area:lit b big T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+oview atom 21: T5/5 area:lit b big T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+oview movable 11: b big a s b y m locker b x giant
+oview obj 7: b big a s b locker b
+oview obj/a 4: big a s locker
+oview mob 4: y m x giant
+oview mob/x 3: y x giant
+oview turf 8: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6
+oview wall 0:
+oview area 2: area:lit area:two
+oview obj as anything 21: T5/5 area:lit b big T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+oview as mob|obj 11: b big a s b y m locker b x giant
+oview as turf 8: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6
+oview as area|obj 9: area:lit b big a s b area:two locker b
+oview as num|text 0:
+oview list any 21: T5/5 area:lit b big T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+oview list obj 7: b big a s b locker b
+oview list mob 4: y m x giant
+oview list turf 8: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6
+oview list area 2: area:lit area:two
+range any 27: bag pet T5/5 area:lit b me big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+range atom 27: bag pet T5/5 area:lit b me big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+range movable 16: bag pet b me big hid ghost a s b y m locker b x giant
+range obj 9: bag b big hid a s b locker b
+range obj/a 6: bag big hid a s locker
+range mob 7: pet me ghost y m x giant
+range mob/x 5: pet me y x giant
+range turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range wall 0:
+range area 2: area:lit area:two
+range obj as anything 27: bag pet T5/5 area:lit b me big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+range as mob|obj 16: bag pet b me big hid ghost a s b y m locker b x giant
+range as turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range as area|obj 11: bag area:lit b big hid a s b area:two locker b
+range as num|text 0:
+range list any 27: bag pet T5/5 area:lit b me big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+range list obj 9: bag b big hid a s b locker b
+range list mob 7: pet me ghost y m x giant
+range list turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range list area 2: area:lit area:two
+orange any 24: T5/5 area:lit b big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+orange atom 24: T5/5 area:lit b big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+orange movable 13: b big hid ghost a s b y m locker b x giant
+orange obj 8: b big hid a s b locker b
+orange obj/a 5: big hid a s locker
+orange mob 5: ghost y m x giant
+orange mob/x 3: y x giant
+orange turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange wall 0:
+orange area 2: area:lit area:two
+orange obj as anything 24: T5/5 area:lit b big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+orange as mob|obj 13: b big hid ghost a s b y m locker b x giant
+orange as turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange as area|obj 10: area:lit b big hid a s b area:two locker b
+orange as num|text 0:
+orange list any 24: T5/5 area:lit b big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+orange list obj 8: b big hid a s b locker b
+orange list mob 5: ghost y m x giant
+orange list turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange list area 2: area:lit area:two
+viewers 6: ghost y m me x giant
+oviewers x 3: y x giant
+viewers obj 0:
+hearers 6: ghost y m me x giant
+ohearers any 5: ghost y m x giant
+== overhang, 1
+view any 25: T5/5 area:lit b me big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+view atom 25: T5/5 area:lit b me big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+view movable 14: b me big hid ghost a s b y m locker b x giant
+view obj 8: b big hid a s b locker b
+view obj/a 5: big hid a s locker
+view mob 6: me ghost y m x giant
+view mob/x 4: me y x giant
+view turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+view wall 0:
+view area 2: area:lit area:two
+view obj as anything 25: T5/5 area:lit b me big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+view as mob|obj 14: b me big hid ghost a s b y m locker b x giant
+view as turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+view as area|obj 10: area:lit b big hid a s b area:two locker b
+view as num|text 0:
+view list any 25: T5/5 area:lit b me big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+view list obj 8: b big hid a s b locker b
+view list mob 6: me ghost y m x giant
+view list turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+view list area 2: area:lit area:two
+oview any 22: T4/4 area:lit hid ghost T4/5 a s b big y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+oview atom 22: T4/4 area:lit hid ghost T4/5 a s b big y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+oview movable 12: hid ghost a s b big y m locker b x giant
+oview obj 7: hid a s b big locker b
+oview obj/a 5: hid a s big locker
+oview mob 5: ghost y m x giant
+oview mob/x 3: y x giant
+oview turf 8: T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+oview wall 0:
+oview area 2: area:lit area:two
+oview obj as anything 22: T4/4 area:lit hid ghost T4/5 a s b big y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+oview as mob|obj 12: hid ghost a s b big y m locker b x giant
+oview as turf 8: T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+oview as area|obj 9: area:lit hid a s b big area:two locker b
+oview as num|text 0:
+oview list any 22: T4/4 area:lit hid ghost T4/5 a s b big y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+oview list obj 7: hid a s b big locker b
+oview list mob 5: ghost y m x giant
+oview list turf 8: T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+oview list area 2: area:lit area:two
+range any 25: T5/5 area:lit b me big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+range atom 25: T5/5 area:lit b me big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+range movable 14: b me big hid ghost a s b y m locker b x giant
+range obj 8: b big hid a s b locker b
+range obj/a 5: big hid a s locker
+range mob 6: me ghost y m x giant
+range mob/x 4: me y x giant
+range turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range wall 0:
+range area 2: area:lit area:two
+range obj as anything 25: T5/5 area:lit b me big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+range as mob|obj 14: b me big hid ghost a s b y m locker b x giant
+range as turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range as area|obj 10: area:lit b big hid a s b area:two locker b
+range as num|text 0:
+range list any 25: T5/5 area:lit b me big T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+range list obj 8: b big hid a s b locker b
+range list mob 6: me ghost y m x giant
+range list turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range list area 2: area:lit area:two
+orange any 22: T4/4 area:lit hid ghost T4/5 a s b big y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+orange atom 22: T4/4 area:lit hid ghost T4/5 a s b big y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+orange movable 12: hid ghost a s b big y m locker b x giant
+orange obj 7: hid a s b big locker b
+orange obj/a 5: hid a s big locker
+orange mob 5: ghost y m x giant
+orange mob/x 3: y x giant
+orange turf 8: T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange wall 0:
+orange area 2: area:lit area:two
+orange obj as anything 22: T4/4 area:lit hid ghost T4/5 a s b big y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+orange as mob|obj 12: hid ghost a s b big y m locker b x giant
+orange as turf 8: T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange as area|obj 9: area:lit hid a s b big area:two locker b
+orange as num|text 0:
+orange list any 22: T4/4 area:lit hid ghost T4/5 a s b big y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+orange list obj 7: hid a s b big locker b
+orange list mob 5: ghost y m x giant
+orange list turf 8: T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange list area 2: area:lit area:two
+viewers 6: ghost y m me x giant
+oviewers x 3: y x giant
+viewers obj 0:
+hearers 6: ghost y m me x giant
+ohearers any 5: ghost y m x giant
+== overhang, 1
+view any 23: T4/5 area:lit a s b big y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+view atom 23: T4/5 area:lit a s b big y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+view movable 12: a s b big y m hid ghost locker b me b
+view obj 8: a s b big hid locker b b
+view obj/a 5: a s big hid locker
+view mob 4: y m ghost me
+view mob/x 2: y me
+view turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+view wall 0:
+view area 2: area:lit area:two
+view obj as anything 23: T4/5 area:lit a s b big y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+view as mob|obj 12: a s b big y m hid ghost locker b me b
+view as turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+view as area|obj 10: area:lit a s b big area:two hid locker b b
+view as num|text 0:
+view list any 23: T4/5 area:lit a s b big y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+view list obj 8: a s b big hid locker b b
+view list mob 4: y m ghost me
+view list turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+view list area 2: area:lit area:two
+oview any 22: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+oview atom 22: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+oview movable 11: a s b y m hid ghost locker b me b
+oview obj 7: a s b hid locker b b
+oview obj/a 4: a s hid locker
+oview mob 4: y m ghost me
+oview mob/x 2: y me
+oview turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+oview wall 0:
+oview area 2: area:lit area:two
+oview obj as anything 22: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+oview as mob|obj 11: a s b y m hid ghost locker b me b
+oview as turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+oview as area|obj 9: area:lit a s b area:two hid locker b b
+oview as num|text 0:
+oview list any 22: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+oview list obj 7: a s b hid locker b b
+oview list mob 4: y m ghost me
+oview list turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+oview list area 2: area:lit area:two
+range any 23: T4/5 area:lit a s b big y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+range atom 23: T4/5 area:lit a s b big y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+range movable 12: a s b big y m hid ghost locker b me b
+range obj 8: a s b big hid locker b b
+range obj/a 5: a s big hid locker
+range mob 4: y m ghost me
+range mob/x 2: y me
+range turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+range wall 0:
+range area 2: area:lit area:two
+range obj as anything 23: T4/5 area:lit a s b big y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+range as mob|obj 12: a s b big y m hid ghost locker b me b
+range as turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+range as area|obj 10: area:lit a s b big area:two hid locker b b
+range as num|text 0:
+range list any 23: T4/5 area:lit a s b big y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+range list obj 8: a s b big hid locker b b
+range list mob 4: y m ghost me
+range list turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+range list area 2: area:lit area:two
+orange any 22: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+orange atom 22: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+orange movable 11: a s b y m hid ghost locker b me b
+orange obj 7: a s b hid locker b b
+orange obj/a 4: a s hid locker
+orange mob 4: y m ghost me
+orange mob/x 2: y me
+orange turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+orange wall 0:
+orange area 2: area:lit area:two
+orange obj as anything 22: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+orange as mob|obj 11: a s b y m hid ghost locker b me b
+orange as turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+orange as area|obj 9: area:lit a s b area:two hid locker b b
+orange as num|text 0:
+orange list any 22: T4/5 area:lit a s b y m T3/4 T3/5 T3/6 area:two T4/4 hid ghost T4/6 T5/4 locker T5/5 b me T5/6 b
+orange list obj 7: a s b hid locker b b
+orange list mob 4: y m ghost me
+orange list turf 9: T4/5 T3/4 T3/5 T3/6 T4/4 T4/6 T5/4 T5/5 T5/6
+orange list area 2: area:lit area:two
+viewers 4: ghost y m me
+oviewers x 2: y me
+viewers obj 0:
+hearers 4: ghost y m me
+ohearers any 4: ghost y m me
+== no overhang, 1
+view any 23: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+view atom 23: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+view movable 13: bag pet b me a s b y m locker b x giant
+view obj 7: bag b a s b locker b
+view obj/a 4: bag a s locker
+view mob 6: pet me y m x giant
+view mob/x 5: pet me y x giant
+view turf 8: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6
+view wall 0:
+view area 2: area:lit area:two
+view obj as anything 23: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+view as mob|obj 13: bag pet b me a s b y m locker b x giant
+view as turf 8: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6
+view as area|obj 9: bag area:lit b a s b area:two locker b
+view as num|text 0:
+view list any 23: bag pet T5/5 area:lit b me T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+view list obj 7: bag b a s b locker b
+view list mob 6: pet me y m x giant
+view list turf 8: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6
+view list area 2: area:lit area:two
+oview any 20: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+oview atom 20: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+oview movable 10: b a s b y m locker b x giant
+oview obj 6: b a s b locker b
+oview obj/a 3: a s locker
+oview mob 4: y m x giant
+oview mob/x 3: y x giant
+oview turf 8: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6
+oview wall 0:
+oview area 2: area:lit area:two
+oview obj as anything 20: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+oview as mob|obj 10: b a s b y m locker b x giant
+oview as turf 8: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6
+oview as area|obj 8: area:lit b a s b area:two locker b
+oview as num|text 0:
+oview list any 20: T5/5 area:lit b T4/4 T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x giant T6/6
+oview list obj 6: b a s b locker b
+oview list mob 4: y m x giant
+oview list turf 8: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/6
+oview list area 2: area:lit area:two
+range any 26: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+range atom 26: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+range movable 15: bag pet b me hid ghost a s b y m locker b x giant
+range obj 8: bag b hid a s b locker b
+range obj/a 5: bag hid a s locker
+range mob 7: pet me ghost y m x giant
+range mob/x 5: pet me y x giant
+range turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range wall 0:
+range area 2: area:lit area:two
+range obj as anything 26: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+range as mob|obj 15: bag pet b me hid ghost a s b y m locker b x giant
+range as turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range as area|obj 10: bag area:lit b hid a s b area:two locker b
+range as num|text 0:
+range list any 26: bag pet T5/5 area:lit b me T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+range list obj 8: bag b hid a s b locker b
+range list mob 7: pet me ghost y m x giant
+range list turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+range list area 2: area:lit area:two
+orange any 23: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+orange atom 23: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+orange movable 12: b hid ghost a s b y m locker b x giant
+orange obj 7: b hid a s b locker b
+orange obj/a 4: hid a s locker
+orange mob 5: ghost y m x giant
+orange mob/x 3: y x giant
+orange turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange wall 0:
+orange area 2: area:lit area:two
+orange obj as anything 23: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+orange as mob|obj 12: b hid ghost a s b y m locker b x giant
+orange as turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange as area|obj 9: area:lit b hid a s b area:two locker b
+orange as num|text 0:
+orange list any 23: T5/5 area:lit b T4/4 hid ghost T4/5 a s b y m T4/6 area:two T5/4 locker T5/6 b T6/4 x T6/5 giant T6/6
+orange list obj 7: b hid a s b locker b
+orange list mob 5: ghost y m x giant
+orange list turf 9: T5/5 T4/4 T4/5 T4/6 T5/4 T5/6 T6/4 T6/5 T6/6
+orange list area 2: area:lit area:two
+viewers 6: ghost y m me x giant
+oviewers x 3: y x giant
+viewers obj 0:
+hearers 6: ghost y m me x giant
+ohearers any 5: ghost y m x giant
+deleted objs 1: bag
+deleted, any 21: bag pet T5/5 area:lit me T4/4 ghost T4/5 null y m T4/6 area:two T5/4 null T5/6 T6/4 x T6/5 giant T6/6
+moved mobs 6: pet me y m x giant
+turfs made new 9: W8/8 W7/7 W7/8 W7/9 W8/7 W8/9 W9/7 W9/8 W9/9
+walls 9: W8/8 W7/7 W7/8 W7/9 W8/7 W8/9 W9/7 W9/8 W9/9
+viewers -1 0:
+viewers 0 1: x
+viewers 1 2: ghost x
+turf|obj -1 from inside 0:
+mob|turf -1 from inside 1: x
+obj|mob -1 from inside 1: x
+turf|obj 1 from inside 0:
+mob|turf 1 from inside 1: x
+obj|mob 1 from inside 1: x
+end

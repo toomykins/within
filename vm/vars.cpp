@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cstring>
 #include <ctime>
+#include <unordered_set>
 
 #include "ops.h"
 #include "text.h"
@@ -18,8 +19,6 @@ namespace {
 uint32_t localCount(const Frame& f) { return f.proc->nlocals; }
 uint32_t argSlots(const Frame& f) { return f.nslots - f.proc->nlocals; }
 
-// What the receiver register holds after a null was put there, apart from the null of a frame that has not used it.
-Value nullReceiver() { return Value::immediate(Tag(0x7d), 0); }
 void setReceiver(Frame& f, const Value& v) { f.cached = v.isNull() ? nullReceiver() : v; }
 
 }  // namespace
@@ -33,20 +32,20 @@ Status readPlace(Interp& in, Frame& f, int32_t node, Place& at, Value& out) {
         if (s != Status::Ok) return s;
         setReceiver(f, at.recv);
         at.node = static_cast<int32_t>(n.idx);
-    } else if (n.kind == VK::Field && n.idx < 0xffdd && n.memberTag == 0) {
+    } else if (n.kind == VK::Field && n.name) {
         Status s = in.loadRef(f, c, n.sub, at.recv);
         if (s != Status::Ok) return s;
         if (at.recv.isNull())
             return in.raise(f, "Cannot read null.%s", n.name ? std::string(n.name->view()).c_str() : "?");
         f.cached = at.recv;
         at.field = &n;
-        return in.getField(f, at.recv, n.name, out);
+        return in.siteField(f, at.recv, n, out);
     }
     return in.loadRef(f, c, at.node, out);
 }
 
 Status writePlace(Interp& in, Frame& f, Place& at, Value v) {
-    return at.field ? in.setField(f, at.recv, at.field->name, std::move(v))
+    return at.field ? in.siteStore(f, at.recv, *at.field, std::move(v))
                     : in.storeRef(f, *f.code, at.node, std::move(v));
 }
 
@@ -84,7 +83,7 @@ Value Interp::worldVar(const DmString* name) {
         return t < 0 ? Value() : typeValue(t);
     }
     if (n == "time") return num(worldTime());
-    if (n == "tick_lag") return num(double(float(tickLagMs_) * 0.01f));
+    if (n == "tick_lag") return num(tickLag());
     if (n == "fps") return num(std::round(1000.0 / tickLagMs_));
     if (n == "name") {
         if (worldDatum_.isHeap()) {
@@ -115,7 +114,7 @@ Value Interp::worldVar(const DmString* name) {
     if (n == "sleep_offline") return num(sleepsOffline() ? 0 : 1);
     if (n == "loop_checks") return num(prog.dmb.loopChecksOff ? 0 : 1);
     if (n == "realtime") return num(double(float(wallDs())));
-    if (n == "timeofday") return num(double(float(std::fmod(wallDs(), 864000.0))));
+    if (n == "timeofday") return num(timeOfDay());
     if (n == "contents") {
         Value l = heap.newList();
         for (Tag t : {Tag::Mob, Tag::Obj, Tag::Area}) {
@@ -214,6 +213,14 @@ Status Interp::getField(Frame& f, const Value& recv, const DmString* name, Value
         (static_cast<uint8_t>(recv.tag()) == Program::kResourceTag && prog.resourceOf(recv)))
         return raise(f, "Cannot read %s.%s", dmOperand(recv).c_str(), std::string(name->view()).c_str());
     if (recv.tag() == Tag::World) {
+        const auto& nm = prog.nm;
+        if (name == nm.world_time || name == nm.tick_usage || name == nm.tick_lag || name == nm.timeofday) {
+            out = name == nm.timeofday ? num(timeOfDay())
+                                       : num(name == nm.world_time   ? worldTime()
+                                             : name == nm.tick_usage ? tickUsage()
+                                                                     : tickLag());
+            return Status::Ok;
+        }
         if (name->view() == "cache_lifespan" || name->view() == "executor")
             return raise(f, "Cannot read from world.%s.", std::string(name->view()).c_str());
         if (!worldHas(name)) return raise(f, "undefined variable world/var/%s", std::string(name->view()).c_str());
@@ -221,6 +228,7 @@ Status Interp::getField(Frame& f, const Value& recv, const DmString* name, Value
         return Status::Ok;
     }
     if (!recv.isHeap()) {
+        if (recv.tag() == Tag::Gone) return raise(f, "Cannot read .%s", std::string(name->view()).c_str());
         if (isCallee(recv)) return calleeField(f, recv, name, out);
         if (recv.tag() == Program::kGlobalVarsTag) return globalNamed(f, name, out);
     }
@@ -244,10 +252,10 @@ Status Interp::getField(Frame& f, const Value& recv, const DmString* name, Value
         out = p < 0 ? Value() : typeValue(p);
         return Status::Ok;
     }
-    if (recv.tag() ==
-        Tag::DatumType) {  // a type path reads its compiled defaults; `name` falls back to the path's leaf
+    if (recv.tag() == Tag::DatumType) {  // its compiled defaults; a name nobody gave is the path's leaf
         Status st = initialOf(f, recv, name, out);
-        if (out.isNull() && name->view() == "name") {
+        const TypeInfo* t = recv.immediateId() < prog.types.size() ? prog.types[recv.immediateId()].get() : nullptr;
+        if (t && out.isNull() && name->view() == "name" && (t->atomRooted || t->ot->slotOf(name) == ObjType::kNoSlot)) {
             std::string p = typePath(recv);
             out = str(p.substr(p.rfind('/') + 1));
         }
@@ -529,9 +537,10 @@ Status Interp::setField(Frame& f, const Value& recv, const DmString* name, Value
         return raise(f, "Cannot modify %s.%s.", typePath(recv).c_str(), std::string(name->view()).c_str());
     const bool resource = static_cast<uint8_t>(recv.tag()) == Program::kResourceTag && prog.resourceOf(recv);
     if (recv.isNumber() || recv.isString() || resource || isFileValue(recv) ||
-        static_cast<uint8_t>(recv.tag()) == 0x26 || isCallee(recv) ||
+        static_cast<uint8_t>(recv.tag()) == 0x26 || isCallee(recv) || recv.tag() == Tag::Gone ||
         (recv.tag() == Tag::World && recv.immediateId() == 1)) {
-        const std::string what = recv.isNumber() || recv.tag() == Tag::World ? "null" : toText(recv);
+        const std::string what =
+            recv.isNumber() || recv.tag() == Tag::World || recv.tag() == Tag::Gone ? "null" : toText(recv);
         return raise(f, "Cannot modify %s.%s.", what.c_str(), std::string(name->view()).c_str());
     }
     if (recv.isList()) {
@@ -600,8 +609,9 @@ Status Interp::setField(Frame& f, const Value& recv, const DmString* name, Value
     }
     if ((name == prog.nm.key || name == prog.nm.ckey) && keyTransfer(recv, v)) return Status::Ok;
     if (recv.tag() == Tag::Client && (name == prog.nm.screen || name == prog.nm.images || name == prog.nm.verbs)) {
-        // client.screen/images/verbs are the client's own lists: a list's elements replace the contents, anything
-        // else (`client.images = null`) empties it. The list itself is never replaced.
+        // client.screen/images/verbs are the client's own lists: what a list or an atom holds replaces the contents,
+        // anything else (`client.images = null`) empties it. The list itself is never replaced. A thing is taken once,
+        // at its first place, and the first that is none for this list ends it.
         Datum* d = recv.datum();
         uint16_t slot = d->type()->slotOf(name);
         if (slot != ObjType::kNoSlot) {
@@ -612,10 +622,17 @@ Status Interp::setField(Frame& f, const Value& recv, const DmString* name, Value
             }
             if (v.isList() && v.list() == cur.list()) return Status::Ok;
             std::vector<Value> items;
+            if (Atom* a = atomOf(v); a && name != prog.nm.verbs) v = contentsView(a);
             if (v.isList()) items.assign(v.list()->begin(), v.list()->end());
             cur.list()->resize(0);
             if (cur.list()->role() == List::kVerbs && v.isList()) return verbsAdd(*this, f, cur.list(), v);
-            for (Value& e : items) cur.list()->append(std::move(e));
+            std::unordered_set<uint64_t> there;
+            for (Value& e : items) {
+                const bool fits = name == prog.nm.images ? e.tag() == Tag::Image && !e.datum()->frozen()
+                                                         : e.tag() == Tag::Obj || e.tag() == Tag::Mob;
+                if (!fits) return raise(f, "wrong type of value for list");
+                if (there.insert(e.bits()).second) cur.list()->append(std::move(e));
+            }
             return Status::Ok;
         }
     }
@@ -846,6 +863,7 @@ Status Interp::addrOf(Frame& f, const Code& c, const VRNode& n, Value& out) {
         case VK::Field: {
             Status s = loadRef(f, c, t.sub, recv);
             if (s != Status::Ok) return s;
+            setReceiver(f, recv);
             name = Value::of(const_cast<DmString*>(t.name));
             break;
         }
@@ -1010,6 +1028,8 @@ Status Interp::elemStore(Frame& f, const Value& recv, const Value& key, Value v)
     }
     List* l = recv.list();
     if (l->role() == List::kVars) return setVarsEntry(f, l, key, std::move(v));
+    if (l->role() == List::kUnique)
+        return raise(f, "%s", key.isNumber() ? "cannot write to indexed value in this type of list" : "bad index");
     int64_t pos;
     Status s = listIndex(*this, f, l, key, pos, true);
     if (s != Status::Ok) return s;
@@ -1023,6 +1043,109 @@ Status Interp::elemStore(Frame& f, const Value& recv, const Value& key, Value v)
     else
         l->assocSet(key, std::move(v));
     return Status::Ok;
+}
+
+uint8_t Interp::nameTraits(const DmString* name) const {
+    const auto& nm = prog.nm;
+    uint8_t t = NT_KNOWN;
+    if (!name) return t;
+    if (name->id() != 0xffffff) t |= NT_KEYED;  // the names the engine made for itself share one id
+    if (prog.staticNames.count(name)) t |= NT_STATIC;
+    if (name == nm.loc || name == nm.x || name == nm.y || name == nm.z || name == nm.type) t |= NT_COMPUTED;
+    // getField's and setField's own cases for a var that has a slot.
+    if (isLazyListName(name) || name == nm.appearance || name == nm.group || name == nm.color || name == nm.transform)
+        return t;
+    t |= NT_READ;
+    if (name != nm.key && name != nm.ckey && name != nm.tag && !visualVarKind(name->view())) t |= NT_WRITE;
+    return t;
+}
+
+bool Interp::siteSlot(const Datum* d, const VRNode& n) {
+    if (d->type() == n.cacheType) return true;
+    if (!n.traits) n.traits = nameTraits(n.name);
+    const ObjType* t = d->type();
+    if (!(n.traits & NT_READ) || !(t->vmTraits & TT_SLOTS)) return false;
+    if (t->vmIndex != d->vmFlags) return false;  // a turf in the middle of being made another
+    if (n.traits & NT_STATIC)
+        for (const auto& e : prog.types[d->vmFlags]->statics)
+            if (e.first == n.name) return false;
+    // Types of one family keep it in one slot, and the slot's key says whether this type is of the family.
+    uint16_t slot = n.cacheSlot;
+    if (!(n.traits & NT_KEYED) || slot >= t->slotCount() || t->keyAt(slot) != n.name->id()) {
+        slot = t->slotOf(n.name);
+        if (slot == ObjType::kNoSlot) return false;
+    }
+    n.cacheType = t;
+    n.cacheSlot = slot;
+    return true;
+}
+
+bool Interp::computedVar(Datum* d, const VRNode& n, Value& out) {
+    const auto& nm = prog.nm;
+    const uint8_t t = prog.typeTraits[d->vmFlags];
+    if (n.name == nm.type) {
+        if (!(t & TT_TYPE)) return false;
+        out = typeValue(static_cast<int>(d->vmFlags));
+    } else if (n.name == nm.loc) {
+        if (!(t & TT_LOC)) return false;
+        Datum* at = static_cast<Atom*>(d)->loc;
+        out = at ? Value::of(at) : Value();
+    } else {
+        if (!(t & TT_COORDS)) return false;
+        int x, y, z;
+        coordsOf(static_cast<Atom*>(d), x, y, z);
+        out = num(n.name == nm.x ? x : n.name == nm.y ? y : z);
+    }
+    return true;
+}
+
+Status Interp::siteFieldMiss(Frame& f, const Value& recv, const VRNode& n, Value& out) {
+    if (recv.isHeap() && !recv.isString()) {
+        if (recv.isList()) {
+            if (n.name == prog.nm.len) {
+                out = num(recv.list()->size());
+                return Status::Ok;
+            }
+        } else if (Datum* d = recv.datum(); !d->frozen()) {
+            if (n.traits & NT_COMPUTED && computedVar(d, n, out)) return Status::Ok;
+            if (siteSlot(d, n)) {
+                const Value* v = d->at(n.cacheSlot, n.hint);
+                out = v ? *v : d->get(n.cacheSlot);
+                return Status::Ok;
+            }
+            if (n.traits & NT_COMPUTED && computedVar(d, n, out)) return Status::Ok;
+        }
+    }
+    const Value held = recv;  // recv may be the frame's own register
+    return getField(f, held, n.name, out);
+}
+
+Status Interp::siteStore(Frame& f, const Value& recv, const VRNode& n, Value v) {
+    const Value held = recv;
+    if (held.isHeap() && !held.isString() && !held.isList())
+        if (Datum* d = held.datum(); !d->frozen() && siteSlot(d, n) && (n.traits & NT_WRITE)) {
+            d->set(n.cacheSlot, std::move(v));
+            return Status::Ok;
+        }
+    return setField(f, held, n.name, std::move(v));
+}
+
+// The receiver of a var, when it is a place of the frame that holds one; else null.
+static const Value* heldReceiver(const Code& c, Frame& f, const VRNode& n) {
+    if (!n.name) return nullptr;
+    const VRNode& b = c.vr[static_cast<size_t>(n.sub)];
+    const Value* at = b.kind == VK::Src                              ? &f.src
+                      : b.kind == VK::Local && b.idx < localCount(f) ? &f.slots()[b.idx]
+                      : b.kind == VK::Arg && b.idx < argSlots(f)     ? &f.slots()[localCount(f) + b.idx]
+                                                                     : nullptr;
+    return at && !at->isNull() ? at : nullptr;
+}
+
+// f.cached = *at. The value is held meanwhile, as what the register lets go of may run a Del().
+static void registerFrom(Frame& f, const Value* at) {
+    if (f.cached.identical(*at)) return;
+    const Value recv(*at);
+    f.cached = recv;
 }
 
 Status Interp::loadRef(Frame& f, const Code& c, int32_t node, Value& out) {
@@ -1049,26 +1172,30 @@ Status Interp::loadRef(Frame& f, const Code& c, int32_t node, Value& out) {
         }
         case VK::BareMember: out = receiverOf(f); return Status::Ok;
         case VK::BareField: {
+            const Value& at = f.cached.isNull() ? f.src : f.cached;
+            if (at.isHeap()) return siteField(f, at, n, out);
             Value recv = receiverOf(f);
             if (recv.isNull())
                 return raise(f, "Cannot read null.%s", n.name ? std::string(n.name->view()).c_str() : "?");
             return getField(f, recv, n.name, out);
         }
         case VK::Field: {
+            if (const Value* at = heldReceiver(c, f, n)) {
+                registerFrom(f, at);
+                return siteField(f, f.cached, n, out);
+            }
             Value recv;
             Status s = loadRef(f, c, n.sub, recv);
             if (s != Status::Ok) return s;
-            if (n.memberTag != 0 || n.idx >= 0xffdd) {
-                if (n.idx >= 0xffdd && n.idx <= 0xffe0) {  // member-proc terminator: the receiver itself
-                    f.cached = recv;
-                    out = std::move(recv);
-                    return Status::Ok;
-                }
+            if (!n.name) {  // before a member call: the receiver itself
+                f.cached = recv;
+                out = std::move(recv);
+                return Status::Ok;
             }
             if (recv.isNull())
                 return raise(f, "Cannot read null.%s", n.name ? std::string(n.name->view()).c_str() : "?");
             f.cached = recv;
-            return getField(f, recv, n.name, out);
+            return siteField(f, recv, n, out);
         }
         default: return loadRare(f, c, n, out);
     }
@@ -1161,17 +1288,23 @@ Status Interp::storeRef(Frame& f, const Code& c, int32_t node, Value v) {
             return elemStore(f, recv, key, std::move(v));
         }
         case VK::BareField: {
+            const Value& at = f.cached.isNull() ? f.src : f.cached;
+            if (at.isHeap()) return siteStore(f, at, n, std::move(v));
             Value recv = receiverOf(f);
             return setField(f, recv, n.name, std::move(v));
         }
         case VK::Field: {
+            if (const Value* at = heldReceiver(c, f, n)) {
+                registerFrom(f, at);
+                return siteStore(f, f.cached, n, std::move(v));
+            }
             Value recv;
             Status s = loadRef(f, c, n.sub, recv);
             if (s != Status::Ok) return s;
             if (recv.isNull())
                 return raise(f, "Cannot modify null.%s.", n.name ? std::string(n.name->view()).c_str() : "?");
             f.cached = recv;
-            return setField(f, recv, n.name, std::move(v));
+            return siteStore(f, recv, n, std::move(v));
         }
         case VK::Then: {
             Value recv;

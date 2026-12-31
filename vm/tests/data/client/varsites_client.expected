@@ -1,0 +1,199 @@
+/proc/get_v
+datum: datum v
+client: client v
+mob: mob v
+datum: datum v
+client: client v
+/proc/get_other
+datum: datum other
+client: client static
+mob: mob other
+datum: datum other
+client: client static
+/proc/get_color
+datum: a color
+client: null
+mob: null
+datum: a color
+client: null
+/proc/read_dir
+datum: 7
+client: 1
+mob: 2
+datum: 7
+client: 1
+/proc/get_pixel_x
+datum: 1.5
+client: 0
+mob: 0
+datum: 1.5
+client: 0
+/proc/get_mob
+datum: no mob
+client: a mob
+mob: ERROR undefined variable /mob/p/var/mob
+datum: no mob
+client: a mob
+/proc/read_view
+datum: a view
+client: 1
+mob: ERROR undefined variable /mob/p/var/view
+datum: a view
+client: 1
+/proc/get_screen
+datum: a screen
+client: list(0)
+mob: ERROR undefined variable /mob/p/var/screen
+datum: a screen
+client: list(0)
+/proc/get_type
+datum: /datum/base
+client: /client
+mob: /mob/p
+datum: /datum/base
+client: /client
+/proc/get_loc
+datum: ERROR undefined variable /datum/base/var/loc
+client: ERROR undefined variable /client/var/loc
+mob: The turf
+datum: ERROR undefined variable /datum/base/var/loc
+client: ERROR undefined variable /client/var/loc
+/proc/get_ckey
+datum: ERROR undefined variable /datum/base/var/ckey
+client: 1
+mob: 1
+datum: ERROR undefined variable /datum/base/var/ckey
+client: 1
+/proc/act
+datum: datum act 1 2
+client: client act 1 2 client v client v
+mob: mob act 1 2
+datum: datum act 1 2
+client: client act 1 2 client v client v
+/proc/get_v
+datum: datum v
+client: client v
+mob: mob v
+datum: datum v
+client: client v
+/proc/get_other
+datum: datum other
+client: client static
+mob: mob other
+datum: datum other
+client: client static
+/proc/get_color
+datum: a color
+client: null
+mob: null
+datum: a color
+client: null
+/proc/read_dir
+datum: 7
+client: 1
+mob: 2
+datum: 7
+client: 1
+/proc/get_pixel_x
+datum: 1.5
+client: 0
+mob: 0
+datum: 1.5
+client: 0
+/proc/get_mob
+datum: no mob
+client: a mob
+mob: ERROR undefined variable /mob/p/var/mob
+datum: no mob
+client: a mob
+/proc/read_view
+datum: a view
+client: 1
+mob: ERROR undefined variable /mob/p/var/view
+datum: a view
+client: 1
+/proc/get_screen
+datum: a screen
+client: list(0)
+mob: ERROR undefined variable /mob/p/var/screen
+datum: a screen
+client: list(0)
+/proc/get_type
+datum: /datum/base
+client: /client
+mob: /mob/p
+datum: /datum/base
+client: /client
+/proc/get_loc
+datum: ERROR undefined variable /datum/base/var/loc
+client: ERROR undefined variable /client/var/loc
+mob: The turf
+datum: ERROR undefined variable /datum/base/var/loc
+client: ERROR undefined variable /client/var/loc
+/proc/get_ckey
+datum: ERROR undefined variable /datum/base/var/ckey
+client: 1
+mob: 1
+datum: ERROR undefined variable /datum/base/var/ckey
+client: 1
+/proc/act
+datum: datum act 1 2
+client: client act 1 2 client v client v
+mob: mob act 1 2
+datum: datum act 1 2
+client: client act 1 2 client v client v
+/proc/set_v
+datum = 2: 2
+client = 2: 2
+mob = 2: 2
+datum = 2: 2
+client = 2: 2
+datum = null: null
+client = null: null
+mob = null: null
+datum = null: null
+client = null: null
+/proc/set_other
+datum = 2: 2
+client = 2: 2
+mob = 2: 2
+datum = 2: 2
+client = 2: 2
+datum = null: null
+client = null: null
+mob = null: null
+datum = null: null
+client = null: null
+/proc/set_color
+datum = 2: 2
+datum = 2: 2
+datum = null: null
+datum = null: null
+/proc/set_dir
+datum = 2: 2
+client = 2: 2
+mob = 2: 2
+datum = 2: 2
+client = 2: 2
+datum = null: null
+mob = null: 2
+datum = null: null
+/proc/set_pixel_x
+datum = 2: 2
+datum = 2: 2
+datum = null: null
+datum = null: null
+/proc/set_screen
+datum = 2: 2
+client = 2: list(0)
+mob = 2: ERROR Undefined variable /mob/p/var/screen
+
+datum = 2: 2
+client = 2: list(0)
+datum = null: null
+client = null: list(0)
+mob = null: ERROR Undefined variable /mob/p/var/screen
+
+datum = null: null
+client = null: list(0)
+end

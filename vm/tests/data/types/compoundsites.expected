@@ -1,0 +1,1062 @@
+1 /proc/plus
+  1: 3
+  2: 12
+  3: 3
+  4: 102
+  5: 1002
+  6: 1004
+  7: 5002
+  8: ERROR undefined variable /datum/no/var/v
+  9: 22
+  10: 32
+  11: 42
+  12: 52
+  13: 62
+  14: ERROR undefined variable list/var/v
+  15: ERROR Cannot read null.v
+  16: ERROR Cannot read "text".v
+  17: ERROR Cannot read 5.v
+  18: ERROR Cannot modify /datum/a.v.
+1 /proc/inc
+  1: '3 5 5 3'
+  2: '12 14 14 12'
+  3: '3 5 5 3'
+  4: '102 104 104 102'
+  5: '1004 1006 1006 1004'
+  6: '1004 1006 1006 1004'
+  7: '5002 5004 5004 5002'
+  8: ERROR undefined variable /datum/no/var/v
+  9: '22 24 24 22'
+  10: '32 34 34 32'
+  11: '42 44 44 42'
+  12: '52 54 54 52'
+  13: '62 64 64 62'
+  14: ERROR undefined variable list/var/v
+  15: ERROR Cannot read null.v
+  16: ERROR Cannot read "text".v
+  17: ERROR Cannot read 5.v
+  18: ERROR Cannot modify /datum/a.v.
+1 /proc/logic
+  1: '3 0 6 24 25'
+  2: '12 0 6 24 25'
+  3: '3 0 6 24 25'
+  4: '102 0 6 24 25'
+  5: '1004 0 6 24 25'
+  6: '25 0 6 24 25'
+  7: '5002 0 6 24 25'
+  8: ERROR undefined variable /datum/no/var/v
+  9: '22 0 6 24 25'
+  10: '32 0 6 24 25'
+  11: '42 0 6 24 25'
+  12: '52 0 6 24 25'
+  13: '62 0 6 24 25'
+  14: ERROR undefined variable list/var/v
+  15: ERROR Cannot read null.v
+  16: ERROR Cannot read "text".v
+  17: ERROR Cannot read 5.v
+  18: ERROR Cannot modify /datum/a.v.
+1 /proc/nullit
+  1: 'txt 2 5 9'
+  2: 'txt 2 5 9'
+  3: 'txt 2 5 9'
+  4: 'txt 2 5 9'
+  5: 'txt 2 5 9'
+  6: 'txt 2 5 9'
+  7: 'txt 2 5 9'
+  8: ERROR Undefined variable /datum/no/var/v
+
+  9: 'txt 2 5 9'
+  10: 'txt 2 5 9'
+  11: 'txt 2 5 9'
+  12: 'txt 2 5 9'
+  13: 'txt 2 5 9'
+  14: ERROR undefined variable list/var/v
+  15: ERROR Cannot modify null.v.
+  16: ERROR Cannot modify text.v.
+  17: ERROR Cannot modify null.v.
+  18: ERROR Cannot modify /datum/a.v.
+1 /proc/local_plus
+  1: '8 3'
+  2: '8 3'
+  3: '8 3'
+  4: '10 3'
+  5: '4 3'
+  6: '5 4'
+  7: '12 3'
+  8: ERROR undefined variable /datum/no/var/w
+  9: '4 3'
+  10: '4 3'
+  11: ERROR undefined variable /mob/m/var/w
+  12: ERROR undefined variable /turf/t1/var/w
+  13: ERROR undefined variable /turf/t2/var/w
+  14: ERROR undefined variable list/var/w
+  15: ERROR Cannot read null.w
+  16: ERROR Cannot read "text".w
+  17: ERROR Cannot read 5.w
+  18: ERROR Cannot modify /datum/a.v.
+1 /proc/safe
+  1: '8'
+  2: '8'
+  3: '8'
+  4: '10'
+  5: '5'
+  6: '5'
+  7: '12'
+  8: ERROR undefined variable /datum/no/var/v
+  9: '4'
+  10: '4'
+  11: '3'
+  12: '3'
+  13: '3'
+  14: ERROR undefined variable list/var/v
+  15: 'null'
+  16: ERROR Cannot read "text".v
+  17: ERROR Cannot read 5.v
+  18: '1'
+1 /proc/isit
+  1: '1 1'
+  2: '1 10'
+  3: '1 1'
+  4: '1 100'
+  5: '0 5'
+  6: '0 5'
+  7: '0 12'
+  9: '1 20'
+  10: '1 30'
+  11: '1 40'
+  12: '1 50'
+  13: '1 60'
+  14: '0 null'
+  15: '0 null'
+  16: '0 null'
+  17: '0 null'
+1 /proc/swp
+  1: '8 'swapped''
+  2: '8 'swapped''
+  3: '8 'swapped''
+  4: '10 'swapped''
+  5: '5 'swapped''
+  6: '5 'swapped''
+  7: '12 'swapped''
+  8: ERROR undefined variable /datum/no/var/v
+  9: '4 'swapped''
+  10: '4 'swapped''
+  11: '3 'swapped''
+  12: '3 'swapped''
+  13: '3 'swapped''
+  14: ERROR undefined variable list/var/v
+  15: ERROR Cannot read null.v
+  16: ERROR Cannot read "text".v
+  17: ERROR Cannot read 5.v
+  18: ERROR Cannot modify /datum/a.v.
+1 /proc/ptr
+  1: '14 14'
+  2: '14 14'
+  3: '14 14'
+  4: '14 14'
+  5: '14 14'
+  6: '14 14'
+  7: '14 14'
+  8: ERROR Undefined variable /datum/no/var/v
+
+  9: '14 14'
+  10: '14 14'
+  11: '14 14'
+  12: '14 14'
+  13: '14 14'
+  14: ERROR undefined variable list/var/v
+  15: ERROR Cannot modify null.v.
+  16: ERROR Cannot modify text.v.
+  17: ERROR Cannot modify null.v.
+  18: ERROR Cannot modify /datum/a.v.
+1 /proc/varsy
+  1: '9 9'
+  2: '9 9'
+  3: '9 9'
+  4: '9 9'
+  5: '9 9'
+  6: '9 9'
+  7: '9 9'
+  8: ERROR Undefined variable /datum/no/var/v
+
+  9: '9 9'
+  10: '9 9'
+  11: '9 9'
+  12: '9 9'
+  13: '9 9'
+  15: ERROR Cannot read null.vars
+  16: ERROR Cannot read "text".vars
+  17: ERROR Cannot read 5.vars
+  18: ERROR bad index
+2 /proc/plus
+  1: 11
+  2: 11
+  3: 11
+  4: 11
+  5: 11
+  6: 13
+  7: 11
+  8: ERROR undefined variable /datum/no/var/v
+  9: 11
+  10: 11
+  11: 11
+  12: 11
+  13: 11
+  14: ERROR undefined variable list/var/v
+  15: ERROR Cannot read null.v
+  16: ERROR Cannot read "text".v
+  17: ERROR Cannot read 5.v
+  18: ERROR Cannot modify /datum/a.v.
+2 /proc/inc
+  1: '11 13 13 11'
+  2: '11 13 13 11'
+  3: '11 13 13 11'
+  4: '11 13 13 11'
+  5: '13 15 15 13'
+  6: '13 15 15 13'
+  7: '11 13 13 11'
+  8: ERROR undefined variable /datum/no/var/v
+  9: '11 13 13 11'
+  10: '11 13 13 11'
+  11: '11 13 13 11'
+  12: '11 13 13 11'
+  13: '11 13 13 11'
+  14: ERROR undefined variable list/var/v
+  15: ERROR Cannot read null.v
+  16: ERROR Cannot read "text".v
+  17: ERROR Cannot read 5.v
+  18: ERROR Cannot modify /datum/a.v.
+2 /proc/logic
+  1: '11 0 6 24 25'
+  2: '11 0 6 24 25'
+  3: '11 0 6 24 25'
+  4: '11 0 6 24 25'
+  5: '13 0 6 24 25'
+  6: '25 0 6 24 25'
+  7: '11 0 6 24 25'
+  8: ERROR undefined variable /datum/no/var/v
+  9: '11 0 6 24 25'
+  10: '11 0 6 24 25'
+  11: '11 0 6 24 25'
+  12: '11 0 6 24 25'
+  13: '11 0 6 24 25'
+  14: ERROR undefined variable list/var/v
+  15: ERROR Cannot read null.v
+  16: ERROR Cannot read "text".v
+  17: ERROR Cannot read 5.v
+  18: ERROR Cannot modify /datum/a.v.
+2 /proc/nullit
+  1: 'txt 2 5 9'
+  2: 'txt 2 5 9'
+  3: 'txt 2 5 9'
+  4: 'txt 2 5 9'
+  5: 'txt 2 5 9'
+  6: 'txt 2 5 9'
+  7: 'txt 2 5 9'
+  8: ERROR Undefined variable /datum/no/var/v
+
+  9: 'txt 2 5 9'
+  10: 'txt 2 5 9'
+  11: 'txt 2 5 9'
+  12: 'txt 2 5 9'
+  13: 'txt 2 5 9'
+  14: ERROR undefined variable list/var/v
+  15: ERROR Cannot modify null.v.
+  16: ERROR Cannot modify text.v.
+  17: ERROR Cannot modify null.v.
+  18: ERROR Cannot modify /datum/a.v.
+2 /proc/local_plus
+  1: '6 3'
+  2: '6 3'
+  3: '6 3'
+  4: '6 3'
+  5: '6 3'
+  6: '10 6'
+  7: '6 3'
+  8: ERROR undefined variable /datum/no/var/w
+  9: '6 3'
+  10: '6 3'
+  11: ERROR undefined variable /mob/m/var/w
+  12: ERROR undefined variable /turf/t1/var/w
+  13: ERROR undefined variable /turf/t2/var/w
+  14: ERROR undefined variable list/var/w
+  15: ERROR Cannot read null.w
+  16: ERROR Cannot read "text".w
+  17: ERROR Cannot read 5.w
+  18: ERROR Cannot modify /datum/a.v.
+2 /proc/safe
+  1: '6'
+  2: '6'
+  3: '6'
+  4: '6'
+  5: '10'
+  6: '10'
+  7: '6'
+  8: ERROR undefined variable /datum/no/var/v
+  9: '6'
+  10: '6'
+  11: '3'
+  12: '3'
+  13: '3'
+  14: ERROR undefined variable list/var/v
+  15: 'null'
+  16: ERROR Cannot read "text".v
+  17: ERROR Cannot read 5.v
+  18: '1'
+2 /proc/isit
+  1: '1 1'
+  2: '1 10'
+  3: '1 1'
+  4: '1 100'
+  5: '0 10'
+  6: '0 10'
+  7: '0 6'
+  9: '1 20'
+  10: '1 30'
+  11: '1 40'
+  12: '1 50'
+  13: '1 60'
+  14: '0 null'
+  15: '0 null'
+  16: '0 null'
+  17: '0 null'
+2 /proc/swp
+  1: '6 'swapped''
+  2: '6 'swapped''
+  3: '6 'swapped''
+  4: '6 'swapped''
+  5: '10 'swapped''
+  6: '10 'swapped''
+  7: '6 'swapped''
+  8: ERROR undefined variable /datum/no/var/v
+  9: '6 'swapped''
+  10: '6 'swapped''
+  11: '3 'swapped''
+  12: '3 'swapped''
+  13: '3 'swapped''
+  14: ERROR undefined variable list/var/v
+  15: ERROR Cannot read null.v
+  16: ERROR Cannot read "text".v
+  17: ERROR Cannot read 5.v
+  18: ERROR Cannot modify /datum/a.v.
+2 /proc/ptr
+  1: '14 14'
+  2: '14 14'
+  3: '14 14'
+  4: '14 14'
+  5: '14 14'
+  6: '14 14'
+  7: '14 14'
+  8: ERROR Undefined variable /datum/no/var/v
+
+  9: '14 14'
+  10: '14 14'
+  11: '14 14'
+  12: '14 14'
+  13: '14 14'
+  14: ERROR undefined variable list/var/v
+  15: ERROR Cannot modify null.v.
+  16: ERROR Cannot modify text.v.
+  17: ERROR Cannot modify null.v.
+  18: ERROR Cannot modify /datum/a.v.
+2 /proc/varsy
+  1: '9 9'
+  2: '9 9'
+  3: '9 9'
+  4: '9 9'
+  5: '9 9'
+  6: '9 9'
+  7: '9 9'
+  8: ERROR Undefined variable /datum/no/var/v
+
+  9: '9 9'
+  10: '9 9'
+  11: '9 9'
+  12: '9 9'
+  13: '9 9'
+  15: ERROR Cannot read null.vars
+  16: ERROR Cannot read "text".vars
+  17: ERROR Cannot read 5.vars
+  18: ERROR bad index
+1 /proc/g_name
+  o: 'an o'
+  o look: 'an o'
+  m: 'an m'
+  m look: 'an m'
+  image: 'an i'
+  i look: 'an i'
+  ma: 'a ma'
+  ma look: 'a ma'
+  overlay 1: 'an i'
+  overlay 2: 'a ma'
+  p: 'an o'
+  regex: 'b'
+  matrix: ERROR undefined variable /matrix/var/name
+  null: ERROR Cannot read null.name
+  turf: 't1'
+  list: ERROR undefined variable list/var/name
+  text: ERROR Cannot read "text".name
+  a: ERROR undefined variable /datum/a/var/name
+1 /proc/g_icon_state
+  o: 'ist'
+  o look: 'ist'
+  m: 'mst'
+  m look: 'mst'
+  image: 'ims'
+  i look: 'ims'
+  ma: 'ist'
+  ma look: 'ist'
+  overlay 1: 'ims'
+  overlay 2: 'ist'
+  p: 'ist'
+  regex: ERROR undefined variable /regex/var/icon_state
+  matrix: ERROR undefined variable /matrix/var/icon_state
+  null: ERROR Cannot read null.icon_state
+  turf: null
+  list: ERROR undefined variable list/var/icon_state
+  text: ERROR Cannot read "text".icon_state
+  a: ERROR undefined variable /datum/a/var/icon_state
+1 /proc/g_color
+  o: null
+  o look: null
+  m: null
+  m look: null
+  image: null
+  i look: null
+  ma: null
+  ma look: null
+  overlay 1: null
+  overlay 2: null
+  p: '#ff0000'
+  regex: ERROR undefined variable /regex/var/color
+  matrix: ERROR undefined variable /matrix/var/color
+  null: ERROR Cannot read null.color
+  turf: null
+  list: ERROR undefined variable list/var/color
+  text: ERROR Cannot read "text".color
+  a: ERROR undefined variable /datum/a/var/color
+1 /proc/g_layer
+  o: 3
+  o look: 3
+  m: 4
+  m look: 4
+  image: 4
+  i look: 4
+  ma: 3
+  ma look: 3
+  overlay 1: 4
+  overlay 2: 3
+  p: 3
+  regex: ERROR undefined variable /regex/var/layer
+  matrix: ERROR undefined variable /matrix/var/layer
+  null: ERROR Cannot read null.layer
+  turf: 2
+  list: ERROR undefined variable list/var/layer
+  text: ERROR Cannot read "text".layer
+  a: ERROR undefined variable /datum/a/var/layer
+1 /proc/g_type
+  o: path /obj/o
+  o look: path /image
+  m: path /mob/m
+  m look: path /image
+  image: path /image
+  i look: path /image
+  ma: path /mutable_appearance
+  ma look: path /image
+  overlay 1: path /image
+  overlay 2: path /image
+  p: path /obj/o/p
+  regex: path /regex
+  matrix: path /matrix
+  null: ERROR Cannot read null.type
+  turf: path /turf/t1
+  list: path /list
+  text: ERROR Cannot read "text".type
+  a: path /datum/a
+1 /proc/g_x
+  o: 1
+  o look: ERROR undefined variable /var/x
+  m: 2
+  m look: ERROR undefined variable /var/x
+  image: 0
+  i look: ERROR undefined variable /var/x
+  ma: 0
+  ma look: ERROR undefined variable /var/x
+  overlay 1: ERROR undefined variable /var/x
+  overlay 2: ERROR undefined variable /var/x
+  p: 2
+  regex: ERROR undefined variable /regex/var/x
+  matrix: ERROR undefined variable /matrix/var/x
+  null: ERROR Cannot read null.x
+  turf: 1
+  list: ERROR undefined variable list/var/x
+  text: ERROR Cannot read "text".x
+  a: ERROR undefined variable /datum/a/var/x
+1 /proc/g_loc
+  o: a /turf/t1
+  o look: ERROR undefined variable /var/loc
+  m: a /turf/t2
+  m look: ERROR undefined variable /var/loc
+  image: a /obj/o
+  i look: ERROR undefined variable /var/loc
+  ma look: ERROR undefined variable /var/loc
+  overlay 1: ERROR undefined variable /var/loc
+  overlay 2: ERROR undefined variable /var/loc
+  p: a /turf/t2
+  regex: ERROR undefined variable /regex/var/loc
+  matrix: ERROR undefined variable /matrix/var/loc
+  null: ERROR Cannot read null.loc
+  turf: a /area
+  list: ERROR undefined variable list/var/loc
+  text: ERROR Cannot read "text".loc
+  a: ERROR undefined variable /datum/a/var/loc
+1 /proc/g_len
+  o: ERROR undefined variable /obj/o/var/len
+  o look: ERROR undefined variable /var/len
+  m: ERROR undefined variable /mob/m/var/len
+  m look: ERROR undefined variable /var/len
+  image: ERROR undefined variable /var/len
+  i look: ERROR undefined variable /var/len
+  ma: ERROR undefined variable /var/len
+  ma look: ERROR undefined variable /var/len
+  overlay 1: ERROR undefined variable /var/len
+  overlay 2: ERROR undefined variable /var/len
+  p: ERROR undefined variable /obj/o/p/var/len
+  regex: ERROR undefined variable /regex/var/len
+  matrix: ERROR undefined variable /matrix/var/len
+  null: ERROR Cannot read null.len
+  turf: ERROR undefined variable /turf/t1/var/len
+  list: 1
+  text: ERROR Cannot read "text".len
+  a: ERROR undefined variable /datum/a/var/len
+1 /proc/g_index
+  o: ERROR undefined variable /obj/o/var/index
+  o look: ERROR undefined variable /var/index
+  m: ERROR undefined variable /mob/m/var/index
+  m look: ERROR undefined variable /var/index
+  image: ERROR undefined variable /var/index
+  i look: ERROR undefined variable /var/index
+  ma: ERROR undefined variable /var/index
+  ma look: ERROR undefined variable /var/index
+  overlay 1: ERROR undefined variable /var/index
+  overlay 2: ERROR undefined variable /var/index
+  p: ERROR undefined variable /obj/o/p/var/index
+  regex: 2
+  matrix: ERROR undefined variable /matrix/var/index
+  null: ERROR Cannot read null.index
+  turf: ERROR undefined variable /turf/t1/var/index
+  list: ERROR undefined variable list/var/index
+  text: ERROR Cannot read "text".index
+  a: ERROR undefined variable /datum/a/var/index
+1 /proc/g_a
+  o: ERROR undefined variable /obj/o/var/a
+  o look: ERROR undefined variable /var/a
+  m: ERROR undefined variable /mob/m/var/a
+  m look: ERROR undefined variable /var/a
+  image: ERROR undefined variable /var/a
+  i look: ERROR undefined variable /var/a
+  ma: ERROR undefined variable /var/a
+  ma look: ERROR undefined variable /var/a
+  overlay 1: ERROR undefined variable /var/a
+  overlay 2: ERROR undefined variable /var/a
+  p: ERROR undefined variable /obj/o/p/var/a
+  regex: ERROR undefined variable /regex/var/a
+  matrix: 1
+  null: ERROR Cannot read null.a
+  turf: ERROR undefined variable /turf/t1/var/a
+  list: ERROR undefined variable list/var/a
+  text: ERROR Cannot read "text".a
+  a: ERROR undefined variable /datum/a/var/a
+1 /proc/g_v
+  o: 9
+  o look: ERROR undefined variable /var/v
+  m: 9
+  m look: ERROR undefined variable /var/v
+  image: ERROR undefined variable /var/v
+  i look: ERROR undefined variable /var/v
+  ma: ERROR undefined variable /var/v
+  ma look: ERROR undefined variable /var/v
+  overlay 1: ERROR undefined variable /var/v
+  overlay 2: ERROR undefined variable /var/v
+  p: 9
+  regex: ERROR undefined variable /regex/var/v
+  matrix: ERROR undefined variable /matrix/var/v
+  null: ERROR Cannot read null.v
+  turf: 9
+  list: ERROR undefined variable list/var/v
+  text: ERROR Cannot read "text".v
+  a: 1
+1 /proc/g_file
+  o: ERROR undefined variable /obj/o/var/file
+  o look: ERROR undefined variable /var/file
+  m: ERROR undefined variable /mob/m/var/file
+  m look: ERROR undefined variable /var/file
+  image: ERROR undefined variable /var/file
+  i look: ERROR undefined variable /var/file
+  ma: ERROR undefined variable /var/file
+  ma look: ERROR undefined variable /var/file
+  overlay 1: ERROR undefined variable /var/file
+  overlay 2: ERROR undefined variable /var/file
+  p: ERROR undefined variable /obj/o/p/var/file
+  regex: ERROR undefined variable /regex/var/file
+  matrix: ERROR undefined variable /matrix/var/file
+  null: ERROR Cannot read null.file
+  turf: ERROR undefined variable /turf/t1/var/file
+  list: ERROR undefined variable list/var/file
+  text: ERROR Cannot read "text".file
+  a: ERROR undefined variable /datum/a/var/file
+1 /proc/g_tag
+  o: null
+  o look: null
+  m: null
+  m look: null
+  image: null
+  i look: null
+  ma: null
+  ma look: null
+  overlay 1: null
+  overlay 2: null
+  p: null
+  regex: null
+  matrix: null
+  null: ERROR Cannot read null.tag
+  turf: null
+  list: null
+  text: ERROR Cannot read "text".tag
+  a: null
+1 /proc/p_name
+  o: 'an o+'
+  o look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.name.)
+  m: 'an m+'
+  m look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.name.)
+  image: 'an i+'
+  i look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.name.)
+  ma: 'a ma+'
+  ma look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.name.)
+  overlay 1: ERROR Static appearances are not modifiable. (Attempted to assign appearance.name.)
+  overlay 2: ERROR Static appearances are not modifiable. (Attempted to assign appearance.name.)
+  p: 'an o+'
+  regex: 'b+'
+  matrix: ERROR undefined variable /matrix/var/name
+  null: ERROR Cannot read null.name
+  turf: 't1+'
+  list: ERROR undefined variable list/var/name
+  text: ERROR Cannot read "text".name
+  a: ERROR undefined variable /datum/a/var/name
+1 /proc/p_layer
+  o: 4.5
+  o look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.layer.)
+  m: 5.5
+  m look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.layer.)
+  image: 5.5
+  i look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.layer.)
+  ma: 4.5
+  ma look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.layer.)
+  overlay 1: ERROR Static appearances are not modifiable. (Attempted to assign appearance.layer.)
+  overlay 2: ERROR Static appearances are not modifiable. (Attempted to assign appearance.layer.)
+  p: 4.5
+  regex: ERROR undefined variable /regex/var/layer
+  matrix: ERROR undefined variable /matrix/var/layer
+  null: ERROR Cannot read null.layer
+  turf: 3.5
+  list: ERROR undefined variable list/var/layer
+  text: ERROR Cannot read "text".layer
+  a: ERROR undefined variable /datum/a/var/layer
+1 /proc/p_alpha
+  o: '255 254'
+  o look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.alpha.)
+  m: '255 254'
+  m look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.alpha.)
+  image: '255 254'
+  i look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.alpha.)
+  ma: '255 254'
+  ma look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.alpha.)
+  overlay 1: ERROR Static appearances are not modifiable. (Attempted to assign appearance.alpha.)
+  overlay 2: ERROR Static appearances are not modifiable. (Attempted to assign appearance.alpha.)
+  p: '255 254'
+  regex: ERROR undefined variable /regex/var/alpha
+  matrix: ERROR undefined variable /matrix/var/alpha
+  null: ERROR Cannot read null.alpha
+  turf: '255 254'
+  list: ERROR undefined variable list/var/alpha
+  text: ERROR Cannot read "text".alpha
+  a: ERROR undefined variable /datum/a/var/alpha
+1 /proc/p_a
+  o: ERROR undefined variable /obj/o/var/a
+  o look: ERROR undefined variable /var/a
+  m: ERROR undefined variable /mob/m/var/a
+  m look: ERROR undefined variable /var/a
+  image: ERROR undefined variable /var/a
+  i look: ERROR undefined variable /var/a
+  ma: ERROR undefined variable /var/a
+  ma look: ERROR undefined variable /var/a
+  overlay 1: ERROR undefined variable /var/a
+  overlay 2: ERROR undefined variable /var/a
+  p: ERROR undefined variable /obj/o/p/var/a
+  regex: ERROR undefined variable /regex/var/a
+  matrix: 2
+  null: ERROR Cannot read null.a
+  turf: ERROR undefined variable /turf/t1/var/a
+  list: ERROR undefined variable list/var/a
+  text: ERROR Cannot read "text".a
+  a: ERROR undefined variable /datum/a/var/a
+1 /proc/p_v
+  o: 8
+  o look: ERROR undefined variable /var/v
+  m: 8
+  m look: ERROR undefined variable /var/v
+  image: ERROR undefined variable /var/v
+  i look: ERROR undefined variable /var/v
+  ma: ERROR undefined variable /var/v
+  ma look: ERROR undefined variable /var/v
+  overlay 1: ERROR undefined variable /var/v
+  overlay 2: ERROR undefined variable /var/v
+  p: 8
+  regex: ERROR undefined variable /regex/var/v
+  matrix: ERROR undefined variable /matrix/var/v
+  null: ERROR Cannot read null.v
+  turf: 8
+  list: ERROR undefined variable list/var/v
+  text: ERROR Cannot read "text".v
+  a: 0
+2 /proc/g_name
+  o: 'an o+'
+  o look: 'an o'
+  m: 'an m+'
+  m look: 'an m'
+  image: 'an i+'
+  i look: 'an i'
+  ma: 'a ma+'
+  ma look: 'a ma'
+  overlay 1: 'an i'
+  overlay 2: 'a ma'
+  p: 'an o+'
+  regex: 'b+'
+  matrix: ERROR undefined variable /matrix/var/name
+  null: ERROR Cannot read null.name
+  turf: 't1+'
+  list: ERROR undefined variable list/var/name
+  text: ERROR Cannot read "text".name
+  a: ERROR undefined variable /datum/a/var/name
+2 /proc/g_icon_state
+  o: 'ist'
+  o look: 'ist'
+  m: 'mst'
+  m look: 'mst'
+  image: 'ims'
+  i look: 'ims'
+  ma: 'ist'
+  ma look: 'ist'
+  overlay 1: 'ims'
+  overlay 2: 'ist'
+  p: 'ist'
+  regex: ERROR undefined variable /regex/var/icon_state
+  matrix: ERROR undefined variable /matrix/var/icon_state
+  null: ERROR Cannot read null.icon_state
+  turf: null
+  list: ERROR undefined variable list/var/icon_state
+  text: ERROR Cannot read "text".icon_state
+  a: ERROR undefined variable /datum/a/var/icon_state
+2 /proc/g_color
+  o: null
+  o look: null
+  m: null
+  m look: null
+  image: null
+  i look: null
+  ma: null
+  ma look: null
+  overlay 1: null
+  overlay 2: null
+  p: '#ff0000'
+  regex: ERROR undefined variable /regex/var/color
+  matrix: ERROR undefined variable /matrix/var/color
+  null: ERROR Cannot read null.color
+  turf: null
+  list: ERROR undefined variable list/var/color
+  text: ERROR Cannot read "text".color
+  a: ERROR undefined variable /datum/a/var/color
+2 /proc/g_layer
+  o: 4.5
+  o look: 3
+  m: 5.5
+  m look: 4
+  image: 5.5
+  i look: 4
+  ma: 4.5
+  ma look: 3
+  overlay 1: 4
+  overlay 2: 3
+  p: 4.5
+  regex: ERROR undefined variable /regex/var/layer
+  matrix: ERROR undefined variable /matrix/var/layer
+  null: ERROR Cannot read null.layer
+  turf: 3.5
+  list: ERROR undefined variable list/var/layer
+  text: ERROR Cannot read "text".layer
+  a: ERROR undefined variable /datum/a/var/layer
+2 /proc/g_type
+  o: path /obj/o
+  o look: path /image
+  m: path /mob/m
+  m look: path /image
+  image: path /image
+  i look: path /image
+  ma: path /mutable_appearance
+  ma look: path /image
+  overlay 1: path /image
+  overlay 2: path /image
+  p: path /obj/o/p
+  regex: path /regex
+  matrix: path /matrix
+  null: ERROR Cannot read null.type
+  turf: path /turf/t1
+  list: path /list
+  text: ERROR Cannot read "text".type
+  a: path /datum/a
+2 /proc/g_x
+  o: 1
+  o look: ERROR undefined variable /var/x
+  m: 2
+  m look: ERROR undefined variable /var/x
+  image: 0
+  i look: ERROR undefined variable /var/x
+  ma: 0
+  ma look: ERROR undefined variable /var/x
+  overlay 1: ERROR undefined variable /var/x
+  overlay 2: ERROR undefined variable /var/x
+  p: 2
+  regex: ERROR undefined variable /regex/var/x
+  matrix: ERROR undefined variable /matrix/var/x
+  null: ERROR Cannot read null.x
+  turf: 1
+  list: ERROR undefined variable list/var/x
+  text: ERROR Cannot read "text".x
+  a: ERROR undefined variable /datum/a/var/x
+2 /proc/g_loc
+  o: a /turf/t1
+  o look: ERROR undefined variable /var/loc
+  m: a /turf/t2
+  m look: ERROR undefined variable /var/loc
+  image: a /obj/o
+  i look: ERROR undefined variable /var/loc
+  ma look: ERROR undefined variable /var/loc
+  overlay 1: ERROR undefined variable /var/loc
+  overlay 2: ERROR undefined variable /var/loc
+  p: a /turf/t2
+  regex: ERROR undefined variable /regex/var/loc
+  matrix: ERROR undefined variable /matrix/var/loc
+  null: ERROR Cannot read null.loc
+  turf: a /area
+  list: ERROR undefined variable list/var/loc
+  text: ERROR Cannot read "text".loc
+  a: ERROR undefined variable /datum/a/var/loc
+2 /proc/g_len
+  o: ERROR undefined variable /obj/o/var/len
+  o look: ERROR undefined variable /var/len
+  m: ERROR undefined variable /mob/m/var/len
+  m look: ERROR undefined variable /var/len
+  image: ERROR undefined variable /var/len
+  i look: ERROR undefined variable /var/len
+  ma: ERROR undefined variable /var/len
+  ma look: ERROR undefined variable /var/len
+  overlay 1: ERROR undefined variable /var/len
+  overlay 2: ERROR undefined variable /var/len
+  p: ERROR undefined variable /obj/o/p/var/len
+  regex: ERROR undefined variable /regex/var/len
+  matrix: ERROR undefined variable /matrix/var/len
+  null: ERROR Cannot read null.len
+  turf: ERROR undefined variable /turf/t1/var/len
+  list: 1
+  text: ERROR Cannot read "text".len
+  a: ERROR undefined variable /datum/a/var/len
+2 /proc/g_index
+  o: ERROR undefined variable /obj/o/var/index
+  o look: ERROR undefined variable /var/index
+  m: ERROR undefined variable /mob/m/var/index
+  m look: ERROR undefined variable /var/index
+  image: ERROR undefined variable /var/index
+  i look: ERROR undefined variable /var/index
+  ma: ERROR undefined variable /var/index
+  ma look: ERROR undefined variable /var/index
+  overlay 1: ERROR undefined variable /var/index
+  overlay 2: ERROR undefined variable /var/index
+  p: ERROR undefined variable /obj/o/p/var/index
+  regex: 2
+  matrix: ERROR undefined variable /matrix/var/index
+  null: ERROR Cannot read null.index
+  turf: ERROR undefined variable /turf/t1/var/index
+  list: ERROR undefined variable list/var/index
+  text: ERROR Cannot read "text".index
+  a: ERROR undefined variable /datum/a/var/index
+2 /proc/g_a
+  o: ERROR undefined variable /obj/o/var/a
+  o look: ERROR undefined variable /var/a
+  m: ERROR undefined variable /mob/m/var/a
+  m look: ERROR undefined variable /var/a
+  image: ERROR undefined variable /var/a
+  i look: ERROR undefined variable /var/a
+  ma: ERROR undefined variable /var/a
+  ma look: ERROR undefined variable /var/a
+  overlay 1: ERROR undefined variable /var/a
+  overlay 2: ERROR undefined variable /var/a
+  p: ERROR undefined variable /obj/o/p/var/a
+  regex: ERROR undefined variable /regex/var/a
+  matrix: 2
+  null: ERROR Cannot read null.a
+  turf: ERROR undefined variable /turf/t1/var/a
+  list: ERROR undefined variable list/var/a
+  text: ERROR Cannot read "text".a
+  a: ERROR undefined variable /datum/a/var/a
+2 /proc/g_v
+  o: 8
+  o look: ERROR undefined variable /var/v
+  m: 8
+  m look: ERROR undefined variable /var/v
+  image: ERROR undefined variable /var/v
+  i look: ERROR undefined variable /var/v
+  ma: ERROR undefined variable /var/v
+  ma look: ERROR undefined variable /var/v
+  overlay 1: ERROR undefined variable /var/v
+  overlay 2: ERROR undefined variable /var/v
+  p: 8
+  regex: ERROR undefined variable /regex/var/v
+  matrix: ERROR undefined variable /matrix/var/v
+  null: ERROR Cannot read null.v
+  turf: 8
+  list: ERROR undefined variable list/var/v
+  text: ERROR Cannot read "text".v
+  a: 0
+2 /proc/g_file
+  o: ERROR undefined variable /obj/o/var/file
+  o look: ERROR undefined variable /var/file
+  m: ERROR undefined variable /mob/m/var/file
+  m look: ERROR undefined variable /var/file
+  image: ERROR undefined variable /var/file
+  i look: ERROR undefined variable /var/file
+  ma: ERROR undefined variable /var/file
+  ma look: ERROR undefined variable /var/file
+  overlay 1: ERROR undefined variable /var/file
+  overlay 2: ERROR undefined variable /var/file
+  p: ERROR undefined variable /obj/o/p/var/file
+  regex: ERROR undefined variable /regex/var/file
+  matrix: ERROR undefined variable /matrix/var/file
+  null: ERROR Cannot read null.file
+  turf: ERROR undefined variable /turf/t1/var/file
+  list: ERROR undefined variable list/var/file
+  text: ERROR Cannot read "text".file
+  a: ERROR undefined variable /datum/a/var/file
+2 /proc/g_tag
+  o: null
+  o look: null
+  m: null
+  m look: null
+  image: null
+  i look: null
+  ma: null
+  ma look: null
+  overlay 1: null
+  overlay 2: null
+  p: null
+  regex: null
+  matrix: null
+  null: ERROR Cannot read null.tag
+  turf: null
+  list: null
+  text: ERROR Cannot read "text".tag
+  a: null
+2 /proc/p_name
+  o: 'an o++'
+  o look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.name.)
+  m: 'an m++'
+  m look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.name.)
+  image: 'an i++'
+  i look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.name.)
+  ma: 'a ma++'
+  ma look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.name.)
+  overlay 1: ERROR Static appearances are not modifiable. (Attempted to assign appearance.name.)
+  overlay 2: ERROR Static appearances are not modifiable. (Attempted to assign appearance.name.)
+  p: 'an o++'
+  regex: 'b++'
+  matrix: ERROR undefined variable /matrix/var/name
+  null: ERROR Cannot read null.name
+  turf: 't1++'
+  list: ERROR undefined variable list/var/name
+  text: ERROR Cannot read "text".name
+  a: ERROR undefined variable /datum/a/var/name
+2 /proc/p_layer
+  o: 6
+  o look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.layer.)
+  m: 7
+  m look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.layer.)
+  image: 7
+  i look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.layer.)
+  ma: 6
+  ma look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.layer.)
+  overlay 1: ERROR Static appearances are not modifiable. (Attempted to assign appearance.layer.)
+  overlay 2: ERROR Static appearances are not modifiable. (Attempted to assign appearance.layer.)
+  p: 6
+  regex: ERROR undefined variable /regex/var/layer
+  matrix: ERROR undefined variable /matrix/var/layer
+  null: ERROR Cannot read null.layer
+  turf: 5
+  list: ERROR undefined variable list/var/layer
+  text: ERROR Cannot read "text".layer
+  a: ERROR undefined variable /datum/a/var/layer
+2 /proc/p_alpha
+  o: '254 253'
+  o look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.alpha.)
+  m: '254 253'
+  m look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.alpha.)
+  image: '254 253'
+  i look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.alpha.)
+  ma: '254 253'
+  ma look: ERROR Static appearances are not modifiable. (Attempted to assign appearance.alpha.)
+  overlay 1: ERROR Static appearances are not modifiable. (Attempted to assign appearance.alpha.)
+  overlay 2: ERROR Static appearances are not modifiable. (Attempted to assign appearance.alpha.)
+  p: '254 253'
+  regex: ERROR undefined variable /regex/var/alpha
+  matrix: ERROR undefined variable /matrix/var/alpha
+  null: ERROR Cannot read null.alpha
+  turf: '254 253'
+  list: ERROR undefined variable list/var/alpha
+  text: ERROR Cannot read "text".alpha
+  a: ERROR undefined variable /datum/a/var/alpha
+2 /proc/p_a
+  o: ERROR undefined variable /obj/o/var/a
+  o look: ERROR undefined variable /var/a
+  m: ERROR undefined variable /mob/m/var/a
+  m look: ERROR undefined variable /var/a
+  image: ERROR undefined variable /var/a
+  i look: ERROR undefined variable /var/a
+  ma: ERROR undefined variable /var/a
+  ma look: ERROR undefined variable /var/a
+  overlay 1: ERROR undefined variable /var/a
+  overlay 2: ERROR undefined variable /var/a
+  p: ERROR undefined variable /obj/o/p/var/a
+  regex: ERROR undefined variable /regex/var/a
+  matrix: 4
+  null: ERROR Cannot read null.a
+  turf: ERROR undefined variable /turf/t1/var/a
+  list: ERROR undefined variable list/var/a
+  text: ERROR Cannot read "text".a
+  a: ERROR undefined variable /datum/a/var/a
+2 /proc/p_v
+  o: 7
+  o look: ERROR undefined variable /var/v
+  m: 7
+  m look: ERROR undefined variable /var/v
+  image: ERROR undefined variable /var/v
+  i look: ERROR undefined variable /var/v
+  ma: ERROR undefined variable /var/v
+  ma look: ERROR undefined variable /var/v
+  overlay 1: ERROR undefined variable /var/v
+  overlay 2: ERROR undefined variable /var/v
+  p: 7
+  regex: ERROR undefined variable /regex/var/v
+  matrix: ERROR undefined variable /matrix/var/v
+  null: ERROR Cannot read null.v
+  turf: 7
+  list: ERROR undefined variable list/var/v
+  text: ERROR Cannot read "text".v
+  a: -1

@@ -1,0 +1,60 @@
+p_none
+  0 F
+  0 on
+p_global
+  1 F
+p_list
+  2 F
+p_field
+  3 F
+p_self
+  4 F
+p_local2
+  5 F
+p_locallist
+  6 F
+p_d_none
+  7 F
+  7 on
+p_d_global
+  8 F
+p_d_list
+  9 F
+p_d_field
+  10 F
+p_d_self
+  11 F
+p_d_local2
+  12 F
+p_d_locallist
+  13 F
+p_kd_none
+  14 F
+  14 on
+p_kd_global
+  15 F
+p_kd_list
+  16 F
+p_kd_field
+  17 F
+p_kd_self
+  18 F
+p_kd_local2
+  19 F
+p_kd_locallist
+  20 F
+z_null
+  21 F
+z_nulllocal
+  22 F
+z_turf
+  23 F
+z_delX
+  24 F
+z_listdel
+  25 F
+  25 on
+z_sleepneg
+  26 F
+  26 on
+end

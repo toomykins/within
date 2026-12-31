@@ -37,6 +37,10 @@ cycle collector; cycles are broken with `del()`. When `del()` is applied to an o
 references to it are cleared, and the search ends once the count shows that none remain. Release uses an explicit stack,
 so that long chains do not overflow the native stack.
 
+Deleting an object ends the procs it is the `src` of, one activation at a time. A proc that waits ends at once; a proc
+that has called another ends when that call returns. The caller of an ended proc continues with the value of `.`. A
+question that an ended proc had put to a player is withdrawn. `usr` reads null once the object it names is deleted.
+
 ## Objects and atoms
 
 A datum stores only those variables that have been assigned; all others are read from the defaults of its type. Turfs,
@@ -63,6 +67,7 @@ the proc concerned, not the server.
 
 ## Threads
 
-A single thread owns the heap and executes all DM code. Network input arrives on another thread and is queued for the next
-tick. In each tick, the server runs the tasks that are due, sends each client its updates, and then processes the input
-received from clients.
+A single thread owns the heap and executes all DM code. While it deletes an object, helper threads may read the heap to
+find what still refers to that object; the owning thread waits for them and makes every change itself. Network input
+arrives on another thread and is queued for the next tick. In each tick, the server runs the tasks that are due, sends
+each client its updates, and then processes the input received from clients.

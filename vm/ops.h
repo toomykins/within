@@ -96,8 +96,9 @@ void reg(uint16_t op, OpFn fn, const char* name);
 
 // The map-facing lists (ops_atom.cpp). kind: 0 view, 1 oview, 2 range, 3 orange, 4 viewers, 5 oviewers,
 // 6 hearers, 7 ohearers; (a, b) are the distance and centre in either order.
-// `typed`: for a loop over objs or mobs only.
-Value viewList(Interp& in, Frame& f, int kind, const Value& a, const Value& b, bool typed);
+// Adds what a loop over one visits: the kinds in its class mask (0: all). `typed`: for a loop over objs or mobs only.
+Status viewLoop(Interp& in, Frame& f, int kind, const Value& a, const Value& b, uint32_t mask, bool typed,
+                std::vector<Value>& items);
 // block() of two corner atoms (six == nullptr) or six coordinates.
 Value blockList(Interp& in, const Value* v, int n);
 
@@ -109,6 +110,10 @@ Status callMember(Interp& in, Frame& f, Value recv, const DmString* name, std::v
 Status callGlobal(Interp& in, Frame& f, const Value& name, std::vector<Value>& args, const Value& spread);
 std::string labelOf(Interp& in, const Value& v);  // as the text functions read it: an atom with its article
 Status callProc(Interp& in, Frame& f, ProcInfo* p, const Value& src, std::vector<Value>& args);
+// Marks what st says was begun, or callDetached() began, as called by name (FF_BYNAME). Set nextByName before the call.
+Status begunByName(Interp& in, Frame& f, Status st);
+// The same for a proc the caller does not wait for, whatever its `waitfor` says.
+Status callNoWait(Interp& in, Frame& f, ProcInfo* p, const Value& src, std::vector<Value>& args);
 Status bindNamed(Interp& in, Frame& f, ProcInfo* p, std::vector<Value>& args, const Value& spread);
 std::vector<Value> takeArgs(Frame& f, uint32_t argc, Value* spread);
 // The built-in value types (builtins.cpp).
@@ -117,6 +122,7 @@ Status builtinMethod(Interp& in, Frame& f, const Value& recv, const DmString* na
 Status builtinConstruct(Interp& in, Frame& f, int type, const Value& obj, const std::vector<Value>& pos,
                         const std::vector<std::pair<std::string, Value>>& named);
 bool isBuiltinType(Interp& in, int type);
+bool typeMatches(Interp& in, const Value& v, const Value& t);  // istype(v, t)
 // The appearance vars and what copies them (builtins.cpp).
 using Aff = std::array<float, 6>;
 bool isMatrix(Interp& in, const Value& v);
@@ -269,7 +275,9 @@ void dbDestroyed(Interp& in, const Datum* d);
 // bound_pixloc(): a /pixloc at the point of the atom's bounds that dir names (ops_move.cpp).
 Value boundPixloc(Interp& in, Atom* a, int dir);
 
-// The receiver register, which starts as src. (Tag 0x7d: a null that was put there.)
+// What the receiver register holds after a null was put there, apart from the null of a frame that has not used it.
+inline Value nullReceiver() { return Value::immediate(Tag(0x7d), 0); }
+// The receiver register, which starts as src.
 inline Value receiverOf(const Frame& f) {
     if (f.cached.isNull()) return f.src;
     return f.cached.tag() == Tag(0x7d) ? Value() : f.cached;

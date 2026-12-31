@@ -1,0 +1,214 @@
+mid, ids used again
+  1 deleted
+  3 nap went on
+  3 mid returned mid.
+nap, ids used again
+  10 deleted
+  10 nap returned nap.
+nap2, ids used again
+  19 deleted
+  19 nap2 returned nap2.
+bottom, ids used again
+  28 deleted
+  30 nap went on
+mid2
+  37 deleted
+  37 nap2 went on
+  38 nap went on
+  38 nap2 went on 2 napped
+  39 nap2 went on 3
+  39 mid2 returned mid.
+box /obj/in1
+  43 f on1
+  43 f on2
+  43 f returned f.
+  44 deleted
+  44 g returned g.
+  49 b2 del
+  49 f on1
+  49 f on2
+  49 f returned f.
+box /obj/in1/d
+  49 f on1
+  49 f on2
+  49 f returned f.
+  50 in1 del
+  50 in1 del
+  50 deleted
+  50 g returned g.
+  55 b2 del
+  55 f on1
+  55 f on2
+  55 f returned f.
+r1
+  55 ready
+  56 tick
+  58 killnap went on
+  58 r1 returned r1.
+r1 in spawn
+  64 ready
+  67 killnap went on
+  67 r1 returned r1.
+  67 after
+r2
+  70 ready
+  71 tick
+  73 killnap went on
+  73 r2 returned r2.
+r2 in spawn
+  79 ready
+  82 killnap went on
+  82 r2 returned r2.
+  82 after
+r3
+  85 ready
+  86 tick
+  87 killnap went on
+  87 r3b went on
+  89 r3b went on 2
+  89 r3 returned r3.
+r3 in spawn
+  95 ready
+  97 killnap went on
+  97 r3b went on
+  99 r3b went on 2
+  99 r3 returned r3.
+  99 after
+r4
+  101 r4 returned r4.
+  101 ready
+  102 tick
+  104 killnap went on
+r4 in spawn
+  107 r4 returned r4.
+  107 ready
+  107 after
+  110 killnap went on
+r5
+  113 ready
+  114 tick
+  116 killnap went on
+  116 r5 returned r5.
+r5 in spawn
+  122 ready
+  125 killnap went on
+  125 r5 returned r5.
+  125 after
+r6
+  128 ready
+  129 tick
+  130 caught one
+  130 caught two
+  130 r6 returned r6.
+r6 in spawn
+  136 ready
+  138 caught one
+  138 caught two
+  138 r6 returned r6.
+  138 after
+r7
+  142 on1
+  142 r7 returned r7.
+  142 ready
+  143 tick
+r7 in spawn
+  148 on1
+  148 r7 returned r7.
+  148 ready
+  148 after
+r8
+  154 ready
+  155 tick
+  155 on1
+  155 r8 returned r8.
+r8 in spawn
+  161 ready
+  162 on1
+  162 r8 returned r8.
+  162 after
+r9
+  167 ready
+  168 tick
+  168 on1
+  169 nap2 went on
+  170 nap went on
+  170 nap2 went on 2 napped
+  171 nap2 went on 3
+  171 r9 returned r9.
+r9 in spawn
+  177 ready
+  178 on1
+  179 nap2 went on
+  180 nap went on
+  180 nap2 went on 2 napped
+  181 nap2 went on 3
+  181 r9 returned r9.
+  181 after
+r10
+  183 ready
+  184 tick
+  187 killnap went on
+  187 r10 returned r10.
+r10 in spawn
+  193 ready
+  197 killnap went on
+  197 r10 returned r10.
+  197 after
+r11
+  199 ready
+  200 tick
+  203 killnap went on
+  203 r11 returned r11.2
+r11 in spawn
+  209 ready
+  213 killnap went on
+  213 r11 returned r11.2
+  213 after
+r12
+  215 r12 returned r12.
+  215 ready
+  216 tick
+r12 in spawn
+  221 r12 returned r12.
+  221 ready
+  221 after
+r13
+  227 r13 returned r13 later
+  227 ready
+  228 tick
+r13 in spawn
+  233 r13 returned r13 later
+  233 ready
+  233 after
+r14
+  239 ready
+  240 tick
+  242 killnap went on
+  242 r14 returned r14.
+r14 in spawn
+  248 ready
+  251 killnap went on
+  251 r14 returned r14.
+  251 after
+r15
+  254 ready
+  255 tick
+  257 killnap went on
+  257 r15 returned null
+r15 in spawn
+  263 ready
+  266 killnap went on
+  266 r15 returned null
+  266 after
+deleted twice in one wait
+  270 deleted
+  270 two returned two.
+  270 ERROR Cannot execute null.two(). line 
+  270 | proc name: New (/world/New)
+  270 |   usr: null
+  270 |   src: world
+  270 |   call stack:
+  270 | world: New()
+  270 | 
+end
+  275 in1 del

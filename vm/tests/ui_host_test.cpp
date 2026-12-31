@@ -23,7 +23,7 @@ struct RecordingHost : vm::Host {
     uint32_t next = 1;
     struct Q {
         int polls = 0;
-        int answerAfter = 0;  // polls before the answer shows; -1 never
+        int answerAfter = 0;  // polls before the answer shows
         vm::QueryPoll answer;
     };
     std::map<uint32_t, Q> open;
@@ -79,14 +79,10 @@ struct RecordingHost : vm::Host {
         auto it = open.find(t);
         if (it == open.end()) return {vm::QueryPoll::Refused, {}, {}};
         Q& q = it->second;
-        if (q.answerAfter < 0 || q.polls++ < q.answerAfter) return {};
+        if (q.polls++ < q.answerAfter) return {};
         vm::QueryPoll a = q.answer;
         open.erase(it);
         return a;
-    }
-    void dropQuery(uint32_t t) override {
-        events.push_back("drop");
-        open.erase(t);
     }
 };
 
@@ -146,6 +142,28 @@ struct World {
         return false;
     }
 };
+
+void matchesLog(const char* name, int ticks = 0) {
+    World w(name);
+    if (!w.in) return;
+    w.ticks(ticks);
+    std::ifstream f(std::string(WITHIN_VM_DATA) + "/" + name + ".expected");
+    std::vector<std::string> exp, got;
+    for (std::string l; std::getline(f, l);) exp.push_back(l);
+    for (const std::string& entry : w.log) {  // one entry may be several lines
+        size_t at = 0;
+        for (size_t nl; (nl = entry.find('\n', at)) != std::string::npos; at = nl + 1)
+            got.push_back(entry.substr(at, nl - at));
+        got.push_back(entry.substr(at));
+    }
+    CHECK_EQ(got.size(), exp.size());
+    for (size_t i = 0; i < got.size() && i < exp.size(); i++)
+        if (got[i] != exp[i]) {
+            std::printf("  %s line %zu: got '%s' want '%s'\n", name, i, got[i].c_str(), exp[i].c_str());
+            ++wt::failures();
+            break;
+        }
+}
 
 }  // namespace
 
@@ -227,14 +245,21 @@ TEST(alert_and_input_resume_with_what_the_client_sent) {
     CHECK(w.did("ask input Pick|||list"));
 }
 
-TEST(an_unanswered_question_gives_up) {
+TEST(a_question_waits_however_late_the_answer_comes) {
     World w("ui_host");
     if (!w.in) return;
-    w.host.defaultDelay = -1;  // never answers
+    w.host.defaultDelay = 2000;
+    w.host.answerFor = [](const std::string&) {
+        vm::QueryPoll q;
+        q.state = vm::QueryPoll::Answered;
+        q.text = "late";
+        return q;
+    };
     w.call("twice");
-    w.ticks(150);
-    CHECK(w.did("drop"));
-    CHECK(w.saw("twice "));
+    w.ticks(1500);
+    CHECK(!w.saw("twice late"));
+    w.ticks(600);
+    CHECK(w.saw("twice late"));
 }
 
 TEST(a_refused_input_is_null_and_a_refused_alert_is_empty) {
@@ -304,21 +329,15 @@ TEST(a_reconnecting_player_gets_the_body_they_left) {
 // asking Enter, the area's Enter and the Entered family. 1 is the plain world, 2 a Login that skips `..()`, 5 a map of
 // dense turfs, 9 a mob that moves itself in New, 10 Enter refusing the first two turfs.
 TEST(default_login_places_the_mob_the_way_stock_does) {
-    for (const char* name : {"loginplace_1", "loginplace_2", "loginplace_5", "loginplace_9", "loginplace_10"}) {
-        World w(name);
-        if (!w.in) return;
-        std::ifstream f(std::string(WITHIN_VM_DATA) + "/" + name + ".expected");
-        std::vector<std::string> exp;
-        for (std::string l; std::getline(f, l);) exp.push_back(l);
-        CHECK_EQ(w.log.size(), exp.size());
-        for (size_t i = 0; i < w.log.size() && i < exp.size(); i++)
-            if (w.log[i] != exp[i]) {
-                std::printf("  %s line %zu: got '%s' want '%s'\n", name, i, w.log[i].c_str(), exp[i].c_str());
-                ++wt::failures();
-                break;
-            }
-    }
+    for (const char* name : {"loginplace_1", "loginplace_2", "loginplace_5", "loginplace_9", "loginplace_10"})
+        matchesLog(name);
 }
+
+// A client among the receivers of one access site and one call site (varsites_client.dm).
+TEST(sites_that_meet_a_client_match_stock) { matchesLog("varsites_client"); }
+
+// client.screen and client.images take each thing of an assigned list once, and only what is theirs.
+TEST(client_lists_take_what_stock_takes) { matchesLog("client_lists", 3); }
 
 // A player who comes back to the body they left is not placed again.
 TEST(default_login_leaves_a_reconnecting_body_where_it_is) {

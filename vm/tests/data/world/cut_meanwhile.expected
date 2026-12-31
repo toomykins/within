@@ -1,0 +1,119 @@
+== 1 5,3 turfs 15  o31:3,1,y o32:3,2,y o33:3,3,y o41:4,1,y o42:4,2,y o43:4,3,y o51:5,1,y o52:5,2,y o53:5,3,y
+turf Del 4,1 mode 1 max 5,3 n 1
+turf Del 5,1 mode 1 max 5,3 n 2
+Del o51 0,0 loc n
+Del o41 0,0 loc n
+turf Del 4,2 mode 1 max 5,3 n 1
+turf Del 5,2 mode 1 max 5,3 n 2
+Del o52 0,0 loc n
+Del o42 0,0 loc n
+turf Del 4,3 mode 1 max 5,3 n 1
+turf Del 5,3 mode 1 max 5,3 n 2
+Del o53 0,0 loc n
+Del o43 0,0 loc n
+== done 3,3 turfs 9  o31:3,1,y o32:3,2,y o33:3,3,y
+== later 3,3 turfs 9  o31:3,1,y o32:3,2,y o33:3,3,y
+Del o31 0,0 loc n
+Del o32 0,0 loc n
+Del o33 0,0 loc n
+== 4 5,3 turfs 15  o33:3,3,y o32:3,2,y o31:3,1,y o52:5,2,y o43:4,3,y o41:4,1,y o53:5,3,y o51:5,1,y o42:4,2,y
+turf Del 4,1 mode 4 max 5,3 n 1
+inner grown 5,3
+Del o41 0,0 loc n
+turf Del 5,1 mode 0 max 5,3 n 1
+Del o51 0,0 loc n
+turf Del 4,2 mode 0 max 5,3 n 1
+Del o42 0,0 loc n
+turf Del 5,2 mode 0 max 5,3 n 1
+Del o52 0,0 loc n
+turf Del 4,3 mode 0 max 5,3 n 1
+Del o43 0,0 loc n
+turf Del 5,3 mode 0 max 5,3 n 1
+Del o53 0,0 loc n
+== done 3,3 turfs 9  o33:3,3,y o32:3,2,y o31:3,1,y
+== later 3,3 turfs 9  o33:3,3,y o32:3,2,y o31:3,1,y
+Del o33 0,0 loc n
+Del o32 0,0 loc n
+Del o31 0,0 loc n
+== 5 5,3 turfs 15  o33:3,3,y o32:3,2,y o31:3,1,y o43:4,3,y o42:4,2,y o53:5,3,y o41:4,1,y o52:5,2,y o51:5,1,y
+turf Del 4,1 mode 5 max 5,3 n 1
+Del o41 0,0 loc n
+turf Del 5,1 mode 5 max 5,3 n 1
+Del o51 0,0 loc n
+turf Del 4,2 mode 5 max 5,3 n 1
+Del o42 0,0 loc n
+turf Del 5,2 mode 5 max 5,3 n 1
+Del o52 0,0 loc n
+turf Del 4,3 mode 5 max 5,3 n 1
+Del o43 0,0 loc n
+turf Del 5,3 mode 5 max 5,3 n 1
+Del o53 0,0 loc n
+== done 3,3 turfs 9  o33:3,3,y o32:3,2,y o31:3,1,y
+runtime error: Cannot read null.x
+proc name: Del (/turf/Del)
+  usr: (src)
+  src: null
+  call stack:
+Del()
+runtime error: Cannot read null.x
+proc name: Del (/turf/Del)
+  usr: (src)
+  src: null
+  call stack:
+Del()
+runtime error: Cannot read null.x
+proc name: Del (/turf/Del)
+  usr: (src)
+  src: null
+  call stack:
+Del()
+runtime error: Cannot read null.x
+proc name: Del (/turf/Del)
+  usr: (src)
+  src: null
+  call stack:
+Del()
+runtime error: Cannot read null.x
+proc name: Del (/turf/Del)
+  usr: (src)
+  src: null
+  call stack:
+Del()
+runtime error: Cannot read null.x
+proc name: Del (/turf/Del)
+  usr: (src)
+  src: null
+  call stack:
+Del()
+== later 3,3 turfs 9  o33:3,3,y o32:3,2,y o31:3,1,y
+Del o33 0,0 loc n
+Del o32 0,0 loc n
+Del o31 0,0 loc n
+== 6 5,3 turfs 15  o33:3,3,y o32:3,2,y o31:3,1,y o42:4,2,y o51:5,1,y o41:4,1,y o53:5,3,y o43:4,3,y o52:5,2,y
+turf Del 4,1 mode 6 max 5,3 n 1
+made 4 y
+Del o41 0,0 loc n
+Del own41 0,0 loc n
+turf Del 5,1 mode 6 max 5,3 n 1
+made 5 y
+Del o51 0,0 loc n
+Del own51 0,0 loc n
+turf Del 4,2 mode 6 max 5,3 n 1
+made 4 y
+Del o42 0,0 loc n
+Del own42 0,0 loc n
+turf Del 5,2 mode 6 max 5,3 n 1
+made 5 y
+Del o52 0,0 loc n
+Del own52 0,0 loc n
+turf Del 4,3 mode 6 max 5,3 n 1
+made 4 y
+Del o43 0,0 loc n
+Del own43 0,0 loc n
+turf Del 5,3 mode 6 max 5,3 n 1
+made 5 y
+Del o53 0,0 loc n
+Del own53 0,0 loc n
+== done 3,3 turfs 9  o33:3,3,y o32:3,2,y o31:3,1,y
+== later 3,3 turfs 9  o33:3,3,y o32:3,2,y o31:3,1,y
+end

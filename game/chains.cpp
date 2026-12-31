@@ -23,18 +23,29 @@ struct Tap {
 
 // Adds what `target` looks like now to `looks`, children first, and returns its index there.
 uint32_t Game::chainLook(const Value& target, std::vector<ApprArgs>& looks) {
+    Atom* a = interp_->atomOf(target);
+    const int kind = a ? interp_->atomKindOf(a) : 0;
+    bool onScreen = false;
+    if (kind >= 3) {
+        const Value at = varOf(target, "screen_loc");
+        onScreen = at.isString() && at.str()->len() > 0;
+    }
+    if (kind != 1 && std::exchange(fresh_.of, nullptr) == target.ptr() &&
+        fresh_.kind == (kind < 3   ? kLookImage
+                        : onScreen ? kLookScreen
+                                   : kLookAtomPx)) {
+        looks.push_back(fresh_.args);
+        return uint32_t(looks.size() - 1);
+    }
     Tap tap;
     OvSink sink = [&](const Bytes&) {
         looks.push_back(tap.args);
         return uint32_t(looks.size() - 1);
     };
-    Atom* a = interp_->atomOf(target);
-    const int kind = a ? interp_->atomKindOf(a) : 0;
     if (kind == 1) {
         turfLook(a, &sink);
     } else if (kind == 3 || kind == 4) {
-        Value at = varOf(target, "screen_loc");
-        if (at.isString() && at.str()->len() > 0)
+        if (onScreen)
             screenFlyweight(target, &sink);
         else
             movableFlyweight(0, interp_->prog.types[a->vmFlags]->path, kind == 4, target, &sink, true);
@@ -51,7 +62,11 @@ void Game::chainDrain() {
     std::vector<const HeapObject*>& gone = heap_.animatedGone();
     if (gone.empty()) return;
     for (const HeapObject* o : gone) {
-        chains_.erase(o), turfChains_.erase(o);
+        auto it = chains_.find(o);
+        const bool image = it != chains_.end() && it->second.image;
+        if (it != chains_.end()) chains_.erase(it);
+        turfChains_.erase(o);
+        if (image) continue;
         for (auto& kv : sessions_)
             std::erase_if(kv.second->anims, [&](const auto& r) { return r.key == o && r.kind != 13; });
     }
@@ -60,7 +75,7 @@ void Game::chainDrain() {
 
 // The running chain of `target`, or null.
 Game::Chain* Game::chainOf(const Value& target) {
-    if (chains_.empty() || !target.isHeap()) return nullptr;
+    if (!target.isHeap()) return nullptr;
     chainDrain();
     auto it = chains_.find(target.ptr());
     if (it == chains_.end()) return nullptr;
@@ -94,6 +109,7 @@ void Game::chainCall(const Value& target, bool named, const ChainAdd& add) {
         c = &chains_[target.ptr()];
         c->type = target.datum()->type();
         c->looks = std::move(pre);
+        c->image = target.tag() == Tag::Image;
         target.datum()->markAnimated();
         if (Atom* a = interp_->atomOf(target); a && interp_->atomKindOf(a) == 1) turfChains_.insert(target.ptr());
     }

@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
 #include <string>
 
 #include <strings.h>
@@ -25,11 +26,14 @@ public:
     // True when the current argument is the option `name`; its value is then what text(), whole() and so on read.
     bool value(const char* name) {
         if (!flag(name)) return false;
-        if (at_ + 1 >= argc_ || looksLikeOption(argv_[at_ + 1])) fail(std::string(name) + " needs a value");
+        if (!hasValue()) fail(std::string(name) + " needs a value");
         name_ = name;
         value_ = argv_[++at_];
         return true;
     }
+
+    // Whether a value follows the current argument.
+    bool hasValue() const { return at_ + 1 < argc_ && !looksLikeOption(argv_[at_ + 1]); }
 
     // The current argument, which is no option, is then what whole() reads.
     void positional(const char* what) {
@@ -39,6 +43,16 @@ public:
 
     const char* name() const { return name_; }
     const char* text() const { return value_; }
+    // The value of -profile, the file to write.
+    std::string profileFile() const {
+        const std::string v = value_;
+        const bool port = v.find_first_not_of("0123456789") == std::string::npos || !strcasecmp(v.c_str(), "any");
+        const bool world = v.size() >= 4 && !strcasecmp(v.c_str() + v.size() - 4, ".dmb");
+        if (port || world)
+            fail(std::string(name_) + " takes the word after it as the file to write, and " + v + " looks like a " +
+                 (port ? "port" : "world") + "; give a file, or put the option last to go without a profile");
+        return std::filesystem::absolute(v).string();
+    }
     long long whole(long long lo, long long hi) const {
         char* end = nullptr;
         errno = 0;

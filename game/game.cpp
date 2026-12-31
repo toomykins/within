@@ -207,6 +207,7 @@ TickMetrics Game::drainMetrics() {
 // The world half: run every ready task, tell each client what changed, run what the players sent, advance the clock.
 void Game::stepClock() {
     tick_++;
+    turfLogStep();
     chainSweep();
     if (tick_ % 512 == 0) sigSweep();
     for (auto& kv : sessions_)

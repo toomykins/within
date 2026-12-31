@@ -1,0 +1,44 @@
+cutself 6
+turf Del 6,1 usr null
+obj Del usr null
+turf Del 6,2 usr null
+cut, src null usr n
+slept
+returned 8 n 200 T n
+turf Del 5,1 usr null
+turf Del 5,2 usr null
+turf Del 4,1 usr null
+obj Del usr null
+turf Del 4,2 usr null
+Entered cut null
+Move 1 O null T n
+turf Del 3,1 usr null
+obj Del usr null
+turf Del 3,2 usr null
+L 3 n n
+waited, src null
+runtime error: Cannot execute null.other().
+proc name: waits (/turf/plain/proc/waits)
+  usr: (src)
+  src: null
+  call stack:
+waits()
+world: New()
+loop 1
+turf Del 2,1 usr null
+turf Del 2,2 usr null
+loop null
+loop 1
+world loop 1,1
+world loop 2,1
+turf Del 3,1 usr null
+turf Del 3,2 usr null
+world loop null
+world loop 2,2
+world loop 1,1
+world loop 2,1
+turf Del 3,1 usr null
+turf Del 3,2 usr null
+world loop null
+world loop 2,2
+end

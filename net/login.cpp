@@ -199,8 +199,7 @@ uint32_t LoginBlob::computerId() const {
         const auto hex = toHex(credential.data() + 21, 16);
         return resId(reinterpret_cast<const uint8_t*>(hex.data()), hex.size());
     }
-    // An account's digest sits at a fixed distance from the end of the record, so names that are not
-    // sixteen characters resolve too (the old size()==59 check zeroed every other length).
+    // An account's digest sits at a fixed distance from the end of the record, whatever the length of the name.
     if (accountShaped && !machine.empty())
         return resId(reinterpret_cast<const uint8_t*>(machine.data()), machine.size());
     return 0;

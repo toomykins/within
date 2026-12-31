@@ -118,7 +118,7 @@ void Interp::coordsOf(const Atom* a, int& x, int& y, int& z) const {
             if (Atom* c = atomOf(a->contents.list()->at(0)); c && c->tag() == Tag::Turf) t = c;
     } else if (a->loc && a->loc->tag() == Tag::Turf)
         t = a->loc;
-    if (!t || !t->tile) return;
+    if (!t || !t->tile || maxX_ < 1 || maxY_ < 1) return;
     size_t i = t->tile - 1;
     x = int(i % size_t(maxX_)) + 1;
     y = int((i / size_t(maxX_)) % size_t(maxY_)) + 1;
@@ -182,7 +182,10 @@ Value Interp::contentsView(Atom* a) {
 }
 
 int Interp::iconSize() {
-    Value v = worldVar(prog.nm.icon_size);
+    Value v = Value::number(float(prog.dmb.iconSize()));
+    if (const Datum* w = worldDatum_.isHeap() ? worldDatum_.datum() : nullptr)
+        if (const uint16_t s = w->type()->slotOf(prog.nm.icon_size); s != ObjType::kNoSlot && !w->get(s).isNull())
+            v = w->get(s);
     return v.isNumber() && v.num() > 0 ? int(v.num()) : 32;
 }
 
@@ -229,6 +232,7 @@ static int64_t findByTile(const List* list, const Atom* t, const Value& want) {
 }
 
 void Interp::setLoc(Atom* a, Atom* loc) {
+    if (loc && loc->deleted()) loc = nullptr;
     // A movable put in an area lands on the first of its turfs (in map order) that lets it Enter, else stays in the area.
     if (loc && loc->tag() == Tag::Area && a->tag() != Tag::Turf && a->tag() != Tag::Area)
         if (Atom* t = placementTurf(loc, a)) loc = t;
@@ -370,6 +374,21 @@ void Interp::visUnshow(Datum* d) {
     }
 }
 
+// A deleted thing leaves the screen and the images of every client. Its other references read null.
+void Interp::clientsUnshow(Datum* d) {
+    const Value gone = Value::of(d);
+    auto leave = [&](const Value& c) {
+        for (const DmString* n : {prog.nm.screen, prog.nm.images}) {
+            const uint16_t s = c.datum()->type()->slotOf(n);
+            const Value l = s == ObjType::kNoSlot ? Value() : c.datum()->peek(s);
+            if (!l.isList()) continue;
+            if (const int64_t i = l.list()->indexOf(gone); i >= 0) l.list()->removeAt(uint32_t(i));
+        }
+    };
+    for (const Value& c : clients) leave(c);
+    if (connecting_.isHeap()) leave(connecting_);
+}
+
 // Whether the atoms below d (by vis_contents) include `target`. Walks only vis_contents edges, once per node.
 bool Interp::visReaches(Datum* d, const Datum* target) {
     std::vector<Datum*> todo{d};
@@ -393,10 +412,11 @@ bool Interp::visReaches(Datum* d, const Datum* target) {
 }
 
 // Whether a vis_contents list takes e: an obj, mob, turf or image, not there already, and (unless it is a turf) not one
-// that shows its holder, however far down. A list that is not a vis_contents takes anything.
+// that shows its holder, however far down. A client's screen or images takes what is not there already, any other list
+// everything.
 bool Interp::visTakes(const List* l, const Value& e) {
     auto h = visHolders_.find(l);
-    if (h == visHolders_.end()) return true;
+    if (h == visHolders_.end()) return l->role() != List::kUnique || l->indexOf(e) < 0;
     if (!e.isHeap()) return false;
     switch (e.tag()) {
         case Tag::Obj:
@@ -447,7 +467,8 @@ Status Interp::undefinedVar(Frame& f, const Value& recv, const DmString* name) {
 // ---------------------------------------------------------------------------------------------------
 
 void Interp::datumDestroying(Datum* d) {
-    if (!visHolders_.empty() && d->tag() != Tag::Turf && prog.types[d->vmFlags]->atomRooted) visUnshow(d);
+    if (!visHolders_.empty() && prog.types[d->vmFlags]->atomRooted) visUnshow(d);
+    if (d->rc > 1 && (d->tag() == Tag::Obj || d->tag() == Tag::Mob || d->tag() == Tag::Image)) clientsUnshow(d);
     if (!visIndex_.empty()) visIndex_.erase(d);
     if (!visHolders_.empty()) {  // its list, if it outlives it, shows nothing now
         uint16_t vc = d->type()->slotOf(prog.nm.vis_contents);
@@ -479,7 +500,7 @@ void Interp::datumDestroying(Datum* d) {
     TypeInfo& ti = *prog.types[d->vmFlags];
     if (!ti.atomRooted || ti.atomKind == 0) return;
     auto* a = static_cast<Atom*>(d);
-    if (a->tag() == Tag::Turf || a->tag() == Tag::Area) return;
+    if (a->tag() == Tag::Area) return;
     // Contents die first, recursively, with their own Del() overrides honoured; then the atom leaves its container.
     if (a->contents.isList()) {
         std::vector<Value> kids(a->contents.list()->begin(), a->contents.list()->end());
@@ -505,6 +526,7 @@ void Interp::datumDestroying(Datum* d) {
         d->set(slot, Value());
         if (l.list()->rc > 1) heap.sweepReferences(l.list(), 1);
     }
+    if (a->tag() == Tag::Mob && d->rc > 1) endPlayerOf(a);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -606,13 +628,74 @@ bool Interp::retypeTurf(Atom* turf, int type) {
     return true;
 }
 
-void Interp::resizeGrid(int nx, int ny, int nz) {
-    if (nx <= 0 || ny <= 0 || nz <= 0) {
-        maxX_ = nx;
-        maxY_ = ny;
-        maxZ_ = nz;
-        return;
+// Runs the Del() of each turf a smaller map leaves out, one tile after the other, and deletes what is on it then, one
+// thing after the other: all of it still on the old map. False when one of them gave the map another size, which stands.
+bool Interp::cutTiles(int nx, int ny, int nz) {
+    const int ox = maxX_, oy = maxY_, oz = maxZ_;
+    const DmString* del = heap.strings().find("Del");
+    size_t i = 0;
+    for (int z = 1; z <= oz; ++z)
+        for (int y = 1; y <= oy; ++y)
+            for (int x = 1; x <= ox && i < grid_.size(); ++x, ++i) {
+                if ((x <= nx && y <= ny && z <= nz) || !grid_[i]) continue;
+                const Value keep = Value::of(grid_[i]);
+                Atom* t = grid_[i];
+                if (ProcInfo* p = del ? prog.findProc(int(t->vmFlags), del) : nullptr) {
+                    try {
+                        callFromNative(p, keep, {});
+                    } catch (const RebootUnwind&) {}
+                }
+                if (!visHolders_.empty()) {  // it shows nothing now, and nothing shows it
+                    visUnshow(t);
+                    const uint16_t vc = t->type()->slotOf(prog.nm.vis_contents);
+                    if (vc != ObjType::kNoSlot && t->get(vc).isList()) t->get(vc).list()->resize(0);
+                }
+                while (!t->deleted()) {
+                    List* c = contentsOf(t, false);
+                    Value on;
+                    for (uint32_t k = 0; c && k < c->size() && on.isNull(); ++k)
+                        if (Atom* a = atomOf(c->at(k)); a && a->loc == t) on = c->at(k);
+                    if (on.isNull()) break;
+                    setLoc(atomOf(on), nullptr);
+                    delObject(std::move(on));
+                }
+                if (maxX_ != ox || maxY_ != oy || maxZ_ != oz) return false;
+            }
+    return true;
+}
+
+// Deletes turfs that have no tile any more. What a Del() put on one since stays, in no place.
+void Interp::dropTurfs(std::vector<Value> cut) {
+    std::vector<Atom*> areas;
+    for (const Value& v : cut) {
+        Atom* t = atomOf(v);
+        t->tile = 0;
+        if (const List* c = contentsOf(t, false))
+            for (const Value& on : std::vector<Value>(c->begin(), c->end()))
+                if (Atom* a = atomOf(on)) setLoc(a, nullptr);
+        if (Atom* a = std::exchange(t->loc, nullptr); a && std::find(areas.begin(), areas.end(), a) == areas.end())
+            areas.push_back(a);
     }
+    for (Atom* a : areas) {
+        touchArea(a);
+        List* c = contentsOf(a, false);
+        if (!c) continue;
+        std::vector<Value> stay;
+        for (const Value& v : *c)
+            if (Atom* t = atomOf(v); !t || t->tag() != Tag::Turf || t->tile) stay.push_back(v);
+        c->resize(0);
+        for (Value& v : stay) c->append(std::move(v));
+    }
+    for (Value& v : cut) {
+        cutTurfs_.push_back(std::move(v));
+        destroyDatum(cutTurfs_.back().datum(), 1);
+    }
+}
+
+void Interp::resizeGrid(int nx, int ny, int nz) {
+    nx = std::max(nx, 0), ny = std::max(ny, 0), nz = std::max(nz, 0);
+    if (nx == maxX_ && ny == maxY_ && nz == maxZ_) return;
+    if ((nx < maxX_ || ny < maxY_ || nz < maxZ_) && !cutTiles(nx, ny, nz)) return;
     std::vector<Value> reaching;
     for (const auto& o : overhangs_) reaching.push_back(Value::of(o.first));
     for (const Value& v : reaching) dropOverhang(atomOf(v));
@@ -623,14 +706,22 @@ void Interp::resizeGrid(int nx, int ny, int nz) {
             for (int x = 1; x <= std::min(ox, nx); ++x) {
                 Atom*& src = grid_[(size_t(z - 1) * size_t(oy) + size_t(y - 1)) * size_t(ox) + size_t(x - 1)];
                 size_t di = (size_t(z - 1) * size_t(ny) + size_t(y - 1)) * size_t(nx) + size_t(x - 1);
-                ng[di] = src;
-                if (src) src->tile = static_cast<uint32_t>(di + 1);
+                ng[di] = std::exchange(src, nullptr);
+                if (ng[di]) ng[di]->tile = static_cast<uint32_t>(di + 1);
             }
     grid_.swap(ng);
+    std::vector<Value> cut;
+    for (Atom* t : ng) {
+        if (!t) continue;
+        cut.push_back(Value::of(t));
+        detail::decref(t);
+    }
+    ++gridGen_;
     ++Datum::watchEpoch;
     maxX_ = nx;
     maxY_ = ny;
     maxZ_ = nz;
+    dropTurfs(std::move(cut));
     // Cells the growth adds get a default turf in the default area.
     auto typeOfVar = [&](const char* nm, const char* fallback) {
         Value tn = heap.str(nm);
@@ -665,6 +756,7 @@ void Interp::resizeGrid(int nx, int ny, int nz) {
             contentsOf(area, true)->append(Value::of(t));
         }
     }
+    touchArea(area);
     for (const Value& v : reaching) boxChanged(atomOf(v));
 }
 

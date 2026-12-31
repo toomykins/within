@@ -34,8 +34,8 @@ RscFile Game::fileOf(const dmb::RscResource& r) const {
 RscFile Game::fileOf(const Minted& m) const {
     RscFile f;
     f.id = m.resId, f.kind = m.kind, f.name = m.name, f.made = m.made, f.path = m.given;
-    f.size = uint32_t(m.given.empty() ? m.data.size() : m.size);
-    f.data = m.data.data();
+    f.size = uint32_t(m.given.empty() && !m.open ? m.data.size() : m.size);
+    f.data = m.data.data(), f.open = m.open;
     return f;
 }
 

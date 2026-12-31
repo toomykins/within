@@ -1,0 +1,95 @@
+  0 == 0 p1
+  0 Error Cannot execute null.p1().
+  0 p1 self gave dot
+  0 name dot
+  3 Error Cannot execute null.p1().
+  3 p1 self gave dot
+  3 list dot
+  6 == 0 p2
+  6 Error Cannot execute null.p2().
+  6 p2 end dot
+  6 name dot
+  9 Error Cannot execute null.p2().
+  9 p2 end dot
+  9 list dot
+  12 == 0 p3
+  13 Error Cannot execute null.p3().
+  13 name dot
+  17 Error Cannot execute null.p3().
+  17 list dot
+  20 == 0 p4
+  20 p4
+  20 name dot
+  23 p4
+  23 list dot
+  26 == 0 p5
+  26 name dot
+  27 Error Cannot execute null.p5().
+  29 list dot
+  30 Error Cannot execute null.p5().
+  32 == 0 p6
+  32 base p1 null 2
+  32 p1 on base
+  32 p6 on base
+  32 name base
+  35 base p1 null 2
+  35 p1 on base
+  35 p6 on base
+  35 list base
+  38 == 0 p7
+  38 p7 caught Cannot execute null.p7().
+  38 p7 caught Cannot execute null.p7().
+  38 p7 after
+  38 name dot
+  41 p7 caught Cannot execute null.p7().
+  41 p7 caught Cannot execute null.p7().
+  41 p7 after
+  41 list dot
+  44 == 1 p1
+  44 Error Cannot execute null.p1().
+  44 p1 self gave dot
+  44 name dot
+  47 Error Cannot execute null.p1().
+  47 p1 self gave dot
+  47 list dot
+  50 == 1 p2
+  50 p2 end dot
+  50 name dot
+  50 Error Cannot execute null.p2().
+  53 p2 end dot
+  53 list dot
+  53 Error Cannot execute null.p2().
+  56 == 1 p3
+  57 p3 on base3
+  57 name base3
+  61 p3 on base3
+  61 list base3
+  64 == 1 p4
+  64 p4
+  64 name dot
+  67 p4
+  67 list dot
+  70 == 1 p5
+  70 name dot
+  71 Error Cannot execute null.p5().
+  73 list dot
+  74 Error Cannot execute null.p5().
+  76 == 1 p6
+  76 base p1 null 2
+  76 p1 on base
+  76 p6 on base
+  76 name base
+  79 base p1 null 2
+  79 p1 on base
+  79 p6 on base
+  79 list base
+  82 == 1 p7
+  82 p7 caught Cannot execute null.p7().
+  82 p7 caught Cannot execute null.p7().
+  82 p7 after
+  82 name dot
+  85 p7 caught Cannot execute null.p7().
+  85 p7 caught Cannot execute null.p7().
+  85 p7 after
+  85 list dot
+end

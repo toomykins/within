@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <atomic>
 #include <array>
+#include <bit>
 #include <malloc.h>
 
 #include <cstdlib>
@@ -11,6 +12,10 @@
 
 #include "heap.h"
 #include "pool.h"
+
+#ifdef __SSE2__
+#include <emmintrin.h>
+#endif
 
 namespace within {
 
@@ -180,7 +185,22 @@ bool ObjType::isSubtypeOf(const ObjType* t) const {
 }
 
 int Datum::find(uint16_t slot) const {
+    if (!mayHold(slot)) return -1;
     const uint16_t* s = slots();
+#if defined(__SSE2__) && !defined(WITHIN_NO_POOL)
+    if (n_ <= 16) {  // reads whole words of 8 slots, for which the pool leaves room
+        if (!n_) return -1;
+        const __m128i want = _mm_set1_epi16(static_cast<short>(slot));
+        const auto equal = [&](int from) {
+            const __m128i have = _mm_loadu_si128(reinterpret_cast<const __m128i*>(s + from));
+            return static_cast<uint32_t>(_mm_movemask_epi8(_mm_cmpeq_epi16(have, want)));
+        };
+        uint32_t hits = equal(0);
+        if (n_ > 8) hits |= equal(8) << 16;
+        if (n_ < 16) hits &= (1u << 2 * n_) - 1;
+        return hits ? std::countr_zero(hits) / 2 : -1;
+    }
+#endif
     if (n_ <= 8) {
         for (int i = 0; i < n_; ++i)
             if (s[i] == slot) return i;
@@ -346,6 +366,7 @@ void Datum::set(uint16_t slot, Value v) {
     std::memmove(s + at + 1, s + at, (n_ - at) * sizeof(uint16_t));
     b[at] = v.releaseBits();
     s[at] = slot;
+    flags_ |= writtenBit(slot);
     ++n_;
 }
 
@@ -357,6 +378,7 @@ void Datum::retype(ObjType* t) {
     void* old = mem_;
     uint16_t oldCap = cap_;
     type_ = t;
+    flags_ &= 0xffff;
     mem_ = nullptr;
     n_ = cap_ = 0;
     for (uint16_t i = 0; i < n; ++i) {

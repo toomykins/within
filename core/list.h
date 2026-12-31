@@ -60,7 +60,8 @@ public:
     }  // some key has one: a list that lost its last association is a plain list again
 
     // Visits every slot this list owns, for the del() sweep: elements and association values. A
-    // changed element keeps its position, and its old key's association goes, as for set().
+    // changed element keeps its position, and its old key's association goes, as for set(). The sweep
+    // calls touched() if any reference was cleared, before running deferred releases.
     void eachSlot(void (*fn)(void* ctx, Value& slot), void* ctx);
 
     uint32_t capacity() const { return cap_; }
@@ -68,12 +69,13 @@ public:
     size_t elementBytes() const;
     size_t assocBytes() const;
 
-    // A tracked list tells the heap's listTouched hook before every change, so an index built over tracked lists
+    // A tracked list tells the heap's listTouched hook about changes, so an index built over tracked lists
     // knows which of them went stale (the VM tracks vis_contents, to answer vis_locs). A hooked list (a turf's
     // contents) tells the same hook, which the VM tells apart by hooked().
     void track() { flags_ |= kTracked; }
     bool tracked() const { return flags_ & kTracked; }
-    void hook() { flags_ |= kHooked; }
+    void hook() { flags_ |= kHooked, ++hooks; }
+    static inline uint64_t hooks = 0;  // how many lists were given the hook
     bool hooked() const { return flags_ & kHooked; }
     void touched() {
         if (flags_ & (kTracked | kHooked | kWatched)) [[unlikely]]

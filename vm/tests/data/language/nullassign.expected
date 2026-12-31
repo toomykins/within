@@ -1,0 +1,52 @@
+  0 a 1
+  0 a 2
+  0 a 3
+  0 b 1
+  0 b 2
+  0 b 3
+  0 c 1
+  0 c 2
+  0 c 3
+  0 d 1
+  0 d 2
+  0 d 3
+  0 e 1
+  0 e 2
+  0 e 3
+  0 f 1
+  0 f 2
+  0 f 3
+  0 g 1
+  0 g 2
+  0 g 3
+runtime error: Cannot read null.f
+proc name: gone (/proc/gone)
+  usr: (src)
+  src: null
+  call stack:
+gone(/datum/k (/datum/k))
+world: New()
+runtime error: Cannot read null.f
+proc name: gone2 (/proc/gone2)
+  usr: (src)
+  src: null
+  call stack:
+gone2(/datum/k (/datum/k))
+world: New()
+  0 j 1 2
+  0 j 2 null
+  0 j 3 2
+  0 k 1
+  0 k 2
+  0 k 3
+  0 bar
+  1 tick 1
+  2 tick 2
+  3 tick 3
+  4 tick 4
+  4 no bar
+  5 tick 1
+  6 tick 2
+  7 tick 3
+  8 tick 4
+end

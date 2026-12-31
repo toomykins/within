@@ -1,0 +1,41 @@
+  before: gone 4,1 n 4 later 4,2 held 4 y area 7 cell y tag y turfs 8 max 4
+turf Del 4,1 area 7
+a Del, on it 3
+  a: gone 4,1 n 3 later 4,2 held 3 y area 6 cell y tag y turfs 8 max 4
+c Del 0,0
+e Del 0,0
+m Del 0,0
+runtime error: list index out of bounds
+proc name: where (/proc/where)
+  usr: (src)
+  src: null
+  call stack:
+where("m")
+the m (/mob/m): Del()
+world: New()
+turf Del 4,2 area 4
+d Del 0,0
+m Del 0,0
+runtime error: list index out of bounds
+proc name: where (/proc/where)
+  usr: (src)
+  src: null
+  call stack:
+where("m")
+the m (/mob/m): Del()
+world: New()
+runtime error: Cannot read null.len
+proc name: where (/proc/where)
+  usr: (src)
+  src: null
+  call stack:
+where("after")
+world: New()
+left /obj/b 1,1 y
+turf Del 4,1 area 9
+turf Del 4,2 area 9
+turf Del 4,1 area 9
+turf Del 4,2 area 9
+turf Del 4,1 area 9
+turf Del 4,2 area 9
+end

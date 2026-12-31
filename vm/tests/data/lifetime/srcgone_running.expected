@@ -1,0 +1,96 @@
+catch1
+  1 deleted
+  3 one ball src 
+  3 two
+  3 three 1
+  3 three 2
+  3 ERROR Cannot read .v line 
+  3 | proc name: catch1 (/datum/x/proc/catch1)
+  3 |   usr: null
+  3 |   src: 
+  3 |   call stack:
+  3 | catch1()
+  3 | world: New()
+  3 | 
+  3 catch1 returned c1b
+catch2
+  10 deleted
+  12 one ball
+  12 catch2 returned c2.
+catch3
+  19 deleted
+  21 one
+  21 after
+  21 a 1
+  21 a 2
+  21 a 3
+  21 then
+  21 catch3 returned c3 ends
+run14
+  28 deleted
+  30 nap went on
+  30 release a1
+  30 run14 returned run14.
+trace
+  37 deleted
+  39 ERROR Cannot modify null.v. line 
+  39 | proc name: trace2 (/datum/x/proc/trace2)
+  39 |   usr: null
+  39 |   src: /datum/x (/datum/x)
+  39 |   call stack:
+  39 | /datum/x (/datum/x): trace2()
+  39 | trace()
+  39 | world: New()
+  39 | 
+  39 trace returned trace.
+run1
+  45 one
+  45 run1 returned run1.
+run2
+  45 run2 returned run2.
+run3
+  45 run3 returned run3.
+run4
+  45 run5 goes on null
+  45 run4 returned run4.
+run6
+  45 run6 returned run6.
+run7
+  45 run7 returned run7.
+run8
+  45 run8 went on
+  45 run8 returned run8.
+run10
+  45 run10 returned run10.
+run11
+  45 run11 returned run11.
+run12
+  45 caught ball 
+  45 still
+  45 after try
+  45 run12 returned run12.
+run13
+  45 run13 returned run13.
+run15
+  45 del2 went on null 
+  45 run15 returned run15.
+run16
+  45 run16 went on 
+  45 run16 went on
+  45 run16 returned run16.
+rec
+  45 run5 goes on null
+  45 rec returned rec3
+run9
+  45 run9 returned run9.
+keepalive
+  49 one
+  49 no
+  49 two /datum/x/keepalive
+  49 run1 returned end
+  50 no
+  50 deleted
+  52 nap went on
+  52 nap returned napped
+  52 no
+end

@@ -37,6 +37,7 @@ enum class Tag : uint8_t {
     Savefile = 0x23,
     Number = 0x2a,
     Appearance = 0x3a,
+    Gone = 0x7c,  // the src of a proc whose src is deleted: neither null nor anything else, and never on the heap
 };
 
 class DmString;
@@ -122,7 +123,7 @@ public:
 
     Tag tag() const noexcept { return static_cast<Tag>((bits_ >> 56) & 0x7f); }
     bool isNull() const noexcept { return bits_ == 0; }
-    bool isNumber() const noexcept { return tag() == Tag::Number; }
+    bool isNumber() const noexcept { return bits_ >> 32 == uint64_t(Tag::Number) << 24; }
     bool isString() const noexcept { return tag() == Tag::String; }
     bool isList() const noexcept { return tag() == Tag::List; }
     bool isHeap() const noexcept { return static_cast<int64_t>(bits_) < 0; }
@@ -170,7 +171,12 @@ inline uint32_t refWord(const Value& v) noexcept {
 }
 
 // DM truthiness of the kinds core can decide; the empty string is false, like zero and null.
-bool truthy(const Value& v) noexcept;
+bool truthySlow(const Value& v) noexcept;
+inline bool truthy(const Value& v) noexcept {
+    // Null and numbers: false when nothing but the sign is set.
+    if (v.isNull() || v.isNumber()) return static_cast<uint32_t>(v.bits()) << 1 != 0;
+    return truthySlow(v);
+}
 
 // refcount(x) as DM reads it, where x is the operand: the operand itself does not count.
 // A non-heap kind and a string read 0.

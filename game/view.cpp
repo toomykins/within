@@ -51,16 +51,67 @@ void Game::placedAround(const Session& s, int eyeX, int eyeY, int cz, const Atom
     mobWindow(s, eyeX, eyeY, x0, y0, x1, y1);
     for (int y = y0; y <= y1; y++) {
         for (int x = x0; x <= x1; x++) {
-            Atom* t = in.turfAt(x, y, cz);
-            if (!t || !t->contents.isList()) continue;
-            for (const Value& v : *t->contents.list()) {
-                Atom* a = in.atomOf(v);
-                if (!a || a->loc != t || a == exclude || a->deleted()) continue;
-                int k = in.atomKindOf(a);
-                if (k == 3 || k == 4) out.push_back({a, x, y, k == 4, cz});
-            }
+            if (Atom* t = in.turfAt(x, y, cz); t && t->contents.isList()) placedOn(t, x, y, cz, exclude, out);
         }
     }
+}
+
+// The movables that stand on a tile that has a contents list, but for `exclude`.
+void Game::placedOn(Atom* turf, int x, int y, int z, const Atom* exclude, std::vector<Placed>& out) {
+    vm::Interp& in = *interp_;
+    for (const Value& v : *turf->contents.list()) {
+        Atom* a = in.atomOf(v);
+        if (!a || a->loc != turf || a == exclude || a->deleted()) continue;
+        const int k = in.atomKindOf(a);
+        if (k == 3 || k == 4) out.push_back({a, x, y, k == 4, z});
+    }
+}
+
+// Starts what is kept by tile again when the map was changed: its numbers name other places.
+void Game::mapSync() {
+    vm::Interp& in = *interp_;
+    if (tiles_ && tilesOf_ == in.gridGen()) return;
+    tiles_.reset(static_cast<TileMark*>(std::calloc(std::max<size_t>(in.gridSize(), 1), sizeof(TileMark))));
+    if (!tiles_) throw std::bad_alloc();
+    tilesN_ = in.gridSize(), tilesOf_ = in.gridGen();
+    tilesGen_++;
+    bareTiles_.clear();
+    sigCache_.assign(in.gridSize(), {});
+}
+
+// Brings the tile marks up to date with what was reported.
+void Game::tilesSync() {
+    vm::Interp& in = *interp_;
+    mapSync();
+    sigDrain();
+    if (bareAt_ == List::hooks) return;
+    bareAt_ = List::hooks;
+    std::erase_if(bareTiles_, [&](uint32_t cell) {
+        const Atom* t = in.gridAt(cell);
+        if (t && !t->contents.isList()) return false;
+        tileChanged(cell);
+        return true;
+    });
+}
+
+// Watches what comes to a tile and leaves it.
+void Game::tileWatch(uint32_t cell) {
+    TileMark& m = tiles_[cell];
+    if (m.watched) return;
+    m.watched = 1, m.mint = 0;
+    const Atom* t = interp_->gridAt(cell);
+    if (t && t->contents.isList())
+        watchFor(t->contents.list(), &m);
+    else
+        bareTiles_.push_back(cell);
+}
+
+// A change of the thing `e` is of, on this tile, is one of the tile. A thing with no entry cannot be watched: its tile is
+// looked at every time.
+void Game::tileThing(uint32_t cell, const SigEntry* e) {
+    if (!e) return tileChanged(cell);
+    const_cast<SigEntry*>(e)->cell = cell + 1, const_cast<SigEntry*>(e)->is = SigEntry::Is::Thing;
+    if (e->mintDep) tiles_[cell].mint = 1;
 }
 
 Atom* Game::turfOfCell(uint32_t cell) const {
@@ -70,9 +121,11 @@ Atom* Game::turfOfCell(uint32_t cell) const {
 
 // Notes the turfs an atom's vis_contents names now, itself or by way of what it shows.
 void Game::nameFrom(Atom* holder) {
-    if (!holder || holder->deleted() || !holdsVis(holder)) return;
+    if (!holder || holder->deleted()) return;
+    const List* items = visContents(holder);
+    if (!items) return;
     vm::Interp& in = *interp_;
-    for (const Value& v : *holder->get(visSlotOf(holder->type())).list()) {
+    for (const Value& v : *items) {
         Atom* a = in.atomOf(v);
         if (!a || a->deleted()) continue;
         const int kind = in.atomKindOf(a);
@@ -88,31 +141,113 @@ void Game::nameFrom(Atom* holder) {
     }
 }
 
+// The turfs a thing's vis_contents names, itself or by way of what it shows.
+std::vector<const Atom*> Game::namesOfRaw(const Value& holder) {
+    std::vector<const Atom*> out;
+    std::vector<Value> met{holder};
+    for (size_t i = 0; i < met.size(); i++) {
+        const Value items = varOf(met[i], "vis_contents");
+        if (!items.isList()) continue;
+        for (const Value& v : *items.list()) {
+            const Atom* a = interp_->atomOf(v);
+            if (!a || a->deleted()) continue;
+            const int kind = interp_->atomKindOf(a);
+            if (kind == 1) out.push_back(a);
+            if (kind != 3 && kind != 4) continue;
+            if (std::none_of(met.begin(), met.end(), [&](const Value& m) { return m.identical(v); })) met.push_back(v);
+        }
+    }
+    return out;
+}
+
+// Whether the turf on a tile names one that is not in the eye's view (named_).
+bool Game::namesOut(uint32_t cell) {
+    const Atom* t = interp_->gridAt(cell);
+    if (!t) return false;
+    SigEntry* e = sigParts(Value::of(const_cast<Atom*>(t)), kHaveNames);
+    if (!e) return true;
+    e->is = SigEntry::Is::Turf, e->cell = cell + 1;
+    return std::any_of(e->names.begin(), e->names.end(), [&](const Atom* named) {
+        int x = 0, y = 0, z = 0;
+        interp_->coordsOf(named, x, y, z);
+        return named->tile && !named_.near(x, y, z);
+    });
+}
+
+// Whether it is known that no turf in the eye's view (named_) names one outside of it.
+bool Game::turfsNameNone(Session& s) {
+    tilesSync();
+    Session::Naming& n = s.naming;
+    const Named& v = named_;
+    if (n.map != tilesGen_ || n.z != v.z || n.x0 != v.x0 || n.y0 != v.y0 || n.x1 != v.x1 || n.y1 != v.y1) {
+        n.known = false;
+        n.x0 = v.x0, n.y0 = v.y0, n.x1 = v.x1, n.y1 = v.y1, n.z = v.z, n.map = tilesGen_, n.since = tick_;
+        return false;
+    }
+    const uint32_t w = uint32_t(interp_->maxX()), h = uint32_t(interp_->maxY());
+    if (n.known && n.at >= turfLogFrom_) {
+        for (; n.at < turfLogEnd(); n.at++) {
+            const uint32_t c = turfLog_[size_t(n.at - turfLogFrom_)];
+            if (!v.near(int(c % w) + 1, int(c / w % h) + 1, int(c / (w * h)) + 1)) continue;
+            std::erase(n.out, c);
+            if (namesOut(c)) n.out.push_back(c);
+        }
+    } else if (n.since != tick_) {
+        n.at = turfLogEnd();
+        n.out.clear();
+        for (int y = v.y0; y <= v.y1; y++)
+            for (int x = v.x0; x <= v.x1; x++)
+                if (const uint32_t c = uint32_t(((v.z - 1) * int(h) + y - 1) * int(w) + x - 1); namesOut(c))
+                    n.out.push_back(c);
+        n.known = true;
+    } else {
+        return false;
+    }
+    return n.out.empty();
+}
+
 // Starts named_ for an eye with what the screen and the turfs in view name: what stands on a named turf reaches the
 // client as if it were in view, at its own place, in the tick that names it. The caller adds what movables name. The
-// screen is read live, as its entries may name deleted objects. An eye on no level (cz 0) has no view.
-void Game::nameTurfs(Session& s, int eyeX, int eyeY, int cz) {
+// screen is read live, as its entries may name deleted objects, but with `screenTold`: screenDrive() has just gone
+// through it. An eye on no level of the map has no view.
+void Game::nameTurfs(Session& s, int eyeX, int eyeY, int cz, bool screenTold) {
     vm::Interp& in = *interp_;
     named_.cells.clear(), named_.known.clear(), named_.through.clear();
     named_.z = cz;
     mobWindow(s, eyeX, eyeY, named_.x0, named_.y0, named_.x1, named_.y1);
-    if (const Value screen = s.client.isHeap() ? varOf(s.client, "screen") : Value(); screen.isList())
-        for (const Value& v : *screen.list()) nameFrom(in.atomOf(v));
-    if (cz == 0) return;
+    const Session::ScreenSeen& seen = s.screenSeen;
+    const bool none = screenTold && !seen.stale && seen.whole && !seen.holds;  // nothing on it names a thing
+    if (!none || sigVerifying()) {
+        if (const Value screen = s.client.isHeap() ? varOf(s.client, "screen") : Value(); screen.isList())
+            for (const Value& v : *screen.list()) nameFrom(in.atomOf(v));
+        if (none && !(named_.cells.empty() && named_.through.empty())) sigMismatch("screen holder", s.client);
+    }
+    if (!onLevel(cz)) return;
+    const bool quiet = turfsNameNone(s);
+    if (quiet && !sigVerifying()) return;
+    const size_t before = named_.cells.size();
     auto turf = [&](Atom* t) {
         int x = 0, y = 0, z = 0;
         if (t && !t->deleted()) in.coordsOf(t, x, y, z);
         if (named_.near(x, y, z)) nameFrom(t);
     };
-    for (const auto& kv : s.visTurfItems) turf(turfOfCell(kv.first));
-    for (Atom* t : s.visTurfPending) turf(t);
+    // Keep the map's traversal order. A cell can acquire a different turf or new contents between walks.
+    if (s.visTurfCells.empty() && !s.visTurfItems.empty()) {
+        s.visTurfCells.reserve(s.visTurfItems.size());
+        for (const auto& kv : s.visTurfItems) s.visTurfCells.push_back(kv.first);
+    }
+    for (uint32_t cell : s.visTurfCells)
+        if (cell < in.gridSize()) turf(in.gridAt(cell));
+    for (uint32_t cell : s.visTurfPending)
+        if (cell < in.gridSize()) turf(in.gridAt(cell));
     // Those visWindow() has not told of: all of a new window, and what the view has beyond the window.
     const bool told = s.win == s.visWin && cz == s.win.z;
     const int wx0 = s.win.x0 + 1, wy0 = s.win.y0 + 1, wx1 = s.win.x0 + s.win.sx, wy1 = s.win.y0 + s.win.sy;
-    if (told && named_.x0 >= wx0 && named_.x1 <= wx1 && named_.y0 >= wy0 && named_.y1 <= wy1) return;
-    for (int y = named_.y0; y <= named_.y1; y++)
-        for (int x = named_.x0; x <= named_.x1; x++)
-            if (!told || x < wx0 || x > wx1 || y < wy0 || y > wy1) turf(in.turfAt(x, y, cz));
+    if (!told || named_.x0 < wx0 || named_.x1 > wx1 || named_.y0 < wy0 || named_.y1 > wy1)
+        for (int y = named_.y0; y <= named_.y1; y++)
+            for (int x = named_.x0; x <= named_.x1; x++)
+                if (!told || x < wx0 || x > wx1 || y < wy0 || y > wy1) turf(in.turfAt(x, y, cz));
+    if (quiet && named_.cells.size() != before) sigMismatch("named turf", s.client);
 }
 
 bool Game::isSessionMob(const Value& v) const {
@@ -445,6 +580,7 @@ EyeSel Game::eyeSel(Session& s, const EyeSpot& sp, const ViewEnt*& named) {
 // The client's view is emptied: the body is on no turf. The mobs it holds are dropped with no retraction; the objs
 // are torn down in one 0x08 when `objs` says the client held them (they return as new ones when a turf does).
 void Game::clearView(Session& s, bool objs) {
+    s.walk.stands = false;
     if (objs) {
         std::vector<std::pair<uint32_t, uint16_t>> gone;
         for (const ViewEnt& e : s.view) {
@@ -480,6 +616,7 @@ bool Game::syncMob(Session& s) {
     const uint16_t oldNetid = s.ms.selfNetid;
     const uint32_t oldAppid = s.ms.bound;
     s.mob = cur;
+    s.walk.stands = false;
     // A body the client already holds is introduced by the eye alone, under the appearance it has.
     uint32_t heldAppid = 0;
     bool held = false;
@@ -752,8 +889,48 @@ void Game::viewDiff(Session& s) {
         // Membership and poses, in the order the view walk meets the atoms.
         std::vector<Placed>& cur = placed_;
         cur.clear();
-        if (onTurf) placedAround(s, s.ms.eyeX, s.ms.eyeY, ez, mob, cur);
-        nameTurfs(s, s.ms.eyeX, s.ms.eyeY, onTurf ? ez : 0);
+        tilesSync();
+        Session::Walk now;
+        now.stands = onTurf && !objsOnly && onLevel(ez);
+        now.mob = mob, now.z = onTurf ? ez : 0;
+        now.map = tilesGen_, now.at = tileClock_, now.dirAt = dirSideGen_, now.mint = mint_.size();
+        mobWindow(s, s.ms.eyeX, s.ms.eyeY, now.x0, now.y0, now.x1, now.y1);
+        nameTurfs(s, s.ms.eyeX, s.ms.eyeY, now.z, true);
+        now.stands = now.stands && named_.cells.empty();
+        const Session::Walk was = std::exchange(s.walk, Session::Walk{});
+        // The same view as last time, with nothing named outside it.
+        bool still = now.stands && was.stands && was.sameEye(now) && was.dirAt == now.dirAt;
+        if (still && was.holds) {
+            for (const ViewEnt& e : s.view)
+                if (e.holds) nameFrom(in.atomOf(e.obj));
+            now.stands = still = named_.cells.empty();
+            if (!still) nameTurfs(s, s.ms.eyeX, s.ms.eyeY, now.z, true);
+        }
+        const int row = now.x1 - now.x0 + 1;
+        const auto cellAt = [&](int cx, int cy) {
+            return uint32_t(((ez - 1) * in.maxY() + cy - 1) * in.maxX() + cx - 1);
+        };
+        const auto dirtyAt = [&](int cx, int cy) -> uint8_t& {
+            return dirty_[size_t(cy - now.y0) * size_t(row) + size_t(cx - now.x0)];
+        };
+        const bool verify = still && sigVerifying();  // looks at all, and says so where that made a difference
+        bool any = false;
+        if (now.stands) {
+            dirty_.assign(size_t(row) * size_t(now.y1 - now.y0 + 1), !still);
+            for (int cy = now.y0; cy <= now.y1; cy++)
+                for (int cx = now.x0; cx <= now.x1; cx++) {
+                    const uint32_t c = cellAt(cx, cy);
+                    const TileMark& m = tiles_[c];
+                    const bool dirty = !still || m.changed > was.at || (m.mint && was.mint != now.mint);
+                    if (!dirty && !verify) continue;
+                    if (dirty) any = true, dirtyAt(cx, cy) = 1, tileWatch(c);
+                    if (Atom* t = in.gridAt(c); t && t->contents.isList()) placedOn(t, cx, cy, ez, mob, cur);
+                }
+        } else if (onTurf) {
+            placedAround(s, s.ms.eyeX, s.ms.eyeY, ez, mob, cur);
+        }
+        now.holds = still && was.holds;
+        const size_t inView = cur.size();
         const uint64_t walkNo = ++walkNo_;
         const size_t firstNew = s.view.size();
         size_t met = 0, at = 0, cell = 0;
@@ -775,6 +952,7 @@ void Game::viewDiff(Session& s) {
             }
             for (; at < cur.size(); at++) {
                 const Placed& p = cur[at];
+                const size_t told = s.held.size() + s.mobTick.recs.size();
                 ViewEnt* e = s.view.find(p.atom, [&](const ViewEnt& ent) { return ent.obj.ptr() == p.atom; });
                 if (e) {
                     if (e->met != walkNo) met++;
@@ -786,40 +964,61 @@ void Game::viewDiff(Session& s) {
                 } else {
                     enterObj(s, Value::of(p.atom)), met++;
                 }
-                if (e ? e->holds : s.view.back().holds) nameFrom(p.atom);
+                const ViewEnt& v = e ? *e : s.view.back();
+                const size_t named = named_.cells.size();
+                if (v.holds) now.holds = true, nameFrom(p.atom);
+                if (!now.stands || at >= inView) continue;
+                tileThing(cellAt(p.x, p.y), v.poseAt ? static_cast<const SigEntry*>(v.sigAt) : nullptr);
+                if (verify && !dirtyAt(p.x, p.y) &&
+                    (!e || named != named_.cells.size() || told != s.held.size() + s.mobTick.recs.size()))
+                    sigMismatch("view", Value::of(p.atom));
             }
         } while (cell < named_.cells.size());
         if (firstNew < s.view.size()) sendNewObjects(s, firstNew);
-        if (met == s.view.size()) return;
+        now.stands = now.stands && named_.cells.empty();
+        s.walk = now;
+        if (met == s.view.size() || (still && !verify && !any)) return;
+        s.walk.holds = false;
+        // In the same view only what stood on a tile that changed can have left.
+        const auto stays = [&](const ViewEnt& e) {
+            if (e.met == walkNo) return true;
+            if (!still) return false;
+            const bool inside = e.x >= now.x0 && e.x <= now.x1 && e.y >= now.y0 && e.y <= now.y1;
+            if (!inside || dirtyAt(e.x, e.y)) return false;
+            if (verify) sigMismatch("view", e.obj);
+            return !verify;
+        };
         // Tracked atoms the walk did not meet: one that left or died is retracted.
         // Retired entries are dropped in one pass: erasing them one at a time from a view the burst filled with the
         // whole map is quadratic.
         size_t kept = 0;
         for (size_t i = 0; i < s.view.size(); i++) {
             ViewEnt& e = s.view[i];
-            Atom* a = in.atomOf(e.obj);
-            bool gone = !a || a->deleted();
-            if (e.isMob && objsOnly) {
+            if ((e.isMob && objsOnly) || stays(e)) {
+                s.walk.holds |= e.holds;
                 if (kept != i) s.view[kept] = std::move(e);
                 kept++;
-                continue;
-            }
-            if (e.isMob && e.met != walkNo) {
+            } else if (e.isMob) {
                 leaveMob(s, e);
-                continue;
-            }
-            if (!e.isMob && e.met != walkNo) {
-                // An obj put inside another atom is sent off the map; one that left the window or died is torn down.
-                if (!gone && a->loc && in.atomKindOf(a->loc) >= 3)
+            } else {
+                Atom* a = in.atomOf(e.obj);
+                const bool gone = !a || a->deleted();
+                // An obj put inside another atom is sent off the map, and one on the client's screen to wherever it is
+                // now; one that left the window or died is torn down.
+                int ox = 0, oy = 0, oz = 0;
+                const bool shown =
+                    !gone && s.screen.find(e.obj.ptr(), [&](const auto& on) { return on.slot == e.slot; });
+                if (shown) in.coordsOf(a, ox, oy, oz);
+                if (ox >= 1)
+                    sendFrame(s, ft::InView,
+                              inView08Update(e.slot, e.ref, true, ox, oy, oz, false, 0, false, 0, nullptr));
+                else if (shown || (!gone && a->loc && in.atomKindOf(a->loc) >= 3))
                     sendFrame(s, ft::InView, inView08Off(e.slot, e.ref));
                 else
                     sendFrame(s, ft::InView, inView08Delta(e.slot, e.ref));
-                continue;
             }
-            if (kept != i) s.view[kept] = std::move(e);
-            kept++;
         }
-        s.view.erase(s.view.begin() + long(kept), s.view.end());
+        if (kept < s.view.size()) s.view.erase(s.view.begin() + long(kept), s.view.end());
     };
     if (!onTurf && s.ms.live) {
         // The eye reached no turf (the body went to null, or into a container that is in null): the client's view is

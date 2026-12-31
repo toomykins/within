@@ -115,9 +115,11 @@ Status opPickProb(Interp& in, Frame& f, const Ins& i) {
 }
 
 // `a?.b`: a null receiver jumps over the access and stays as the result; otherwise the receiver is popped into the
-// receiver register for the access that follows.
+// receiver register for the access that follows. `a?.b = v` has no result and takes the null along.
+template <bool Stays>
 Status opNullCond(Interp&, Frame& f, const Ins& i) {
     if (f.top().isNull()) {
+        if (!Stays) --f.sp;
         f.ip = i.a;
         return Status::Ok;
     }
@@ -145,8 +147,8 @@ Status opRegRestore(Interp& in, Frame& f, const Ins&) {
 }  // namespace
 
 void registerFlowOps() {
-    reg(0x13d, opNullCond, "NULLCOND");
-    reg(0x13e, opNullCond, "NULLCONDASSIGN");
+    reg(0x13d, opNullCond<true>, "NULLCOND");
+    reg(0x13e, opNullCond<false>, "NULLCONDASSIGN");
     reg(0x142, opRegSave<&Frame::cached>, "REG_SAVE");
     reg(0x143, opRegRestore<&Frame::cached>, "REG_RESTORE");
     reg(0x15b, opRegSave<&Frame::elemIdx>, "INDEX_SAVE");

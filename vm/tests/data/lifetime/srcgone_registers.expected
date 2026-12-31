@@ -1,0 +1,173 @@
+  0 idx1
+  2 idx1 1 null
+  2 k null 1
+  7 idx2
+  7 idx2 1 null
+  7 k null 1
+  12 idx3
+  12 idx3 0
+  17 idx4
+runtime error: Cannot read null.l
+proc name: idx4 (/proc/idx4)
+  usr: (src)
+  src: null
+  call stack:
+idx4()
+world: New()
+  22 idx5
+runtime error: Cannot read null.l
+proc name: idx5 (/proc/idx5)
+  usr: (src)
+  src: null
+  call stack:
+idx5()
+world: New()
+  29 sp1
+runtime error: Cannot read null.v
+proc name: sp1 (/proc/sp1)
+  usr: (src)
+  src: null
+  call stack:
+sp1()
+  32 sp1 end
+  37 == 1
+runtime error: Cannot read null.v
+proc name: com1 (/proc/com1)
+  usr: (src)
+  src: null
+  call stack:
+com1()
+world: New()
+  42 == 2
+runtime error: Cannot read null.v
+proc name: com2 (/proc/com2)
+  usr: (src)
+  src: null
+  call stack:
+com2()
+world: New()
+  51 == 3
+runtime error: Cannot read null.v
+proc name: com3 (/proc/com3)
+  usr: (src)
+  src: null
+  call stack:
+com3()
+world: New()
+  58 == 4
+runtime error: Cannot read null.v
+proc name: com4 (/proc/com4)
+  usr: (src)
+  src: null
+  call stack:
+com4()
+world: New()
+  63 == 5
+  63 com5
+runtime error: Cannot modify null.v.
+proc name: com5 (/proc/com5)
+  usr: (src)
+  src: null
+  call stack:
+com5()
+world: New()
+  68 == 6
+runtime error: Cannot read null.v
+proc name: com6 (/proc/com6)
+  usr: (src)
+  src: null
+  call stack:
+com6()
+world: New()
+  73 == 7
+runtime error: Cannot read null.v
+proc name: com7 (/proc/com7)
+  usr: (src)
+  src: null
+  call stack:
+com7()
+world: New()
+  78 == 8
+  80 com8 q
+  80 com8 null
+  85 == 9
+runtime error: Cannot read null.l
+proc name: com9 (/proc/com9)
+  usr: (src)
+  src: null
+  call stack:
+com9()
+world: New()
+  92 == 10
+runtime error: Cannot read null.n
+proc name: com10 (/proc/com10)
+  usr: (src)
+  src: null
+  call stack:
+com10()
+world: New()
+  99 == 11
+  101 com11 null
+runtime error: Cannot read null.v
+proc name: com11 (/proc/com11)
+  usr: (src)
+  src: null
+  call stack:
+com11()
+world: New()
+  106 == 12
+  106 com12 null
+  111 == 13
+  111 com13 0
+  116 == 14
+runtime error: Cannot read null.vars
+proc name: com14 (/proc/com14)
+  usr: (src)
+  src: null
+  call stack:
+com14()
+world: New()
+  121 == 15
+runtime error: Cannot read null.vars
+proc name: com15 (/proc/com15)
+  usr: (src)
+  src: null
+  call stack:
+com15()
+world: New()
+  126 == 16
+runtime error: Cannot read null.vars
+proc name: com16 (/proc/com16)
+  usr: (src)
+  src: null
+  call stack:
+com16()
+world: New()
+  131 == 17
+runtime error: Cannot execute null.other().
+proc name: com17 (/proc/com17)
+  usr: (src)
+  src: null
+  call stack:
+com17()
+world: New()
+  136 == 18
+  138 com18 Cannot execute null.other().
+  138 other runs, src null? 0
+  138 com18 end
+  143 == 19
+  143 k other 3
+  143 run2 9
+  143 run 9
+runtime error: Cannot read null.v
+proc name: runa (/obj/k/proc/runa)
+  usr: null
+  src: the k (/obj/k)
+  src.loc: null
+  call stack:
+the k (/obj/k): runa(null)
+com19()
+world: New()
+  148 == 20
+  148 com20 null
+end

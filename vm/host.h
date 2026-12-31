@@ -99,9 +99,8 @@ public:
         return 0;
     }
     virtual QueryPoll pollQuery(uint32_t /*ticket*/) { return {QueryPoll::Refused, {}, {}}; }
-    // The caller stopped waiting.
-    virtual void dropQuery(uint32_t /*ticket*/) {}
-    // Del() of this client has run: what was sent to it still goes out, and then its connection ends.
+    virtual void dropQuery(uint32_t /*ticket*/) {}  // nobody waits for the answer any more
+    // This client ends, before its Del() runs: what was sent to it still goes out, and then its connection ends.
     virtual void clientEnded(const Value& /*client*/) {}
     // The wire ordinal of a file() read off disk, which takes a place in the resource table when loaded; 0xffffffff
     // when there is none.

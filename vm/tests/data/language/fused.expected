@@ -1,0 +1,479 @@
+runtime error: Cannot read null.num
+proc name: faulty (/proc/faulty)
+  usr: (src)
+  src: null
+  call stack:
+faulty(null, 4)
+uncaught()
+world: New()
+dot
+runtime error: type mismatch: cannot compare "text" to 5
+proc name: faulty (/proc/faulty)
+  usr: (src)
+  src: null
+  call stack:
+faulty(holds a text (/datum/n), "text")
+uncaught()
+world: New()
+  Del holds a text
+dot
+runtime error: type mismatch: 8 - /list (/list)
+proc name: line (/proc/line)
+  usr: (src)
+  src: null
+  call stack:
+line(/list (/list))
+uncaught()
+world: New()
+before
+runtime error: type mismatch: 8 - "text"
+proc name: line (/proc/line)
+  usr: (src)
+  src: null
+  call stack:
+line("text")
+uncaught()
+world: New()
+before
+after
+runtime error: Undefined operation: 5 / null
+proc name: uncaught (/proc/uncaught)
+  usr: (src)
+  src: null
+  call stack:
+uncaught()
+world: New()
+/proc/p_add null 2c933424cd8449584f661e4130a57ebb
+/proc/p_add 0 c4bfc6439e62d6af9811061bb540684f
+/proc/p_add -0 c4bfc6439e62d6af9811061bb540684f
+/proc/p_add 1 cb573418d43fb326bcc6c5f496236192
+/proc/p_add -1 5739438232b48fe98fb43b2b8ed35b22
+/proc/p_add 5 b4e7dbeaa4b1176b86856784ea7bc3d4
+/proc/p_add 2.5 b2f09f0eabe4e57a7c0d2e54b3140098
+/proc/p_add -7.75 894522d901afc377c4d4f2817574018e
+/proc/p_add 2^24+1 1b429479d04fe9efe664c9237b5b05b2
+/proc/p_add 2^32 56e3c6242bc0417080abaeb676ab1b27
+/proc/p_add 1e38 4922a1ab631f35e943564d6f742e51d3
+/proc/p_add inf 5ebb406f2fa6ebd19268db987ebab207
+/proc/p_add -inf 884cdd2381ae2708ea3cf3114b9db5b7
+/proc/p_add nan 6ab5edd21de3e468ed85495022235f97
+/proc/p_add '' d82e545a634b45c34a1f4856687d627e
+/proc/p_add 'abc' a0886161eee930bb85f54654fad1d38b
+/proc/p_add '5' 89b0f9507ea98e058faf1c9439ee0c1a
+/proc/p_add () fd1d37f8883a5fd94f7c5153de93fcd5
+/proc/p_add (1) df8969d5a7851fd38c395192a9c9fa06
+/proc/p_add n b34786a169df3c0ce5d2c75214552622
+/proc/p_add op 20547a1ae1a2523f245577b565066d7a
+/proc/p_add /n 967968cc4817dd12c38434b387999314
+/proc/p_add /op d27cbbc5232fd540b2523043edd90541
+/proc/p_sub null f680be5b2381019e7d9542f293ca3320
+/proc/p_sub 0 f680be5b2381019e7d9542f293ca3320
+/proc/p_sub -0 f680be5b2381019e7d9542f293ca3320
+/proc/p_sub 1 13529439474dbb5d124189ea665be152
+/proc/p_sub -1 8a8cc6fb08d6ca4c9cd359a88f106d9c
+/proc/p_sub 5 9d8367508ddd3983961d640a3903a57c
+/proc/p_sub 2.5 058ca0febea5029349288a6c5913a280
+/proc/p_sub -7.75 94f83f373e60a2dcf01153390463a6cb
+/proc/p_sub 2^24+1 5c9e9c9905bf433f737d9c55802d454f
+/proc/p_sub 2^32 3cd51cfeb3fbde46162be1e1dce673bd
+/proc/p_sub 1e38 2300dd61fe8221a6666292de33912bc5
+/proc/p_sub inf 5943653d407799cad56c8362d1a9c57b
+/proc/p_sub -inf 5a5387ed40833c695bd11bf2ae61abc9
+/proc/p_sub nan 48297ee61c140bf8b63bb4fc14ad6485
+/proc/p_sub '' ee513e3c45b28ce1da8edd9c31829781
+/proc/p_sub 'abc' d4600d9ec8e2ee507c78ce34b610e0dc
+/proc/p_sub '5' f6dd3ce0695080367a618423f7f32992
+/proc/p_sub () 37798372da5771de1cdfb4cfa3d9847d
+/proc/p_sub (1) 2b67d66b88d1479e369dc2d890eae7c2
+/proc/p_sub n 8fe06348d1e40d30c276ac50cc6651d0
+/proc/p_sub op 524dfdca202be718ebfd0463d13226bf
+/proc/p_sub /n 293a6a59706b15c08dc81f5aa7f5fc8d
+/proc/p_sub /op 8a512c5ccdb6135c0618c2cbb83c6190
+/proc/p_mul null da33fec9e65414ab6b952de53cec42b6
+/proc/p_mul 0 a02275bc00ff403f6c0c6f7d01da82c4
+/proc/p_mul -0 a02275bc00ff403f6c0c6f7d01da82c4
+/proc/p_mul 1 050481fd2b1e1ac02c536881ab3b79a7
+/proc/p_mul -1 79c947873964f25850e2af74be3e07c4
+/proc/p_mul 5 c0b6925d102cdc240d5c8e664342149e
+/proc/p_mul 2.5 9c59490055af2934de78af744cdbbe18
+/proc/p_mul -7.75 7d959ca063077fc1955884ba5ccda04e
+/proc/p_mul 2^24+1 335af5734bdc99c22ec4cbe339588d29
+/proc/p_mul 2^32 b68a5ad492eb441cca408b4eab76ae86
+/proc/p_mul 1e38 73bb4136525e4d3e056c761862dfec9e
+/proc/p_mul inf 5e872bf4ef4f44bedd0a0183bbdc562e
+/proc/p_mul -inf 72ea347083ca8b55f6e62347ecf9088e
+/proc/p_mul nan cc770692588e1a30551f25ecfe52ae4c
+/proc/p_mul '' 6321fbf73e30aa3fab083f6ae88d4f90
+/proc/p_mul 'abc' 5a2ca3e16d08319c2808b971f923adbe
+/proc/p_mul '5' b2792942c4f2a911c324613f103e4d6d
+/proc/p_mul () efca183f58426d06b66fc5990169aef5
+/proc/p_mul (1) efca183f58426d06b66fc5990169aef5
+/proc/p_mul n 7c21e386af206c4e94241774ea8a4414
+/proc/p_mul op efad48de522be637c194500f07d49b71
+/proc/p_mul /n 236a532f6d84ea7256c99f1c9f54a981
+/proc/p_mul /op bd487db29bd78cfe7eeea2659b93a817
+/proc/p_div null 4c922bdbd71b06da914f1805a62480fc
+/proc/p_div 0 ad093ae4e58223e02e7508dfa4ff06c9
+/proc/p_div -0 ad093ae4e58223e02e7508dfa4ff06c9
+/proc/p_div 1 bc5f11ef6726376d9077c94a8c123c9b
+/proc/p_div -1 8441bbc18b45a29854a92ff574196a61
+/proc/p_div 5 809911c1c28d35432a2e480765e2465b
+/proc/p_div 2.5 0faeb937f058cf03c51efbeeb9285a3e
+/proc/p_div -7.75 f3367b283cad8041a8470111ac081827
+/proc/p_div 2^24+1 a61ee184d6604889d947727fc895d9c3
+/proc/p_div 2^32 1dadaff9db4ce936ce893e88f472754b
+/proc/p_div 1e38 53addbf6135e8121c5af97d95fbc6565
+/proc/p_div inf 53c3d9804c8e8a5c3ff84d3ae1e6a71c
+/proc/p_div -inf 328a7836a9528b6285942f06df188b07
+/proc/p_div nan 10adf8e0e86efa21a98e3a798a431d3f
+/proc/p_div '' 0ab710742fa4ee8a4e7c3226b0e8c24d
+/proc/p_div 'abc' a6cee5774c21b05707539a86a1f3c91f
+/proc/p_div '5' eed5a42ca54eb797848ab569295d72f4
+/proc/p_div () 1a6b91a9e83ca0abc6a665de353aa8e0
+/proc/p_div (1) 1a6b91a9e83ca0abc6a665de353aa8e0
+/proc/p_div n d7f0e3a3637b19f4b85ff38bb09f44d2
+/proc/p_div op a9e7829704efd89e96cc5e04ef86edc6
+/proc/p_div /n 2d78c158dfd16c230ab5f42fc80d4e2e
+/proc/p_div /op 397a4c13b175c34f4b29d2ef0587b467
+/proc/p_mod null 449df6992e69fdcc5c986072111b901a
+/proc/p_mod 0 449df6992e69fdcc5c986072111b901a
+/proc/p_mod -0 449df6992e69fdcc5c986072111b901a
+/proc/p_mod 1 aa5ee434a9b959932f3dcc78c5dcc876
+/proc/p_mod -1 5087c921e78485097920901b180dcecd
+/proc/p_mod 5 fe203c42570c5458ff608ef1583a92ff
+/proc/p_mod 2.5 49fb2cf755a48ef53e22bb583c5048ec
+/proc/p_mod -7.75 9a8a090e6068b7e48debb93002335579
+/proc/p_mod 2^24+1 2ddbb7809bf6a6d631c65dd3a6ed825e
+/proc/p_mod 2^32 259a04e6099a71e41e018e750097c142
+/proc/p_mod 1e38 259a04e6099a71e41e018e750097c142
+/proc/p_mod inf 259a04e6099a71e41e018e750097c142
+/proc/p_mod -inf 5bbd3533907a539c0d4ff9e33919886f
+/proc/p_mod '' 7775d5c95ccaa62396e6de0d9c042bb1
+/proc/p_mod 'abc' 44adc5daed04044a7f527a1e52f2d32b
+/proc/p_mod '5' 991494a143000d6c2a2604046caf5faf
+/proc/p_mod () dd2ef5ff5855364d3284c9598a7e139e
+/proc/p_mod (1) dd2ef5ff5855364d3284c9598a7e139e
+/proc/p_mod n 4e7c29e9206ef53740a75a52a6e01fcf
+/proc/p_mod op 5153cfa35a18fd15c19ae766529913a8
+/proc/p_mod /n 3181001a8e55c36e02212aabbbcb0175
+/proc/p_mod /op a458024278f4e58205772fc45a544e84
+/proc/p_and null df0c122233c944eca37d568425119b80
+/proc/p_and 0 476e5144cd2ebb7c147bb74f63d2def0
+/proc/p_and -0 476e5144cd2ebb7c147bb74f63d2def0
+/proc/p_and 1 50d6136c44f40fda2e2874d4afca4f57
+/proc/p_and -1 787aac0de52027de01e50a423a529fde
+/proc/p_and 5 2aa28c05f1070c2554513b327b42afec
+/proc/p_and 2.5 7bd1edd2f6d6a4a90eefbd1b7458d6a9
+/proc/p_and -7.75 ae63fc290a8a50b25b727360a2b19183
+/proc/p_and 2^24+1 3e3b4aea252797c65b4f6bf43c0cc148
+/proc/p_and 2^32 3535839ec54a333cacdbb9464292f5c0
+/proc/p_and 1e38 e4fcbc6d1a334966d177b08868903aff
+/proc/p_and inf 1b6cff8cbbd93e43495e1615ef126cef
+/proc/p_and -inf 57e8749d14f8aa395a172ea5ef0df88c
+/proc/p_and nan 2ccaea73c9ca0600b9d23da4b0755baf
+/proc/p_and '' 72f9bbe8f6f05d9fc46322a3697bf431
+/proc/p_and 'abc' 375c660b6bd667b6685aa43da554bd5c
+/proc/p_and '5' 86f4c1c3e892d4b47edc0dc099702049
+/proc/p_and () 70999d342c3063d3175610ad87bb3127
+/proc/p_and (1) 8e2cf0ef389fd65a86b03b8ca931baf3
+/proc/p_and n e4a937e179dfc073c6441085480629c7
+/proc/p_and op 39958d51e14e522b0d5138159257acc9
+/proc/p_and /n bab8c8bf11581eefe66989c4cc87df5d
+/proc/p_and /op e85e524a52bfda2d206dd80ee6f9a5f5
+/proc/p_lt null 4d18ad8dc896e1ed1cf0fe64b696dd36
+/proc/p_lt 0 d8b07504f65a565f2f48cfa5d18456d8
+/proc/p_lt -0 d8b07504f65a565f2f48cfa5d18456d8
+/proc/p_lt 1 d2d2bb616a4a41b85dda23d5fb523cca
+/proc/p_lt -1 d9cb5af52c2c20c571e4cc324c943ec6
+/proc/p_lt 5 51be8b87b6db06ff1be77ef1d69800a6
+/proc/p_lt 2.5 17792690f60c38387ad61097292dcad6
+/proc/p_lt -7.75 2beb312d99628caf1079cac8ce3e95b3
+/proc/p_lt 2^24+1 40ccecbc7c83172a8c92929ff8818ec0
+/proc/p_lt 2^32 5c9badb4235379b937e68e8ce3922937
+/proc/p_lt 1e38 290eaaf511efa08a40f15b72d0e88ba2
+/proc/p_lt inf 1a4f170c182f2fba9a24f9ced68e2678
+/proc/p_lt -inf 89c46038f1c2c16af7392cf59cdd0e77
+/proc/p_lt nan 73ef5fb6f8f5aa7ea5c94290e10cdc2d
+/proc/p_lt '' f244c371219e09d6b4ad49814e8f10dc
+/proc/p_lt 'abc' 3522f71cc8387a043b6792d0571b7cbd
+/proc/p_lt '5' a824ef686e6ab6589ff8c5f098a369bb
+/proc/p_lt () 2271b8f03b493df3182fd945116bb5ee
+/proc/p_lt (1) be53411cf0684f6ad3da3c9fccdc0a62
+/proc/p_lt n 8e94d34809009d4d6438b17651d9394f
+/proc/p_lt op 7179d1eea20d51bd8606402244da4acb
+/proc/p_lt /n 0101baba9c6c841897ac98687f5990f7
+/proc/p_lt /op 97297f59a3b1aa7b1569f8e4924c39bc
+/proc/p_gt null 54eff450c6c189e132cb889f2aee29a1
+/proc/p_gt 0 03cd5b84c458d07c686fa5799baf6e38
+/proc/p_gt -0 03cd5b84c458d07c686fa5799baf6e38
+/proc/p_gt 1 b993f020e605292101efb1d92551a2e1
+/proc/p_gt -1 c0fae6982fbc63923f1e74084b6fc4f1
+/proc/p_gt 5 a5b8bf10a5e60a8e32cb9f5636d0865a
+/proc/p_gt 2.5 951ce0cea99a880bcb1f6fa4639f9258
+/proc/p_gt -7.75 851590c4723900e2fd5cf8e91aa9a5a8
+/proc/p_gt 2^24+1 4beb979772785262937f580361325418
+/proc/p_gt 2^32 f78259c175a42c0ac6596e73fb6713a9
+/proc/p_gt 1e38 d3ae903c5eafe9ce3e2f3c0c9bdb3e19
+/proc/p_gt inf b281a88914b7116fbe43dc6173d853cd
+/proc/p_gt -inf 3f02ae81331fb247bfb3b192a167d642
+/proc/p_gt nan 6e35603bad94b48238d1ee91b7c7850a
+/proc/p_gt '' 91d3ee71df7265d6d1d33b13f0961798
+/proc/p_gt 'abc' c1c7822cf1b4b8c6ea3b33bacbc9592f
+/proc/p_gt '5' e6f06837117364227876af7acb0d1489
+/proc/p_gt () 9c639b8569ce803a7a098a63517df851
+/proc/p_gt (1) 229c9106a17307687b7b083f75a921a6
+/proc/p_gt n 063cb8829844c2aa814070014d6171e6
+/proc/p_gt op 1f9d6d740c249dcff104340ef0919340
+/proc/p_gt /n 71247545b6025e5df160a119523c895a
+/proc/p_gt /op 142265440baf18206dca7e246f62ca92
+/proc/p_le null 7b3dd5d3f256385738fe7207b7925dfa
+/proc/p_le 0 2515de7208b60d5706adc2436e2736ad
+/proc/p_le -0 2515de7208b60d5706adc2436e2736ad
+/proc/p_le 1 4301b48b420a773a383887ba58a2ac82
+/proc/p_le -1 d3fb2fa40e147ec41cbed213cfa50496
+/proc/p_le 5 5e304fcfd2535147a262e5186a032a13
+/proc/p_le 2.5 32c04eaa880fd4ca5c87a03b067f8acc
+/proc/p_le -7.75 63c3d7c8e29815e95cee396f73e6c597
+/proc/p_le 2^24+1 fbc7b57c8e969058f5e89f4222fa4c4b
+/proc/p_le 2^32 b6ea74f2049bf3e3adf39a5578a63980
+/proc/p_le 1e38 ea783cdff6dca6fbe4142088bb6178cc
+/proc/p_le inf 1a96c82746ad36916e6d4a511a75deee
+/proc/p_le -inf 7dabe711eeebca20c88e947140555762
+/proc/p_le nan 946b8085be488915f1c357b4694e549f
+/proc/p_le '' 7ff220d18e49b64f910cbf85c8a58560
+/proc/p_le 'abc' 0cb3a354681d0d11775d2ca892756116
+/proc/p_le '5' d58722d4aa59ab9c33c42ac9ef40bd8e
+/proc/p_le () 81ffd18e22472763d640bc89308ea59a
+/proc/p_le (1) 135bb6a88e4e6dea19d46f677df0c02e
+/proc/p_le n df73aa0e1f9e812a8aaa7574968b2c8b
+/proc/p_le op b61885081a24363864e961a020a0d425
+/proc/p_le /n 0fa0295e7cae92e64eeaa9eed3b6448f
+/proc/p_le /op 88bf4a0d49f83388e27816d2d9d21953
+/proc/p_ge null 9b2db2a2d3474a1b901efe175991d521
+/proc/p_ge 0 bb8c8162d440547e7ae0de2ba1348d31
+/proc/p_ge -0 bb8c8162d440547e7ae0de2ba1348d31
+/proc/p_ge 1 4650cd1977be10384a05b564be006631
+/proc/p_ge -1 972b36f96a5463862393fd00b3912d89
+/proc/p_ge 5 fef5b4c0bea3b9c5479ed99ee2e6c1ca
+/proc/p_ge 2.5 772a242f9d619e42402041b89af8f890
+/proc/p_ge -7.75 660382196d76fe64f774cb5a1434f00f
+/proc/p_ge 2^24+1 b0b5acba57178f054fd1b77f1732918c
+/proc/p_ge 2^32 c3d94316b96ac70d11f88db70284ad72
+/proc/p_ge 1e38 80213b7f4511bc9d56b3964d0514dac1
+/proc/p_ge inf a212dc9c77785d321a4701108a93d975
+/proc/p_ge -inf 3f89205e374b47de29956cb61f704259
+/proc/p_ge nan cf7eb66f31753535fd72d3d3b4fb1d17
+/proc/p_ge '' cf318abb901bafc6179bd7db79766119
+/proc/p_ge 'abc' eeefe01fa59f84cad0f50404d8ad1d62
+/proc/p_ge '5' 1cdab87fc5d1c655f342170f52936ec6
+/proc/p_ge () 7e1ea85435c3a7fe6e023ab784e1afda
+/proc/p_ge (1) a9e308422123be42b9635ee7115be0d4
+/proc/p_ge n 8528696d46467720baa710a5e1a62732
+/proc/p_ge op e5fa6fb310e582ec5e6c22b3dee60e30
+/proc/p_ge /n 285de179a1d2f3cbdf5177e962d5c658
+/proc/p_ge /op 79ae98fa22ea5eacf0e1638c99051690
+/proc/p_eq null 3248018ff1f19d813a17e4e1febd45e9
+/proc/p_eq 0 c98715084360f63b4739564a024e30bc
+/proc/p_eq -0 c98715084360f63b4739564a024e30bc
+/proc/p_eq 1 3ae6cdbe0043473e87aa134062433ce6
+/proc/p_eq -1 3bcbbef87f134bf7d947913499f40589
+/proc/p_eq 5 a685389c61344edaec466d89cf6a4cad
+/proc/p_eq 2.5 4e172ad00f2f1e82b5b8c47593c35ba7
+/proc/p_eq -7.75 8d0ceed9b78c8e00449a9d532f1cb52b
+/proc/p_eq 2^24+1 0339b40e8c529b59dfd3cb15510746c0
+/proc/p_eq 2^32 1c6c37a6ffde68d5d70c11144257b237
+/proc/p_eq 1e38 1644653232f01fc30e778fc9835ef222
+/proc/p_eq inf 85e690f44367ed197ef9158a3070b19d
+/proc/p_eq -inf dc3190108f2b32964424c8272b310656
+/proc/p_eq nan 1eda50725e912a1f08f946fee426ec66
+/proc/p_eq '' 0a27b4728f90248cc3d8f6c328632cf3
+/proc/p_eq 'abc' a3de6a99b85afdd6ae4f9f2d43a2a4c7
+/proc/p_eq '5' 49629a4f7743c61417404347df3f748e
+/proc/p_eq () 5e942c877cae98078df1e7161cb0f08f
+/proc/p_eq (1) a72d5d37e287f208ce59555bb6af9708
+/proc/p_eq n 5d1a507d41d061ba5014539912c2213b
+/proc/p_eq op 2c7f52d2049c626eec77caf9a5f21b67
+/proc/p_eq /n 6b8cc04f08035688bbbf25378cb7f81b
+/proc/p_eq /op 13a78e82ae4aac6afac159cd13320e05
+/proc/p_ne null ec004f9378b679c6b8fa5a9018d07e96
+/proc/p_ne 0 83640ac42d814e236715fbcc9738d7cf
+/proc/p_ne -0 83640ac42d814e236715fbcc9738d7cf
+/proc/p_ne 1 722c715cb34b926f55afdad1a1721672
+/proc/p_ne -1 0877de65906c4702b8bf8ff83a8a9611
+/proc/p_ne 5 0e2e2488e465907dac47786c55b48f92
+/proc/p_ne 2.5 0e423791d239545a903520b6da08794d
+/proc/p_ne -7.75 4d55731ad643364357671ce82a5f47b8
+/proc/p_ne 2^24+1 4cc8d266dbf64d5553a5315875f27005
+/proc/p_ne 2^32 1e07c633a14b15a467730599686c38dc
+/proc/p_ne 1e38 4c901809f4a3a5bb50f049b17d369f4a
+/proc/p_ne inf 26601846233ee860a88064aab7aae67d
+/proc/p_ne -inf c6ea793fc7e54754d476b3188c950e6e
+/proc/p_ne nan cb626dc79ff8543fe148f783e6222e8b
+/proc/p_ne '' 283bbee9a488cb4ded8da2865407412e
+/proc/p_ne 'abc' b14b33117066cd43e39f1e6a911ed84b
+/proc/p_ne '5' 4634694c2cb9af0b38d88ae2878b28ae
+/proc/p_ne () 6e7246a1cb07734765d6e84d49b2fc6f
+/proc/p_ne (1) 5f2d272e516fb0d9e7be3e949a55e7ab
+/proc/p_ne n ed8d0dd8571210b3c7873fbd3a086113
+/proc/p_ne op 2459f2517e56a66312df57f2eb7ca20b
+/proc/p_ne /n 2c9923df553c0e4ec2596da018ab3aad
+/proc/p_ne /op 63b2e2a5f6688de60b439b1d0594c5b4
+/proc/p_truth null 856fcdeba7f7d58f4db93f6baf826b03
+/proc/p_truth 0 32c120b71b7bd2b30f2a528643230537
+/proc/p_truth -0 32c120b71b7bd2b30f2a528643230537
+/proc/p_truth 1 eef06e47b94e0210b93018c33b430a27
+/proc/p_truth -1 1a8dea94650bb459233564abaf330729
+/proc/p_truth 5 8e9c13cd8b3e29c4df940d4c0ebe7ada
+/proc/p_truth 2.5 2e765d03ea81eba03857095222986137
+/proc/p_truth -7.75 0284f997bb7431aab4d2cc4deaba094e
+/proc/p_truth 2^24+1 c3819003440ff4c19e3c79064207f650
+/proc/p_truth 2^32 8bb1f42733256b4b9ad76b8fe02fd944
+/proc/p_truth 1e38 665a3290cfe221b59a69dc90939131fb
+/proc/p_truth inf f74885adc91356ce33a31c00e9ffe4e3
+/proc/p_truth -inf b9af7ae24ec6781cbbe655cdba53a153
+/proc/p_truth nan dea402e46fce62cc38e4bbaa75b6bf38
+/proc/p_truth '' ba469235ac4837695ba65a815404bed4
+/proc/p_truth 'abc' 45c69b1c4e23cc508a15ac91c1a6a9f9
+/proc/p_truth '5' a0df5299ab0bc6d2e9973d4d47c25642
+/proc/p_truth () fae5972604b6c9110e88ec174053db29
+/proc/p_truth (1) ff2797c611fe140fb703025932c3ea6e
+/proc/p_truth n 8acafee0bedf004857c3b67cdd684797
+/proc/p_truth op a5abb4da20cc27600b10d04ad44b646b
+/proc/p_truth /n d826f938a25bcd606907f32856a28cd7
+/proc/p_truth /op 87a293f0310997b2eda00daf6d75d76a
+/proc/p_assign null b539f7651850400655db6755f50e847e
+/proc/p_assign 0 09be92b8c303be0e5fad96712c72d4b8
+/proc/p_assign -0 09be92b8c303be0e5fad96712c72d4b8
+/proc/p_assign 1 9a71fa1e3106537f73467db2f31f98f4
+/proc/p_assign -1 1a520e5b3a36f95159c587b745d201a9
+/proc/p_assign 5 f837df1e7650b619b48a7c4f373115a8
+/proc/p_assign 2.5 41f90ba0a97993ba3e9c51ca8be1cb00
+/proc/p_assign -7.75 5d46cb5262f4661965a1aeb98c3d0d95
+/proc/p_assign 2^24+1 de7b90651b830b3c1614b2bcf8eb3832
+/proc/p_assign 2^32 1b305b91888311b17366c268fde3bb6a
+/proc/p_assign 1e38 5d7fd318ceaf6af38095ca3316ee1155
+/proc/p_assign inf b4c77106e86cae2bb768b59362d7d756
+/proc/p_assign -inf 6dc9fe580df41fd8896cd5888b992baf
+/proc/p_assign nan f6c97484241667d5fa2b3211ddbac763
+/proc/p_assign '' f2afadc381f5f08258196fe3a60ddc4e
+/proc/p_assign 'abc' b4288e1298fea723798c6401ace88e87
+/proc/p_assign '5' a11d0084a9c54c6584d1cece7d365093
+/proc/p_assign () 03ce43997a06c7bf441077091519fc02
+/proc/p_assign (1) 03ce43997a06c7bf441077091519fc02
+/proc/p_assign n 03ce43997a06c7bf441077091519fc02
+/proc/p_assign op 03ce43997a06c7bf441077091519fc02
+/proc/p_assign /n 18b49b20696f3846a78540e6e27f9e6a
+/proc/p_assign /op 77cb8d36c713d442ab2b5f3de785db27
+/proc/p_index null d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index 0 d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index -0 d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index 1 d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index -1 d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index 5 d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index 2.5 d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index -7.75 d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index 2^24+1 d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index 2^32 d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index 1e38 d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index inf d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index -inf d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index nan d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index '' f9c2bcd254f94aba3e3747af1e6f4376
+/proc/p_index 'abc' adc2fb5446d3d42cd7258723f22f4c7d
+/proc/p_index '5' e8b6c17fcdb28b66905d717f859b3cfa
+/proc/p_index () a15ade9d877cd3960d3e4c684777f76a
+/proc/p_index (1) 57728b535476df460c4468031b4a8189
+/proc/p_index n d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index op bf77b7dc6ef8a4690d50b890d0bda048
+/proc/p_index /n d4eff07b8711aa59ce26d79ebbc6e181
+/proc/p_index /op d4eff07b8711aa59ce26d79ebbc6e181
+9 10 10 b 11 1 11
+9 10 10 b 11 1 11
+changed counter 1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,
+range 2,40,6,
+  Del in list
+list 1,null,a,0,null,2,3,
+typed 5,7,
+ spawned at 2
+while 0
+big 10 1
+compare a new one
+  Del eq
+not
+isnull
+  Del isnull
+istype
+  Del istype
+yes
+two
+  Del left
+  Del right
+differ
+and
+yes
+index
+  Del first
+4
+number over it
+  Del overwritten
+2
+  Del kept by an operand
+then arithmetic
+sum
+end 2
+  Del changer 13
+  Del c
+(3 )
+  Del changer 13
+  Del d
+5 'a'
+(1 2 3 )
+7 'b'
+(1 2 3 )
+seven 'c'
+(1 2 3 )
+2 'a'
+(1 2 3 3 )
+2 'b'
+(1 2 3 3 )
+2 'c'
+(1 2 3 3 )
+1 2'a''a's kid' set 0.5 1.5'n(1,w)''n(,)''n(1,2)''n:p+q2''n:p+2''n(,named)''a''a's kid'
+2 2'b'{Cannot read 3.name} set 1.5 2.5'sub(2,2)''sub(,1)''sub(1,3)''sub:n:changed+q2''sub:n:changed+2'{bad arg name 'b'}'b'{Cannot read 3.name}
+3 null'other'{Cannot read "text".name} set 2.5 3.5nullnullnull{undefined proc or verb /datum/other/chain().
+}{undefined proc or verb /datum/other/chain().
+}null'other'{Cannot read "text".name}
+4 2'c'{Cannot read null.name} set 3.5 4.5'n(4,w)''n(,)''n(1,2)''n:p+q2''n:p+2''n(,named)''c'{Cannot read null.name}
+5 {Cannot read null.num}{Cannot read null.name}{Cannot read null.kid}{Cannot modify null.num.}{Cannot execute null.who().}{Cannot execute null.who().}{Cannot execute null.who().}{Cannot execute null.chain().}{Cannot execute null.chain().}{Cannot execute null.who().}{Cannot read null.name}{Cannot read null.kid}
+6 {Cannot read 7.num}{Cannot read 7.name}{Cannot read 7.kid}{Cannot modify null.num.}{Cannot execute 7.who().}{Cannot execute 7.who().}{Cannot execute 7.who().}{Cannot execute 7.chain().}{Cannot execute 7.chain().}{Cannot execute 7.who().}{Cannot read 7.name}{Cannot read 7.kid}
+7 {Cannot read "text".num}{Cannot read "text".name}{Cannot read "text".kid}{Cannot modify text.num.}{Cannot execute "text".who().}{Cannot execute "text".who().}{Cannot execute "text".who().}{Cannot execute "text".chain().}{Cannot execute "text".chain().}{Cannot execute "text".who().}{Cannot read "text".name}{Cannot read "text".kid}
+8 {undefined variable list/var/num}{undefined variable list/var/name}{undefined variable list/var/kid}{undefined variable list/var/num}{undefined proc or verb /list/who().
+}{undefined proc or verb /list/who().
+}{undefined proc or verb /list/who().
+}{undefined proc or verb /list/chain().
+}{undefined proc or verb /list/chain().
+}{undefined proc or verb /list/who().
+}{undefined variable list/var/name}{undefined variable list/var/kid}
+9 5null{Cannot read null.name}{Cannot modify /datum/n.num.}{Cannot execute /datum/n (/datum/n).who().}{Cannot execute /datum/n (/datum/n).who().}{Cannot execute /datum/n (/datum/n).who().}{Cannot execute /datum/n (/datum/n).chain().}{Cannot execute /datum/n (/datum/n).chain().}{Cannot execute /datum/n (/datum/n).who().}null{Cannot read null.name}
+10 {undefined variable /datum/op/var/num}{undefined variable /datum/op/var/name}{undefined variable /datum/op/var/kid}{Undefined variable /datum/op/var/num
+}{undefined proc or verb /datum/op/who().
+}{undefined proc or verb /datum/op/who().
+}{undefined proc or verb /datum/op/who().
+}{undefined proc or verb /datum/op/chain().
+}{undefined proc or verb /datum/op/chain().
+}{undefined proc or verb /datum/op/who().
+}{undefined variable /datum/op/var/name}{undefined variable /datum/op/var/kid}
+two:sub:n:changed+p3
+sub(1,3)
+  Del two
+1
+{Cannot read null.num}{Cannot execute null.who().}
+  Del c
+  Del b
+  Del a
+  Del a's kid
+ spawned at 3
+  Del t1
+  Del t2
+100 3 2 5
+done

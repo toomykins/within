@@ -1,0 +1,70 @@
+  0 locm
+runtime error: Cannot execute null.other().
+proc name: locm (/proc/locm)
+  usr: (src)
+  src: null
+  call stack:
+locm()
+world: New()
+  6 locm2
+runtime error: Cannot read null.v
+proc name: locm2 (/proc/locm2)
+  usr: (src)
+  src: null
+  call stack:
+locm2()
+world: New()
+  12 glob
+runtime error: Cannot read null.v
+proc name: glob (/proc/glob)
+  usr: (src)
+  src: null
+  call stack:
+glob()
+world: New()
+  18 gap
+runtime error: Cannot execute null.other().
+proc name: gap (/proc/gap)
+  usr: (src)
+  src: null
+  call stack:
+gap()
+world: New()
+  24 forin
+runtime error: Cannot execute null.other().
+proc name: forin (/proc/forin)
+  usr: (src)
+  src: null
+  call stack:
+forin()
+world: New()
+  30 args
+runtime error: Cannot read null.v
+proc name: argc (/proc/argc)
+  usr: (src)
+  src: null
+  call stack:
+argc(null)
+world: New()
+runtime error: Cannot execute null.other().
+proc name: argm (/proc/argm)
+  usr: (src)
+  src: null
+  call stack:
+argm(null)
+world: New()
+runtime error: Cannot read null.v
+proc name: argc2 (/proc/argc2)
+  usr: (src)
+  src: null
+  call stack:
+argc2(null)
+world: New()
+runtime error: Cannot read null.v
+proc name: runit (/datum/h/proc/runit)
+  usr: null
+  src: /datum/h (/datum/h)
+  call stack:
+/datum/h (/datum/h): runit()
+world: New()
+end

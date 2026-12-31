@@ -1,0 +1,3700 @@
+pass 1 /proc/get_v
+  /datum/base: 1
+  /datum/base/plain: 1
+  /datum/base/plain/deeper: 1
+  /datum/base/again: 'again'
+  /datum/base/again/twice: null
+  /datum/base/one: 1
+  /datum/base/two: 1
+  /datum/base/three: 1
+  /datum/other: 'other v'
+  /datum/shared: 'static v'
+  /datum/shared/sub: 'static v'
+  /datum/sharedone: 5
+  /datum/sharedone/sub: 6
+  /datum/shareglobal: 'global v'
+  /datum/without: ERROR undefined variable /datum/without/var/v
+  /datum/likeatom: ERROR undefined variable /datum/likeatom/var/v
+  /obj/thing: 'obj v'
+  /obj/thing/sub: 'obj sub v'
+  /obj/shared: 'obj static v'
+  /mob/thing: 'mob v'
+  /image/thing: 'image v'
+  /mutable_appearance: ERROR undefined variable /var/v
+  /turf: 'turf v'
+  /turf/shared: 'turf v'
+  /area: 'area v'
+  list: ERROR undefined variable list/var/v
+  null: ERROR Cannot read null.v
+  text: ERROR Cannot read "text".v
+  number: ERROR Cannot read 7.v
+  world: ERROR undefined variable world/var/v
+pass 1 /proc/get_one
+  /datum/base: ERROR undefined variable /datum/base/var/one
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/one
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/one
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/one
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/one
+  /datum/base/one: 11
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/one
+  /datum/base/three: 33
+  /datum/other: 'other one'
+  /datum/shared: 44
+  /datum/shared/sub: 44
+  /datum/sharedone: 'static one'
+  /datum/sharedone/sub: 'static one'
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/one
+  /datum/without: ERROR undefined variable /datum/without/var/one
+  /datum/likeatom: ERROR undefined variable /datum/likeatom/var/one
+  /obj/thing: 'obj one'
+  /obj/thing/sub: 'obj one'
+  /obj/shared: ERROR undefined variable /obj/shared/var/one
+  /mob/thing: ERROR undefined variable /mob/thing/var/one
+  /image/thing: ERROR undefined variable /var/one
+  /mutable_appearance: ERROR undefined variable /var/one
+  /turf: ERROR undefined variable /turf/var/one
+  /turf/shared: 'turf static one'
+  /area: ERROR undefined variable /area/var/one
+  list: ERROR undefined variable list/var/one
+  null: ERROR Cannot read null.one
+  text: ERROR Cannot read "text".one
+  number: ERROR Cannot read 7.one
+  world: ERROR undefined variable world/var/one
+pass 1 /proc/get_two
+  /datum/base: ERROR undefined variable /datum/base/var/two
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/two
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/two
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/two
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/two
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/two
+  /datum/base/two: 22
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/two
+  /datum/other: ERROR undefined variable /datum/other/var/two
+  /datum/shared: ERROR undefined variable /datum/shared/var/two
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/two
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/two
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/two
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/two
+  /datum/without: ERROR undefined variable /datum/without/var/two
+  /datum/likeatom: ERROR undefined variable /datum/likeatom/var/two
+  /obj/thing: ERROR undefined variable /obj/thing/var/two
+  /obj/thing/sub: ERROR undefined variable /obj/thing/sub/var/two
+  /obj/shared: ERROR undefined variable /obj/shared/var/two
+  /mob/thing: ERROR undefined variable /mob/thing/var/two
+  /image/thing: ERROR undefined variable /var/two
+  /mutable_appearance: ERROR undefined variable /var/two
+  /turf: ERROR undefined variable /turf/var/two
+  /turf/shared: ERROR undefined variable /turf/shared/var/two
+  /area: ERROR undefined variable /area/var/two
+  list: ERROR undefined variable list/var/two
+  null: ERROR Cannot read null.two
+  text: ERROR Cannot read "text".two
+  number: ERROR Cannot read 7.two
+  world: ERROR undefined variable world/var/two
+pass 1 /proc/get_loc
+  /datum/base: ERROR undefined variable /datum/base/var/loc
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/loc
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/loc
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/loc
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/loc
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/loc
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/loc
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/loc
+  /datum/other: ERROR undefined variable /datum/other/var/loc
+  /datum/shared: ERROR undefined variable /datum/shared/var/loc
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/loc
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/loc
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/loc
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/loc
+  /datum/without: ERROR undefined variable /datum/without/var/loc
+  /datum/likeatom: 'a loc'
+  /obj/thing: turf /turf
+  /obj/thing/sub: a /obj/thing
+  /obj/shared: turf /turf
+  /mob/thing: turf /turf
+  /image/thing: null
+  /mutable_appearance: null
+  /turf: area
+  /turf/shared: area
+  /area: null
+  list: ERROR undefined variable list/var/loc
+  null: ERROR Cannot read null.loc
+  text: ERROR Cannot read "text".loc
+  number: ERROR Cannot read 7.loc
+  world: ERROR undefined variable world/var/loc
+pass 1 /proc/get_x
+  /datum/base: ERROR undefined variable /datum/base/var/x
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/x
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/x
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/x
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/x
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/x
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/x
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/x
+  /datum/other: ERROR undefined variable /datum/other/var/x
+  /datum/shared: ERROR undefined variable /datum/shared/var/x
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/x
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/x
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/x
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/x
+  /datum/without: ERROR undefined variable /datum/without/var/x
+  /datum/likeatom: 'an x'
+  /obj/thing: 1
+  /obj/thing/sub: 0
+  /obj/shared: 2
+  /mob/thing: 2
+  /image/thing: 0
+  /mutable_appearance: 0
+  /turf: 1
+  /turf/shared: 3
+  /area: 1
+  list: ERROR undefined variable list/var/x
+  null: ERROR Cannot read null.x
+  text: ERROR Cannot read "text".x
+  number: ERROR Cannot read 7.x
+  world: ERROR undefined variable world/var/x
+pass 1 /proc/get_y
+  /datum/base: ERROR undefined variable /datum/base/var/y
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/y
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/y
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/y
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/y
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/y
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/y
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/y
+  /datum/other: ERROR undefined variable /datum/other/var/y
+  /datum/shared: ERROR undefined variable /datum/shared/var/y
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/y
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/y
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/y
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/y
+  /datum/without: ERROR undefined variable /datum/without/var/y
+  /datum/likeatom: 0
+  /obj/thing: 1
+  /obj/thing/sub: 0
+  /obj/shared: 1
+  /mob/thing: 1
+  /image/thing: 0
+  /mutable_appearance: 0
+  /turf: 1
+  /turf/shared: 3
+  /area: 1
+  list: ERROR undefined variable list/var/y
+  null: ERROR Cannot read null.y
+  text: ERROR Cannot read "text".y
+  number: ERROR Cannot read 7.y
+  world: ERROR undefined variable world/var/y
+pass 1 /proc/get_color
+  /datum/base: ERROR undefined variable /datum/base/var/color
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/color
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/color
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/color
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/color
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/color
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/color
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/color
+  /datum/other: ERROR undefined variable /datum/other/var/color
+  /datum/shared: ERROR undefined variable /datum/shared/var/color
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/color
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/color
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/color
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/color
+  /datum/without: ERROR undefined variable /datum/without/var/color
+  /datum/likeatom: 'a color'
+  /obj/thing: '#ff0000'
+  /obj/thing/sub: '#ff0000'
+  /obj/shared: null
+  /mob/thing: null
+  /image/thing: null
+  /mutable_appearance: null
+  /turf: null
+  /turf/shared: null
+  /area: null
+  list: ERROR undefined variable list/var/color
+  null: ERROR Cannot read null.color
+  text: ERROR Cannot read "text".color
+  number: ERROR Cannot read 7.color
+  world: ERROR undefined variable world/var/color
+pass 1 /proc/get_transform
+  /datum/base: ERROR undefined variable /datum/base/var/transform
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/transform
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/transform
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/transform
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/transform
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/transform
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/transform
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/transform
+  /datum/other: ERROR undefined variable /datum/other/var/transform
+  /datum/shared: ERROR undefined variable /datum/shared/var/transform
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/transform
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/transform
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/transform
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/transform
+  /datum/without: ERROR undefined variable /datum/without/var/transform
+  /datum/likeatom: 'a transform'
+  /obj/thing: matrix(1,0,0,0,1,0)
+  /obj/thing/sub: matrix(1,0,0,0,1,0)
+  /obj/shared: matrix(1,0,0,0,1,0)
+  /mob/thing: matrix(1,0,0,0,1,0)
+  /image/thing: matrix(1,0,0,0,1,0)
+  /mutable_appearance: matrix(1,0,0,0,1,0)
+  /turf: matrix(1,0,0,0,1,0)
+  /turf/shared: matrix(1,0,0,0,1,0)
+  /area: matrix(1,0,0,0,1,0)
+  list: ERROR undefined variable list/var/transform
+  null: ERROR Cannot read null.transform
+  text: ERROR Cannot read "text".transform
+  number: ERROR Cannot read 7.transform
+  world: ERROR undefined variable world/var/transform
+pass 1 /proc/get_overlays
+  /datum/base: ERROR undefined variable /datum/base/var/overlays
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/overlays
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/overlays
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/overlays
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/overlays
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/overlays
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/overlays
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/overlays
+  /datum/other: ERROR undefined variable /datum/other/var/overlays
+  /datum/shared: ERROR undefined variable /datum/shared/var/overlays
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/overlays
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/overlays
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/overlays
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/overlays
+  /datum/without: ERROR undefined variable /datum/without/var/overlays
+  /datum/likeatom: 'some overlays'
+  /obj/thing: list(0)
+  /obj/thing/sub: list(0)
+  /obj/shared: list(0)
+  /mob/thing: list(0)
+  /image/thing: list(0)
+  /mutable_appearance: list(0)
+  /turf: list(0)
+  /turf/shared: list(0)
+  /area: list(0)
+  list: ERROR undefined variable list/var/overlays
+  null: ERROR Cannot read null.overlays
+  text: ERROR Cannot read "text".overlays
+  number: ERROR Cannot read 7.overlays
+  world: ERROR undefined variable world/var/overlays
+pass 1 /proc/get_underlays
+  /datum/base: ERROR undefined variable /datum/base/var/underlays
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/underlays
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/underlays
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/underlays
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/underlays
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/underlays
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/underlays
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/underlays
+  /datum/other: ERROR undefined variable /datum/other/var/underlays
+  /datum/shared: ERROR undefined variable /datum/shared/var/underlays
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/underlays
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/underlays
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/underlays
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/underlays
+  /datum/without: ERROR undefined variable /datum/without/var/underlays
+  /datum/likeatom: null
+  /obj/thing: list(0)
+  /obj/thing/sub: list(0)
+  /obj/shared: list(0)
+  /mob/thing: list(0)
+  /image/thing: list(0)
+  /mutable_appearance: list(0)
+  /turf: list(0)
+  /turf/shared: list(0)
+  /area: list(0)
+  list: ERROR undefined variable list/var/underlays
+  null: ERROR Cannot read null.underlays
+  text: ERROR Cannot read "text".underlays
+  number: ERROR Cannot read 7.underlays
+  world: ERROR undefined variable world/var/underlays
+pass 1 /proc/get_contents
+  /datum/base: ERROR undefined variable /datum/base/var/contents
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/contents
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/contents
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/contents
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/contents
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/contents
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/contents
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/contents
+  /datum/other: ERROR undefined variable /datum/other/var/contents
+  /datum/shared: ERROR undefined variable /datum/shared/var/contents
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/contents
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/contents
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/contents
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/contents
+  /datum/without: ERROR undefined variable /datum/without/var/contents
+  /datum/likeatom: 'contents'
+  /obj/thing: list(1)
+  /obj/thing/sub: list(0)
+  /obj/shared: list(0)
+  /mob/thing: list(0)
+  /image/thing: list(0)
+  /mutable_appearance: list(0)
+  /turf: list(1)
+  /turf/shared: list(0)
+  /area: list(12)
+  list: ERROR undefined variable list/var/contents
+  null: ERROR Cannot read null.contents
+  text: ERROR Cannot read "text".contents
+  number: ERROR Cannot read 7.contents
+  world: list(14)
+pass 1 /proc/get_vis
+  /datum/base: ERROR undefined variable /datum/base/var/vis_contents
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/vis_contents
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/vis_contents
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/vis_contents
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/vis_contents
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/vis_contents
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/vis_contents
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/vis_contents
+  /datum/other: ERROR undefined variable /datum/other/var/vis_contents
+  /datum/shared: ERROR undefined variable /datum/shared/var/vis_contents
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/vis_contents
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/vis_contents
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/vis_contents
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/vis_contents
+  /datum/without: ERROR undefined variable /datum/without/var/vis_contents
+  /datum/likeatom: null
+  /obj/thing: list(0)
+  /obj/thing/sub: list(0)
+  /obj/shared: list(0)
+  /mob/thing: list(0)
+  /image/thing: list(0)
+  /mutable_appearance: list(0)
+  /turf: list(0)
+  /turf/shared: list(0)
+  list: ERROR undefined variable list/var/vis_contents
+  null: ERROR Cannot read null.vis_contents
+  text: ERROR Cannot read "text".vis_contents
+  number: ERROR Cannot read 7.vis_contents
+  world: ERROR undefined variable world/var/vis_contents
+pass 1 /proc/get_filters
+  /datum/base: ERROR undefined variable /datum/base/var/filters
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/filters
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/filters
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/filters
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/filters
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/filters
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/filters
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/filters
+  /datum/other: ERROR undefined variable /datum/other/var/filters
+  /datum/shared: ERROR undefined variable /datum/shared/var/filters
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/filters
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/filters
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/filters
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/filters
+  /datum/without: ERROR undefined variable /datum/without/var/filters
+  /datum/likeatom: 'filters'
+  /obj/thing: list(0)
+  /obj/thing/sub: list(0)
+  /obj/shared: list(0)
+  /mob/thing: list(0)
+  /image/thing: list(0)
+  /mutable_appearance: list(0)
+  /turf: list(0)
+  /turf/shared: list(0)
+  /area: list(0)
+  list: ERROR undefined variable list/var/filters
+  null: ERROR Cannot read null.filters
+  text: ERROR Cannot read "text".filters
+  number: ERROR Cannot read 7.filters
+  world: ERROR undefined variable world/var/filters
+pass 1 /proc/get_type
+  /datum/base: path /datum/base
+  /datum/base/plain: path /datum/base/plain
+  /datum/base/plain/deeper: path /datum/base/plain/deeper
+  /datum/base/again: path /datum/base/again
+  /datum/base/again/twice: path /datum/base/again/twice
+  /datum/base/one: path /datum/base/one
+  /datum/base/two: path /datum/base/two
+  /datum/base/three: path /datum/base/three
+  /datum/other: path /datum/other
+  /datum/shared: path /datum/shared
+  /datum/shared/sub: path /datum/shared/sub
+  /datum/sharedone: path /datum/sharedone
+  /datum/sharedone/sub: path /datum/sharedone/sub
+  /datum/shareglobal: path /datum/shareglobal
+  /datum/without: path /datum/without
+  /datum/likeatom: path /datum/likeatom
+  /obj/thing: path /obj/thing
+  /obj/thing/sub: path /obj/thing/sub
+  /obj/shared: path /obj/shared
+  /mob/thing: path /mob/thing
+  /image/thing: path /image/thing
+  /mutable_appearance: path /mutable_appearance
+  /turf: path /turf
+  /turf/shared: path /turf/shared
+  /area: path /area
+  list: path /list
+  null: ERROR Cannot read null.type
+  text: ERROR Cannot read "text".type
+  number: ERROR Cannot read 7.type
+  world: ERROR undefined variable world/var/type
+pass 1 /proc/get_parent_type
+  /datum/base: path /datum
+  /datum/base/plain: path /datum/base
+  /datum/base/plain/deeper: path /datum/base/plain
+  /datum/base/again: path /datum/base
+  /datum/base/again/twice: path /datum/base/again
+  /datum/base/one: path /datum/base
+  /datum/base/two: path /datum/base
+  /datum/base/three: path /datum/base
+  /datum/other: path /datum
+  /datum/shared: path /datum
+  /datum/shared/sub: path /datum/shared
+  /datum/sharedone: path /datum
+  /datum/sharedone/sub: path /datum/sharedone
+  /datum/shareglobal: path /datum
+  /datum/without: path /datum
+  /datum/likeatom: path /datum
+  /obj/thing: path /obj
+  /obj/thing/sub: path /obj/thing
+  /obj/shared: path /obj
+  /mob/thing: path /mob
+  /image/thing: path /image
+  /mutable_appearance: path /image
+  /turf: path /atom
+  /turf/shared: path /turf
+  /area: path /atom
+  list: null
+  null: ERROR Cannot read null.parent_type
+  text: ERROR Cannot read "text".parent_type
+  number: ERROR Cannot read 7.parent_type
+  world: ERROR undefined variable world/var/parent_type
+pass 1 /proc/read_dir
+  /datum/base: ERROR undefined variable /datum/base/var/dir
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/dir
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/dir
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/dir
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/dir
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/dir
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/dir
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/dir
+  /datum/other: ERROR undefined variable /datum/other/var/dir
+  /datum/shared: ERROR undefined variable /datum/shared/var/dir
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/dir
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/dir
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/dir
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/dir
+  /datum/without: ERROR undefined variable /datum/without/var/dir
+  /datum/likeatom: 3
+  /obj/thing: 2
+  /obj/thing/sub: 2
+  /obj/shared: 2
+  /mob/thing: 2
+  /image/thing: 2
+  /mutable_appearance: 2
+  /turf: 2
+  /turf/shared: 2
+  /area: 2
+  list: ERROR undefined variable list/var/dir
+  null: ERROR Cannot read null.dir
+  text: ERROR Cannot read "text".dir
+  number: ERROR Cannot read 7.dir
+  world: ERROR undefined variable world/var/dir
+pass 1 /proc/get_alpha
+  /datum/base: ERROR undefined variable /datum/base/var/alpha
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/alpha
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/alpha
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/alpha
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/alpha
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/alpha
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/alpha
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/alpha
+  /datum/other: ERROR undefined variable /datum/other/var/alpha
+  /datum/shared: ERROR undefined variable /datum/shared/var/alpha
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/alpha
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/alpha
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/alpha
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/alpha
+  /datum/without: ERROR undefined variable /datum/without/var/alpha
+  /datum/likeatom: 1000
+  /obj/thing: 255
+  /obj/thing/sub: 255
+  /obj/shared: 255
+  /mob/thing: 255
+  /image/thing: 255
+  /mutable_appearance: 255
+  /turf: 255
+  /turf/shared: 255
+  /area: 255
+  list: ERROR undefined variable list/var/alpha
+  null: ERROR Cannot read null.alpha
+  text: ERROR Cannot read "text".alpha
+  number: ERROR Cannot read 7.alpha
+  world: ERROR undefined variable world/var/alpha
+pass 1 /proc/get_icon
+  /datum/base: ERROR undefined variable /datum/base/var/icon
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/icon
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/icon
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/icon
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/icon
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/icon
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/icon
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/icon
+  /datum/other: ERROR undefined variable /datum/other/var/icon
+  /datum/shared: ERROR undefined variable /datum/shared/var/icon
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/icon
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/icon
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/icon
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/icon
+  /datum/without: ERROR undefined variable /datum/without/var/icon
+  /datum/likeatom: 5
+  /obj/thing: null
+  /obj/thing/sub: null
+  /obj/shared: null
+  /mob/thing: null
+  /image/thing: null
+  /mutable_appearance: null
+  /turf: null
+  /turf/shared: null
+  /area: null
+  list: ERROR undefined variable list/var/icon
+  null: ERROR Cannot read null.icon
+  text: ERROR Cannot read "text".icon
+  number: ERROR Cannot read 7.icon
+  world: ERROR undefined variable world/var/icon
+pass 1 /proc/get_pixel_x
+  /datum/base: ERROR undefined variable /datum/base/var/pixel_x
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/pixel_x
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/pixel_x
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/pixel_x
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/pixel_x
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/pixel_x
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/pixel_x
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/pixel_x
+  /datum/other: ERROR undefined variable /datum/other/var/pixel_x
+  /datum/shared: ERROR undefined variable /datum/shared/var/pixel_x
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/pixel_x
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/pixel_x
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/pixel_x
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/pixel_x
+  /datum/without: ERROR undefined variable /datum/without/var/pixel_x
+  /datum/likeatom: 1.5
+  /obj/thing: 0
+  /obj/thing/sub: 0
+  /obj/shared: 0
+  /mob/thing: 0
+  /image/thing: 0
+  /mutable_appearance: 0
+  /turf: 0
+  /turf/shared: 0
+  /area: 0
+  list: ERROR undefined variable list/var/pixel_x
+  null: ERROR Cannot read null.pixel_x
+  text: ERROR Cannot read "text".pixel_x
+  number: ERROR Cannot read 7.pixel_x
+  world: ERROR undefined variable world/var/pixel_x
+pass 1 /proc/get_len
+  /datum/base: ERROR undefined variable /datum/base/var/len
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/len
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/len
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/len
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/len
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/len
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/len
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/len
+  /datum/other: ERROR undefined variable /datum/other/var/len
+  /datum/shared: ERROR undefined variable /datum/shared/var/len
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/len
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/len
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/len
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/len
+  /datum/without: ERROR undefined variable /datum/without/var/len
+  /datum/likeatom: 'a len'
+  /obj/thing: ERROR undefined variable /obj/thing/var/len
+  /obj/thing/sub: ERROR undefined variable /obj/thing/sub/var/len
+  /obj/shared: ERROR undefined variable /obj/shared/var/len
+  /mob/thing: ERROR undefined variable /mob/thing/var/len
+  /image/thing: ERROR undefined variable /var/len
+  /mutable_appearance: ERROR undefined variable /var/len
+  /turf: ERROR undefined variable /turf/var/len
+  /turf/shared: ERROR undefined variable /turf/shared/var/len
+  /area: ERROR undefined variable /area/var/len
+  list: 2
+  null: ERROR Cannot read null.len
+  text: ERROR Cannot read "text".len
+  number: ERROR Cannot read 7.len
+  world: ERROR undefined variable world/var/len
+pass 1 /proc/get_density
+  /datum/base: ERROR undefined variable /datum/base/var/density
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/density
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/density
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/density
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/density
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/density
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/density
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/density
+  /datum/other: ERROR undefined variable /datum/other/var/density
+  /datum/shared: ERROR undefined variable /datum/shared/var/density
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/density
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/density
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/density
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/density
+  /datum/without: ERROR undefined variable /datum/without/var/density
+  /datum/likeatom: 'dense'
+  /obj/thing: 0
+  /obj/thing/sub: 0
+  /obj/shared: 0
+  /mob/thing: 1
+  /image/thing: 0
+  /mutable_appearance: 0
+  /turf: 0
+  /turf/shared: 0
+  /area: 0
+  list: ERROR undefined variable list/var/density
+  null: ERROR Cannot read null.density
+  text: ERROR Cannot read "text".density
+  number: ERROR Cannot read 7.density
+  world: ERROR undefined variable world/var/density
+pass 1 /proc/get_name
+  /datum/base: ERROR undefined variable /datum/base/var/name
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/name
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/name
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/name
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/name
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/name
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/name
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/name
+  /datum/other: ERROR undefined variable /datum/other/var/name
+  /datum/shared: ERROR undefined variable /datum/shared/var/name
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/name
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/name
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/name
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/name
+  /datum/without: ERROR undefined variable /datum/without/var/name
+  /datum/likeatom: 9
+  /obj/thing: 'thing'
+  /obj/thing/sub: 'sub'
+  /obj/shared: 'shared'
+  /mob/thing: 'thing'
+  /image/thing: null
+  /mutable_appearance: null
+  /turf: 'turf'
+  /turf/shared: 'shared'
+  /area: 'area'
+  list: ERROR undefined variable list/var/name
+  null: ERROR Cannot read null.name
+  text: ERROR Cannot read "text".name
+  number: ERROR Cannot read 7.name
+  world: 'varsites'
+pass 1 /proc/get_desc
+  /datum/base: ERROR undefined variable /datum/base/var/desc
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/desc
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/desc
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/desc
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/desc
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/desc
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/desc
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/desc
+  /datum/other: ERROR undefined variable /datum/other/var/desc
+  /datum/shared: ERROR undefined variable /datum/shared/var/desc
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/desc
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/desc
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/desc
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/desc
+  /datum/without: ERROR undefined variable /datum/without/var/desc
+  /datum/likeatom: 8
+  /obj/thing: null
+  /obj/thing/sub: null
+  /obj/shared: null
+  /mob/thing: null
+  /image/thing: null
+  /mutable_appearance: null
+  /turf: null
+  /turf/shared: null
+  /area: null
+  list: ERROR undefined variable list/var/desc
+  null: ERROR Cannot read null.desc
+  text: ERROR Cannot read "text".desc
+  number: ERROR Cannot read 7.desc
+  world: ERROR undefined variable world/var/desc
+pass 1 /proc/get_tag
+  /datum/base: null
+  /datum/base/plain: null
+  /datum/base/plain/deeper: null
+  /datum/base/again: null
+  /datum/base/again/twice: null
+  /datum/base/one: null
+  /datum/base/two: null
+  /datum/base/three: null
+  /datum/other: null
+  /datum/shared: null
+  /datum/shared/sub: null
+  /datum/sharedone: null
+  /datum/sharedone/sub: null
+  /datum/shareglobal: null
+  /datum/without: null
+  /datum/likeatom: null
+  /obj/thing: null
+  /obj/thing/sub: null
+  /obj/shared: null
+  /mob/thing: null
+  /image/thing: null
+  /mutable_appearance: null
+  /turf: null
+  /turf/shared: null
+  /area: null
+  list: null
+  null: ERROR Cannot read null.tag
+  text: ERROR Cannot read "text".tag
+  number: ERROR Cannot read 7.tag
+  world: ERROR undefined variable world/var/tag
+  path: 1
+  path: 'again'
+  path: null
+  path: null
+  path: null
+  path: null
+  path: null
+  path: null
+  path: null
+  path: path /datum/base
+  path: path /datum/base/again
+  path: path /datum/without
+  path: path /datum
+  path: path /datum/base
+  path: path /datum
+  path: null
+  path: null
+  path: null
+  /obj/thing: 0
+  /obj/thing/sub: 0
+  /obj/shared: 0
+  /mob/thing: 0
+pass 2 /proc/get_v
+  /datum/base: 1
+  /datum/base/plain: 1
+  /datum/base/plain/deeper: 1
+  /datum/base/again: 'again'
+  /datum/base/again/twice: null
+  /datum/base/one: 1
+  /datum/base/two: 1
+  /datum/base/three: 1
+  /datum/other: 'other v'
+  /datum/shared: 'static v'
+  /datum/shared/sub: 'static v'
+  /datum/sharedone: 5
+  /datum/sharedone/sub: 6
+  /datum/shareglobal: 'global v'
+  /datum/without: ERROR undefined variable /datum/without/var/v
+  /datum/likeatom: ERROR undefined variable /datum/likeatom/var/v
+  /obj/thing: 'obj v'
+  /obj/thing/sub: 'obj sub v'
+  /obj/shared: 'obj static v'
+  /mob/thing: 'mob v'
+  /image/thing: 'image v'
+  /mutable_appearance: ERROR undefined variable /var/v
+  /turf: 'turf v'
+  /turf/shared: 'turf v'
+  /area: 'area v'
+  list: ERROR undefined variable list/var/v
+  null: ERROR Cannot read null.v
+  text: ERROR Cannot read "text".v
+  number: ERROR Cannot read 7.v
+  world: ERROR undefined variable world/var/v
+pass 2 /proc/get_one
+  /datum/base: ERROR undefined variable /datum/base/var/one
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/one
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/one
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/one
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/one
+  /datum/base/one: 11
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/one
+  /datum/base/three: 33
+  /datum/other: 'other one'
+  /datum/shared: 44
+  /datum/shared/sub: 44
+  /datum/sharedone: 'static one'
+  /datum/sharedone/sub: 'static one'
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/one
+  /datum/without: ERROR undefined variable /datum/without/var/one
+  /datum/likeatom: ERROR undefined variable /datum/likeatom/var/one
+  /obj/thing: 'obj one'
+  /obj/thing/sub: 'obj one'
+  /obj/shared: ERROR undefined variable /obj/shared/var/one
+  /mob/thing: ERROR undefined variable /mob/thing/var/one
+  /image/thing: ERROR undefined variable /var/one
+  /mutable_appearance: ERROR undefined variable /var/one
+  /turf: ERROR undefined variable /turf/var/one
+  /turf/shared: 'turf static one'
+  /area: ERROR undefined variable /area/var/one
+  list: ERROR undefined variable list/var/one
+  null: ERROR Cannot read null.one
+  text: ERROR Cannot read "text".one
+  number: ERROR Cannot read 7.one
+  world: ERROR undefined variable world/var/one
+pass 2 /proc/get_two
+  /datum/base: ERROR undefined variable /datum/base/var/two
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/two
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/two
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/two
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/two
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/two
+  /datum/base/two: 22
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/two
+  /datum/other: ERROR undefined variable /datum/other/var/two
+  /datum/shared: ERROR undefined variable /datum/shared/var/two
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/two
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/two
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/two
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/two
+  /datum/without: ERROR undefined variable /datum/without/var/two
+  /datum/likeatom: ERROR undefined variable /datum/likeatom/var/two
+  /obj/thing: ERROR undefined variable /obj/thing/var/two
+  /obj/thing/sub: ERROR undefined variable /obj/thing/sub/var/two
+  /obj/shared: ERROR undefined variable /obj/shared/var/two
+  /mob/thing: ERROR undefined variable /mob/thing/var/two
+  /image/thing: ERROR undefined variable /var/two
+  /mutable_appearance: ERROR undefined variable /var/two
+  /turf: ERROR undefined variable /turf/var/two
+  /turf/shared: ERROR undefined variable /turf/shared/var/two
+  /area: ERROR undefined variable /area/var/two
+  list: ERROR undefined variable list/var/two
+  null: ERROR Cannot read null.two
+  text: ERROR Cannot read "text".two
+  number: ERROR Cannot read 7.two
+  world: ERROR undefined variable world/var/two
+pass 2 /proc/get_loc
+  /datum/base: ERROR undefined variable /datum/base/var/loc
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/loc
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/loc
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/loc
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/loc
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/loc
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/loc
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/loc
+  /datum/other: ERROR undefined variable /datum/other/var/loc
+  /datum/shared: ERROR undefined variable /datum/shared/var/loc
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/loc
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/loc
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/loc
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/loc
+  /datum/without: ERROR undefined variable /datum/without/var/loc
+  /datum/likeatom: 'a loc'
+  /obj/thing: turf /turf
+  /obj/thing/sub: a /obj/thing
+  /obj/shared: turf /turf
+  /mob/thing: turf /turf
+  /image/thing: null
+  /mutable_appearance: null
+  /turf: area
+  /turf/shared: area
+  /area: null
+  list: ERROR undefined variable list/var/loc
+  null: ERROR Cannot read null.loc
+  text: ERROR Cannot read "text".loc
+  number: ERROR Cannot read 7.loc
+  world: ERROR undefined variable world/var/loc
+pass 2 /proc/get_x
+  /datum/base: ERROR undefined variable /datum/base/var/x
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/x
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/x
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/x
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/x
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/x
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/x
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/x
+  /datum/other: ERROR undefined variable /datum/other/var/x
+  /datum/shared: ERROR undefined variable /datum/shared/var/x
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/x
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/x
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/x
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/x
+  /datum/without: ERROR undefined variable /datum/without/var/x
+  /datum/likeatom: 'an x'
+  /obj/thing: 1
+  /obj/thing/sub: 0
+  /obj/shared: 2
+  /mob/thing: 2
+  /image/thing: 0
+  /mutable_appearance: 0
+  /turf: 1
+  /turf/shared: 3
+  /area: 1
+  list: ERROR undefined variable list/var/x
+  null: ERROR Cannot read null.x
+  text: ERROR Cannot read "text".x
+  number: ERROR Cannot read 7.x
+  world: ERROR undefined variable world/var/x
+pass 2 /proc/get_y
+  /datum/base: ERROR undefined variable /datum/base/var/y
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/y
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/y
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/y
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/y
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/y
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/y
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/y
+  /datum/other: ERROR undefined variable /datum/other/var/y
+  /datum/shared: ERROR undefined variable /datum/shared/var/y
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/y
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/y
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/y
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/y
+  /datum/without: ERROR undefined variable /datum/without/var/y
+  /datum/likeatom: 0
+  /obj/thing: 1
+  /obj/thing/sub: 0
+  /obj/shared: 1
+  /mob/thing: 1
+  /image/thing: 0
+  /mutable_appearance: 0
+  /turf: 1
+  /turf/shared: 3
+  /area: 1
+  list: ERROR undefined variable list/var/y
+  null: ERROR Cannot read null.y
+  text: ERROR Cannot read "text".y
+  number: ERROR Cannot read 7.y
+  world: ERROR undefined variable world/var/y
+pass 2 /proc/get_color
+  /datum/base: ERROR undefined variable /datum/base/var/color
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/color
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/color
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/color
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/color
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/color
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/color
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/color
+  /datum/other: ERROR undefined variable /datum/other/var/color
+  /datum/shared: ERROR undefined variable /datum/shared/var/color
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/color
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/color
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/color
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/color
+  /datum/without: ERROR undefined variable /datum/without/var/color
+  /datum/likeatom: 'a color'
+  /obj/thing: '#ff0000'
+  /obj/thing/sub: '#ff0000'
+  /obj/shared: null
+  /mob/thing: null
+  /image/thing: null
+  /mutable_appearance: null
+  /turf: null
+  /turf/shared: null
+  /area: null
+  list: ERROR undefined variable list/var/color
+  null: ERROR Cannot read null.color
+  text: ERROR Cannot read "text".color
+  number: ERROR Cannot read 7.color
+  world: ERROR undefined variable world/var/color
+pass 2 /proc/get_transform
+  /datum/base: ERROR undefined variable /datum/base/var/transform
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/transform
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/transform
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/transform
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/transform
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/transform
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/transform
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/transform
+  /datum/other: ERROR undefined variable /datum/other/var/transform
+  /datum/shared: ERROR undefined variable /datum/shared/var/transform
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/transform
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/transform
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/transform
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/transform
+  /datum/without: ERROR undefined variable /datum/without/var/transform
+  /datum/likeatom: 'a transform'
+  /obj/thing: matrix(1,0,0,0,1,0)
+  /obj/thing/sub: matrix(1,0,0,0,1,0)
+  /obj/shared: matrix(1,0,0,0,1,0)
+  /mob/thing: matrix(1,0,0,0,1,0)
+  /image/thing: matrix(1,0,0,0,1,0)
+  /mutable_appearance: matrix(1,0,0,0,1,0)
+  /turf: matrix(1,0,0,0,1,0)
+  /turf/shared: matrix(1,0,0,0,1,0)
+  /area: matrix(1,0,0,0,1,0)
+  list: ERROR undefined variable list/var/transform
+  null: ERROR Cannot read null.transform
+  text: ERROR Cannot read "text".transform
+  number: ERROR Cannot read 7.transform
+  world: ERROR undefined variable world/var/transform
+pass 2 /proc/get_overlays
+  /datum/base: ERROR undefined variable /datum/base/var/overlays
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/overlays
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/overlays
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/overlays
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/overlays
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/overlays
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/overlays
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/overlays
+  /datum/other: ERROR undefined variable /datum/other/var/overlays
+  /datum/shared: ERROR undefined variable /datum/shared/var/overlays
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/overlays
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/overlays
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/overlays
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/overlays
+  /datum/without: ERROR undefined variable /datum/without/var/overlays
+  /datum/likeatom: 'some overlays'
+  /obj/thing: list(0)
+  /obj/thing/sub: list(0)
+  /obj/shared: list(0)
+  /mob/thing: list(0)
+  /image/thing: list(0)
+  /mutable_appearance: list(0)
+  /turf: list(0)
+  /turf/shared: list(0)
+  /area: list(0)
+  list: ERROR undefined variable list/var/overlays
+  null: ERROR Cannot read null.overlays
+  text: ERROR Cannot read "text".overlays
+  number: ERROR Cannot read 7.overlays
+  world: ERROR undefined variable world/var/overlays
+pass 2 /proc/get_underlays
+  /datum/base: ERROR undefined variable /datum/base/var/underlays
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/underlays
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/underlays
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/underlays
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/underlays
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/underlays
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/underlays
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/underlays
+  /datum/other: ERROR undefined variable /datum/other/var/underlays
+  /datum/shared: ERROR undefined variable /datum/shared/var/underlays
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/underlays
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/underlays
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/underlays
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/underlays
+  /datum/without: ERROR undefined variable /datum/without/var/underlays
+  /datum/likeatom: null
+  /obj/thing: list(0)
+  /obj/thing/sub: list(0)
+  /obj/shared: list(0)
+  /mob/thing: list(0)
+  /image/thing: list(0)
+  /mutable_appearance: list(0)
+  /turf: list(0)
+  /turf/shared: list(0)
+  /area: list(0)
+  list: ERROR undefined variable list/var/underlays
+  null: ERROR Cannot read null.underlays
+  text: ERROR Cannot read "text".underlays
+  number: ERROR Cannot read 7.underlays
+  world: ERROR undefined variable world/var/underlays
+pass 2 /proc/get_contents
+  /datum/base: ERROR undefined variable /datum/base/var/contents
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/contents
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/contents
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/contents
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/contents
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/contents
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/contents
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/contents
+  /datum/other: ERROR undefined variable /datum/other/var/contents
+  /datum/shared: ERROR undefined variable /datum/shared/var/contents
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/contents
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/contents
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/contents
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/contents
+  /datum/without: ERROR undefined variable /datum/without/var/contents
+  /datum/likeatom: 'contents'
+  /obj/thing: list(1)
+  /obj/thing/sub: list(0)
+  /obj/shared: list(0)
+  /mob/thing: list(0)
+  /image/thing: list(0)
+  /mutable_appearance: list(0)
+  /turf: list(1)
+  /turf/shared: list(0)
+  /area: list(12)
+  list: ERROR undefined variable list/var/contents
+  null: ERROR Cannot read null.contents
+  text: ERROR Cannot read "text".contents
+  number: ERROR Cannot read 7.contents
+  world: list(14)
+pass 2 /proc/get_vis
+  /datum/base: ERROR undefined variable /datum/base/var/vis_contents
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/vis_contents
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/vis_contents
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/vis_contents
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/vis_contents
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/vis_contents
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/vis_contents
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/vis_contents
+  /datum/other: ERROR undefined variable /datum/other/var/vis_contents
+  /datum/shared: ERROR undefined variable /datum/shared/var/vis_contents
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/vis_contents
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/vis_contents
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/vis_contents
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/vis_contents
+  /datum/without: ERROR undefined variable /datum/without/var/vis_contents
+  /datum/likeatom: null
+  /obj/thing: list(0)
+  /obj/thing/sub: list(0)
+  /obj/shared: list(0)
+  /mob/thing: list(0)
+  /image/thing: list(0)
+  /mutable_appearance: list(0)
+  /turf: list(0)
+  /turf/shared: list(0)
+  list: ERROR undefined variable list/var/vis_contents
+  null: ERROR Cannot read null.vis_contents
+  text: ERROR Cannot read "text".vis_contents
+  number: ERROR Cannot read 7.vis_contents
+  world: ERROR undefined variable world/var/vis_contents
+pass 2 /proc/get_filters
+  /datum/base: ERROR undefined variable /datum/base/var/filters
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/filters
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/filters
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/filters
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/filters
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/filters
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/filters
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/filters
+  /datum/other: ERROR undefined variable /datum/other/var/filters
+  /datum/shared: ERROR undefined variable /datum/shared/var/filters
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/filters
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/filters
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/filters
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/filters
+  /datum/without: ERROR undefined variable /datum/without/var/filters
+  /datum/likeatom: 'filters'
+  /obj/thing: list(0)
+  /obj/thing/sub: list(0)
+  /obj/shared: list(0)
+  /mob/thing: list(0)
+  /image/thing: list(0)
+  /mutable_appearance: list(0)
+  /turf: list(0)
+  /turf/shared: list(0)
+  /area: list(0)
+  list: ERROR undefined variable list/var/filters
+  null: ERROR Cannot read null.filters
+  text: ERROR Cannot read "text".filters
+  number: ERROR Cannot read 7.filters
+  world: ERROR undefined variable world/var/filters
+pass 2 /proc/get_type
+  /datum/base: path /datum/base
+  /datum/base/plain: path /datum/base/plain
+  /datum/base/plain/deeper: path /datum/base/plain/deeper
+  /datum/base/again: path /datum/base/again
+  /datum/base/again/twice: path /datum/base/again/twice
+  /datum/base/one: path /datum/base/one
+  /datum/base/two: path /datum/base/two
+  /datum/base/three: path /datum/base/three
+  /datum/other: path /datum/other
+  /datum/shared: path /datum/shared
+  /datum/shared/sub: path /datum/shared/sub
+  /datum/sharedone: path /datum/sharedone
+  /datum/sharedone/sub: path /datum/sharedone/sub
+  /datum/shareglobal: path /datum/shareglobal
+  /datum/without: path /datum/without
+  /datum/likeatom: path /datum/likeatom
+  /obj/thing: path /obj/thing
+  /obj/thing/sub: path /obj/thing/sub
+  /obj/shared: path /obj/shared
+  /mob/thing: path /mob/thing
+  /image/thing: path /image/thing
+  /mutable_appearance: path /mutable_appearance
+  /turf: path /turf
+  /turf/shared: path /turf/shared
+  /area: path /area
+  list: path /list
+  null: ERROR Cannot read null.type
+  text: ERROR Cannot read "text".type
+  number: ERROR Cannot read 7.type
+  world: ERROR undefined variable world/var/type
+pass 2 /proc/get_parent_type
+  /datum/base: path /datum
+  /datum/base/plain: path /datum/base
+  /datum/base/plain/deeper: path /datum/base/plain
+  /datum/base/again: path /datum/base
+  /datum/base/again/twice: path /datum/base/again
+  /datum/base/one: path /datum/base
+  /datum/base/two: path /datum/base
+  /datum/base/three: path /datum/base
+  /datum/other: path /datum
+  /datum/shared: path /datum
+  /datum/shared/sub: path /datum/shared
+  /datum/sharedone: path /datum
+  /datum/sharedone/sub: path /datum/sharedone
+  /datum/shareglobal: path /datum
+  /datum/without: path /datum
+  /datum/likeatom: path /datum
+  /obj/thing: path /obj
+  /obj/thing/sub: path /obj/thing
+  /obj/shared: path /obj
+  /mob/thing: path /mob
+  /image/thing: path /image
+  /mutable_appearance: path /image
+  /turf: path /atom
+  /turf/shared: path /turf
+  /area: path /atom
+  list: null
+  null: ERROR Cannot read null.parent_type
+  text: ERROR Cannot read "text".parent_type
+  number: ERROR Cannot read 7.parent_type
+  world: ERROR undefined variable world/var/parent_type
+pass 2 /proc/read_dir
+  /datum/base: ERROR undefined variable /datum/base/var/dir
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/dir
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/dir
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/dir
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/dir
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/dir
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/dir
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/dir
+  /datum/other: ERROR undefined variable /datum/other/var/dir
+  /datum/shared: ERROR undefined variable /datum/shared/var/dir
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/dir
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/dir
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/dir
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/dir
+  /datum/without: ERROR undefined variable /datum/without/var/dir
+  /datum/likeatom: 3
+  /obj/thing: 2
+  /obj/thing/sub: 2
+  /obj/shared: 2
+  /mob/thing: 2
+  /image/thing: 2
+  /mutable_appearance: 2
+  /turf: 2
+  /turf/shared: 2
+  /area: 2
+  list: ERROR undefined variable list/var/dir
+  null: ERROR Cannot read null.dir
+  text: ERROR Cannot read "text".dir
+  number: ERROR Cannot read 7.dir
+  world: ERROR undefined variable world/var/dir
+pass 2 /proc/get_alpha
+  /datum/base: ERROR undefined variable /datum/base/var/alpha
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/alpha
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/alpha
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/alpha
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/alpha
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/alpha
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/alpha
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/alpha
+  /datum/other: ERROR undefined variable /datum/other/var/alpha
+  /datum/shared: ERROR undefined variable /datum/shared/var/alpha
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/alpha
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/alpha
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/alpha
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/alpha
+  /datum/without: ERROR undefined variable /datum/without/var/alpha
+  /datum/likeatom: 1000
+  /obj/thing: 255
+  /obj/thing/sub: 255
+  /obj/shared: 255
+  /mob/thing: 255
+  /image/thing: 255
+  /mutable_appearance: 255
+  /turf: 255
+  /turf/shared: 255
+  /area: 255
+  list: ERROR undefined variable list/var/alpha
+  null: ERROR Cannot read null.alpha
+  text: ERROR Cannot read "text".alpha
+  number: ERROR Cannot read 7.alpha
+  world: ERROR undefined variable world/var/alpha
+pass 2 /proc/get_icon
+  /datum/base: ERROR undefined variable /datum/base/var/icon
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/icon
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/icon
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/icon
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/icon
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/icon
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/icon
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/icon
+  /datum/other: ERROR undefined variable /datum/other/var/icon
+  /datum/shared: ERROR undefined variable /datum/shared/var/icon
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/icon
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/icon
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/icon
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/icon
+  /datum/without: ERROR undefined variable /datum/without/var/icon
+  /datum/likeatom: 5
+  /obj/thing: null
+  /obj/thing/sub: null
+  /obj/shared: null
+  /mob/thing: null
+  /image/thing: null
+  /mutable_appearance: null
+  /turf: null
+  /turf/shared: null
+  /area: null
+  list: ERROR undefined variable list/var/icon
+  null: ERROR Cannot read null.icon
+  text: ERROR Cannot read "text".icon
+  number: ERROR Cannot read 7.icon
+  world: ERROR undefined variable world/var/icon
+pass 2 /proc/get_pixel_x
+  /datum/base: ERROR undefined variable /datum/base/var/pixel_x
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/pixel_x
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/pixel_x
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/pixel_x
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/pixel_x
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/pixel_x
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/pixel_x
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/pixel_x
+  /datum/other: ERROR undefined variable /datum/other/var/pixel_x
+  /datum/shared: ERROR undefined variable /datum/shared/var/pixel_x
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/pixel_x
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/pixel_x
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/pixel_x
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/pixel_x
+  /datum/without: ERROR undefined variable /datum/without/var/pixel_x
+  /datum/likeatom: 1.5
+  /obj/thing: 0
+  /obj/thing/sub: 0
+  /obj/shared: 0
+  /mob/thing: 0
+  /image/thing: 0
+  /mutable_appearance: 0
+  /turf: 0
+  /turf/shared: 0
+  /area: 0
+  list: ERROR undefined variable list/var/pixel_x
+  null: ERROR Cannot read null.pixel_x
+  text: ERROR Cannot read "text".pixel_x
+  number: ERROR Cannot read 7.pixel_x
+  world: ERROR undefined variable world/var/pixel_x
+pass 2 /proc/get_len
+  /datum/base: ERROR undefined variable /datum/base/var/len
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/len
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/len
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/len
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/len
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/len
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/len
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/len
+  /datum/other: ERROR undefined variable /datum/other/var/len
+  /datum/shared: ERROR undefined variable /datum/shared/var/len
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/len
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/len
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/len
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/len
+  /datum/without: ERROR undefined variable /datum/without/var/len
+  /datum/likeatom: 'a len'
+  /obj/thing: ERROR undefined variable /obj/thing/var/len
+  /obj/thing/sub: ERROR undefined variable /obj/thing/sub/var/len
+  /obj/shared: ERROR undefined variable /obj/shared/var/len
+  /mob/thing: ERROR undefined variable /mob/thing/var/len
+  /image/thing: ERROR undefined variable /var/len
+  /mutable_appearance: ERROR undefined variable /var/len
+  /turf: ERROR undefined variable /turf/var/len
+  /turf/shared: ERROR undefined variable /turf/shared/var/len
+  /area: ERROR undefined variable /area/var/len
+  list: 2
+  null: ERROR Cannot read null.len
+  text: ERROR Cannot read "text".len
+  number: ERROR Cannot read 7.len
+  world: ERROR undefined variable world/var/len
+pass 2 /proc/get_density
+  /datum/base: ERROR undefined variable /datum/base/var/density
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/density
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/density
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/density
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/density
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/density
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/density
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/density
+  /datum/other: ERROR undefined variable /datum/other/var/density
+  /datum/shared: ERROR undefined variable /datum/shared/var/density
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/density
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/density
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/density
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/density
+  /datum/without: ERROR undefined variable /datum/without/var/density
+  /datum/likeatom: 'dense'
+  /obj/thing: 0
+  /obj/thing/sub: 0
+  /obj/shared: 0
+  /mob/thing: 1
+  /image/thing: 0
+  /mutable_appearance: 0
+  /turf: 0
+  /turf/shared: 0
+  /area: 0
+  list: ERROR undefined variable list/var/density
+  null: ERROR Cannot read null.density
+  text: ERROR Cannot read "text".density
+  number: ERROR Cannot read 7.density
+  world: ERROR undefined variable world/var/density
+pass 2 /proc/get_name
+  /datum/base: ERROR undefined variable /datum/base/var/name
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/name
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/name
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/name
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/name
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/name
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/name
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/name
+  /datum/other: ERROR undefined variable /datum/other/var/name
+  /datum/shared: ERROR undefined variable /datum/shared/var/name
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/name
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/name
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/name
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/name
+  /datum/without: ERROR undefined variable /datum/without/var/name
+  /datum/likeatom: 9
+  /obj/thing: 'thing'
+  /obj/thing/sub: 'sub'
+  /obj/shared: 'shared'
+  /mob/thing: 'thing'
+  /image/thing: null
+  /mutable_appearance: null
+  /turf: 'turf'
+  /turf/shared: 'shared'
+  /area: 'area'
+  list: ERROR undefined variable list/var/name
+  null: ERROR Cannot read null.name
+  text: ERROR Cannot read "text".name
+  number: ERROR Cannot read 7.name
+  world: 'varsites'
+pass 2 /proc/get_desc
+  /datum/base: ERROR undefined variable /datum/base/var/desc
+  /datum/base/plain: ERROR undefined variable /datum/base/plain/var/desc
+  /datum/base/plain/deeper: ERROR undefined variable /datum/base/plain/deeper/var/desc
+  /datum/base/again: ERROR undefined variable /datum/base/again/var/desc
+  /datum/base/again/twice: ERROR undefined variable /datum/base/again/twice/var/desc
+  /datum/base/one: ERROR undefined variable /datum/base/one/var/desc
+  /datum/base/two: ERROR undefined variable /datum/base/two/var/desc
+  /datum/base/three: ERROR undefined variable /datum/base/three/var/desc
+  /datum/other: ERROR undefined variable /datum/other/var/desc
+  /datum/shared: ERROR undefined variable /datum/shared/var/desc
+  /datum/shared/sub: ERROR undefined variable /datum/shared/sub/var/desc
+  /datum/sharedone: ERROR undefined variable /datum/sharedone/var/desc
+  /datum/sharedone/sub: ERROR undefined variable /datum/sharedone/sub/var/desc
+  /datum/shareglobal: ERROR undefined variable /datum/shareglobal/var/desc
+  /datum/without: ERROR undefined variable /datum/without/var/desc
+  /datum/likeatom: 8
+  /obj/thing: null
+  /obj/thing/sub: null
+  /obj/shared: null
+  /mob/thing: null
+  /image/thing: null
+  /mutable_appearance: null
+  /turf: null
+  /turf/shared: null
+  /area: null
+  list: ERROR undefined variable list/var/desc
+  null: ERROR Cannot read null.desc
+  text: ERROR Cannot read "text".desc
+  number: ERROR Cannot read 7.desc
+  world: ERROR undefined variable world/var/desc
+pass 2 /proc/get_tag
+  /datum/base: null
+  /datum/base/plain: null
+  /datum/base/plain/deeper: null
+  /datum/base/again: null
+  /datum/base/again/twice: null
+  /datum/base/one: null
+  /datum/base/two: null
+  /datum/base/three: null
+  /datum/other: null
+  /datum/shared: null
+  /datum/shared/sub: null
+  /datum/sharedone: null
+  /datum/sharedone/sub: null
+  /datum/shareglobal: null
+  /datum/without: null
+  /datum/likeatom: null
+  /obj/thing: null
+  /obj/thing/sub: null
+  /obj/shared: null
+  /mob/thing: null
+  /image/thing: null
+  /mutable_appearance: null
+  /turf: null
+  /turf/shared: null
+  /area: null
+  list: null
+  null: ERROR Cannot read null.tag
+  text: ERROR Cannot read "text".tag
+  number: ERROR Cannot read 7.tag
+  world: ERROR undefined variable world/var/tag
+  path: 1
+  path: 'again'
+  path: null
+  path: null
+  path: null
+  path: null
+  path: null
+  path: null
+  path: null
+  path: path /datum/base
+  path: path /datum/base/again
+  path: path /datum/without
+  path: path /datum
+  path: path /datum/base
+  path: path /datum
+  path: null
+  path: null
+  path: null
+  /obj/thing: 0
+  /obj/thing/sub: 0
+  /obj/shared: 0
+  /mob/thing: 0
+group
+  /mob/thing: list(0)
+  /datum/likeatom: 'a group'
+writes
+/proc/set_v
+  /datum/base = 2.5: 2.5
+  /datum/base/plain = 2.5: 2.5
+  /datum/base/plain/deeper = 2.5: 2.5
+  /datum/base/again = 2.5: 2.5
+  /datum/base/again/twice = 2.5: 2.5
+  /datum/base/one = 2.5: 2.5
+  /datum/base/two = 2.5: 2.5
+  /datum/base/three = 2.5: 2.5
+  /datum/other = 2.5: 2.5
+  /datum/shared = 2.5: 2.5
+  /datum/shared/sub = 2.5: 2.5
+  /datum/sharedone = 2.5: 2.5
+  /datum/sharedone/sub = 2.5: 2.5
+  /datum/shareglobal = 2.5: 2.5
+  /datum/without = 2.5: ERROR Undefined variable /datum/without/var/v
+
+  /datum/likeatom = 2.5: ERROR Undefined variable /datum/likeatom/var/v
+
+  /obj/thing = 2.5: 2.5
+  /obj/thing/sub = 2.5: 2.5
+  /obj/shared = 2.5: 2.5
+  /mob/thing = 2.5: 2.5
+  /image/thing = 2.5: 2.5
+  /mutable_appearance = 2.5: ERROR Undefined variable /var/v
+
+  /turf = 2.5: 2.5
+  /turf/shared = 2.5: 2.5
+  /area = 2.5: 2.5
+  list = 2.5: ERROR undefined variable list/var/v
+  null = 2.5: ERROR Cannot modify null.v.
+  text = 2.5: ERROR Cannot modify text.v.
+  number = 2.5: ERROR Cannot modify null.v.
+/proc/set_v
+  /datum/base = 'txt': 'txt'
+  /datum/base/plain = 'txt': 'txt'
+  /datum/base/plain/deeper = 'txt': 'txt'
+  /datum/base/again = 'txt': 'txt'
+  /datum/base/again/twice = 'txt': 'txt'
+  /datum/base/one = 'txt': 'txt'
+  /datum/base/two = 'txt': 'txt'
+  /datum/base/three = 'txt': 'txt'
+  /datum/other = 'txt': 'txt'
+  /datum/shared = 'txt': 'txt'
+  /datum/shared/sub = 'txt': 'txt'
+  /datum/sharedone = 'txt': 'txt'
+  /datum/sharedone/sub = 'txt': 'txt'
+  /datum/shareglobal = 'txt': 'txt'
+  /datum/without = 'txt': ERROR Undefined variable /datum/without/var/v
+
+  /datum/likeatom = 'txt': ERROR Undefined variable /datum/likeatom/var/v
+
+  /obj/thing = 'txt': 'txt'
+  /obj/thing/sub = 'txt': 'txt'
+  /obj/shared = 'txt': 'txt'
+  /mob/thing = 'txt': 'txt'
+  /image/thing = 'txt': 'txt'
+  /mutable_appearance = 'txt': ERROR Undefined variable /var/v
+
+  /turf = 'txt': 'txt'
+  /turf/shared = 'txt': 'txt'
+  /area = 'txt': 'txt'
+  list = 'txt': ERROR undefined variable list/var/v
+  null = 'txt': ERROR Cannot modify null.v.
+  text = 'txt': ERROR Cannot modify text.v.
+  number = 'txt': ERROR Cannot modify null.v.
+/proc/set_v
+  /datum/base = null: null
+  /datum/base/plain = null: null
+  /datum/base/plain/deeper = null: null
+  /datum/base/again = null: null
+  /datum/base/again/twice = null: null
+  /datum/base/one = null: null
+  /datum/base/two = null: null
+  /datum/base/three = null: null
+  /datum/other = null: null
+  /datum/shared = null: null
+  /datum/shared/sub = null: null
+  /datum/sharedone = null: null
+  /datum/sharedone/sub = null: null
+  /datum/shareglobal = null: null
+  /datum/without = null: ERROR Undefined variable /datum/without/var/v
+
+  /datum/likeatom = null: ERROR Undefined variable /datum/likeatom/var/v
+
+  /obj/thing = null: null
+  /obj/thing/sub = null: null
+  /obj/shared = null: null
+  /mob/thing = null: null
+  /image/thing = null: null
+  /mutable_appearance = null: ERROR Undefined variable /var/v
+
+  /turf = null: null
+  /turf/shared = null: null
+  /area = null: null
+  list = null: ERROR undefined variable list/var/v
+  null = null: ERROR Cannot modify null.v.
+  text = null: ERROR Cannot modify text.v.
+  number = null: ERROR Cannot modify null.v.
+/proc/set_v
+  /datum/base = 300: 300
+  /datum/base/plain = 300: 300
+  /datum/base/plain/deeper = 300: 300
+  /datum/base/again = 300: 300
+  /datum/base/again/twice = 300: 300
+  /datum/base/one = 300: 300
+  /datum/base/two = 300: 300
+  /datum/base/three = 300: 300
+  /datum/other = 300: 300
+  /datum/shared = 300: 300
+  /datum/shared/sub = 300: 300
+  /datum/sharedone = 300: 300
+  /datum/sharedone/sub = 300: 300
+  /datum/shareglobal = 300: 300
+  /datum/without = 300: ERROR Undefined variable /datum/without/var/v
+
+  /datum/likeatom = 300: ERROR Undefined variable /datum/likeatom/var/v
+
+  /obj/thing = 300: 300
+  /obj/thing/sub = 300: 300
+  /obj/shared = 300: 300
+  /mob/thing = 300: 300
+  /image/thing = 300: 300
+  /mutable_appearance = 300: ERROR Undefined variable /var/v
+
+  /turf = 300: 300
+  /turf/shared = 300: 300
+  /area = 300: 300
+  list = 300: ERROR undefined variable list/var/v
+  null = 300: ERROR Cannot modify null.v.
+  text = 300: ERROR Cannot modify text.v.
+  number = 300: ERROR Cannot modify null.v.
+/proc/set_one
+  /datum/base = 2.5: ERROR Undefined variable /datum/base/var/one
+
+  /datum/base/plain = 2.5: ERROR Undefined variable /datum/base/plain/var/one
+
+  /datum/base/plain/deeper = 2.5: ERROR Undefined variable /datum/base/plain/deeper/var/one
+
+  /datum/base/again = 2.5: ERROR Undefined variable /datum/base/again/var/one
+
+  /datum/base/again/twice = 2.5: ERROR Undefined variable /datum/base/again/twice/var/one
+
+  /datum/base/one = 2.5: 2.5
+  /datum/base/two = 2.5: ERROR Undefined variable /datum/base/two/var/one
+
+  /datum/base/three = 2.5: 2.5
+  /datum/other = 2.5: 2.5
+  /datum/shared = 2.5: 2.5
+  /datum/shared/sub = 2.5: 2.5
+  /datum/sharedone = 2.5: 2.5
+  /datum/sharedone/sub = 2.5: 2.5
+  /datum/shareglobal = 2.5: ERROR Undefined variable /datum/shareglobal/var/one
+
+  /datum/without = 2.5: ERROR Undefined variable /datum/without/var/one
+
+  /datum/likeatom = 2.5: ERROR Undefined variable /datum/likeatom/var/one
+
+  /obj/thing = 2.5: 2.5
+  /obj/thing/sub = 2.5: 2.5
+  /obj/shared = 2.5: ERROR Undefined variable /obj/shared/var/one
+
+  /mob/thing = 2.5: ERROR Undefined variable /mob/thing/var/one
+
+  /image/thing = 2.5: ERROR Undefined variable /var/one
+
+  /mutable_appearance = 2.5: ERROR Undefined variable /var/one
+
+  /turf = 2.5: ERROR Undefined variable /turf/var/one
+
+  /turf/shared = 2.5: 2.5
+  /area = 2.5: ERROR Undefined variable /area/var/one
+
+  list = 2.5: ERROR undefined variable list/var/one
+  null = 2.5: ERROR Cannot modify null.one.
+  text = 2.5: ERROR Cannot modify text.one.
+  number = 2.5: ERROR Cannot modify null.one.
+/proc/set_one
+  /datum/base = 'txt': ERROR Undefined variable /datum/base/var/one
+
+  /datum/base/plain = 'txt': ERROR Undefined variable /datum/base/plain/var/one
+
+  /datum/base/plain/deeper = 'txt': ERROR Undefined variable /datum/base/plain/deeper/var/one
+
+  /datum/base/again = 'txt': ERROR Undefined variable /datum/base/again/var/one
+
+  /datum/base/again/twice = 'txt': ERROR Undefined variable /datum/base/again/twice/var/one
+
+  /datum/base/one = 'txt': 'txt'
+  /datum/base/two = 'txt': ERROR Undefined variable /datum/base/two/var/one
+
+  /datum/base/three = 'txt': 'txt'
+  /datum/other = 'txt': 'txt'
+  /datum/shared = 'txt': 'txt'
+  /datum/shared/sub = 'txt': 'txt'
+  /datum/sharedone = 'txt': 'txt'
+  /datum/sharedone/sub = 'txt': 'txt'
+  /datum/shareglobal = 'txt': ERROR Undefined variable /datum/shareglobal/var/one
+
+  /datum/without = 'txt': ERROR Undefined variable /datum/without/var/one
+
+  /datum/likeatom = 'txt': ERROR Undefined variable /datum/likeatom/var/one
+
+  /obj/thing = 'txt': 'txt'
+  /obj/thing/sub = 'txt': 'txt'
+  /obj/shared = 'txt': ERROR Undefined variable /obj/shared/var/one
+
+  /mob/thing = 'txt': ERROR Undefined variable /mob/thing/var/one
+
+  /image/thing = 'txt': ERROR Undefined variable /var/one
+
+  /mutable_appearance = 'txt': ERROR Undefined variable /var/one
+
+  /turf = 'txt': ERROR Undefined variable /turf/var/one
+
+  /turf/shared = 'txt': 'txt'
+  /area = 'txt': ERROR Undefined variable /area/var/one
+
+  list = 'txt': ERROR undefined variable list/var/one
+  null = 'txt': ERROR Cannot modify null.one.
+  text = 'txt': ERROR Cannot modify text.one.
+  number = 'txt': ERROR Cannot modify null.one.
+/proc/set_one
+  /datum/base = null: ERROR Undefined variable /datum/base/var/one
+
+  /datum/base/plain = null: ERROR Undefined variable /datum/base/plain/var/one
+
+  /datum/base/plain/deeper = null: ERROR Undefined variable /datum/base/plain/deeper/var/one
+
+  /datum/base/again = null: ERROR Undefined variable /datum/base/again/var/one
+
+  /datum/base/again/twice = null: ERROR Undefined variable /datum/base/again/twice/var/one
+
+  /datum/base/one = null: null
+  /datum/base/two = null: ERROR Undefined variable /datum/base/two/var/one
+
+  /datum/base/three = null: null
+  /datum/other = null: null
+  /datum/shared = null: null
+  /datum/shared/sub = null: null
+  /datum/sharedone = null: null
+  /datum/sharedone/sub = null: null
+  /datum/shareglobal = null: ERROR Undefined variable /datum/shareglobal/var/one
+
+  /datum/without = null: ERROR Undefined variable /datum/without/var/one
+
+  /datum/likeatom = null: ERROR Undefined variable /datum/likeatom/var/one
+
+  /obj/thing = null: null
+  /obj/thing/sub = null: null
+  /obj/shared = null: ERROR Undefined variable /obj/shared/var/one
+
+  /mob/thing = null: ERROR Undefined variable /mob/thing/var/one
+
+  /image/thing = null: ERROR Undefined variable /var/one
+
+  /mutable_appearance = null: ERROR Undefined variable /var/one
+
+  /turf = null: ERROR Undefined variable /turf/var/one
+
+  /turf/shared = null: null
+  /area = null: ERROR Undefined variable /area/var/one
+
+  list = null: ERROR undefined variable list/var/one
+  null = null: ERROR Cannot modify null.one.
+  text = null: ERROR Cannot modify text.one.
+  number = null: ERROR Cannot modify null.one.
+/proc/set_one
+  /datum/base = 300: ERROR Undefined variable /datum/base/var/one
+
+  /datum/base/plain = 300: ERROR Undefined variable /datum/base/plain/var/one
+
+  /datum/base/plain/deeper = 300: ERROR Undefined variable /datum/base/plain/deeper/var/one
+
+  /datum/base/again = 300: ERROR Undefined variable /datum/base/again/var/one
+
+  /datum/base/again/twice = 300: ERROR Undefined variable /datum/base/again/twice/var/one
+
+  /datum/base/one = 300: 300
+  /datum/base/two = 300: ERROR Undefined variable /datum/base/two/var/one
+
+  /datum/base/three = 300: 300
+  /datum/other = 300: 300
+  /datum/shared = 300: 300
+  /datum/shared/sub = 300: 300
+  /datum/sharedone = 300: 300
+  /datum/sharedone/sub = 300: 300
+  /datum/shareglobal = 300: ERROR Undefined variable /datum/shareglobal/var/one
+
+  /datum/without = 300: ERROR Undefined variable /datum/without/var/one
+
+  /datum/likeatom = 300: ERROR Undefined variable /datum/likeatom/var/one
+
+  /obj/thing = 300: 300
+  /obj/thing/sub = 300: 300
+  /obj/shared = 300: ERROR Undefined variable /obj/shared/var/one
+
+  /mob/thing = 300: ERROR Undefined variable /mob/thing/var/one
+
+  /image/thing = 300: ERROR Undefined variable /var/one
+
+  /mutable_appearance = 300: ERROR Undefined variable /var/one
+
+  /turf = 300: ERROR Undefined variable /turf/var/one
+
+  /turf/shared = 300: 300
+  /area = 300: ERROR Undefined variable /area/var/one
+
+  list = 300: ERROR undefined variable list/var/one
+  null = 300: ERROR Cannot modify null.one.
+  text = 300: ERROR Cannot modify text.one.
+  number = 300: ERROR Cannot modify null.one.
+/proc/set_two
+  /datum/base = 2.5: ERROR Undefined variable /datum/base/var/two
+
+  /datum/base/plain = 2.5: ERROR Undefined variable /datum/base/plain/var/two
+
+  /datum/base/plain/deeper = 2.5: ERROR Undefined variable /datum/base/plain/deeper/var/two
+
+  /datum/base/again = 2.5: ERROR Undefined variable /datum/base/again/var/two
+
+  /datum/base/again/twice = 2.5: ERROR Undefined variable /datum/base/again/twice/var/two
+
+  /datum/base/one = 2.5: ERROR Undefined variable /datum/base/one/var/two
+
+  /datum/base/two = 2.5: 2.5
+  /datum/base/three = 2.5: ERROR Undefined variable /datum/base/three/var/two
+
+  /datum/other = 2.5: ERROR Undefined variable /datum/other/var/two
+
+  /datum/shared = 2.5: ERROR Undefined variable /datum/shared/var/two
+
+  /datum/shared/sub = 2.5: ERROR Undefined variable /datum/shared/sub/var/two
+
+  /datum/sharedone = 2.5: ERROR Undefined variable /datum/sharedone/var/two
+
+  /datum/sharedone/sub = 2.5: ERROR Undefined variable /datum/sharedone/sub/var/two
+
+  /datum/shareglobal = 2.5: ERROR Undefined variable /datum/shareglobal/var/two
+
+  /datum/without = 2.5: ERROR Undefined variable /datum/without/var/two
+
+  /datum/likeatom = 2.5: ERROR Undefined variable /datum/likeatom/var/two
+
+  /obj/thing = 2.5: ERROR Undefined variable /obj/thing/var/two
+
+  /obj/thing/sub = 2.5: ERROR Undefined variable /obj/thing/sub/var/two
+
+  /obj/shared = 2.5: ERROR Undefined variable /obj/shared/var/two
+
+  /mob/thing = 2.5: ERROR Undefined variable /mob/thing/var/two
+
+  /image/thing = 2.5: ERROR Undefined variable /var/two
+
+  /mutable_appearance = 2.5: ERROR Undefined variable /var/two
+
+  /turf = 2.5: ERROR Undefined variable /turf/var/two
+
+  /turf/shared = 2.5: ERROR Undefined variable /turf/shared/var/two
+
+  /area = 2.5: ERROR Undefined variable /area/var/two
+
+  list = 2.5: ERROR undefined variable list/var/two
+  null = 2.5: ERROR Cannot modify null.two.
+  text = 2.5: ERROR Cannot modify text.two.
+  number = 2.5: ERROR Cannot modify null.two.
+/proc/set_two
+  /datum/base = 'txt': ERROR Undefined variable /datum/base/var/two
+
+  /datum/base/plain = 'txt': ERROR Undefined variable /datum/base/plain/var/two
+
+  /datum/base/plain/deeper = 'txt': ERROR Undefined variable /datum/base/plain/deeper/var/two
+
+  /datum/base/again = 'txt': ERROR Undefined variable /datum/base/again/var/two
+
+  /datum/base/again/twice = 'txt': ERROR Undefined variable /datum/base/again/twice/var/two
+
+  /datum/base/one = 'txt': ERROR Undefined variable /datum/base/one/var/two
+
+  /datum/base/two = 'txt': 'txt'
+  /datum/base/three = 'txt': ERROR Undefined variable /datum/base/three/var/two
+
+  /datum/other = 'txt': ERROR Undefined variable /datum/other/var/two
+
+  /datum/shared = 'txt': ERROR Undefined variable /datum/shared/var/two
+
+  /datum/shared/sub = 'txt': ERROR Undefined variable /datum/shared/sub/var/two
+
+  /datum/sharedone = 'txt': ERROR Undefined variable /datum/sharedone/var/two
+
+  /datum/sharedone/sub = 'txt': ERROR Undefined variable /datum/sharedone/sub/var/two
+
+  /datum/shareglobal = 'txt': ERROR Undefined variable /datum/shareglobal/var/two
+
+  /datum/without = 'txt': ERROR Undefined variable /datum/without/var/two
+
+  /datum/likeatom = 'txt': ERROR Undefined variable /datum/likeatom/var/two
+
+  /obj/thing = 'txt': ERROR Undefined variable /obj/thing/var/two
+
+  /obj/thing/sub = 'txt': ERROR Undefined variable /obj/thing/sub/var/two
+
+  /obj/shared = 'txt': ERROR Undefined variable /obj/shared/var/two
+
+  /mob/thing = 'txt': ERROR Undefined variable /mob/thing/var/two
+
+  /image/thing = 'txt': ERROR Undefined variable /var/two
+
+  /mutable_appearance = 'txt': ERROR Undefined variable /var/two
+
+  /turf = 'txt': ERROR Undefined variable /turf/var/two
+
+  /turf/shared = 'txt': ERROR Undefined variable /turf/shared/var/two
+
+  /area = 'txt': ERROR Undefined variable /area/var/two
+
+  list = 'txt': ERROR undefined variable list/var/two
+  null = 'txt': ERROR Cannot modify null.two.
+  text = 'txt': ERROR Cannot modify text.two.
+  number = 'txt': ERROR Cannot modify null.two.
+/proc/set_two
+  /datum/base = null: ERROR Undefined variable /datum/base/var/two
+
+  /datum/base/plain = null: ERROR Undefined variable /datum/base/plain/var/two
+
+  /datum/base/plain/deeper = null: ERROR Undefined variable /datum/base/plain/deeper/var/two
+
+  /datum/base/again = null: ERROR Undefined variable /datum/base/again/var/two
+
+  /datum/base/again/twice = null: ERROR Undefined variable /datum/base/again/twice/var/two
+
+  /datum/base/one = null: ERROR Undefined variable /datum/base/one/var/two
+
+  /datum/base/two = null: null
+  /datum/base/three = null: ERROR Undefined variable /datum/base/three/var/two
+
+  /datum/other = null: ERROR Undefined variable /datum/other/var/two
+
+  /datum/shared = null: ERROR Undefined variable /datum/shared/var/two
+
+  /datum/shared/sub = null: ERROR Undefined variable /datum/shared/sub/var/two
+
+  /datum/sharedone = null: ERROR Undefined variable /datum/sharedone/var/two
+
+  /datum/sharedone/sub = null: ERROR Undefined variable /datum/sharedone/sub/var/two
+
+  /datum/shareglobal = null: ERROR Undefined variable /datum/shareglobal/var/two
+
+  /datum/without = null: ERROR Undefined variable /datum/without/var/two
+
+  /datum/likeatom = null: ERROR Undefined variable /datum/likeatom/var/two
+
+  /obj/thing = null: ERROR Undefined variable /obj/thing/var/two
+
+  /obj/thing/sub = null: ERROR Undefined variable /obj/thing/sub/var/two
+
+  /obj/shared = null: ERROR Undefined variable /obj/shared/var/two
+
+  /mob/thing = null: ERROR Undefined variable /mob/thing/var/two
+
+  /image/thing = null: ERROR Undefined variable /var/two
+
+  /mutable_appearance = null: ERROR Undefined variable /var/two
+
+  /turf = null: ERROR Undefined variable /turf/var/two
+
+  /turf/shared = null: ERROR Undefined variable /turf/shared/var/two
+
+  /area = null: ERROR Undefined variable /area/var/two
+
+  list = null: ERROR undefined variable list/var/two
+  null = null: ERROR Cannot modify null.two.
+  text = null: ERROR Cannot modify text.two.
+  number = null: ERROR Cannot modify null.two.
+/proc/set_two
+  /datum/base = 300: ERROR Undefined variable /datum/base/var/two
+
+  /datum/base/plain = 300: ERROR Undefined variable /datum/base/plain/var/two
+
+  /datum/base/plain/deeper = 300: ERROR Undefined variable /datum/base/plain/deeper/var/two
+
+  /datum/base/again = 300: ERROR Undefined variable /datum/base/again/var/two
+
+  /datum/base/again/twice = 300: ERROR Undefined variable /datum/base/again/twice/var/two
+
+  /datum/base/one = 300: ERROR Undefined variable /datum/base/one/var/two
+
+  /datum/base/two = 300: 300
+  /datum/base/three = 300: ERROR Undefined variable /datum/base/three/var/two
+
+  /datum/other = 300: ERROR Undefined variable /datum/other/var/two
+
+  /datum/shared = 300: ERROR Undefined variable /datum/shared/var/two
+
+  /datum/shared/sub = 300: ERROR Undefined variable /datum/shared/sub/var/two
+
+  /datum/sharedone = 300: ERROR Undefined variable /datum/sharedone/var/two
+
+  /datum/sharedone/sub = 300: ERROR Undefined variable /datum/sharedone/sub/var/two
+
+  /datum/shareglobal = 300: ERROR Undefined variable /datum/shareglobal/var/two
+
+  /datum/without = 300: ERROR Undefined variable /datum/without/var/two
+
+  /datum/likeatom = 300: ERROR Undefined variable /datum/likeatom/var/two
+
+  /obj/thing = 300: ERROR Undefined variable /obj/thing/var/two
+
+  /obj/thing/sub = 300: ERROR Undefined variable /obj/thing/sub/var/two
+
+  /obj/shared = 300: ERROR Undefined variable /obj/shared/var/two
+
+  /mob/thing = 300: ERROR Undefined variable /mob/thing/var/two
+
+  /image/thing = 300: ERROR Undefined variable /var/two
+
+  /mutable_appearance = 300: ERROR Undefined variable /var/two
+
+  /turf = 300: ERROR Undefined variable /turf/var/two
+
+  /turf/shared = 300: ERROR Undefined variable /turf/shared/var/two
+
+  /area = 300: ERROR Undefined variable /area/var/two
+
+  list = 300: ERROR undefined variable list/var/two
+  null = 300: ERROR Cannot modify null.two.
+  text = 300: ERROR Cannot modify text.two.
+  number = 300: ERROR Cannot modify null.two.
+/proc/set_color
+  /datum/base = 'txt': ERROR Undefined variable /datum/base/var/color
+
+  /datum/base/plain = 'txt': ERROR Undefined variable /datum/base/plain/var/color
+
+  /datum/base/plain/deeper = 'txt': ERROR Undefined variable /datum/base/plain/deeper/var/color
+
+  /datum/base/again = 'txt': ERROR Undefined variable /datum/base/again/var/color
+
+  /datum/base/again/twice = 'txt': ERROR Undefined variable /datum/base/again/twice/var/color
+
+  /datum/base/one = 'txt': ERROR Undefined variable /datum/base/one/var/color
+
+  /datum/base/two = 'txt': ERROR Undefined variable /datum/base/two/var/color
+
+  /datum/base/three = 'txt': ERROR Undefined variable /datum/base/three/var/color
+
+  /datum/other = 'txt': ERROR Undefined variable /datum/other/var/color
+
+  /datum/shared = 'txt': ERROR Undefined variable /datum/shared/var/color
+
+  /datum/shared/sub = 'txt': ERROR Undefined variable /datum/shared/sub/var/color
+
+  /datum/sharedone = 'txt': ERROR Undefined variable /datum/sharedone/var/color
+
+  /datum/sharedone/sub = 'txt': ERROR Undefined variable /datum/sharedone/sub/var/color
+
+  /datum/shareglobal = 'txt': ERROR Undefined variable /datum/shareglobal/var/color
+
+  /datum/without = 'txt': ERROR Undefined variable /datum/without/var/color
+
+  /datum/likeatom = 'txt': 'txt'
+  /obj/thing = 'txt': null
+  /obj/thing/sub = 'txt': null
+  /obj/shared = 'txt': null
+  /mob/thing = 'txt': null
+  /image/thing = 'txt': null
+  /mutable_appearance = 'txt': null
+  /turf = 'txt': null
+  /turf/shared = 'txt': null
+  /area = 'txt': null
+  list = 'txt': ERROR undefined variable list/var/color
+  null = 'txt': ERROR Cannot modify null.color.
+  text = 'txt': ERROR Cannot modify text.color.
+  number = 'txt': ERROR Cannot modify null.color.
+/proc/set_color
+  /datum/base = null: ERROR Undefined variable /datum/base/var/color
+
+  /datum/base/plain = null: ERROR Undefined variable /datum/base/plain/var/color
+
+  /datum/base/plain/deeper = null: ERROR Undefined variable /datum/base/plain/deeper/var/color
+
+  /datum/base/again = null: ERROR Undefined variable /datum/base/again/var/color
+
+  /datum/base/again/twice = null: ERROR Undefined variable /datum/base/again/twice/var/color
+
+  /datum/base/one = null: ERROR Undefined variable /datum/base/one/var/color
+
+  /datum/base/two = null: ERROR Undefined variable /datum/base/two/var/color
+
+  /datum/base/three = null: ERROR Undefined variable /datum/base/three/var/color
+
+  /datum/other = null: ERROR Undefined variable /datum/other/var/color
+
+  /datum/shared = null: ERROR Undefined variable /datum/shared/var/color
+
+  /datum/shared/sub = null: ERROR Undefined variable /datum/shared/sub/var/color
+
+  /datum/sharedone = null: ERROR Undefined variable /datum/sharedone/var/color
+
+  /datum/sharedone/sub = null: ERROR Undefined variable /datum/sharedone/sub/var/color
+
+  /datum/shareglobal = null: ERROR Undefined variable /datum/shareglobal/var/color
+
+  /datum/without = null: ERROR Undefined variable /datum/without/var/color
+
+  /datum/likeatom = null: null
+  /obj/thing = null: null
+  /obj/thing/sub = null: null
+  /obj/shared = null: null
+  /mob/thing = null: null
+  /image/thing = null: null
+  /mutable_appearance = null: null
+  /turf = null: null
+  /turf/shared = null: null
+  /area = null: null
+  list = null: ERROR undefined variable list/var/color
+  null = null: ERROR Cannot modify null.color.
+  text = null: ERROR Cannot modify text.color.
+  number = null: ERROR Cannot modify null.color.
+/proc/set_dir
+  /datum/base = 2.5: ERROR Undefined variable /datum/base/var/dir
+
+  /datum/base/plain = 2.5: ERROR Undefined variable /datum/base/plain/var/dir
+
+  /datum/base/plain/deeper = 2.5: ERROR Undefined variable /datum/base/plain/deeper/var/dir
+
+  /datum/base/again = 2.5: ERROR Undefined variable /datum/base/again/var/dir
+
+  /datum/base/again/twice = 2.5: ERROR Undefined variable /datum/base/again/twice/var/dir
+
+  /datum/base/one = 2.5: ERROR Undefined variable /datum/base/one/var/dir
+
+  /datum/base/two = 2.5: ERROR Undefined variable /datum/base/two/var/dir
+
+  /datum/base/three = 2.5: ERROR Undefined variable /datum/base/three/var/dir
+
+  /datum/other = 2.5: ERROR Undefined variable /datum/other/var/dir
+
+  /datum/shared = 2.5: ERROR Undefined variable /datum/shared/var/dir
+
+  /datum/shared/sub = 2.5: ERROR Undefined variable /datum/shared/sub/var/dir
+
+  /datum/sharedone = 2.5: ERROR Undefined variable /datum/sharedone/var/dir
+
+  /datum/sharedone/sub = 2.5: ERROR Undefined variable /datum/sharedone/sub/var/dir
+
+  /datum/shareglobal = 2.5: ERROR Undefined variable /datum/shareglobal/var/dir
+
+  /datum/without = 2.5: ERROR Undefined variable /datum/without/var/dir
+
+  /datum/likeatom = 2.5: 2.5
+  /obj/thing = 2.5: 2
+  /obj/thing/sub = 2.5: 2
+  /obj/shared = 2.5: 2
+  /mob/thing = 2.5: 2
+  /image/thing = 2.5: 2
+  /mutable_appearance = 2.5: 2
+  /turf = 2.5: 2
+  /turf/shared = 2.5: 2
+  /area = 2.5: 2
+  list = 2.5: ERROR undefined variable list/var/dir
+  null = 2.5: ERROR Cannot modify null.dir.
+  text = 2.5: ERROR Cannot modify text.dir.
+  number = 2.5: ERROR Cannot modify null.dir.
+/proc/set_dir
+  /datum/base = 'txt': ERROR Undefined variable /datum/base/var/dir
+
+  /datum/base/plain = 'txt': ERROR Undefined variable /datum/base/plain/var/dir
+
+  /datum/base/plain/deeper = 'txt': ERROR Undefined variable /datum/base/plain/deeper/var/dir
+
+  /datum/base/again = 'txt': ERROR Undefined variable /datum/base/again/var/dir
+
+  /datum/base/again/twice = 'txt': ERROR Undefined variable /datum/base/again/twice/var/dir
+
+  /datum/base/one = 'txt': ERROR Undefined variable /datum/base/one/var/dir
+
+  /datum/base/two = 'txt': ERROR Undefined variable /datum/base/two/var/dir
+
+  /datum/base/three = 'txt': ERROR Undefined variable /datum/base/three/var/dir
+
+  /datum/other = 'txt': ERROR Undefined variable /datum/other/var/dir
+
+  /datum/shared = 'txt': ERROR Undefined variable /datum/shared/var/dir
+
+  /datum/shared/sub = 'txt': ERROR Undefined variable /datum/shared/sub/var/dir
+
+  /datum/sharedone = 'txt': ERROR Undefined variable /datum/sharedone/var/dir
+
+  /datum/sharedone/sub = 'txt': ERROR Undefined variable /datum/sharedone/sub/var/dir
+
+  /datum/shareglobal = 'txt': ERROR Undefined variable /datum/shareglobal/var/dir
+
+  /datum/without = 'txt': ERROR Undefined variable /datum/without/var/dir
+
+  /datum/likeatom = 'txt': 'txt'
+  /obj/thing = 'txt': 2
+  /obj/thing/sub = 'txt': 2
+  /obj/shared = 'txt': 2
+  /mob/thing = 'txt': 2
+  /image/thing = 'txt': 0
+  /mutable_appearance = 'txt': 0
+  /turf = 'txt': 0
+  /turf/shared = 'txt': 0
+  /area = 'txt': 0
+  list = 'txt': ERROR undefined variable list/var/dir
+  null = 'txt': ERROR Cannot modify null.dir.
+  text = 'txt': ERROR Cannot modify text.dir.
+  number = 'txt': ERROR Cannot modify null.dir.
+/proc/set_dir
+  /datum/base = null: ERROR Undefined variable /datum/base/var/dir
+
+  /datum/base/plain = null: ERROR Undefined variable /datum/base/plain/var/dir
+
+  /datum/base/plain/deeper = null: ERROR Undefined variable /datum/base/plain/deeper/var/dir
+
+  /datum/base/again = null: ERROR Undefined variable /datum/base/again/var/dir
+
+  /datum/base/again/twice = null: ERROR Undefined variable /datum/base/again/twice/var/dir
+
+  /datum/base/one = null: ERROR Undefined variable /datum/base/one/var/dir
+
+  /datum/base/two = null: ERROR Undefined variable /datum/base/two/var/dir
+
+  /datum/base/three = null: ERROR Undefined variable /datum/base/three/var/dir
+
+  /datum/other = null: ERROR Undefined variable /datum/other/var/dir
+
+  /datum/shared = null: ERROR Undefined variable /datum/shared/var/dir
+
+  /datum/shared/sub = null: ERROR Undefined variable /datum/shared/sub/var/dir
+
+  /datum/sharedone = null: ERROR Undefined variable /datum/sharedone/var/dir
+
+  /datum/sharedone/sub = null: ERROR Undefined variable /datum/sharedone/sub/var/dir
+
+  /datum/shareglobal = null: ERROR Undefined variable /datum/shareglobal/var/dir
+
+  /datum/without = null: ERROR Undefined variable /datum/without/var/dir
+
+  /datum/likeatom = null: null
+  /obj/thing = null: 2
+  /obj/thing/sub = null: 2
+  /obj/shared = null: 2
+  /mob/thing = null: 2
+  /image/thing = null: 0
+  /mutable_appearance = null: 0
+  /turf = null: 0
+  /turf/shared = null: 0
+  /area = null: 0
+  list = null: ERROR undefined variable list/var/dir
+  null = null: ERROR Cannot modify null.dir.
+  text = null: ERROR Cannot modify text.dir.
+  number = null: ERROR Cannot modify null.dir.
+/proc/set_dir
+  /datum/base = 300: ERROR Undefined variable /datum/base/var/dir
+
+  /datum/base/plain = 300: ERROR Undefined variable /datum/base/plain/var/dir
+
+  /datum/base/plain/deeper = 300: ERROR Undefined variable /datum/base/plain/deeper/var/dir
+
+  /datum/base/again = 300: ERROR Undefined variable /datum/base/again/var/dir
+
+  /datum/base/again/twice = 300: ERROR Undefined variable /datum/base/again/twice/var/dir
+
+  /datum/base/one = 300: ERROR Undefined variable /datum/base/one/var/dir
+
+  /datum/base/two = 300: ERROR Undefined variable /datum/base/two/var/dir
+
+  /datum/base/three = 300: ERROR Undefined variable /datum/base/three/var/dir
+
+  /datum/other = 300: ERROR Undefined variable /datum/other/var/dir
+
+  /datum/shared = 300: ERROR Undefined variable /datum/shared/var/dir
+
+  /datum/shared/sub = 300: ERROR Undefined variable /datum/shared/sub/var/dir
+
+  /datum/sharedone = 300: ERROR Undefined variable /datum/sharedone/var/dir
+
+  /datum/sharedone/sub = 300: ERROR Undefined variable /datum/sharedone/sub/var/dir
+
+  /datum/shareglobal = 300: ERROR Undefined variable /datum/shareglobal/var/dir
+
+  /datum/without = 300: ERROR Undefined variable /datum/without/var/dir
+
+  /datum/likeatom = 300: 300
+  /obj/thing = 300: 255
+  /obj/thing/sub = 300: 255
+  /obj/shared = 300: 255
+  /mob/thing = 300: 255
+  /image/thing = 300: 255
+  /mutable_appearance = 300: 127
+  /turf = 300: 44
+  /turf/shared = 300: 44
+  /area = 300: 44
+  list = 300: ERROR undefined variable list/var/dir
+  null = 300: ERROR Cannot modify null.dir.
+  text = 300: ERROR Cannot modify text.dir.
+  number = 300: ERROR Cannot modify null.dir.
+/proc/set_alpha
+  /datum/base = 2.5: ERROR Undefined variable /datum/base/var/alpha
+
+  /datum/base/plain = 2.5: ERROR Undefined variable /datum/base/plain/var/alpha
+
+  /datum/base/plain/deeper = 2.5: ERROR Undefined variable /datum/base/plain/deeper/var/alpha
+
+  /datum/base/again = 2.5: ERROR Undefined variable /datum/base/again/var/alpha
+
+  /datum/base/again/twice = 2.5: ERROR Undefined variable /datum/base/again/twice/var/alpha
+
+  /datum/base/one = 2.5: ERROR Undefined variable /datum/base/one/var/alpha
+
+  /datum/base/two = 2.5: ERROR Undefined variable /datum/base/two/var/alpha
+
+  /datum/base/three = 2.5: ERROR Undefined variable /datum/base/three/var/alpha
+
+  /datum/other = 2.5: ERROR Undefined variable /datum/other/var/alpha
+
+  /datum/shared = 2.5: ERROR Undefined variable /datum/shared/var/alpha
+
+  /datum/shared/sub = 2.5: ERROR Undefined variable /datum/shared/sub/var/alpha
+
+  /datum/sharedone = 2.5: ERROR Undefined variable /datum/sharedone/var/alpha
+
+  /datum/sharedone/sub = 2.5: ERROR Undefined variable /datum/sharedone/sub/var/alpha
+
+  /datum/shareglobal = 2.5: ERROR Undefined variable /datum/shareglobal/var/alpha
+
+  /datum/without = 2.5: ERROR Undefined variable /datum/without/var/alpha
+
+  /datum/likeatom = 2.5: 2.5
+  /obj/thing = 2.5: 2
+  /obj/thing/sub = 2.5: 2
+  /obj/shared = 2.5: 2
+  /mob/thing = 2.5: 2
+  /image/thing = 2.5: 2
+  /mutable_appearance = 2.5: 2
+  /turf = 2.5: 2
+  /turf/shared = 2.5: 2
+  /area = 2.5: 2
+  list = 2.5: ERROR undefined variable list/var/alpha
+  null = 2.5: ERROR Cannot modify null.alpha.
+  text = 2.5: ERROR Cannot modify text.alpha.
+  number = 2.5: ERROR Cannot modify null.alpha.
+/proc/set_alpha
+  /datum/base = 'txt': ERROR Undefined variable /datum/base/var/alpha
+
+  /datum/base/plain = 'txt': ERROR Undefined variable /datum/base/plain/var/alpha
+
+  /datum/base/plain/deeper = 'txt': ERROR Undefined variable /datum/base/plain/deeper/var/alpha
+
+  /datum/base/again = 'txt': ERROR Undefined variable /datum/base/again/var/alpha
+
+  /datum/base/again/twice = 'txt': ERROR Undefined variable /datum/base/again/twice/var/alpha
+
+  /datum/base/one = 'txt': ERROR Undefined variable /datum/base/one/var/alpha
+
+  /datum/base/two = 'txt': ERROR Undefined variable /datum/base/two/var/alpha
+
+  /datum/base/three = 'txt': ERROR Undefined variable /datum/base/three/var/alpha
+
+  /datum/other = 'txt': ERROR Undefined variable /datum/other/var/alpha
+
+  /datum/shared = 'txt': ERROR Undefined variable /datum/shared/var/alpha
+
+  /datum/shared/sub = 'txt': ERROR Undefined variable /datum/shared/sub/var/alpha
+
+  /datum/sharedone = 'txt': ERROR Undefined variable /datum/sharedone/var/alpha
+
+  /datum/sharedone/sub = 'txt': ERROR Undefined variable /datum/sharedone/sub/var/alpha
+
+  /datum/shareglobal = 'txt': ERROR Undefined variable /datum/shareglobal/var/alpha
+
+  /datum/without = 'txt': ERROR Undefined variable /datum/without/var/alpha
+
+  /datum/likeatom = 'txt': 'txt'
+  /obj/thing = 'txt': 0
+  /obj/thing/sub = 'txt': 0
+  /obj/shared = 'txt': 0
+  /mob/thing = 'txt': 0
+  /image/thing = 'txt': 0
+  /mutable_appearance = 'txt': 0
+  /turf = 'txt': 0
+  /turf/shared = 'txt': 0
+  /area = 'txt': 0
+  list = 'txt': ERROR undefined variable list/var/alpha
+  null = 'txt': ERROR Cannot modify null.alpha.
+  text = 'txt': ERROR Cannot modify text.alpha.
+  number = 'txt': ERROR Cannot modify null.alpha.
+/proc/set_alpha
+  /datum/base = null: ERROR Undefined variable /datum/base/var/alpha
+
+  /datum/base/plain = null: ERROR Undefined variable /datum/base/plain/var/alpha
+
+  /datum/base/plain/deeper = null: ERROR Undefined variable /datum/base/plain/deeper/var/alpha
+
+  /datum/base/again = null: ERROR Undefined variable /datum/base/again/var/alpha
+
+  /datum/base/again/twice = null: ERROR Undefined variable /datum/base/again/twice/var/alpha
+
+  /datum/base/one = null: ERROR Undefined variable /datum/base/one/var/alpha
+
+  /datum/base/two = null: ERROR Undefined variable /datum/base/two/var/alpha
+
+  /datum/base/three = null: ERROR Undefined variable /datum/base/three/var/alpha
+
+  /datum/other = null: ERROR Undefined variable /datum/other/var/alpha
+
+  /datum/shared = null: ERROR Undefined variable /datum/shared/var/alpha
+
+  /datum/shared/sub = null: ERROR Undefined variable /datum/shared/sub/var/alpha
+
+  /datum/sharedone = null: ERROR Undefined variable /datum/sharedone/var/alpha
+
+  /datum/sharedone/sub = null: ERROR Undefined variable /datum/sharedone/sub/var/alpha
+
+  /datum/shareglobal = null: ERROR Undefined variable /datum/shareglobal/var/alpha
+
+  /datum/without = null: ERROR Undefined variable /datum/without/var/alpha
+
+  /datum/likeatom = null: null
+  /obj/thing = null: 0
+  /obj/thing/sub = null: 0
+  /obj/shared = null: 0
+  /mob/thing = null: 0
+  /image/thing = null: 0
+  /mutable_appearance = null: 0
+  /turf = null: 0
+  /turf/shared = null: 0
+  /area = null: 0
+  list = null: ERROR undefined variable list/var/alpha
+  null = null: ERROR Cannot modify null.alpha.
+  text = null: ERROR Cannot modify text.alpha.
+  number = null: ERROR Cannot modify null.alpha.
+/proc/set_alpha
+  /datum/base = 300: ERROR Undefined variable /datum/base/var/alpha
+
+  /datum/base/plain = 300: ERROR Undefined variable /datum/base/plain/var/alpha
+
+  /datum/base/plain/deeper = 300: ERROR Undefined variable /datum/base/plain/deeper/var/alpha
+
+  /datum/base/again = 300: ERROR Undefined variable /datum/base/again/var/alpha
+
+  /datum/base/again/twice = 300: ERROR Undefined variable /datum/base/again/twice/var/alpha
+
+  /datum/base/one = 300: ERROR Undefined variable /datum/base/one/var/alpha
+
+  /datum/base/two = 300: ERROR Undefined variable /datum/base/two/var/alpha
+
+  /datum/base/three = 300: ERROR Undefined variable /datum/base/three/var/alpha
+
+  /datum/other = 300: ERROR Undefined variable /datum/other/var/alpha
+
+  /datum/shared = 300: ERROR Undefined variable /datum/shared/var/alpha
+
+  /datum/shared/sub = 300: ERROR Undefined variable /datum/shared/sub/var/alpha
+
+  /datum/sharedone = 300: ERROR Undefined variable /datum/sharedone/var/alpha
+
+  /datum/sharedone/sub = 300: ERROR Undefined variable /datum/sharedone/sub/var/alpha
+
+  /datum/shareglobal = 300: ERROR Undefined variable /datum/shareglobal/var/alpha
+
+  /datum/without = 300: ERROR Undefined variable /datum/without/var/alpha
+
+  /datum/likeatom = 300: 300
+  /obj/thing = 300: 255
+  /obj/thing/sub = 300: 255
+  /obj/shared = 300: 255
+  /mob/thing = 300: 255
+  /image/thing = 300: 255
+  /mutable_appearance = 300: 255
+  /turf = 300: 255
+  /turf/shared = 300: 255
+  /area = 300: 255
+  list = 300: ERROR undefined variable list/var/alpha
+  null = 300: ERROR Cannot modify null.alpha.
+  text = 300: ERROR Cannot modify text.alpha.
+  number = 300: ERROR Cannot modify null.alpha.
+/proc/set_pixel_x
+  /datum/base = 2.5: ERROR Undefined variable /datum/base/var/pixel_x
+
+  /datum/base/plain = 2.5: ERROR Undefined variable /datum/base/plain/var/pixel_x
+
+  /datum/base/plain/deeper = 2.5: ERROR Undefined variable /datum/base/plain/deeper/var/pixel_x
+
+  /datum/base/again = 2.5: ERROR Undefined variable /datum/base/again/var/pixel_x
+
+  /datum/base/again/twice = 2.5: ERROR Undefined variable /datum/base/again/twice/var/pixel_x
+
+  /datum/base/one = 2.5: ERROR Undefined variable /datum/base/one/var/pixel_x
+
+  /datum/base/two = 2.5: ERROR Undefined variable /datum/base/two/var/pixel_x
+
+  /datum/base/three = 2.5: ERROR Undefined variable /datum/base/three/var/pixel_x
+
+  /datum/other = 2.5: ERROR Undefined variable /datum/other/var/pixel_x
+
+  /datum/shared = 2.5: ERROR Undefined variable /datum/shared/var/pixel_x
+
+  /datum/shared/sub = 2.5: ERROR Undefined variable /datum/shared/sub/var/pixel_x
+
+  /datum/sharedone = 2.5: ERROR Undefined variable /datum/sharedone/var/pixel_x
+
+  /datum/sharedone/sub = 2.5: ERROR Undefined variable /datum/sharedone/sub/var/pixel_x
+
+  /datum/shareglobal = 2.5: ERROR Undefined variable /datum/shareglobal/var/pixel_x
+
+  /datum/without = 2.5: ERROR Undefined variable /datum/without/var/pixel_x
+
+  /datum/likeatom = 2.5: 2.5
+  /obj/thing = 2.5: 2
+  /obj/thing/sub = 2.5: 2
+  /obj/shared = 2.5: 2
+  /mob/thing = 2.5: 2
+  /image/thing = 2.5: 2
+  /mutable_appearance = 2.5: 2
+  /turf = 2.5: 2
+  /turf/shared = 2.5: 2
+  /area = 2.5: 2
+  list = 2.5: ERROR undefined variable list/var/pixel_x
+  null = 2.5: ERROR Cannot modify null.pixel_x.
+  text = 2.5: ERROR Cannot modify text.pixel_x.
+  number = 2.5: ERROR Cannot modify null.pixel_x.
+/proc/set_pixel_x
+  /datum/base = 'txt': ERROR Undefined variable /datum/base/var/pixel_x
+
+  /datum/base/plain = 'txt': ERROR Undefined variable /datum/base/plain/var/pixel_x
+
+  /datum/base/plain/deeper = 'txt': ERROR Undefined variable /datum/base/plain/deeper/var/pixel_x
+
+  /datum/base/again = 'txt': ERROR Undefined variable /datum/base/again/var/pixel_x
+
+  /datum/base/again/twice = 'txt': ERROR Undefined variable /datum/base/again/twice/var/pixel_x
+
+  /datum/base/one = 'txt': ERROR Undefined variable /datum/base/one/var/pixel_x
+
+  /datum/base/two = 'txt': ERROR Undefined variable /datum/base/two/var/pixel_x
+
+  /datum/base/three = 'txt': ERROR Undefined variable /datum/base/three/var/pixel_x
+
+  /datum/other = 'txt': ERROR Undefined variable /datum/other/var/pixel_x
+
+  /datum/shared = 'txt': ERROR Undefined variable /datum/shared/var/pixel_x
+
+  /datum/shared/sub = 'txt': ERROR Undefined variable /datum/shared/sub/var/pixel_x
+
+  /datum/sharedone = 'txt': ERROR Undefined variable /datum/sharedone/var/pixel_x
+
+  /datum/sharedone/sub = 'txt': ERROR Undefined variable /datum/sharedone/sub/var/pixel_x
+
+  /datum/shareglobal = 'txt': ERROR Undefined variable /datum/shareglobal/var/pixel_x
+
+  /datum/without = 'txt': ERROR Undefined variable /datum/without/var/pixel_x
+
+  /datum/likeatom = 'txt': 'txt'
+  /obj/thing = 'txt': 0
+  /obj/thing/sub = 'txt': 0
+  /obj/shared = 'txt': 0
+  /mob/thing = 'txt': 0
+  /image/thing = 'txt': 0
+  /mutable_appearance = 'txt': 0
+  /turf = 'txt': 0
+  /turf/shared = 'txt': 0
+  /area = 'txt': 0
+  list = 'txt': ERROR undefined variable list/var/pixel_x
+  null = 'txt': ERROR Cannot modify null.pixel_x.
+  text = 'txt': ERROR Cannot modify text.pixel_x.
+  number = 'txt': ERROR Cannot modify null.pixel_x.
+/proc/set_pixel_x
+  /datum/base = null: ERROR Undefined variable /datum/base/var/pixel_x
+
+  /datum/base/plain = null: ERROR Undefined variable /datum/base/plain/var/pixel_x
+
+  /datum/base/plain/deeper = null: ERROR Undefined variable /datum/base/plain/deeper/var/pixel_x
+
+  /datum/base/again = null: ERROR Undefined variable /datum/base/again/var/pixel_x
+
+  /datum/base/again/twice = null: ERROR Undefined variable /datum/base/again/twice/var/pixel_x
+
+  /datum/base/one = null: ERROR Undefined variable /datum/base/one/var/pixel_x
+
+  /datum/base/two = null: ERROR Undefined variable /datum/base/two/var/pixel_x
+
+  /datum/base/three = null: ERROR Undefined variable /datum/base/three/var/pixel_x
+
+  /datum/other = null: ERROR Undefined variable /datum/other/var/pixel_x
+
+  /datum/shared = null: ERROR Undefined variable /datum/shared/var/pixel_x
+
+  /datum/shared/sub = null: ERROR Undefined variable /datum/shared/sub/var/pixel_x
+
+  /datum/sharedone = null: ERROR Undefined variable /datum/sharedone/var/pixel_x
+
+  /datum/sharedone/sub = null: ERROR Undefined variable /datum/sharedone/sub/var/pixel_x
+
+  /datum/shareglobal = null: ERROR Undefined variable /datum/shareglobal/var/pixel_x
+
+  /datum/without = null: ERROR Undefined variable /datum/without/var/pixel_x
+
+  /datum/likeatom = null: null
+  /obj/thing = null: 0
+  /obj/thing/sub = null: 0
+  /obj/shared = null: 0
+  /mob/thing = null: 0
+  /image/thing = null: 0
+  /mutable_appearance = null: 0
+  /turf = null: 0
+  /turf/shared = null: 0
+  /area = null: 0
+  list = null: ERROR undefined variable list/var/pixel_x
+  null = null: ERROR Cannot modify null.pixel_x.
+  text = null: ERROR Cannot modify text.pixel_x.
+  number = null: ERROR Cannot modify null.pixel_x.
+/proc/set_pixel_x
+  /datum/base = 300: ERROR Undefined variable /datum/base/var/pixel_x
+
+  /datum/base/plain = 300: ERROR Undefined variable /datum/base/plain/var/pixel_x
+
+  /datum/base/plain/deeper = 300: ERROR Undefined variable /datum/base/plain/deeper/var/pixel_x
+
+  /datum/base/again = 300: ERROR Undefined variable /datum/base/again/var/pixel_x
+
+  /datum/base/again/twice = 300: ERROR Undefined variable /datum/base/again/twice/var/pixel_x
+
+  /datum/base/one = 300: ERROR Undefined variable /datum/base/one/var/pixel_x
+
+  /datum/base/two = 300: ERROR Undefined variable /datum/base/two/var/pixel_x
+
+  /datum/base/three = 300: ERROR Undefined variable /datum/base/three/var/pixel_x
+
+  /datum/other = 300: ERROR Undefined variable /datum/other/var/pixel_x
+
+  /datum/shared = 300: ERROR Undefined variable /datum/shared/var/pixel_x
+
+  /datum/shared/sub = 300: ERROR Undefined variable /datum/shared/sub/var/pixel_x
+
+  /datum/sharedone = 300: ERROR Undefined variable /datum/sharedone/var/pixel_x
+
+  /datum/sharedone/sub = 300: ERROR Undefined variable /datum/sharedone/sub/var/pixel_x
+
+  /datum/shareglobal = 300: ERROR Undefined variable /datum/shareglobal/var/pixel_x
+
+  /datum/without = 300: ERROR Undefined variable /datum/without/var/pixel_x
+
+  /datum/likeatom = 300: 300
+  /obj/thing = 300: 300
+  /obj/thing/sub = 300: 300
+  /obj/shared = 300: 300
+  /mob/thing = 300: 300
+  /image/thing = 300: 300
+  /mutable_appearance = 300: 300
+  /turf = 300: 300
+  /turf/shared = 300: 300
+  /area = 300: 300
+  list = 300: ERROR undefined variable list/var/pixel_x
+  null = 300: ERROR Cannot modify null.pixel_x.
+  text = 300: ERROR Cannot modify text.pixel_x.
+  number = 300: ERROR Cannot modify null.pixel_x.
+/proc/set_density
+  /datum/base = 2.5: ERROR Undefined variable /datum/base/var/density
+
+  /datum/base/plain = 2.5: ERROR Undefined variable /datum/base/plain/var/density
+
+  /datum/base/plain/deeper = 2.5: ERROR Undefined variable /datum/base/plain/deeper/var/density
+
+  /datum/base/again = 2.5: ERROR Undefined variable /datum/base/again/var/density
+
+  /datum/base/again/twice = 2.5: ERROR Undefined variable /datum/base/again/twice/var/density
+
+  /datum/base/one = 2.5: ERROR Undefined variable /datum/base/one/var/density
+
+  /datum/base/two = 2.5: ERROR Undefined variable /datum/base/two/var/density
+
+  /datum/base/three = 2.5: ERROR Undefined variable /datum/base/three/var/density
+
+  /datum/other = 2.5: ERROR Undefined variable /datum/other/var/density
+
+  /datum/shared = 2.5: ERROR Undefined variable /datum/shared/var/density
+
+  /datum/shared/sub = 2.5: ERROR Undefined variable /datum/shared/sub/var/density
+
+  /datum/sharedone = 2.5: ERROR Undefined variable /datum/sharedone/var/density
+
+  /datum/sharedone/sub = 2.5: ERROR Undefined variable /datum/sharedone/sub/var/density
+
+  /datum/shareglobal = 2.5: ERROR Undefined variable /datum/shareglobal/var/density
+
+  /datum/without = 2.5: ERROR Undefined variable /datum/without/var/density
+
+  /datum/likeatom = 2.5: 2.5
+  /obj/thing = 2.5: 1
+  /obj/thing/sub = 2.5: 1
+  /obj/shared = 2.5: 1
+  /mob/thing = 2.5: 1
+  /image/thing = 2.5: 1
+  /mutable_appearance = 2.5: 1
+  /turf = 2.5: 1
+  /turf/shared = 2.5: 1
+  /area = 2.5: 1
+  list = 2.5: ERROR undefined variable list/var/density
+  null = 2.5: ERROR Cannot modify null.density.
+  text = 2.5: ERROR Cannot modify text.density.
+  number = 2.5: ERROR Cannot modify null.density.
+/proc/set_density
+  /datum/base = 'txt': ERROR Undefined variable /datum/base/var/density
+
+  /datum/base/plain = 'txt': ERROR Undefined variable /datum/base/plain/var/density
+
+  /datum/base/plain/deeper = 'txt': ERROR Undefined variable /datum/base/plain/deeper/var/density
+
+  /datum/base/again = 'txt': ERROR Undefined variable /datum/base/again/var/density
+
+  /datum/base/again/twice = 'txt': ERROR Undefined variable /datum/base/again/twice/var/density
+
+  /datum/base/one = 'txt': ERROR Undefined variable /datum/base/one/var/density
+
+  /datum/base/two = 'txt': ERROR Undefined variable /datum/base/two/var/density
+
+  /datum/base/three = 'txt': ERROR Undefined variable /datum/base/three/var/density
+
+  /datum/other = 'txt': ERROR Undefined variable /datum/other/var/density
+
+  /datum/shared = 'txt': ERROR Undefined variable /datum/shared/var/density
+
+  /datum/shared/sub = 'txt': ERROR Undefined variable /datum/shared/sub/var/density
+
+  /datum/sharedone = 'txt': ERROR Undefined variable /datum/sharedone/var/density
+
+  /datum/sharedone/sub = 'txt': ERROR Undefined variable /datum/sharedone/sub/var/density
+
+  /datum/shareglobal = 'txt': ERROR Undefined variable /datum/shareglobal/var/density
+
+  /datum/without = 'txt': ERROR Undefined variable /datum/without/var/density
+
+  /datum/likeatom = 'txt': 'txt'
+  /obj/thing = 'txt': 1
+  /obj/thing/sub = 'txt': 1
+  /obj/shared = 'txt': 1
+  /mob/thing = 'txt': 1
+  /image/thing = 'txt': 1
+  /mutable_appearance = 'txt': 1
+  /turf = 'txt': 1
+  /turf/shared = 'txt': 1
+  /area = 'txt': 1
+  list = 'txt': ERROR undefined variable list/var/density
+  null = 'txt': ERROR Cannot modify null.density.
+  text = 'txt': ERROR Cannot modify text.density.
+  number = 'txt': ERROR Cannot modify null.density.
+/proc/set_density
+  /datum/base = null: ERROR Undefined variable /datum/base/var/density
+
+  /datum/base/plain = null: ERROR Undefined variable /datum/base/plain/var/density
+
+  /datum/base/plain/deeper = null: ERROR Undefined variable /datum/base/plain/deeper/var/density
+
+  /datum/base/again = null: ERROR Undefined variable /datum/base/again/var/density
+
+  /datum/base/again/twice = null: ERROR Undefined variable /datum/base/again/twice/var/density
+
+  /datum/base/one = null: ERROR Undefined variable /datum/base/one/var/density
+
+  /datum/base/two = null: ERROR Undefined variable /datum/base/two/var/density
+
+  /datum/base/three = null: ERROR Undefined variable /datum/base/three/var/density
+
+  /datum/other = null: ERROR Undefined variable /datum/other/var/density
+
+  /datum/shared = null: ERROR Undefined variable /datum/shared/var/density
+
+  /datum/shared/sub = null: ERROR Undefined variable /datum/shared/sub/var/density
+
+  /datum/sharedone = null: ERROR Undefined variable /datum/sharedone/var/density
+
+  /datum/sharedone/sub = null: ERROR Undefined variable /datum/sharedone/sub/var/density
+
+  /datum/shareglobal = null: ERROR Undefined variable /datum/shareglobal/var/density
+
+  /datum/without = null: ERROR Undefined variable /datum/without/var/density
+
+  /datum/likeatom = null: null
+  /obj/thing = null: 0
+  /obj/thing/sub = null: 0
+  /obj/shared = null: 0
+  /mob/thing = null: 0
+  /image/thing = null: 0
+  /mutable_appearance = null: 0
+  /turf = null: 0
+  /turf/shared = null: 0
+  /area = null: 0
+  list = null: ERROR undefined variable list/var/density
+  null = null: ERROR Cannot modify null.density.
+  text = null: ERROR Cannot modify text.density.
+  number = null: ERROR Cannot modify null.density.
+/proc/set_density
+  /datum/base = 300: ERROR Undefined variable /datum/base/var/density
+
+  /datum/base/plain = 300: ERROR Undefined variable /datum/base/plain/var/density
+
+  /datum/base/plain/deeper = 300: ERROR Undefined variable /datum/base/plain/deeper/var/density
+
+  /datum/base/again = 300: ERROR Undefined variable /datum/base/again/var/density
+
+  /datum/base/again/twice = 300: ERROR Undefined variable /datum/base/again/twice/var/density
+
+  /datum/base/one = 300: ERROR Undefined variable /datum/base/one/var/density
+
+  /datum/base/two = 300: ERROR Undefined variable /datum/base/two/var/density
+
+  /datum/base/three = 300: ERROR Undefined variable /datum/base/three/var/density
+
+  /datum/other = 300: ERROR Undefined variable /datum/other/var/density
+
+  /datum/shared = 300: ERROR Undefined variable /datum/shared/var/density
+
+  /datum/shared/sub = 300: ERROR Undefined variable /datum/shared/sub/var/density
+
+  /datum/sharedone = 300: ERROR Undefined variable /datum/sharedone/var/density
+
+  /datum/sharedone/sub = 300: ERROR Undefined variable /datum/sharedone/sub/var/density
+
+  /datum/shareglobal = 300: ERROR Undefined variable /datum/shareglobal/var/density
+
+  /datum/without = 300: ERROR Undefined variable /datum/without/var/density
+
+  /datum/likeatom = 300: 300
+  /obj/thing = 300: 1
+  /obj/thing/sub = 300: 1
+  /obj/shared = 300: 1
+  /mob/thing = 300: 1
+  /image/thing = 300: 1
+  /mutable_appearance = 300: 1
+  /turf = 300: 1
+  /turf/shared = 300: 1
+  /area = 300: 1
+  list = 300: ERROR undefined variable list/var/density
+  null = 300: ERROR Cannot modify null.density.
+  text = 300: ERROR Cannot modify text.density.
+  number = 300: ERROR Cannot modify null.density.
+/proc/set_name
+  /datum/base = 2.5: ERROR Undefined variable /datum/base/var/name
+
+  /datum/base/plain = 2.5: ERROR Undefined variable /datum/base/plain/var/name
+
+  /datum/base/plain/deeper = 2.5: ERROR Undefined variable /datum/base/plain/deeper/var/name
+
+  /datum/base/again = 2.5: ERROR Undefined variable /datum/base/again/var/name
+
+  /datum/base/again/twice = 2.5: ERROR Undefined variable /datum/base/again/twice/var/name
+
+  /datum/base/one = 2.5: ERROR Undefined variable /datum/base/one/var/name
+
+  /datum/base/two = 2.5: ERROR Undefined variable /datum/base/two/var/name
+
+  /datum/base/three = 2.5: ERROR Undefined variable /datum/base/three/var/name
+
+  /datum/other = 2.5: ERROR Undefined variable /datum/other/var/name
+
+  /datum/shared = 2.5: ERROR Undefined variable /datum/shared/var/name
+
+  /datum/shared/sub = 2.5: ERROR Undefined variable /datum/shared/sub/var/name
+
+  /datum/sharedone = 2.5: ERROR Undefined variable /datum/sharedone/var/name
+
+  /datum/sharedone/sub = 2.5: ERROR Undefined variable /datum/sharedone/sub/var/name
+
+  /datum/shareglobal = 2.5: ERROR Undefined variable /datum/shareglobal/var/name
+
+  /datum/without = 2.5: ERROR Undefined variable /datum/without/var/name
+
+  /datum/likeatom = 2.5: 2.5
+  /obj/thing = 2.5: null
+  /obj/thing/sub = 2.5: null
+  /obj/shared = 2.5: null
+  /mob/thing = 2.5: null
+  /image/thing = 2.5: null
+  /mutable_appearance = 2.5: null
+  /turf = 2.5: null
+  /turf/shared = 2.5: null
+  /area = 2.5: null
+  list = 2.5: ERROR undefined variable list/var/name
+  null = 2.5: ERROR Cannot modify null.name.
+  text = 2.5: ERROR Cannot modify text.name.
+  number = 2.5: ERROR Cannot modify null.name.
+/proc/set_name
+  /datum/base = 'txt': ERROR Undefined variable /datum/base/var/name
+
+  /datum/base/plain = 'txt': ERROR Undefined variable /datum/base/plain/var/name
+
+  /datum/base/plain/deeper = 'txt': ERROR Undefined variable /datum/base/plain/deeper/var/name
+
+  /datum/base/again = 'txt': ERROR Undefined variable /datum/base/again/var/name
+
+  /datum/base/again/twice = 'txt': ERROR Undefined variable /datum/base/again/twice/var/name
+
+  /datum/base/one = 'txt': ERROR Undefined variable /datum/base/one/var/name
+
+  /datum/base/two = 'txt': ERROR Undefined variable /datum/base/two/var/name
+
+  /datum/base/three = 'txt': ERROR Undefined variable /datum/base/three/var/name
+
+  /datum/other = 'txt': ERROR Undefined variable /datum/other/var/name
+
+  /datum/shared = 'txt': ERROR Undefined variable /datum/shared/var/name
+
+  /datum/shared/sub = 'txt': ERROR Undefined variable /datum/shared/sub/var/name
+
+  /datum/sharedone = 'txt': ERROR Undefined variable /datum/sharedone/var/name
+
+  /datum/sharedone/sub = 'txt': ERROR Undefined variable /datum/sharedone/sub/var/name
+
+  /datum/shareglobal = 'txt': ERROR Undefined variable /datum/shareglobal/var/name
+
+  /datum/without = 'txt': ERROR Undefined variable /datum/without/var/name
+
+  /datum/likeatom = 'txt': 'txt'
+  /obj/thing = 'txt': 'txt'
+  /obj/thing/sub = 'txt': 'txt'
+  /obj/shared = 'txt': 'txt'
+  /mob/thing = 'txt': 'txt'
+  /image/thing = 'txt': 'txt'
+  /mutable_appearance = 'txt': 'txt'
+  /turf = 'txt': 'txt'
+  /turf/shared = 'txt': 'txt'
+  /area = 'txt': 'txt'
+  list = 'txt': ERROR undefined variable list/var/name
+  null = 'txt': ERROR Cannot modify null.name.
+  text = 'txt': ERROR Cannot modify text.name.
+  number = 'txt': ERROR Cannot modify null.name.
+/proc/set_name
+  /datum/base = null: ERROR Undefined variable /datum/base/var/name
+
+  /datum/base/plain = null: ERROR Undefined variable /datum/base/plain/var/name
+
+  /datum/base/plain/deeper = null: ERROR Undefined variable /datum/base/plain/deeper/var/name
+
+  /datum/base/again = null: ERROR Undefined variable /datum/base/again/var/name
+
+  /datum/base/again/twice = null: ERROR Undefined variable /datum/base/again/twice/var/name
+
+  /datum/base/one = null: ERROR Undefined variable /datum/base/one/var/name
+
+  /datum/base/two = null: ERROR Undefined variable /datum/base/two/var/name
+
+  /datum/base/three = null: ERROR Undefined variable /datum/base/three/var/name
+
+  /datum/other = null: ERROR Undefined variable /datum/other/var/name
+
+  /datum/shared = null: ERROR Undefined variable /datum/shared/var/name
+
+  /datum/shared/sub = null: ERROR Undefined variable /datum/shared/sub/var/name
+
+  /datum/sharedone = null: ERROR Undefined variable /datum/sharedone/var/name
+
+  /datum/sharedone/sub = null: ERROR Undefined variable /datum/sharedone/sub/var/name
+
+  /datum/shareglobal = null: ERROR Undefined variable /datum/shareglobal/var/name
+
+  /datum/without = null: ERROR Undefined variable /datum/without/var/name
+
+  /datum/likeatom = null: null
+  /obj/thing = null: null
+  /obj/thing/sub = null: null
+  /obj/shared = null: null
+  /mob/thing = null: null
+  /image/thing = null: null
+  /mutable_appearance = null: null
+  /turf = null: null
+  /turf/shared = null: null
+  /area = null: null
+  list = null: ERROR undefined variable list/var/name
+  null = null: ERROR Cannot modify null.name.
+  text = null: ERROR Cannot modify text.name.
+  number = null: ERROR Cannot modify null.name.
+/proc/set_name
+  /datum/base = 300: ERROR Undefined variable /datum/base/var/name
+
+  /datum/base/plain = 300: ERROR Undefined variable /datum/base/plain/var/name
+
+  /datum/base/plain/deeper = 300: ERROR Undefined variable /datum/base/plain/deeper/var/name
+
+  /datum/base/again = 300: ERROR Undefined variable /datum/base/again/var/name
+
+  /datum/base/again/twice = 300: ERROR Undefined variable /datum/base/again/twice/var/name
+
+  /datum/base/one = 300: ERROR Undefined variable /datum/base/one/var/name
+
+  /datum/base/two = 300: ERROR Undefined variable /datum/base/two/var/name
+
+  /datum/base/three = 300: ERROR Undefined variable /datum/base/three/var/name
+
+  /datum/other = 300: ERROR Undefined variable /datum/other/var/name
+
+  /datum/shared = 300: ERROR Undefined variable /datum/shared/var/name
+
+  /datum/shared/sub = 300: ERROR Undefined variable /datum/shared/sub/var/name
+
+  /datum/sharedone = 300: ERROR Undefined variable /datum/sharedone/var/name
+
+  /datum/sharedone/sub = 300: ERROR Undefined variable /datum/sharedone/sub/var/name
+
+  /datum/shareglobal = 300: ERROR Undefined variable /datum/shareglobal/var/name
+
+  /datum/without = 300: ERROR Undefined variable /datum/without/var/name
+
+  /datum/likeatom = 300: 300
+  /obj/thing = 300: null
+  /obj/thing/sub = 300: null
+  /obj/shared = 300: null
+  /mob/thing = 300: null
+  /image/thing = 300: null
+  /mutable_appearance = 300: null
+  /turf = 300: null
+  /turf/shared = 300: null
+  /area = 300: null
+  list = 300: ERROR undefined variable list/var/name
+  null = 300: ERROR Cannot modify null.name.
+  text = 300: ERROR Cannot modify text.name.
+  number = 300: ERROR Cannot modify null.name.
+/proc/set_desc
+  /datum/base = 2.5: ERROR Undefined variable /datum/base/var/desc
+
+  /datum/base/plain = 2.5: ERROR Undefined variable /datum/base/plain/var/desc
+
+  /datum/base/plain/deeper = 2.5: ERROR Undefined variable /datum/base/plain/deeper/var/desc
+
+  /datum/base/again = 2.5: ERROR Undefined variable /datum/base/again/var/desc
+
+  /datum/base/again/twice = 2.5: ERROR Undefined variable /datum/base/again/twice/var/desc
+
+  /datum/base/one = 2.5: ERROR Undefined variable /datum/base/one/var/desc
+
+  /datum/base/two = 2.5: ERROR Undefined variable /datum/base/two/var/desc
+
+  /datum/base/three = 2.5: ERROR Undefined variable /datum/base/three/var/desc
+
+  /datum/other = 2.5: ERROR Undefined variable /datum/other/var/desc
+
+  /datum/shared = 2.5: ERROR Undefined variable /datum/shared/var/desc
+
+  /datum/shared/sub = 2.5: ERROR Undefined variable /datum/shared/sub/var/desc
+
+  /datum/sharedone = 2.5: ERROR Undefined variable /datum/sharedone/var/desc
+
+  /datum/sharedone/sub = 2.5: ERROR Undefined variable /datum/sharedone/sub/var/desc
+
+  /datum/shareglobal = 2.5: ERROR Undefined variable /datum/shareglobal/var/desc
+
+  /datum/without = 2.5: ERROR Undefined variable /datum/without/var/desc
+
+  /datum/likeatom = 2.5: 2.5
+  /obj/thing = 2.5: null
+  /obj/thing/sub = 2.5: null
+  /obj/shared = 2.5: null
+  /mob/thing = 2.5: null
+  /image/thing = 2.5: null
+  /mutable_appearance = 2.5: null
+  /turf = 2.5: null
+  /turf/shared = 2.5: null
+  /area = 2.5: null
+  list = 2.5: ERROR undefined variable list/var/desc
+  null = 2.5: ERROR Cannot modify null.desc.
+  text = 2.5: ERROR Cannot modify text.desc.
+  number = 2.5: ERROR Cannot modify null.desc.
+/proc/set_desc
+  /datum/base = 'txt': ERROR Undefined variable /datum/base/var/desc
+
+  /datum/base/plain = 'txt': ERROR Undefined variable /datum/base/plain/var/desc
+
+  /datum/base/plain/deeper = 'txt': ERROR Undefined variable /datum/base/plain/deeper/var/desc
+
+  /datum/base/again = 'txt': ERROR Undefined variable /datum/base/again/var/desc
+
+  /datum/base/again/twice = 'txt': ERROR Undefined variable /datum/base/again/twice/var/desc
+
+  /datum/base/one = 'txt': ERROR Undefined variable /datum/base/one/var/desc
+
+  /datum/base/two = 'txt': ERROR Undefined variable /datum/base/two/var/desc
+
+  /datum/base/three = 'txt': ERROR Undefined variable /datum/base/three/var/desc
+
+  /datum/other = 'txt': ERROR Undefined variable /datum/other/var/desc
+
+  /datum/shared = 'txt': ERROR Undefined variable /datum/shared/var/desc
+
+  /datum/shared/sub = 'txt': ERROR Undefined variable /datum/shared/sub/var/desc
+
+  /datum/sharedone = 'txt': ERROR Undefined variable /datum/sharedone/var/desc
+
+  /datum/sharedone/sub = 'txt': ERROR Undefined variable /datum/sharedone/sub/var/desc
+
+  /datum/shareglobal = 'txt': ERROR Undefined variable /datum/shareglobal/var/desc
+
+  /datum/without = 'txt': ERROR Undefined variable /datum/without/var/desc
+
+  /datum/likeatom = 'txt': 'txt'
+  /obj/thing = 'txt': 'txt'
+  /obj/thing/sub = 'txt': 'txt'
+  /obj/shared = 'txt': 'txt'
+  /mob/thing = 'txt': 'txt'
+  /image/thing = 'txt': 'txt'
+  /mutable_appearance = 'txt': 'txt'
+  /turf = 'txt': 'txt'
+  /turf/shared = 'txt': 'txt'
+  /area = 'txt': 'txt'
+  list = 'txt': ERROR undefined variable list/var/desc
+  null = 'txt': ERROR Cannot modify null.desc.
+  text = 'txt': ERROR Cannot modify text.desc.
+  number = 'txt': ERROR Cannot modify null.desc.
+/proc/set_desc
+  /datum/base = null: ERROR Undefined variable /datum/base/var/desc
+
+  /datum/base/plain = null: ERROR Undefined variable /datum/base/plain/var/desc
+
+  /datum/base/plain/deeper = null: ERROR Undefined variable /datum/base/plain/deeper/var/desc
+
+  /datum/base/again = null: ERROR Undefined variable /datum/base/again/var/desc
+
+  /datum/base/again/twice = null: ERROR Undefined variable /datum/base/again/twice/var/desc
+
+  /datum/base/one = null: ERROR Undefined variable /datum/base/one/var/desc
+
+  /datum/base/two = null: ERROR Undefined variable /datum/base/two/var/desc
+
+  /datum/base/three = null: ERROR Undefined variable /datum/base/three/var/desc
+
+  /datum/other = null: ERROR Undefined variable /datum/other/var/desc
+
+  /datum/shared = null: ERROR Undefined variable /datum/shared/var/desc
+
+  /datum/shared/sub = null: ERROR Undefined variable /datum/shared/sub/var/desc
+
+  /datum/sharedone = null: ERROR Undefined variable /datum/sharedone/var/desc
+
+  /datum/sharedone/sub = null: ERROR Undefined variable /datum/sharedone/sub/var/desc
+
+  /datum/shareglobal = null: ERROR Undefined variable /datum/shareglobal/var/desc
+
+  /datum/without = null: ERROR Undefined variable /datum/without/var/desc
+
+  /datum/likeatom = null: null
+  /obj/thing = null: null
+  /obj/thing/sub = null: null
+  /obj/shared = null: null
+  /mob/thing = null: null
+  /image/thing = null: null
+  /mutable_appearance = null: null
+  /turf = null: null
+  /turf/shared = null: null
+  /area = null: null
+  list = null: ERROR undefined variable list/var/desc
+  null = null: ERROR Cannot modify null.desc.
+  text = null: ERROR Cannot modify text.desc.
+  number = null: ERROR Cannot modify null.desc.
+/proc/set_desc
+  /datum/base = 300: ERROR Undefined variable /datum/base/var/desc
+
+  /datum/base/plain = 300: ERROR Undefined variable /datum/base/plain/var/desc
+
+  /datum/base/plain/deeper = 300: ERROR Undefined variable /datum/base/plain/deeper/var/desc
+
+  /datum/base/again = 300: ERROR Undefined variable /datum/base/again/var/desc
+
+  /datum/base/again/twice = 300: ERROR Undefined variable /datum/base/again/twice/var/desc
+
+  /datum/base/one = 300: ERROR Undefined variable /datum/base/one/var/desc
+
+  /datum/base/two = 300: ERROR Undefined variable /datum/base/two/var/desc
+
+  /datum/base/three = 300: ERROR Undefined variable /datum/base/three/var/desc
+
+  /datum/other = 300: ERROR Undefined variable /datum/other/var/desc
+
+  /datum/shared = 300: ERROR Undefined variable /datum/shared/var/desc
+
+  /datum/shared/sub = 300: ERROR Undefined variable /datum/shared/sub/var/desc
+
+  /datum/sharedone = 300: ERROR Undefined variable /datum/sharedone/var/desc
+
+  /datum/sharedone/sub = 300: ERROR Undefined variable /datum/sharedone/sub/var/desc
+
+  /datum/shareglobal = 300: ERROR Undefined variable /datum/shareglobal/var/desc
+
+  /datum/without = 300: ERROR Undefined variable /datum/without/var/desc
+
+  /datum/likeatom = 300: 300
+  /obj/thing = 300: null
+  /obj/thing/sub = 300: null
+  /obj/shared = 300: null
+  /mob/thing = 300: null
+  /image/thing = 300: null
+  /mutable_appearance = 300: null
+  /turf = 300: null
+  /turf/shared = 300: null
+  /area = 300: null
+  list = 300: ERROR undefined variable list/var/desc
+  null = 300: ERROR Cannot modify null.desc.
+  text = 300: ERROR Cannot modify text.desc.
+  number = 300: ERROR Cannot modify null.desc.
+/proc/set_overlays
+  /datum/base = 2.5: ERROR Undefined variable /datum/base/var/overlays
+
+  /datum/base/plain = 2.5: ERROR Undefined variable /datum/base/plain/var/overlays
+
+  /datum/base/plain/deeper = 2.5: ERROR Undefined variable /datum/base/plain/deeper/var/overlays
+
+  /datum/base/again = 2.5: ERROR Undefined variable /datum/base/again/var/overlays
+
+  /datum/base/again/twice = 2.5: ERROR Undefined variable /datum/base/again/twice/var/overlays
+
+  /datum/base/one = 2.5: ERROR Undefined variable /datum/base/one/var/overlays
+
+  /datum/base/two = 2.5: ERROR Undefined variable /datum/base/two/var/overlays
+
+  /datum/base/three = 2.5: ERROR Undefined variable /datum/base/three/var/overlays
+
+  /datum/other = 2.5: ERROR Undefined variable /datum/other/var/overlays
+
+  /datum/shared = 2.5: ERROR Undefined variable /datum/shared/var/overlays
+
+  /datum/shared/sub = 2.5: ERROR Undefined variable /datum/shared/sub/var/overlays
+
+  /datum/sharedone = 2.5: ERROR Undefined variable /datum/sharedone/var/overlays
+
+  /datum/sharedone/sub = 2.5: ERROR Undefined variable /datum/sharedone/sub/var/overlays
+
+  /datum/shareglobal = 2.5: ERROR Undefined variable /datum/shareglobal/var/overlays
+
+  /datum/without = 2.5: ERROR Undefined variable /datum/without/var/overlays
+
+  /datum/likeatom = 2.5: 2.5
+  /obj/thing = 2.5: list(0)
+  /obj/thing/sub = 2.5: list(0)
+  /obj/shared = 2.5: list(0)
+  /mob/thing = 2.5: list(0)
+  /image/thing = 2.5: list(0)
+  /mutable_appearance = 2.5: list(0)
+  /turf = 2.5: list(0)
+  /turf/shared = 2.5: list(0)
+  /area = 2.5: list(0)
+  list = 2.5: ERROR undefined variable list/var/overlays
+  null = 2.5: ERROR Cannot modify null.overlays.
+  text = 2.5: ERROR Cannot modify text.overlays.
+  number = 2.5: ERROR Cannot modify null.overlays.
+/proc/set_overlays
+  /datum/base = null: ERROR Undefined variable /datum/base/var/overlays
+
+  /datum/base/plain = null: ERROR Undefined variable /datum/base/plain/var/overlays
+
+  /datum/base/plain/deeper = null: ERROR Undefined variable /datum/base/plain/deeper/var/overlays
+
+  /datum/base/again = null: ERROR Undefined variable /datum/base/again/var/overlays
+
+  /datum/base/again/twice = null: ERROR Undefined variable /datum/base/again/twice/var/overlays
+
+  /datum/base/one = null: ERROR Undefined variable /datum/base/one/var/overlays
+
+  /datum/base/two = null: ERROR Undefined variable /datum/base/two/var/overlays
+
+  /datum/base/three = null: ERROR Undefined variable /datum/base/three/var/overlays
+
+  /datum/other = null: ERROR Undefined variable /datum/other/var/overlays
+
+  /datum/shared = null: ERROR Undefined variable /datum/shared/var/overlays
+
+  /datum/shared/sub = null: ERROR Undefined variable /datum/shared/sub/var/overlays
+
+  /datum/sharedone = null: ERROR Undefined variable /datum/sharedone/var/overlays
+
+  /datum/sharedone/sub = null: ERROR Undefined variable /datum/sharedone/sub/var/overlays
+
+  /datum/shareglobal = null: ERROR Undefined variable /datum/shareglobal/var/overlays
+
+  /datum/without = null: ERROR Undefined variable /datum/without/var/overlays
+
+  /datum/likeatom = null: null
+  /obj/thing = null: list(0)
+  /obj/thing/sub = null: list(0)
+  /obj/shared = null: list(0)
+  /mob/thing = null: list(0)
+  /image/thing = null: list(0)
+  /mutable_appearance = null: list(0)
+  /turf = null: list(0)
+  /turf/shared = null: list(0)
+  /area = null: list(0)
+  list = null: ERROR undefined variable list/var/overlays
+  null = null: ERROR Cannot modify null.overlays.
+  text = null: ERROR Cannot modify text.overlays.
+  number = null: ERROR Cannot modify null.overlays.
+/proc/set_overlays
+  /datum/base = 300: ERROR Undefined variable /datum/base/var/overlays
+
+  /datum/base/plain = 300: ERROR Undefined variable /datum/base/plain/var/overlays
+
+  /datum/base/plain/deeper = 300: ERROR Undefined variable /datum/base/plain/deeper/var/overlays
+
+  /datum/base/again = 300: ERROR Undefined variable /datum/base/again/var/overlays
+
+  /datum/base/again/twice = 300: ERROR Undefined variable /datum/base/again/twice/var/overlays
+
+  /datum/base/one = 300: ERROR Undefined variable /datum/base/one/var/overlays
+
+  /datum/base/two = 300: ERROR Undefined variable /datum/base/two/var/overlays
+
+  /datum/base/three = 300: ERROR Undefined variable /datum/base/three/var/overlays
+
+  /datum/other = 300: ERROR Undefined variable /datum/other/var/overlays
+
+  /datum/shared = 300: ERROR Undefined variable /datum/shared/var/overlays
+
+  /datum/shared/sub = 300: ERROR Undefined variable /datum/shared/sub/var/overlays
+
+  /datum/sharedone = 300: ERROR Undefined variable /datum/sharedone/var/overlays
+
+  /datum/sharedone/sub = 300: ERROR Undefined variable /datum/sharedone/sub/var/overlays
+
+  /datum/shareglobal = 300: ERROR Undefined variable /datum/shareglobal/var/overlays
+
+  /datum/without = 300: ERROR Undefined variable /datum/without/var/overlays
+
+  /datum/likeatom = 300: 300
+  /obj/thing = 300: list(0)
+  /obj/thing/sub = 300: list(0)
+  /obj/shared = 300: list(0)
+  /mob/thing = 300: list(0)
+  /image/thing = 300: list(0)
+  /mutable_appearance = 300: list(0)
+  /turf = 300: list(0)
+  /turf/shared = 300: list(0)
+  /area = 300: list(0)
+  list = 300: ERROR undefined variable list/var/overlays
+  null = 300: ERROR Cannot modify null.overlays.
+  text = 300: ERROR Cannot modify text.overlays.
+  number = 300: ERROR Cannot modify null.overlays.
+/proc/set_transform
+  /datum/base = 2.5: ERROR Undefined variable /datum/base/var/transform
+
+  /datum/base/plain = 2.5: ERROR Undefined variable /datum/base/plain/var/transform
+
+  /datum/base/plain/deeper = 2.5: ERROR Undefined variable /datum/base/plain/deeper/var/transform
+
+  /datum/base/again = 2.5: ERROR Undefined variable /datum/base/again/var/transform
+
+  /datum/base/again/twice = 2.5: ERROR Undefined variable /datum/base/again/twice/var/transform
+
+  /datum/base/one = 2.5: ERROR Undefined variable /datum/base/one/var/transform
+
+  /datum/base/two = 2.5: ERROR Undefined variable /datum/base/two/var/transform
+
+  /datum/base/three = 2.5: ERROR Undefined variable /datum/base/three/var/transform
+
+  /datum/other = 2.5: ERROR Undefined variable /datum/other/var/transform
+
+  /datum/shared = 2.5: ERROR Undefined variable /datum/shared/var/transform
+
+  /datum/shared/sub = 2.5: ERROR Undefined variable /datum/shared/sub/var/transform
+
+  /datum/sharedone = 2.5: ERROR Undefined variable /datum/sharedone/var/transform
+
+  /datum/sharedone/sub = 2.5: ERROR Undefined variable /datum/sharedone/sub/var/transform
+
+  /datum/shareglobal = 2.5: ERROR Undefined variable /datum/shareglobal/var/transform
+
+  /datum/without = 2.5: ERROR Undefined variable /datum/without/var/transform
+
+  /datum/likeatom = 2.5: 2.5
+  /obj/thing = 2.5: matrix(1,0,0,0,1,0)
+  /obj/thing/sub = 2.5: matrix(1,0,0,0,1,0)
+  /obj/shared = 2.5: matrix(1,0,0,0,1,0)
+  /mob/thing = 2.5: matrix(1,0,0,0,1,0)
+  /image/thing = 2.5: matrix(1,0,0,0,1,0)
+  /mutable_appearance = 2.5: matrix(1,0,0,0,1,0)
+  /turf = 2.5: matrix(1,0,0,0,1,0)
+  /turf/shared = 2.5: matrix(1,0,0,0,1,0)
+  /area = 2.5: matrix(1,0,0,0,1,0)
+  list = 2.5: ERROR undefined variable list/var/transform
+  null = 2.5: ERROR Cannot modify null.transform.
+  text = 2.5: ERROR Cannot modify text.transform.
+  number = 2.5: ERROR Cannot modify null.transform.
+/proc/set_transform
+  /datum/base = 'txt': ERROR Undefined variable /datum/base/var/transform
+
+  /datum/base/plain = 'txt': ERROR Undefined variable /datum/base/plain/var/transform
+
+  /datum/base/plain/deeper = 'txt': ERROR Undefined variable /datum/base/plain/deeper/var/transform
+
+  /datum/base/again = 'txt': ERROR Undefined variable /datum/base/again/var/transform
+
+  /datum/base/again/twice = 'txt': ERROR Undefined variable /datum/base/again/twice/var/transform
+
+  /datum/base/one = 'txt': ERROR Undefined variable /datum/base/one/var/transform
+
+  /datum/base/two = 'txt': ERROR Undefined variable /datum/base/two/var/transform
+
+  /datum/base/three = 'txt': ERROR Undefined variable /datum/base/three/var/transform
+
+  /datum/other = 'txt': ERROR Undefined variable /datum/other/var/transform
+
+  /datum/shared = 'txt': ERROR Undefined variable /datum/shared/var/transform
+
+  /datum/shared/sub = 'txt': ERROR Undefined variable /datum/shared/sub/var/transform
+
+  /datum/sharedone = 'txt': ERROR Undefined variable /datum/sharedone/var/transform
+
+  /datum/sharedone/sub = 'txt': ERROR Undefined variable /datum/sharedone/sub/var/transform
+
+  /datum/shareglobal = 'txt': ERROR Undefined variable /datum/shareglobal/var/transform
+
+  /datum/without = 'txt': ERROR Undefined variable /datum/without/var/transform
+
+  /datum/likeatom = 'txt': 'txt'
+  /obj/thing = 'txt': matrix(1,0,0,0,1,0)
+  /obj/thing/sub = 'txt': matrix(1,0,0,0,1,0)
+  /obj/shared = 'txt': matrix(1,0,0,0,1,0)
+  /mob/thing = 'txt': matrix(1,0,0,0,1,0)
+  /image/thing = 'txt': matrix(1,0,0,0,1,0)
+  /mutable_appearance = 'txt': matrix(1,0,0,0,1,0)
+  /turf = 'txt': matrix(1,0,0,0,1,0)
+  /turf/shared = 'txt': matrix(1,0,0,0,1,0)
+  /area = 'txt': matrix(1,0,0,0,1,0)
+  list = 'txt': ERROR undefined variable list/var/transform
+  null = 'txt': ERROR Cannot modify null.transform.
+  text = 'txt': ERROR Cannot modify text.transform.
+  number = 'txt': ERROR Cannot modify null.transform.
+/proc/set_transform
+  /datum/base = null: ERROR Undefined variable /datum/base/var/transform
+
+  /datum/base/plain = null: ERROR Undefined variable /datum/base/plain/var/transform
+
+  /datum/base/plain/deeper = null: ERROR Undefined variable /datum/base/plain/deeper/var/transform
+
+  /datum/base/again = null: ERROR Undefined variable /datum/base/again/var/transform
+
+  /datum/base/again/twice = null: ERROR Undefined variable /datum/base/again/twice/var/transform
+
+  /datum/base/one = null: ERROR Undefined variable /datum/base/one/var/transform
+
+  /datum/base/two = null: ERROR Undefined variable /datum/base/two/var/transform
+
+  /datum/base/three = null: ERROR Undefined variable /datum/base/three/var/transform
+
+  /datum/other = null: ERROR Undefined variable /datum/other/var/transform
+
+  /datum/shared = null: ERROR Undefined variable /datum/shared/var/transform
+
+  /datum/shared/sub = null: ERROR Undefined variable /datum/shared/sub/var/transform
+
+  /datum/sharedone = null: ERROR Undefined variable /datum/sharedone/var/transform
+
+  /datum/sharedone/sub = null: ERROR Undefined variable /datum/sharedone/sub/var/transform
+
+  /datum/shareglobal = null: ERROR Undefined variable /datum/shareglobal/var/transform
+
+  /datum/without = null: ERROR Undefined variable /datum/without/var/transform
+
+  /datum/likeatom = null: null
+  /obj/thing = null: matrix(1,0,0,0,1,0)
+  /obj/thing/sub = null: matrix(1,0,0,0,1,0)
+  /obj/shared = null: matrix(1,0,0,0,1,0)
+  /mob/thing = null: matrix(1,0,0,0,1,0)
+  /image/thing = null: matrix(1,0,0,0,1,0)
+  /mutable_appearance = null: matrix(1,0,0,0,1,0)
+  /turf = null: matrix(1,0,0,0,1,0)
+  /turf/shared = null: matrix(1,0,0,0,1,0)
+  /area = null: matrix(1,0,0,0,1,0)
+  list = null: ERROR undefined variable list/var/transform
+  null = null: ERROR Cannot modify null.transform.
+  text = null: ERROR Cannot modify text.transform.
+  number = null: ERROR Cannot modify null.transform.
+/proc/set_transform
+  /datum/base = 300: ERROR Undefined variable /datum/base/var/transform
+
+  /datum/base/plain = 300: ERROR Undefined variable /datum/base/plain/var/transform
+
+  /datum/base/plain/deeper = 300: ERROR Undefined variable /datum/base/plain/deeper/var/transform
+
+  /datum/base/again = 300: ERROR Undefined variable /datum/base/again/var/transform
+
+  /datum/base/again/twice = 300: ERROR Undefined variable /datum/base/again/twice/var/transform
+
+  /datum/base/one = 300: ERROR Undefined variable /datum/base/one/var/transform
+
+  /datum/base/two = 300: ERROR Undefined variable /datum/base/two/var/transform
+
+  /datum/base/three = 300: ERROR Undefined variable /datum/base/three/var/transform
+
+  /datum/other = 300: ERROR Undefined variable /datum/other/var/transform
+
+  /datum/shared = 300: ERROR Undefined variable /datum/shared/var/transform
+
+  /datum/shared/sub = 300: ERROR Undefined variable /datum/shared/sub/var/transform
+
+  /datum/sharedone = 300: ERROR Undefined variable /datum/sharedone/var/transform
+
+  /datum/sharedone/sub = 300: ERROR Undefined variable /datum/sharedone/sub/var/transform
+
+  /datum/shareglobal = 300: ERROR Undefined variable /datum/shareglobal/var/transform
+
+  /datum/without = 300: ERROR Undefined variable /datum/without/var/transform
+
+  /datum/likeatom = 300: 300
+  /obj/thing = 300: matrix(1,0,0,0,1,0)
+  /obj/thing/sub = 300: matrix(1,0,0,0,1,0)
+  /obj/shared = 300: matrix(1,0,0,0,1,0)
+  /mob/thing = 300: matrix(1,0,0,0,1,0)
+  /image/thing = 300: matrix(1,0,0,0,1,0)
+  /mutable_appearance = 300: matrix(1,0,0,0,1,0)
+  /turf = 300: matrix(1,0,0,0,1,0)
+  /turf/shared = 300: matrix(1,0,0,0,1,0)
+  /area = 300: matrix(1,0,0,0,1,0)
+  list = 300: ERROR undefined variable list/var/transform
+  null = 300: ERROR Cannot modify null.transform.
+  text = 300: ERROR Cannot modify text.transform.
+  number = 300: ERROR Cannot modify null.transform.
+  /obj/thing = 2.5: 2.5
+  /obj/thing/sub = 2.5: 2.5
+  /obj/shared = 2.5: 2.5
+  /mob/thing = 2.5: 2.5
+  /obj/thing = 'txt': 0
+  /obj/thing/sub = 'txt': 0
+  /obj/shared = 'txt': 0
+  /mob/thing = 'txt': 0
+  /obj/thing = null: 0
+  /obj/thing/sub = null: 0
+  /obj/shared = null: 0
+  /mob/thing = null: 0
+  /obj/thing = 300: 300
+  /obj/thing/sub = 300: 300
+  /obj/shared = 300: 300
+  /mob/thing = 300: 300
+tags
+  /datum/base = 'marked': 'marked'
+  located a /datum/base
+  /datum/base = null: null
+  located null
+  /obj/thing = 'marked': 'marked'
+  located a /obj/thing
+  /obj/thing = null: null
+  located null
+  /turf = 'marked': 'marked'
+  located turf /turf
+  /turf = null: null
+  located null
+places
+  /datum/likeatom = turf /turf: turf /turf
+  /datum/likeatom = 3: 3
+  /datum/likeatom = null: null
+  /obj/thing = turf /turf: turf /turf
+  /obj/thing = 3: 3
+  /obj/thing = null: null
+  /mob/thing = turf /turf: turf /turf
+  /mob/thing = 3: 3
+  /mob/thing = null: null
+  list = 5: 5
+  /datum/likeatom = 5: 5
+statics are one cell
+'changed' 'changed' 300
+through src
+  /datum/base 1 1
+  /datum/base '1' '1'
+  /datum/base/plain 2 2
+  /datum/base/plain '2' '2'
+  /datum/base/plain/deeper 3 3
+  /datum/base/plain/deeper '3' '3'
+  /datum/base/again 4 4
+  /datum/base/again '4' '4'
+  /datum/base/again/twice 5 5
+  /datum/base/again/twice '5' '5'
+  /datum/base/one 6 6
+  /datum/base/one '6' '6'
+  /datum/base/two 7 7
+  /datum/base/two '7' '7'
+  /datum/base/three 8 8
+  /datum/base/three '8' '8'
+  /datum/base 2 2
+  /datum/base '1' '1'
+  /datum/base/plain 4 4
+  /datum/base/plain '2' '2'
+  /datum/base/plain/deeper 6 6
+  /datum/base/plain/deeper '3' '3'
+  /datum/base/again 8 8
+  /datum/base/again '4' '4'
+  /datum/base/again/twice 10 10
+  /datum/base/again/twice '5' '5'
+  /datum/base/one 12 12
+  /datum/base/one '6' '6'
+  /datum/base/two 14 14
+  /datum/base/two '7' '7'
+  /datum/base/three 16 16
+  /datum/base/three '8' '8'
+  null 0,0 null path /obj/thing
+  null 0,0 null path /mob/thing
+  area 1,1 null path /turf
+  null 1,1 null path /area
+  area 2,1 null path /turf
+a turf made another in place
+  /turf/one: 'turf one v'
+  /turf/one: 'turf one'
+  /turf/one: ERROR undefined variable /turf/one/var/two
+  /turf/one: path /turf/one
+  /turf/one = 'kept?': 'kept?'
+  /turf/one = 'kept too?': 'kept too?'
+  /turf/two: 'turf v'
+  /turf/two: 'turf two one'
+  /turf/two: 'turf two'
+  /turf/two: path /turf/two
+  /turf/two = 'kept?': 'kept?'
+  /turf/two = 'kept too?': 'kept too?'
+  /turf: 'turf v'
+  /turf: ERROR undefined variable /turf/var/one
+  /turf: ERROR undefined variable /turf/var/two
+  /turf: path /turf
+  /turf = 'kept?': 'kept?'
+  /turf = 'kept too?': ERROR Undefined variable /turf/var/one
+
+  /turf/shared: 'turf v'
+  /turf/shared: 300
+  /turf/shared: ERROR undefined variable /turf/shared/var/two
+  /turf/shared: path /turf/shared
+  /turf/shared = 'kept?': 'kept?'
+  /turf/shared = 'kept too?': 'kept too?'
+  /turf/two: 'turf v'
+  /turf/two: 'turf two one'
+  /turf/two: 'turf two'
+  /turf/two: path /turf/two
+  /turf/two = 'kept?': 'kept?'
+  /turf/two = 'kept too?': 'kept too?'
+  /turf/one: 'turf one v'
+  /turf/one: 'turf one'
+  /turf/one: ERROR undefined variable /turf/one/var/two
+  /turf/one: path /turf/one
+  /turf/one = 'kept?': 'kept?'
+  /turf/one = 'kept too?': 'kept too?'
+through a holder
+  /datum/holder: '1'
+  /datum/holder/sub: '1'
+  /datum/holder/sub = 1: 1
+  /datum/holder: '4'
+  /datum/holder/sub: '4'
+  /datum/holder/sub = 4: 4
+  /datum/holder: '6'
+  /datum/holder/sub: '6'
+  /datum/holder/sub = 6: 6
+  /datum/holder: 300
+  /datum/holder/sub: 300
+  /datum/holder/sub = 9: 9
+  /datum/holder: 'changed'
+  /datum/holder/sub: 'changed'
+  /datum/holder/sub = 10: 10
+  /datum/holder: ERROR undefined variable /datum/without/var/v
+  /datum/holder/sub: ERROR undefined variable /datum/without/var/v
+  /datum/holder/sub = 15: ERROR Undefined variable /datum/without/var/v
+
+  /datum/holder: 300
+  /datum/holder/sub: 300
+  /datum/holder/sub = 17: 17
+  /datum/holder: ERROR undefined variable list/var/v
+  /datum/holder/sub: ERROR undefined variable list/var/v
+  /datum/holder/sub = 26: ERROR undefined variable list/var/v
+  /datum/holder: ERROR Cannot read null.v
+  /datum/holder/sub: ERROR Cannot read null.v
+  /datum/holder/sub = 27: ERROR Cannot modify null.v.
+  null: ERROR Cannot read null.held
+  /datum/base: ERROR undefined variable /datum/base/var/held
+world
+1 1 3 1 32
+0.5 20

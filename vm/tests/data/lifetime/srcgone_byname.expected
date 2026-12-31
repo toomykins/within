@@ -1,0 +1,317 @@
+  1 == /datum/a 0 p1
+  1 Error Cannot execute null.p1().
+  1 name dot
+  1 Error Cannot execute null.p1().
+  1 list dot
+  1 base p1 null 1
+  1 p1 on base
+  1 colon base
+  1 == /datum/a 0 p2
+  1 Error Cannot execute null.p2().
+  1 name dot
+  1 Error Cannot execute null.p2().
+  1 list dot
+  1 base p1 null 1
+  1 p1 on base
+  1 colon base
+  1 == /datum/a 0 p3
+  1 p3 on again
+  1 name again
+  1 p3 on again
+  1 list again
+  1 base p1 null 1
+  1 p1 on base
+  1 colon base
+  1 == /datum/a 0 p4
+  1 Error Cannot execute null.p4().
+  1 name dot
+  1 Error Cannot execute null.p4().
+  1 list dot
+  1 base p1 null 1
+  1 p1 on base
+  1 colon base
+  1 == /datum/a 0 p5
+  1 Error Cannot execute null.p5().
+  1 name dot
+  1 Error Cannot execute null.p5().
+  1 list dot
+  1 base p1 null 1
+  1 p1 on base
+  1 colon base
+  1 == /datum/a 0 p6
+  1 p6 on again
+  1 name again
+  1 p6 on again
+  1 list again
+  1 base p1 null 1
+  1 p1 on base
+  1 colon base
+  1 == /datum/a 0 p7
+  1 Error Cannot execute null.p7().
+  1 name dot
+  1 Error Cannot execute null.p7().
+  1 list dot
+  1 base p1 null 1
+  1 p1 on base
+  1 colon base
+  1 == /datum/a 0 p8
+  1 Error Cannot execute null.p8().
+  1 name dot
+  1 Error Cannot execute null.p8().
+  1 list dot
+  1 base p1 null 1
+  1 p1 on base
+  1 colon base
+  1 == /datum/a 0 p9
+  1 Error Cannot execute null.p1().
+  1 name dot
+  1 Error Cannot execute null.p1().
+  1 list dot
+  1 base p1 null 1
+  1 p1 on base
+  1 colon base
+  1 == /datum/a 0 p10
+  1 p10 caught Cannot execute null.p10().
+  1 p10 on dot
+  1 name dot
+  1 p10 caught Cannot execute null.p10().
+  1 p10 on dot
+  1 list dot
+  1 base p1 null 1
+  1 p1 on base
+  1 colon base
+  1 == /datum/a 1 p1
+  1 Error Cannot execute null.p1().
+  1 name dot
+  1 Error Cannot execute null.p1().
+  1 list dot
+  1 colon dot
+  1 == /datum/a 1 p2
+  1 Error Cannot execute null.p2().
+  1 name dot
+  1 Error Cannot execute null.p2().
+  1 list dot
+  1 colon dot
+  1 == /datum/a 1 p3
+  1 name dot
+  1 list dot
+  1 colon dot
+  1 == /datum/a 1 p4
+  1 Error Cannot execute null.p4().
+  1 name dot
+  1 Error Cannot execute null.p4().
+  1 list dot
+  1 colon dot
+  1 == /datum/a 1 p5
+  1 Error Cannot execute null.p5().
+  1 name dot
+  1 Error Cannot execute null.p5().
+  1 list dot
+  1 colon dot
+  1 == /datum/a 1 p6
+  1 name dot
+  1 list dot
+  1 colon dot
+  1 == /datum/a 1 p7
+  1 Error Cannot execute null.p7().
+  1 name dot
+  1 Error Cannot execute null.p7().
+  1 list dot
+  1 colon dot
+  1 == /datum/a 1 p8
+  1 Error Cannot execute null.p8().
+  1 name dot
+  1 Error Cannot execute null.p8().
+  1 list dot
+  1 colon dot
+  1 == /datum/a 1 p9
+  1 Error Cannot execute .p1().
+  1 name dot
+  1 Error Cannot execute .p1().
+  1 list dot
+  1 colon dot
+  1 == /datum/a 1 p10
+  1 p10 caught Cannot execute null.p10().
+  1 p10 on dot
+  1 name dot
+  1 p10 caught Cannot execute null.p10().
+  1 p10 on dot
+  1 list dot
+  1 colon dot
+  1 path
+  1 p5 on 
+  1 path null
+  1 base p1 null 1
+  1 p1 on base
+  1 path base
+  1 Error Cannot execute null.p1().
+  1 path dot
+  1 Error Cannot execute null.p1().
+  1 path dot
+  2 == /datum/a/c 0 p1
+  2 Error Cannot execute null.p1().
+  2 c.p1 on dot /datum/a/c
+  2 name dot
+  2 Error Cannot execute null.p1().
+  2 c.p1 on dot /datum/a/c
+  2 list dot
+  2 base p1 null 1
+  2 p1 on base
+  2 c.p1 on base /datum/a/c
+  2 colon base
+  2 == /datum/a/c 0 p2
+  2 Error Cannot execute null.p2().
+  2 c.p2 on dot /datum/a/c
+  2 name dot
+  2 Error Cannot execute null.p2().
+  2 c.p2 on dot /datum/a/c
+  2 list dot
+  2 base p1 null 1
+  2 p1 on base
+  2 c.p1 on base /datum/a/c
+  2 colon base
+  2 == /datum/a/c 0 p3
+  2 p3 on again
+  2 c.p3 on again /datum/a/c
+  2 name again
+  2 p3 on again
+  2 c.p3 on again /datum/a/c
+  2 list again
+  2 base p1 null 1
+  2 p1 on base
+  2 c.p1 on base /datum/a/c
+  2 colon base
+  2 == /datum/a/c 0 p4
+  2 Error Cannot execute null.p4().
+  2 name dot
+  2 Error Cannot execute null.p4().
+  2 list dot
+  2 base p1 null 1
+  2 p1 on base
+  2 c.p1 on base /datum/a/c
+  2 colon base
+  2 == /datum/a/c 0 p5
+  2 Error Cannot execute null.p5().
+  2 name dot
+  2 Error Cannot execute null.p5().
+  2 list dot
+  2 base p1 null 1
+  2 p1 on base
+  2 c.p1 on base /datum/a/c
+  2 colon base
+  2 == /datum/a/c 0 p6
+  2 p6 on again
+  2 name again
+  2 p6 on again
+  2 list again
+  2 base p1 null 1
+  2 p1 on base
+  2 c.p1 on base /datum/a/c
+  2 colon base
+  2 == /datum/a/c 0 p7
+  2 Error Cannot execute null.p7().
+  2 name dot
+  2 Error Cannot execute null.p7().
+  2 list dot
+  2 base p1 null 1
+  2 p1 on base
+  2 c.p1 on base /datum/a/c
+  2 colon base
+  2 == /datum/a/c 0 p8
+  2 Error Cannot execute null.p8().
+  2 name dot
+  2 Error Cannot execute null.p8().
+  2 list dot
+  2 base p1 null 1
+  2 p1 on base
+  2 c.p1 on base /datum/a/c
+  2 colon base
+  2 == /datum/a/c 0 p9
+  2 Error Cannot execute null.p1().
+  2 name dot
+  2 Error Cannot execute null.p1().
+  2 list dot
+  2 base p1 null 1
+  2 p1 on base
+  2 c.p1 on base /datum/a/c
+  2 colon base
+  2 == /datum/a/c 0 p10
+  2 p10 caught Cannot execute null.p10().
+  2 p10 on dot
+  2 name dot
+  2 p10 caught Cannot execute null.p10().
+  2 p10 on dot
+  2 list dot
+  2 base p1 null 1
+  2 p1 on base
+  2 c.p1 on base /datum/a/c
+  2 colon base
+  2 == /datum/a/c 1 p1
+  2 Error Cannot execute null.p1().
+  2 name null
+  2 Error Cannot execute null.p1().
+  2 list null
+  2 colon null
+  2 == /datum/a/c 1 p2
+  2 Error Cannot execute null.p2().
+  2 name null
+  2 Error Cannot execute null.p2().
+  2 list null
+  2 colon null
+  2 == /datum/a/c 1 p3
+  2 name null
+  2 list null
+  2 colon null
+  2 == /datum/a/c 1 p4
+  2 Error Cannot execute null.p4().
+  2 name dot
+  2 Error Cannot execute null.p4().
+  2 list dot
+  2 colon null
+  2 == /datum/a/c 1 p5
+  2 Error Cannot execute null.p5().
+  2 name dot
+  2 Error Cannot execute null.p5().
+  2 list dot
+  2 colon null
+  2 == /datum/a/c 1 p6
+  2 name dot
+  2 list dot
+  2 colon null
+  2 == /datum/a/c 1 p7
+  2 Error Cannot execute null.p7().
+  2 name dot
+  2 Error Cannot execute null.p7().
+  2 list dot
+  2 colon null
+  2 == /datum/a/c 1 p8
+  2 Error Cannot execute null.p8().
+  2 name dot
+  2 Error Cannot execute null.p8().
+  2 list dot
+  2 colon null
+  2 == /datum/a/c 1 p9
+  2 Error Cannot execute .p1().
+  2 name dot
+  2 Error Cannot execute .p1().
+  2 list dot
+  2 colon null
+  2 == /datum/a/c 1 p10
+  2 p10 caught Cannot execute null.p10().
+  2 p10 on dot
+  2 name dot
+  2 p10 caught Cannot execute null.p10().
+  2 p10 on dot
+  2 list dot
+  2 colon null
+  2 path
+  2 p5 on 
+  2 path null
+  2 base p1 null 1
+  2 p1 on base
+  2 path base
+  2 Error Cannot execute null.p1().
+  2 path dot
+  2 Error Cannot execute null.p1().
+  2 path dot
+end

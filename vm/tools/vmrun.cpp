@@ -1,5 +1,4 @@
 #include <algorithm>
-#include <atomic>
 #include <chrono>
 #include <cstdio>
 #include <climits>
@@ -7,10 +6,10 @@
 #include <execinfo.h>
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <pthread.h>
 #include <sys/resource.h>
-#include <sys/time.h>
 #include <thread>
 #include <unistd.h>
 #include <string>
@@ -22,6 +21,7 @@
 #include "ops.h"
 #include "options.h"
 #include "text.h"
+#include "profile.h"
 #include "program.h"
 #include "security.h"
 #include "ss13.h"
@@ -78,64 +78,6 @@ void installCrashHandler() {
     for (int sig : {SIGSEGV, SIGBUS, SIGFPE, SIGABRT, SIGILL}) sigaction(sig, &sa, nullptr);
 }
 
-// -profile FILE: a SIGPROF sample every millisecond of CPU, six return addresses each, written at exit as
-// "base <load address>" then one "S pc pc ..." line per sample. Resolve with addr2line against the binary
-// (pc - base). A diagnostic: perf is not always available.
-struct Sampler {
-    static constexpr size_t kMax = 400000;
-    std::vector<void*> pcs;
-    std::atomic<size_t> n{0};
-    std::string path;
-};
-Sampler* gSampler = nullptr;
-
-void onProf(int) {
-    Sampler* s = gSampler;
-    if (!s) return;
-    size_t i = s->n.fetch_add(1, std::memory_order_relaxed);
-    if (i >= Sampler::kMax) return;
-    void* buf[8];
-    int got = backtrace(buf, 8);
-    for (int k = 0; k < 6; ++k) s->pcs[i * 6 + size_t(k)] = k + 2 < got ? buf[k + 2] : nullptr;
-}
-
-void startSampler(const char* path) {
-    static Sampler s;
-    s.path = path;
-    s.pcs.assign(Sampler::kMax * 6, nullptr);
-    void* warm[8];
-    backtrace(warm, 8);  // loads libgcc now, not inside the handler
-    gSampler = &s;
-    struct sigaction sa{};
-    sa.sa_handler = onProf;
-    sa.sa_flags = SA_RESTART;
-    sigemptyset(&sa.sa_mask);
-    sigaction(SIGPROF, &sa, nullptr);
-    itimerval tv{{0, 1000}, {0, 1000}};
-    setitimer(ITIMER_PROF, &tv, nullptr);
-}
-
-void writeSampler() {
-    if (!gSampler) return;
-    itimerval off{};
-    setitimer(ITIMER_PROF, &off, nullptr);
-    Sampler* s = gSampler;
-    gSampler = nullptr;
-    FILE* f = std::fopen(s->path.c_str(), "w");
-    if (!f) return;
-    std::ifstream maps("/proc/self/maps");
-    std::string line;
-    std::getline(maps, line);  // the first mapping of the executable
-    std::fprintf(f, "base %s\n", line.substr(0, line.find('-')).c_str());
-    size_t n = std::min(s->n.load(), Sampler::kMax);
-    for (size_t i = 0; i < n; ++i) {
-        std::fputs("S", f);
-        for (int k = 0; k < 6; ++k) std::fprintf(f, " %p", s->pcs[i * 6 + size_t(k)]);
-        std::fputc('\n', f);
-    }
-    std::fclose(f);
-}
-
 // User plus system CPU of this process: steadier than wall time on a shared box.
 double cpuSeconds() {
     struct rusage ru;
@@ -175,7 +117,7 @@ int main(int argc, char** argv) {
     std::string memLimitSpec = "auto";
     bool declareReady = false;
     const char* path = nullptr;
-    const char* profilePath = nullptr;
+    std::string profilePath;
     vm::SecurityLevel security = vm::SecurityLevel::Ultrasafe;
     while (opt.next()) {
         if (opt.value("-ticks"))
@@ -197,7 +139,7 @@ int main(int argc, char** argv) {
         else if (opt.flag("-ready"))
             declareReady = true;
         else if (opt.value("-profile"))
-            profilePath = opt.text();
+            profilePath = opt.profileFile();
         else if (opt.flag("-stats"))
             stats = true;
         else if (opt.flag("-tickstats"))
@@ -375,9 +317,12 @@ int main(int argc, char** argv) {
             std::this_thread::sleep_for(std::chrono::duration<double>(seconds + 20));
             pthread_kill(mainThread, SIGABRT);
         }).detach();
-    if (profilePath) startSampler(profilePath);
+    if (std::string why; !profilePath.empty() && !vm::profile::start(profilePath, why)) {
+        std::fprintf(stderr, "-profile %s\n", why.c_str());
+        return 2;
+    }
     in.boot(ticks);
-    writeSampler();
+    vm::profile::stop();
     double sec = elapsed();
     std::fflush(stdout);
     peakKb = std::max(peakKb, rssKb());

@@ -1,7 +1,7 @@
 // The client-facing builtins: browse, browse_rsc, output to a control, link, winset, winget, winexists, winclone,
 // winshow, alert and input. Each hands the receiver and the text to vm::Host and does nothing else; the three that need
 // an answer (winget, alert, input) ask the host for a ticket and park the task, one tick at a time, until the player
-// replies or the budget runs out.
+// replies or leaves, however long that takes.
 #include <algorithm>
 #include <cstdlib>
 
@@ -11,10 +11,6 @@
 namespace within::vm {
 
 namespace {
-
-// How long a task waits for a client before it gives up, in ticks.
-constexpr int64_t kWingetTimeoutTicks = 100;
-constexpr int64_t kPromptTimeoutTicks = 600;
 
 std::string trimmed(std::string s) {
     auto ws = [](char c) { return c == ' ' || c == '\t' || c == '\n' || c == '\r'; };
@@ -122,7 +118,7 @@ Status park(Interp& in, Frame& f) {
 }
 
 // winexists(target, id): stack [target][id]. The client is asked for the control's type and its answer is the
-// result. A target no client can be asked about, or one that does not answer in time, gets the host's own
+// result. A target no client can be asked about, or one that leaves first, gets the host's own
 // answer from the skin and the windows the world made.
 Status opWinexists(Interp& in, Frame& f, const Ins&) {
     Task* t = in.curTask;
@@ -142,15 +138,10 @@ Status opWinexists(Interp& in, Frame& f, const Ins&) {
         uint32_t tk = in.host ? in.host->askWinexists(target, textOf(in, f.stack[f.sp - 1])) : 0;
         if (!tk) return finish(local());
         t->ticket = tk;
-        t->budget = kWingetTimeoutTicks;
     }
     QueryPoll q = in.host->pollQuery(t->ticket);
     if (q.state == QueryPoll::Answered) return finish(q.text);
     if (q.state == QueryPoll::Refused) return finish(local());
-    if (t->budget-- <= 0) {
-        in.host->dropQuery(t->ticket);
-        return finish(local());
-    }
     return park(in, f);
 }
 
@@ -173,15 +164,10 @@ Status opWinget(Interp& in, Frame& f, const Ins&) {
         uint32_t tk = in.host ? in.host->askWinget(target, textOf(in, ctrl), trimmed(textOf(in, params))) : 0;
         if (!tk) return finish(Value());
         t->ticket = tk;
-        t->budget = kWingetTimeoutTicks;
     }
     QueryPoll q = in.host->pollQuery(t->ticket);
     if (q.state == QueryPoll::Answered) return finish(in.str(q.text));
     if (q.state == QueryPoll::Refused) return finish(in.str(""));  // answered with nothing: DM's empty string
-    if (t->budget-- <= 0) {
-        in.host->dropQuery(t->ticket);
-        return finish(Value());
-    }
     return park(in, f);
 }
 
@@ -210,15 +196,10 @@ Status opAlert(Interp& in, Frame& f, const Ins&) {
         // No player to ask: the first button.
         if (!tk) return finish(in.str(q.buttons[0]));
         t->ticket = tk;
-        t->budget = kPromptTimeoutTicks;
     }
     QueryPoll q = in.host->pollQuery(t->ticket);
     if (q.state == QueryPoll::Answered) return finish(in.str(q.text));
     if (q.state == QueryPoll::Refused) return finish(in.str(""));
-    if (t->budget-- <= 0) {
-        in.host->dropQuery(t->ticket);
-        return finish(in.str(""));
-    }
     return park(in, f);
 }
 
@@ -274,15 +255,10 @@ Status opInput(Interp& in, Frame& f, const Ins& i) {
             return finish(d);
         }
         t->ticket = tk;
-        t->budget = kPromptTimeoutTicks;
     }
     QueryPoll q = in.host->pollQuery(t->ticket);
     if (q.state == QueryPoll::Answered) return finish(q.value);
     if (q.state == QueryPoll::Refused) return finish(Value());
-    if (t->budget-- <= 0) {
-        in.host->dropQuery(t->ticket);
-        return finish(Value());
-    }
     return park(in, f);
 }
 

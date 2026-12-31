@@ -1,0 +1,165 @@
+/datum/x/proc/mv
+  0 entered
+  0  returned .
+/datum/x/proc/mvov
+  5 entered
+  5  returned .
+/datum/x/proc/mvcall
+  10 entered
+  10  returned .
+/datum/x/proc/stp
+  15 entered
+  15  returned .
+/datum/x/proc/newat
+  20 on1
+  20 on3
+  20  returned .
+/datum/x/proc/newk
+  25  returned .
+/datum/x/proc/newk2
+  30  returned .
+  32 killer2 went on
+/datum/x/proc/lminus
+  35 on1
+  35  returned .
+/datum/x/proc/lremove
+  40  returned .
+/datum/x/proc/lcut
+  45  returned .
+/datum/x/proc/llen
+  50 on1
+  50  returned .
+/datum/x/proc/opplus
+  55  returned .
+/datum/x/proc/opout
+  60  returned .
+/datum/x/proc/optext
+  65  returned .
+/datum/x/proc/opidx
+  70  returned .
+/datum/x/proc/opidxset
+  75  returned .
+/datum/x/proc/opeq
+  80  returned .
+/datum/x/proc/oppe
+  85  returned .
+/datum/x/proc/deld
+  90 on1
+  90  returned .
+/datum/x/proc/deld2
+  95 on1
+  95  returned .
+/datum/x/proc/f_del
+  100 on1
+  100 release q
+  100  returned .
+/datum/x/proc/f_del2
+  105 on1
+  105 on3
+  105  returned .
+/datum/x/proc/f_sleep
+  110 on1
+  110  returned .
+/datum/x/proc/f_sleep0
+  115 on1
+  115  returned .
+/datum/x/proc/f_spawn
+  120 on1
+  120 on2
+  120  returned .
+/datum/x/proc/f_nap
+  125  returned .
+  128 nap went on
+/datum/x/proc/f_nw
+  130  returned .
+  133 nw went on
+/datum/x/proc/f_own
+  135 ERROR Cannot execute .own(). line 
+  135 | proc name: f own (/datum/x/proc/f_own)
+  135 |   usr: null
+  135 |   src: 
+  135 |   call stack:
+  135 | f own()
+  135 | world: New()
+  135 | 
+  135  returned .
+/datum/x/proc/f_src
+  140 src  false ne 0 0 1
+  140 a  1 0
+  140 l   2
+  140 Y.v 
+  140 ref [0x
+  140 now /datum/x 
+  140 revived?
+  140  returned 
+/datum/x/proc/f_ret
+  145  returned 
+/datum/x/proc/f_v
+  150 ERROR Cannot modify null.v. line 
+  150 | proc name: f v (/datum/x/proc/f_v)
+  150 |   usr: null
+  150 |   src: 
+  150 |   call stack:
+  150 | f v()
+  150 | world: New()
+  150 | 
+  150  returned .
+/datum/x/proc/f_v2
+  155 ERROR Cannot read .v line 
+  155 | proc name: f v2 (/datum/x/proc/f_v2)
+  155 |   usr: null
+  155 |   src: 
+  155 |   call stack:
+  155 | f v2()
+  155 | world: New()
+  155 | 
+  155  returned .
+/datum/x/proc/f_v3
+  160 ERROR Cannot read .type line 
+  160 | proc name: f v3 (/datum/x/proc/f_v3)
+  160 |   usr: null
+  160 |   src: 
+  160 |   call stack:
+  160 | f v3()
+  160 | world: New()
+  160 | 
+  160  returned .
+/datum/x/proc/f_err
+  165 ERROR Cannot modify null.v. line 
+  165 | proc name: f err (/datum/x/proc/f_err)
+  165 |   usr: null
+  165 |   src: 
+  165 |   call stack:
+  165 | f err()
+  165 | world: New()
+  165 | 
+  165  returned .
+/datum/x/proc/f_try
+  170 in try
+  170  returned .
+  171 nap went on
+/datum/x/proc/f_call
+  175 ERROR Cannot execute .own(). line 
+  175 | proc name: f call (/datum/x/proc/f_call)
+  175 |   usr: null
+  175 |   src: 
+  175 |   call stack:
+  175 | f call()
+  175 | world: New()
+  175 | 
+  175  returned .
+/datum/x/proc/f_dot
+  180 ERROR Cannot execute .own(). line 
+  180 | proc name: f dot (/datum/x/proc/f_dot)
+  180 |   usr: null
+  180 |   src: 
+  180 |   call stack:
+  180 | f dot()
+  180 | world: New()
+  180 | 
+  180  returned .
+/datum/x/proc/f_builtin
+  185  returned .
+/datum/x/proc/f_super
+  190  returned .
+end

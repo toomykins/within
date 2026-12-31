@@ -81,7 +81,7 @@ struct HeapHooks {
     void (*visitRoots)(void* ctx, SlotFn fn, void* fnCtx) = nullptr;
     // Unlink what the VM owns before a datum goes: contents, loc, frames with this src.
     void (*datumDestroying)(void* ctx, Datum* d) = nullptr;
-    // A tracked list is about to change, or to be freed.
+    // A tracked or hooked list is being changed, including by the del() sweep.
     void (*listTouched)(void* ctx, const List* l) = nullptr;
     // An atom's watched var (Datum::watchSlot, lightSlot) is about to be written, or all its vars to be dropped.
     void (*atomVarTouched)(void* ctx, Datum* d) = nullptr;
@@ -124,6 +124,7 @@ public:
     uint64_t tableWalks() const {
         return tableWalks_;
     }  // sweeps whose holder was not in the roots or the target itself
+    uint64_t sweepEntries() const { return sweepEntries_; }  // ids the table walks looked at, hints included
     double sweepSeconds() const { return double(sweepNanos_) * 1e-9; }
 
     // Releases owned bits last-to-first: slots[n-1] goes first. Re-entrant under a Del() hook.
@@ -206,12 +207,14 @@ public:
     std::vector<const HeapObject*>& animatedGone() { return animatedGone_; }
 
 private:
-    static size_t idx(Tag t) { return static_cast<size_t>(t); }
+    static constexpr size_t idx(Tag t) { return static_cast<size_t>(t); }
     void dispatchZero(HeapObject* o);
     void drain(size_t base);
     void freeList(List* l);
     void freeDatum(Datum* d);
     void teardown(Datum* d, uint32_t holds);
+    static bool holds(const HeapObject* o, uint64_t bits);
+    void holdersAmong(size_t k, uint32_t from, uint32_t n, bool down, uint64_t bits, std::vector<uint32_t>& out) const;
     Pool& datumPool(Tag t);
 
     static Heap* current_;
@@ -242,7 +245,7 @@ private:
         return a;
     }();
     size_t sweepHintPos_ = 0;
-    uint64_t sweeps_ = 0, tableWalks_ = 0, sweepNanos_ = 0;
+    uint64_t sweeps_ = 0, tableWalks_ = 0, sweepEntries_ = 0, sweepNanos_ = 0;
 };
 
 }  // namespace within

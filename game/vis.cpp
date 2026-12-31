@@ -33,13 +33,10 @@ std::vector<VisItem> Game::visItemsOf(Session& s, const Value& holder, proto::In
                                       std::vector<proto::CellRefreshRec>& d8) {
     std::vector<VisItem> out;
     if (!holder.isHeap() || holder.isString() || holder.isList()) return out;
-    const Datum* hd = holder.datum();
-    uint16_t slot = visSlotOf(hd->type());
-    if (slot == ObjType::kNoSlot) return out;
-    const Value& lv = hd->get(slot);
-    if (!lv.isList() || lv.list()->size() == 0) return out;
+    const List* items = visContents(holder.datum());
+    if (!items) return out;
     vm::Interp& in = *interp_;
-    for (const Value& e : *lv.list()) {
+    for (const Value& e : *items) {
         Atom* a = in.atomOf(e);
         if (!a || a->deleted()) continue;
         int kind = in.atomKindOf(a);
@@ -92,6 +89,7 @@ std::vector<VisItem> Game::visItemsOf(Session& s, const Value& holder, proto::In
             m.appearance.push_back({rec, o.appid});
             m.pixel.push_back({rec, px[0], px[1], px[2], px[3]});
             s.visObjs.push_back(o);
+            knownTo_.emplace(o.key, &s);
             vo = &s.visObjs.back();
             if (kind == 3) chainMeet(s, e, 2, o.slot, uint16_t(o.ver));
         }
@@ -101,11 +99,11 @@ std::vector<VisItem> Game::visItemsOf(Session& s, const Value& holder, proto::In
     return out;
 }
 
-bool Game::holdsVis(Atom* t) {
-    uint16_t slot = visSlotOf(t->type());
-    if (slot == ObjType::kNoSlot) return false;
-    const Value& lv = t->get(slot);
-    return lv.isList() && lv.list()->size() > 0;
+const List* Game::visContents(const Datum* holder) {
+    uint16_t slot = visSlotOf(holder->type());
+    if (slot == ObjType::kNoSlot) return nullptr;
+    const Value& lv = holder->get(slot);
+    return lv.isList() && lv.list()->size() ? lv.list() : nullptr;
 }
 
 // A turf restated for the clients that see it as a holder or as an item: its appearance and its items. Cleared
@@ -120,7 +118,7 @@ void Game::visTurfRecord(Session& s, Atom* t, proto::InView08& m, std::vector<pr
     r.x = uint16_t(x - 1), r.y = uint16_t(y - 1), r.z = uint16_t(z - 1);
     r.ref = 0;
     std::vector<VisItem> items = visItemsOf(s, Value::of(t), m, d8);
-    s.visTurfItems[idx] = items;
+    if (s.visTurfItems.insert_or_assign(idx, Session::VisTurf{items, turfSig(t)}).second) s.visTurfCells.clear();
     s.visTurfNamesKnown = false;
     bool named = std::find(s.visRemote.begin(), s.visRemote.end(), idx) != s.visRemote.end();
     r.appid = 0xffff;
@@ -150,37 +148,47 @@ static proto::CellRefreshRec forgetTurf(const vm::Interp& in, uint32_t idx) {
     return r;
 }
 
-// A new window: the turfs in it that show something, whether or not they changed since, and those left behind.
-void Game::visWindow(Session& s, proto::InView08& m, std::vector<proto::CellRefreshRec>& d8) {
-    if (s.win == s.visWin) return;
+// Whether the window has the turf at this flat cell.
+static bool inWindow(const Session::Win& win, const vm::Interp& in, uint32_t idx) {
+    const int w = in.maxX(), h = in.maxY();
+    const int x = int(idx) % w, y = int(idx) / w % h, z = int(idx) / (w * h) + 1;
+    return win.set && z == win.z && x >= win.x0 && y >= win.y0 && x < win.x0 + win.sx && y < win.y0 + win.sy;
+}
+
+// A new window: the turfs in it that show something, whether or not they changed since, and those left behind. False
+// when the window is the one it was.
+bool Game::visWindow(Session& s, proto::InView08& m, std::vector<proto::CellRefreshRec>& d8) {
+    if (s.win == s.visWin) return false;
     s.visWin = s.win;
     vm::Interp& in = *interp_;
     const int w = in.maxX(), h = in.maxY();
-    auto inside = [&](uint32_t idx) {
-        const int x = int(idx) % w, y = int(idx) / w % h, z = int(idx) / (w * h) + 1;
-        return z == s.win.z && x >= s.win.x0 && y >= s.win.y0 && x < s.win.x0 + s.win.sx && y < s.win.y0 + s.win.sy;
-    };
     for (auto it = s.visTurfItems.begin(); it != s.visTurfItems.end();) {
-        if (inside(it->first) || std::find(s.visRemote.begin(), s.visRemote.end(), it->first) != s.visRemote.end()) {
+        if (inWindow(s.win, in, it->first) ||
+            std::find(s.visRemote.begin(), s.visRemote.end(), it->first) != s.visRemote.end()) {
             ++it;
             continue;
         }
-        if (!it->second.empty()) d8.push_back(forgetTurf(in, it->first));
+        if (!it->second.items.empty()) d8.push_back(forgetTurf(in, it->first));
         it = s.visTurfItems.erase(it);
+        s.visTurfCells.clear();
         s.visTurfNamesKnown = false;
     }
     for (int y = std::max(s.win.y0, 0); y < std::min(s.win.y0 + s.win.sy, h); y++)
         for (int x = std::max(s.win.x0, 0); x < std::min(s.win.x0 + s.win.sx, w); x++) {
             Atom* t = in.turfAt(x + 1, y + 1, s.win.z);
-            if (!t || !holdsVis(t) || s.visTurfItems.count(uint32_t(((s.win.z - 1) * h + y) * w + x))) continue;
-            if (std::find(s.visTurfPending.begin(), s.visTurfPending.end(), t) == s.visTurfPending.end())
+            const uint32_t cell = uint32_t(((s.win.z - 1) * h + y) * w + x);
+            if (!t || !holdsVis(t) || s.visTurfItems.count(cell)) continue;
+            if (std::find(s.visTurfPending.begin(), s.visTurfPending.end(), cell) == s.visTurfPending.end())
                 visTurfRecord(s, t, m, d8);
         }
+    return true;
 }
 
-// The turfs out of the window that no holder names any more.
-void Game::visForgetTurfs(Session& s, std::vector<proto::CellRefreshRec>& d8) {
-    if (s.visRemote.empty()) return;
+// The turfs that no holder names any more: the client keeps one that shows something and is in its window. Returns
+// whether it loses one that did show something.
+bool Game::visForgetTurfs(Session& s, std::vector<proto::CellRefreshRec>& d8) {
+    if (s.visRemote.empty()) return false;
+    bool lost = false;
     std::unordered_set<uint32_t> named;
     auto take = [&](const std::vector<VisItem>& items) {
         for (const auto& it : items)
@@ -189,15 +197,38 @@ void Game::visForgetTurfs(Session& s, std::vector<proto::CellRefreshRec>& d8) {
     for (const ViewEnt& e : s.view) take(e.vis);
     for (const auto& e : s.screen) take(e.vis);
     for (const auto& o : s.visObjs) take(o.vis);
-    for (const auto& kv : s.visTurfItems) take(kv.second);
+    for (const auto& kv : s.visTurfItems) take(kv.second.items);
     std::erase_if(s.visRemote, [&](uint32_t idx) {
         if (named.count(idx)) return false;
-        s.remoteSig.erase(idx);
         auto it = s.visTurfItems.find(idx);
-        if (it != s.visTurfItems.end() && it->second.empty()) s.visTurfItems.erase(it);
+        const bool shows = it != s.visTurfItems.end() && !it->second.items.empty();
+        if (it != s.visTurfItems.end() && (!shows || !inWindow(s.win, *interp_, idx))) {
+            s.visTurfItems.erase(it);
+            s.visTurfCells.clear();
+            if (shows) lost = true, s.visTurfNamesKnown = false;
+        }
         if (!s.visTurfItems.count(idx)) d8.push_back(forgetTurf(*interp_, idx));
         return true;
     });
+    return lost;
+}
+
+// Marks the objects that a holder shows, itself or by way of what it shows, as the client was told.
+void Game::visNamed(Session& s) {
+    std::unordered_set<uint32_t> named;
+    auto take = [&](const std::vector<VisItem>& items) {
+        for (const auto& it : items)
+            if (it.type == kItemObj) named.insert(it.value);
+    };
+    for (const ViewEnt& e : s.view) take(e.vis);
+    for (const auto& e : s.screen) take(e.vis);
+    for (const auto& kv : s.visTurfItems) take(kv.second.items);
+    for (auto& o : s.visObjs) o.seen = false;
+    for (bool more = true; more;) {
+        more = false;
+        for (auto& o : s.visObjs)
+            if (!o.seen && named.count(o.slot)) o.seen = more = true, take(o.vis);
+    }
 }
 
 // The looks and areas of turfs a holder names, or named until now, on any level.
@@ -245,38 +276,45 @@ void Game::visDrive(Session& s) {
     };
     for (ViewEnt& e : s.view)
         if (e.holds || !e.vis.empty()) holder(e.obj, e.slot, e.ref, e.vis);
-    // client.screen objects hold vis_contents too. screenDrive ran this tick, so every key is live.
+    // client.screen objects hold vis_contents too.
     for (auto& e : s.screen)
-        holder(Value::of(reinterpret_cast<HeapObject*>(const_cast<void*>(e.key))), e.slot, e.ver, e.vis);
-    for (Atom* t : s.visTurfPending)
-        if (!t->deleted()) visTurfRecord(s, t, m, d8);
+        if (const Value obj = liveKey(e); !obj.isNull()) holder(obj, e.slot, e.ver, e.vis);
+    for (uint32_t cell : s.visTurfPending)
+        if (Atom* t = turfOfCell(cell); t && !t->deleted()) visTurfRecord(s, t, m, d8);
     s.visTurfPending.clear();
-    visWindow(s, m, d8);
-    // The turfs out of the window are not among those refreshTurfs() watches
-    for (uint32_t idx : std::vector<uint32_t>(s.visRemote)) {
-        const int w = interp_->maxX(), h = interp_->maxY();
-        const int x = int(idx) % w, y = int(idx) / w % h, z = int(idx) / (w * h) + 1;
-        Atom* t = interp_->turfAt(x + 1, y + 1, z);
-        const bool local = s.win.set && z == s.win.z && x >= s.win.x0 && y >= s.win.y0 && x < s.win.x0 + s.win.sx &&
-                           y < s.win.y0 + s.win.sy;
-        if (!t || local) {
-            s.remoteSig.erase(idx);
-            continue;
-        }
-        const uint64_t sig = turfSig(t);
-        auto [it, added] = s.remoteSig.try_emplace(idx, sig);
-        if (!added && it->second != sig) {
+    // refreshTurfs() watches neither the turfs out of the window nor, in the tick it moves, those that it comes to.
+    auto changed = [&](uint32_t idx) {
+        auto it = s.visTurfItems.find(idx);
+        Atom* t = turfOfCell(idx);
+        return it != s.visTurfItems.end() && t && it->second.sig != turfSig(t);
+    };
+    bool ahead = false;
+    const bool windowed = visWindow(s, m, d8);
+    if (windowed) {
+        std::vector<uint32_t> cells;
+        for (const auto& kv : s.visTurfItems)
+            if (inWindow(s.win, *interp_, kv.first)) cells.push_back(kv.first);
+        for (uint32_t idx : cells) {
+            if (!changed(idx)) continue;
+            ahead = true;
             restate.push_back(idx);
-            visTurfRecord(s, t, m, d8);
+            for (const auto& it : s.visTurfItems[idx].items)
+                if (it.type == kItemTurf) restate.push_back(it.value);
+            visTurfRecord(s, turfOfCell(idx), m, d8);
         }
-        it->second = sig;
     }
+    for (uint32_t idx : std::vector<uint32_t>(s.visRemote))
+        if (!inWindow(s.win, *interp_, idx) && changed(idx)) {
+            ahead |= windowed;
+            restate.push_back(idx);
+            visTurfRecord(s, turfOfCell(idx), m, d8);
+        }
     // Objects a turf holder names stay named while it holds them.
     if (!s.visObjs.empty()) {
         if (!s.visTurfNamesKnown) {
             s.visTurfNames.clear();
             for (const auto& kv : s.visTurfItems)
-                for (const auto& it : kv.second)
+                for (const auto& it : kv.second.items)
                     if (it.type == kItemObj) s.visTurfNames.insert(it.value);
             s.visTurfNamesKnown = true;
         }
@@ -293,16 +331,17 @@ void Game::visDrive(Session& s) {
             walked.resize(s.visObjs.size(), false);
             if (!s.visObjs[i].seen || walked[i]) continue;
             walked[i] = more = true;
+            const Value key = liveKey(s.visObjs[i]);
+            if (key.isNull()) continue;
             std::vector<VisItem> vis = s.visObjs[i].vis;
-            holder(Value::of(reinterpret_cast<HeapObject*>(const_cast<void*>(s.visObjs[i].key))), s.visObjs[i].slot,
-                   uint16_t(s.visObjs[i].ver), vis);
+            holder(key, s.visObjs[i].slot, uint16_t(s.visObjs[i].ver), vis);
             s.visObjs[i].vis = std::move(vis);
         }
     }
     // What an object a holder showed now looks like.
     for (auto& o : s.visObjs) {
         if (!o.seen) continue;
-        Value ov = Value::of(reinterpret_cast<HeapObject*>(const_cast<void*>(o.key)));
+        const Value ov = liveKey(o);
         Atom* a = interp_->atomOf(ov);
         if (!a || a->deleted()) continue;
         uint64_t sg = atomSig(ov, false);
@@ -314,28 +353,32 @@ void Game::visDrive(Session& s) {
         o.appid = appid;
         m.appearance.push_back({{o.slot, uint16_t(o.ver)}, appid});
     }
-    // Torn down: named by no one.
-    for (size_t i = 0; i < s.visObjs.size();) {
-        auto& o = s.visObjs[i];
-        bool named = o.seen;
-        if (!named)
-            for (const ViewEnt& e : s.view)
-                for (const auto& it : e.vis)
-                    if (it.type == kItemObj && it.value == o.slot) named = true;
-        if (!named)
-            for (const auto& e : s.screen)
-                for (const auto& it : e.vis)
-                    if (it.type == kItemObj && it.value == o.slot) named = true;
-        if (named) {
-            i++;
-            continue;
-        }
-        m.neu.push_back({o.slot, uint16_t(o.ver)});
-        s.visObjs.erase(s.visObjs.begin() + long(i));
-    }
     std::vector<proto::CellRefreshRec> dropped;
-    visForgetTurfs(s, dropped);
-    d8.insert(d8.begin(), dropped.begin(), dropped.end());
+    for (bool more = true; more;) {
+        // Torn down: named by no one.
+        for (size_t i = 0; i < s.visObjs.size();) {
+            auto& o = s.visObjs[i];
+            bool named = o.seen;
+            if (!named)
+                for (const ViewEnt& e : s.view)
+                    for (const auto& it : e.vis)
+                        if (it.type == kItemObj && it.value == o.slot) named = true;
+            if (!named)
+                for (const auto& e : s.screen)
+                    for (const auto& it : e.vis)
+                        if (it.type == kItemObj && it.value == o.slot) named = true;
+            if (named) {
+                i++;
+                continue;
+            }
+            m.neu.push_back({o.slot, uint16_t(o.ver)});
+            knownLose(o.key, s);
+            s.visObjs.erase(s.visObjs.begin() + long(i));
+        }
+        more = visForgetTurfs(s, dropped);
+        if (more) visNamed(s);
+    }
+    d8.insert(d8.end(), dropped.begin(), dropped.end());
     auto cell = [](const proto::CellRefreshRec& r) { return std::tuple(r.z, r.y, r.x); };
     std::stable_sort(d8.begin(), d8.end(), [&](const auto& a, const auto& b) { return cell(a) < cell(b); });
     auto last = std::unique(d8.rbegin(), d8.rend(), [&](const auto& a, const auto& b) { return cell(a) == cell(b); });
@@ -343,7 +386,15 @@ void Game::visDrive(Session& s) {
     if (!restate.empty()) {
         std::sort(restate.begin(), restate.end());
         restate.erase(std::unique(restate.begin(), restate.end()), restate.end());
+        const size_t from = s.held.size();
         visRestateTurfs(s, restate);
+        // With a new window the cells go before the object update, unless an appearance follows that they may need.
+        size_t at = from;
+        while (ahead && at > 0 && s.held[at - 1].type != ft::Appearance)
+            if (s.held[--at].type == ft::InView) {
+                std::rotate(s.held.begin() + long(at), s.held.begin() + long(from), s.held.end());
+                break;
+            }
     }
     if (!m.neu.empty() || !m.pos.empty() || !m.visContents.empty() || !m.appearance.empty())
         for (const Bytes& b : splitInView(std::move(m))) sendFrame(s, ft::InView, b);

@@ -54,8 +54,8 @@ struct Try {
 using Credential = std::function<Bytes(const Bytes&)>;
 
 // Joins and says what came of it: "in" when the world's frames arrive, else the host's words.
-std::string join(tu::Client& c, Server& d, const Credential& cred) {
-    if (!c.connect(uint16_t(d.port)) || !c.login(cred)) return "no login";
+std::string join(tu::Client& c, Server& d, const Credential& cred, const char* from = "127.0.0.1") {
+    if (!c.connectFrom(uint16_t(d.port), from) || !c.login(cred)) return "no login";
     std::string said;
     uint16_t type;
     Bytes body;
@@ -105,6 +105,12 @@ void believed(Server& d) {
         CHECK(join(c, d, Try{}) == "in");
         CHECK(d.waitLog("asked about Bob@ss14|203.0.113.7|4242|seeker."));
         CHECK(d.waitLog("in: Bob@ss14|bob@ss14|203.0.113.7|4242|seeker."));
+    }
+    {  // A bridge on another machine: its players are not the hub's to certify.
+        tu::Client c;
+        CHECK_MSG(join(c, d, Try{.name = "Far@ss14"}, "127.0.0.2") == "in", d.log);
+        CHECK(d.waitLog("in: Far@ss14|far@ss14|203.0.113.7|4242|"));
+        CHECK(d.count("challenged for hub certification") == 0);
     }
     struct {
         Try who;

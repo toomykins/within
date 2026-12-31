@@ -20,42 +20,22 @@
 #include "memcap.h"
 #include "opcodes.h"
 #include "ops.h"
+#include "profile.h"
 #include "text.h"
 
 #ifdef WITHIN_PROCCOUNT
 // Measurement build (-DWITHIN_PROCCOUNT): per-proc self instructions and returns, indexed by ProcInfo::gid;
 // within_vmrun writes them to $WITHIN_PROCCOUNT_FILE at exit.
 std::vector<unsigned long long> gProcInstrs, gProcCalls;
-#define PC_INS() (f->proc && f->proc->gid < gProcInstrs.size() ? (void)++gProcInstrs[f->proc->gid] : (void)0)
-#define PC_CALL() (f->proc && f->proc->gid < gProcCalls.size() ? (void)++gProcCalls[f->proc->gid] : (void)0)
-#else
-#define PC_INS() ((void)0)
-#define PC_CALL() ((void)0)
-#endif
-
-#if defined(__GNUC__) || defined(__clang__)
-#pragma GCC diagnostic ignored "-Wpedantic"  // computed goto: labels as values
-#ifdef __clang__
-#pragma clang diagnostic ignored "-Wgnu-label-as-value"
-#endif
-#define WITHIN_COMPUTED_GOTO 1
-#else
-#define WITHIN_COMPUTED_GOTO 0
 #endif
 
 namespace within::vm {
 
 namespace {
 
-constexpr size_t kOpSpace = 0x200;
-struct Entry {
-    OpFn fn = nullptr;
-    const char* name = nullptr;
-};
-Entry g_ops[kOpSpace];
+const char* g_names[Interp::kOpSpace];
 size_t g_count = 0;
 
-constexpr uint32_t kInlineStack = 12;
 constexpr uint32_t kProcFlagBackground = 0x100;  // the proc descriptor's `set background = 1` bit
 
 std::string vformat(const char* fmt, va_list ap) {
@@ -70,29 +50,30 @@ std::string vformat(const char* fmt, va_list ap) {
 
 }  // namespace
 
+OpFn Interp::handlers[kOpSpace];
+
 void Interp::registerOp(uint16_t op, OpFn fn, const char* name) {
     if (op >= kOpSpace) throw std::logic_error("vm: registerOp opcode out of range");
-    if (g_ops[op].fn) throw std::logic_error(std::string("vm: registerOp double registration for ") + name);
-    g_ops[op] = {fn, name};
+    if (handlers[op]) throw std::logic_error(std::string("vm: registerOp double registration for ") + name);
+    handlers[op] = fn;
+    g_names[op] = name;
     ++g_count;
 }
 OpFn Interp::swapOp(uint16_t op, OpFn fn) {
     initRegistry();
-    OpFn old = g_ops[op].fn;
-    g_ops[op].fn = fn;
-    return old;
+    return std::exchange(handlers[op], fn);
 }
 
-bool Interp::dispatched(uint16_t op) { return op < kOpSpace && g_ops[op].fn != nullptr; }
+bool Interp::dispatched(uint16_t op) { return op < kOpSpace && handlers[op] != nullptr; }
 size_t Interp::dispatchedCount() { return g_count; }
-const char* Interp::opName(uint16_t op) { return op < kOpSpace && g_ops[op].name ? g_ops[op].name : ""; }
+const char* Interp::opName(uint16_t op) { return op < kOpSpace && g_names[op] ? g_names[op] : ""; }
 
 void Frame::growStack() {
-    uint32_t ncap = cap * 2;
+    uint32_t ncap = std::max(cap * 2, 8u);
     auto* ns = static_cast<Value*>(std::malloc(ncap * sizeof(Value)));
     if (!ns) throw std::bad_alloc();
-    std::memcpy(static_cast<void*>(ns), static_cast<void*>(stack), hw * sizeof(Value));
-    std::memset(static_cast<void*>(ns + hw), 0, (ncap - hw) * sizeof(Value));
+    std::memcpy(static_cast<void*>(ns), static_cast<void*>(stack), cap * sizeof(Value));
+    std::memset(static_cast<void*>(ns + cap), 0, (ncap - cap) * sizeof(Value));
     if (stackOwned) std::free(stack);
     stack = ns;
     stackOwned = true;
@@ -167,15 +148,17 @@ Interp::Interp(Program& p) : prog(p), heap(p.heap) {
             for (Frame* fr = t->top; fr; fr = fr->caller) {
                 Value* s = fr->slots();
                 for (uint32_t i = 0; i < fr->nslots; ++i) fn(fc, s[i]);
-                for (uint32_t i = 0; i < fr->hw; ++i) fn(fc, fr->stack[i]);
+                for (uint32_t i = 0; i < fr->cap; ++i) fn(fc, fr->stack[i]);
                 fn(fc, fr->dot);
             }
         }
     };
     seedRandom(1);  // the same numbers in every run unless the host seeds it
+    profile::attach(this);
 }
 
 Interp::~Interp() {
+    profile::detach(this);
     saveSync(*this);
     for (const auto& [key, v] : savedFiles)
         if (isFileValue(v)) std::remove(filePath(v).c_str());
@@ -198,78 +181,56 @@ Interp::~Interp() {
     globals.clear();
     areaViews_.clear();
     worldParams_ = Value();
-    for (auto& bucket : framePool_)
-        for (Frame* f : bucket) std::free(f);
+    for (FreeFrames& l : framePool_)
+        while (Frame* f = l.head) {
+            l.head = f->caller;
+            std::free(static_cast<void*>(f));
+        }
 }
 
 // ---------------------------------------------------------------------------------------------------
 // Frames
 // ---------------------------------------------------------------------------------------------------
 
-Frame* Interp::newFrame(ProcInfo* p, uint32_t nslots) {
-    size_t hdr = (sizeof(Frame) + 7) / 8;
-    size_t words = hdr + nslots + kInlineStack;
-    void* mem = nullptr;
-    if (words < framePool_.size() + 0 && !framePool_[words].empty()) {
-        mem = framePool_[words].back();
-        framePool_[words].pop_back();
-    } else {
-        mem = std::malloc(words * 8);
-        if (!mem) throw std::bad_alloc();
-    }
+Frame* Interp::makeFrame(uint32_t words) {
+    void* mem = std::malloc(size_t(words) * 8);
+    if (!mem) throw std::bad_alloc();
     auto* f = new (mem) Frame();
-    f->proc = p;
-    f->nslots = nslots;
-    f->blockWords = static_cast<uint32_t>(words);
-    Value* s = f->slots();
-    std::memset(static_cast<void*>(s), 0, (nslots + kInlineStack) * 8);
-    f->stack = s + nslots;
-    f->cap = kInlineStack;
+    f->blockWords = words;
     return f;
 }
 
-void Interp::unwindFrame(Frame* f) {
-    while (f->sp) f->pop();  // leftovers of a frame killed by a fault
-    if (f->nslots) {
-        std::vector<uint64_t> bits(f->nslots);
-        Value* s = f->slots();
-        for (uint32_t i = 0; i < f->nslots; ++i) bits[i] = s[i].releaseBits();
-        heap.releaseBackToFront(bits.data(), bits.size());
-    }
-    f->cached = Value();
-    for (uint32_t i = f->hw; i-- > 0;) f->stack[i] = Value();  // stale operand slots go after the receiver register
-    f->argsList = Value();
-    f->elemIdx = Value();
-    f->retOverride = Value();
-    f->dot = Value();
-    f->src = Value();
-    f->usr = Value();
+// What goes before the locals.
+void Interp::dropExtras(Frame* f) {
+    if (f->serial || !f->argsList.isNull()) frameGone(f);
+    if (f->enums) dropEnums(f);
+}
+// What goes when the frame has let go of its values.
+void Interp::dropStorage(Frame* f) {
+    if (f->stackOwned) std::free(f->stack);
+    delete std::exchange(f->enumSaves, nullptr);
+    delete std::exchange(f->regSaves, nullptr);
+    delete std::exchange(f->scopes, nullptr);
+    f->stackOwned = false;
+    f->serial = 0;
 }
 
-void Interp::freeFrame(Frame* f) {
-    if (f->serial || !f->argsList.isNull()) [[unlikely]]
-        frameGone(f);
-    unwindFrame(f);
-    if (f->stackOwned) std::free(f->stack);
+// The loops around the innermost one go first, from the inside out, and what each goes over last to first.
+void Interp::dropEnums(Frame* f) {
+    std::vector<Enum>& all = *f->enums;
+    if (all.size() > 1) std::rotate(all.begin(), all.end() - 1, all.end());
+    for (size_t i = all.size(); i-- > 0;)
+        for (std::vector<Value>* l : {&all[i].vals, &all[i].items})
+            while (!l->empty()) l->pop_back();
     delete f->enums;
-    delete f->enumSaves;
-    delete f->regSaves;
-    delete f->scopes;
-    uint32_t words = f->blockWords;
-    f->~Frame();
-    if (words >= framePool_.size()) framePool_.resize(words + 1);
-    if (framePool_[words].size() < 256)
-        framePool_[words].push_back(f);
-    else
-        std::free(f);
+    f->enums = nullptr;
 }
 
 Frame* Interp::enter(Frame* caller, ProcInfo* p, const Value& src, Value* args, uint32_t argc) {
     const Code& c = prog.code(*p);
     uint32_t nargs = std::max(p->nargs, argc);
     uint32_t nloc = p->nlocals;
-    Frame* f = newFrame(p, nloc + nargs);
-    f->code = &c;
+    Frame* f = newFrame(p, c, nloc + nargs);
     f->caller = caller;
     f->argc = argc;
     f->depth = caller ? caller->depth + 1 : nestBase_ + 1;
@@ -282,56 +243,6 @@ Frame* Interp::enter(Frame* caller, ProcInfo* p, const Value& src, Value* args, 
 // ---------------------------------------------------------------------------------------------------
 // Tasks and the scheduler
 // ---------------------------------------------------------------------------------------------------
-
-// Tells what every frame of a task runs on that a queued task does.
-void Interp::parkSrcs(Task* t) {
-    for (Frame* fr = t->top; fr; fr = fr->caller)
-        if (fr->src.isHeap() && !fr->src.isString() && !fr->src.isList()) fr->src.datum()->park();
-}
-
-void Interp::killProcsOf(const Datum* d) {
-    walkForget(d);
-    if (!d->parked() || d->rc <= 1) return;  // teardown's own reference: no frame has it as src
-    uint64_t bits = Value::adopt(const_cast<Datum*>(d)).releaseBits();
-    auto holdsSrc = [&](Task* t) {
-        for (Frame* fr = t->top; fr; fr = fr->caller)
-            if (fr->src.bits() == bits) return true;
-        return false;
-    };
-    std::vector<Task*> victims;
-    for (auto it = sleeping_.begin(); it != sleeping_.end();) {
-        auto& v = it->second;
-        for (size_t k = 0; k < v.size();) {
-            if (v[k] != curTask && holdsSrc(v[k])) {
-                victims.push_back(v[k]);
-                v.erase(v.begin() + static_cast<std::ptrdiff_t>(k));
-            } else {
-                ++k;
-            }
-        }
-        it = v.empty() ? sleeping_.erase(it) : std::next(it);
-    }
-    for (auto* q : {&ready_})
-        for (auto it = q->begin(); it != q->end();) {
-            if (*it != curTask && holdsSrc(*it)) {
-                victims.push_back(*it);
-                it = q->erase(it);
-            } else {
-                ++it;
-            }
-        }
-    for (Task* t : victims) {
-        Frame* top = t->top;
-        t->top = nullptr;
-        t->finished = true;
-        while (top) {
-            Frame* c = top->caller;
-            freeFrame(top);
-            top = c;
-        }
-        freeTasks_.push_back(t);
-    }
-}
 
 Task* Interp::newTask(Frame* top) {
     Task* t;
@@ -356,7 +267,6 @@ int64_t Interp::ticksForDelay(double ds) const {
 }
 
 void Interp::sleepTask(Task* t, int64_t ticks) {
-    parkSrcs(t);
     ++stats.sleeps;
     if (ticks <= 0) {
         ready_.push_back(t);
@@ -367,7 +277,6 @@ void Interp::sleepTask(Task* t, int64_t ticks) {
 }
 
 void Interp::spawnAfter(Task* t, int64_t ticks) {
-    parkSrcs(t);
     if (ticks <= 0) {
         ready_.push_back(t);
     } else {
@@ -378,7 +287,6 @@ void Interp::spawnAfter(Task* t, int64_t ticks) {
 
 void Interp::queueWorldNew(Task* t) {
     worldNewTask_ = t;
-    parkSrcs(t);
     if (worldNewFirst)
         ready_.push_front(t);
     else
@@ -388,6 +296,7 @@ void Interp::queueWorldNew(Task* t) {
 void Interp::spawnNow(Task* t, Frame& caller) {
     Frame* body = t->top;
     body->depth = caller.depth + 1;
+    body->flags |= FF_SPAWNED;
     body->traceParent = &caller;  // a fault in the body lists the caller's stack under it
     uint32_t outer = nestBase_;
     nestBase_ = caller.depth;
@@ -411,6 +320,7 @@ void Interp::spawnNow(Task* t, Frame& caller) {
 void Interp::advance(int64_t n) {
     if (n < 1) n = 1;
     saveSync(*this);
+    goneHeld_.clear();
     cpuRing_[cpuAt_++ % kCpuWindow] = bootTick_ ? 0.0 : tickUsage();
     double wallMs = double(wallNs() - tickStartNs_) / 1e6;
     if (bootTick_)
@@ -465,7 +375,6 @@ void Interp::pollNet() {
         auto r = std::make_shared<NetReply>();
         if (net->poll(t->netId, *r)) {
             t->netReply = std::move(r);
-            parkSrcs(t);
             ready_.push_back(t);
         } else {
             netWaiters_[keep++] = t;
@@ -590,6 +499,7 @@ Value Interp::callFromNative(ProcInfo* p, Value src, std::vector<Value> args, Va
     Frame* f = enter(nullptr, p, Value(), args.data(), static_cast<uint32_t>(args.size()));
     f->src = std::move(src);
     f->usr = std::move(usr);
+    if (std::exchange(wantByName, false)) f->flags |= FF_BYNAME;
     f->traceParent = curTask ? curTask->top : nullptr;
     nestBase_ = outer;
     if (f->depth >= static_cast<uint32_t>(maxDepth)) {  // a Del() chain nested past the limit
@@ -754,7 +664,7 @@ Status Interp::defect(Frame& f, const char* fmt, ...) {
 // A value as a trace line names it: an atom with its article and path.
 std::string Interp::atomText(const Value& v) {
     if (v.isNull()) return "null";
-    if (v.tag() == Tag::World) return dmOperand(v);
+    if (v.tag() == Tag::World || v.tag() == Tag::Gone) return dmOperand(v);
     if (!v.isHeap() || !isAtomType(typeOf(v))) return toText(v) + " (" + typePath(v) + ")";
     return dmOperand(v);
 }
@@ -787,7 +697,7 @@ std::string Interp::frameLine(const Frame* fr) {
     std::string prefix;
     if (!fr->src.isNull() && fr->src.tag() == Tag::World)
         prefix = "world: ";
-    else if (!fr->src.isNull())
+    else if (!fr->src.isNull() && fr->src.tag() != Tag::Gone)
         prefix = atomText(fr->src) + ": ";
     std::string args;
     Value* s = const_cast<Frame*>(fr)->slots();
@@ -871,6 +781,8 @@ void Interp::deliverCatch(Task* t, Frame* cf, Value v) {
     if (cf->enums && cf->enums->size() > s.enums) cf->enums->resize(s.enums);
     cf->push(std::move(v));
     cf->ip = s.catchIdx;
+    if (cf->goneIp) [[unlikely]]
+        caughtGone(*cf);
 }
 
 // What a catch block receives for an engine-raised fault: an /exception whose name is the message, whose desc is the
@@ -906,7 +818,8 @@ bool Interp::sourceLine(const Frame* fr, const DmString*& file, uint32_t& line) 
     line = 0;
     if (!fr || !fr->code) return false;
     const std::vector<Ins>& ins = fr->code->ins;
-    for (size_t k = std::min<size_t>(fr->ip, ins.size()); k-- > 0;) {
+    const uint32_t ip = fr->goneIp > 1 && fr->ip + 2 >= ins.size() ? fr->goneIp : fr->ip;
+    for (size_t k = std::min<size_t>(ip, ins.size()); k-- > 0;) {
         if (ins[k].op == OP_DBGLINE && !line) {
             line = ins[k].a;
         } else if (ins[k].op == OP_DBGFILE) {
@@ -1049,402 +962,8 @@ std::string Interp::liveStacks(size_t maxTasks) {
 // The loop
 // ---------------------------------------------------------------------------------------------------
 
-Interp::RunResult Interp::runLoop(Task* t) {
-    if (t->walk) return walkTick(t);
-    Task* savedTask = curTask;
-    curTask = t;
-    Frame* f = t->top;
-    const Ins* base = f->code->ins.data();
-    const Ins* I = nullptr;
-    Status st = Status::Ok;
-    // A task that slept starts every activation on its stack with a fresh loop budget, a callee's sleep included.
-    if (loopChecks_)
-        for (Frame* g = f; g; g = g->caller) g->loops = 0;
-    if (t->nativeWait) {
-        QueryPoll q = host ? host->pollQuery(t->ticket) : QueryPoll{QueryPoll::Refused, {}, {}};
-        if (q.state == QueryPoll::Pending) {
-            sleepTask(t, 1);
-            curTask = savedTask;
-            return RunResult::Yielded;
-        }
-        t->nativeWait = false;
-        t->ticket = 0;
-        if (q.state == QueryPoll::Gone) {
-            while (t->top) {
-                Frame* dead = t->top;
-                t->top = dead->caller;
-                freeFrame(dead);
-            }
-            t->finished = true;
-            t->result = Value();
-            curTask = savedTask;
-            return RunResult::Finished;
-        }
-        f->push(q.state == QueryPoll::Answered ? str(q.text) : Value());
-    }
-
-    if (t->netWait) {
-        if (!t->netReply) {  // the request is still out: park until pollNet finds it done
-            netWaiters_.push_back(t);
-            curTask = savedTask;
-            return RunResult::Yielded;
-        }
-        t->netWait = false;
-        t->netId = 0;
-        std::shared_ptr<NetReply> r = std::move(t->netReply);
-        f->push(exportResult(*r));
-    }
-
-#if WITHIN_COMPUTED_GOTO
-    static const void* tbl[kOpSpace];
-    static bool init = false;
-    if (!init) {
-        for (auto& e : tbl) e = &&L_generic;
-        tbl[OP_PUSHI16] = &&L_pushi16;
-        tbl[OP_PUSHK] = &&L_pushk;
-        tbl[OP_PUSHVAR] = &&L_pushvar;
-        tbl[OP_SETVAR] = &&L_setvar;
-        tbl[OP_JZ] = &&L_jz;
-        tbl[OP_JMP] = &&L_jmp;
-        tbl[OP_JMPLOOP] = &&L_jmp;
-        tbl[OP_JT] = &&L_jt;
-        tbl[OP_JF] = &&L_jf;
-        tbl[OP_JTL] = &&L_jt;
-        tbl[OP_JFL] = &&L_jf;
-        tbl[OP_RET] = &&L_ret;
-        tbl[OP_END] = &&L_end;
-        tbl[OP_DBGFILE] = &&L_nop;
-        tbl[OP_DBGLINE] = &&L_nop;
-        tbl[OP_STMTMARK] = &&L_nop;
-        tbl[OP_ADD] = &&L_add;
-        tbl[OP_SUB] = &&L_sub;
-        tbl[OP_LT] = &&L_lt;
-        tbl[OP_GT] = &&L_gt;
-        tbl[OP_LE] = &&L_le;
-        tbl[OP_GE] = &&L_ge;
-        tbl[OP_EQM] = &&L_eqm;
-        init = true;
-    }
-#define NEXT()              \
-    do {                    \
-        I = base + f->ip++; \
-        ++stats.instrs;     \
-        PC_INS();           \
-        goto* tbl[I->op];   \
-    } while (0)
-#else
-#define NEXT() goto dispatch
-#endif
-
-// A backward jump looks at the memory cap's flag: a loop that never yields still reaches the stop.
-#define MEMCAP_POLL()                                                                                \
-    do {                                                                                             \
-        if (__builtin_expect(gMemCapTripped.load(std::memory_order_relaxed), 0)) memCapCheck(*this); \
-    } while (0)
-
-#define LOOP_BACKEDGE()                                      \
-    do {                                                     \
-        MEMCAP_POLL();                                       \
-        if (__builtin_expect(++f->loops >= kLoopLimit, 0)) { \
-            f->loops = 0;                                    \
-            if (loopYield(*f)) {                             \
-                f->ip = I->a;                                \
-                st = Status::Yield;                          \
-                goto L_status;                               \
-            }                                                \
-        }                                                    \
-    } while (0)
-
-#define RELOAD()                    \
-    do {                            \
-        f = t->top;                 \
-        base = f->code->ins.data(); \
-    } while (0)
-
-    NEXT();
-#if !WITHIN_COMPUTED_GOTO
-dispatch:
-    I = base + f->ip++;
-    ++stats.instrs;
-    PC_INS();
-    switch (I->op) {
-        case OP_PUSHI16: goto L_pushi16;
-        case OP_PUSHK: goto L_pushk;
-        case OP_PUSHVAR: goto L_pushvar;
-        case OP_SETVAR: goto L_setvar;
-        case OP_JZ: goto L_jz;
-        case OP_JMP:
-        case OP_JMPLOOP: goto L_jmp;
-        case OP_JT:
-        case OP_JTL: goto L_jt;
-        case OP_JF:
-        case OP_JFL: goto L_jf;
-        case OP_RET: goto L_ret;
-        case OP_END: goto L_end;
-        case OP_DBGFILE:
-        case OP_DBGLINE:
-        case OP_STMTMARK: goto L_nop;
-        case OP_ADD: goto L_add;
-        case OP_SUB: goto L_sub;
-        case OP_LT: goto L_lt;
-        case OP_GT: goto L_gt;
-        case OP_LE: goto L_le;
-        case OP_GE: goto L_ge;
-        case OP_EQM: goto L_eqm;
-        default: goto L_generic;
-    }
-#endif
-
-L_nop:
-    NEXT();
-
-L_pushi16:
-L_pushk:
-    f->push(constant(I->k()));
-    NEXT();
-
-L_pushvar: {
-    const VRNode& n = f->code->vr[I->a];
-    if (n.kind == VK::Local) {
-        f->push(f->slots()[n.idx]);
-        NEXT();
-    }
-    {
-        Value v;
-        st = loadRef(*f, *f->code, static_cast<int32_t>(I->a), v);
-        if (st == Status::Ok) f->push(std::move(v));
-    }
-    if (st != Status::Ok) goto L_status;
-    NEXT();
-}
-
-L_setvar: {
-    const VRNode& n = f->code->vr[I->a];
-    if (n.kind == VK::Local) {
-        f->slots()[n.idx] = f->pop();
-        NEXT();
-    }
-    st = storeRef(*f, *f->code, static_cast<int32_t>(I->a), f->popStale());
-    if (st != Status::Ok) goto L_status;
-    NEXT();
-}
-
-L_jz: {
-    bool take;
-    {
-        Value c = f->pop();
-        take = truthy(c) == (I->aux == 0x0010 || I->aux == 0x00f9);
-    }
-    // The loop-flavoured modes (0xf9, 0xfa) are counted each time they run, taken or not: a typed `for(x in L)`
-    // pays one for every element it skips and two for every element it visits.
-    if (I->aux == 0x00f9 || I->aux == 0x00fa) {
-        MEMCAP_POLL();
-        if (__builtin_expect(++f->loops >= kLoopLimit, 0)) {
-            f->loops = 0;
-            if (loopYield(*f)) {
-                f->ip = take ? I->a : f->ip;
-                st = Status::Yield;
-                goto L_status;
-            }
-        }
-    }
-    if (take) f->ip = I->a;
-    NEXT();
-}
-L_jmp:
-    if (I->a < f->ip) LOOP_BACKEDGE();
-    f->ip = I->a;
-    NEXT();
-L_jt:
-    if (f->condFlag) {
-        if (I->a < f->ip) LOOP_BACKEDGE();
-        f->ip = I->a;
-    }
-    NEXT();
-L_jf:
-    if (!f->condFlag) {
-        if (I->a < f->ip) LOOP_BACKEDGE();
-        f->ip = I->a;
-    }
-    NEXT();
-
-L_add: {
-    Value& b = f->stack[f->sp - 1];
-    Value& a = f->stack[f->sp - 2];
-    if (a.isNumber() && b.isNumber()) {
-        a = Value::number(a.num() + b.num());
-        --f->sp;
-        NEXT();
-    }
-    goto L_generic;
-}
-L_sub: {
-    Value& b = f->stack[f->sp - 1];
-    Value& a = f->stack[f->sp - 2];
-    if (a.isNumber() && b.isNumber()) {
-        a = Value::number(a.num() - b.num());
-        --f->sp;
-        NEXT();
-    }
-    goto L_generic;
-}
-#define CMPOP(label, expr)                      \
-    label: {                                    \
-        Value& b = f->stack[f->sp - 1];         \
-        Value& a = f->stack[f->sp - 2];         \
-        if (a.isNumber() && b.isNumber()) {     \
-            float x = a.num(), y = b.num();     \
-            bool r = (expr);                    \
-            a = Value::number(r ? 1.0f : 0.0f); \
-            --f->sp;                            \
-            f->condFlag = r;                    \
-            NEXT();                             \
-        }                                       \
-        goto L_generic;                         \
-    }
-    CMPOP(L_lt, x < y)
-    CMPOP(L_gt, x > y)
-    CMPOP(L_le, x <= y)
-    CMPOP(L_ge, x >= y)
-#undef CMPOP
-
-L_eqm:
-    f->pop();
-    NEXT();
-
-L_end:
-L_ret: {
-    {
-        Value rv;
-        if (I->op == OP_RET) {
-            rv = f->pop();
-            f->dot = rv;
-        } else {
-            rv = f->dot;
-        }
-        if (f->flags & FF_NEWOBJ) rv = f->retOverride;
-        Frame* c = f->caller;
-        t->top = c;
-        PC_CALL();
-        freeFrame(f);
-        ++stats.calls;
-        if (!c) {
-            t->finished = true;
-            t->result = std::move(rv);
-            curTask = savedTask;
-            return RunResult::Finished;
-        }
-        c->push(std::move(rv));
-    }
-    RELOAD();
-    NEXT();
-}
-
-L_generic: {
-    OpFn fn = g_ops[I->op].fn;
-    if (!fn) {
-        st = I->op != kOpUnknown     ? defect(*f, "unimplemented opcode %#04x", unsigned(I->op))
-             : I->aux == kNoTarget   ? raise(*f, "branch to a word that is not an instruction")
-             : I->aux == kNoOperands ? defect(*f, "an instruction with too few operands")
-                                     : defect(*f, "an instruction whose operands the disassembler cannot frame");
-        goto L_status;
-    }
-#ifdef WITHIN_SANITIZED
-    if (int64_t pops = 0, pushes = 0; !stackEffect(*f->code, *I, pops, pushes) || int64_t(f->sp) < pops) {
-        std::fprintf(stderr, "opcode %#x has no stack effect, or a wrong one\n", unsigned(I->op));
-        std::abort();
-    } else {
-        const int64_t before = f->sp;
-        Frame* const at = f;
-        const Ins ins = *I;
-        st = fn(*this, *f, *I);
-        const bool branched = ins.op == OP_AND || ins.op == OP_OR || ins.op == 0x13d || ins.op == 0x13e;
-        if (st == Status::Ok && !branched && int64_t(at->sp) != before - pops + pushes) {
-            std::fprintf(stderr, "opcode %#x left %u operands of %lld\n", unsigned(ins.op), at->sp, (long long)before);
-            std::abort();
-        }
-    }
-#else
-    st = fn(*this, *f, *I);
-#endif
-    if (st == Status::Ok) NEXT();
-    if (st == Status::Call) {
-        RELOAD();
-        NEXT();
-    }
-    goto L_status;
-}
-
-L_status:
-    switch (st) {
-        case Status::Yield:
-            t->top = f;
-            curTask = savedTask;
-            return RunResult::Yielded;
-        case Status::Call: RELOAD(); NEXT();
-        case Status::Fault:
-        case Status::Defect: {
-            Frame* ff = faultFrame ? faultFrame : f;
-            faultFrame = nullptr;
-            if (st == Status::Fault) {
-                ++stats.faults;
-                if (faultHistOn_) noteFault(ff, faultMsg, findCatchFrame(t) != nullptr);
-                if (Frame* cf = findCatchFrame(t)) {  // a try anywhere up the chain catches an engine fault
-                    faultChain = false;
-                    deliverCatch(t, cf, makeException(ff, faultMsg));
-                    RELOAD();
-                    NEXT();
-                }
-            } else {
-                ++stats.defects;
-            }
-            if (st == Status::Defect) {
-                if (std::find(defects.begin(), defects.end(), faultMsg) == defects.end()) defects.push_back(faultMsg);
-                reportFault(ff, "vm defect: " + faultMsg);
-            } else {
-                reportFault(ff, faultMsg);
-            }
-            if (faultChain) {
-                faultChain = false;
-                while (t->top) {
-                    Frame* c = t->top->caller;
-                    Frame* dead = t->top;
-                    t->top = c;
-                    freeFrame(dead);
-                }
-                t->finished = true;
-                t->result = Value();
-                curTask = savedTask;
-                return RunResult::Finished;
-            }
-            // The faulting proc dies; its caller resumes with null (or the object, for a `new`).
-            {
-                Value rv;
-                if (ff->flags & FF_NEWOBJ) rv = ff->retOverride;
-                Frame* c = ff->caller;
-                t->top = c;
-                freeFrame(ff);
-                if (!c) {
-                    t->finished = true;
-                    t->result = std::move(rv);
-                    curTask = savedTask;
-                    return RunResult::Finished;
-                }
-                c->push(std::move(rv));
-            }
-            RELOAD();
-            NEXT();
-        }
-        case Status::Ok: NEXT();
-    }
-    curTask = savedTask;
-    return RunResult::Finished;
-#undef NEXT
-#undef RELOAD
-}
-
 // The proc-execution boundary. A C++ exception from a handler, or a fatal signal while one runs, fails the top
-// frame like a vm defect: the log gets the runtime error and the DM stack, the caller resumes with null and
+// frame like a vm defect: the log gets the runtime error and the DM stack, the caller resumes with `.` and
 // the server keeps going. No progress between two faults means the recovery itself is faulting.
 Interp::Try Interp::runTry(Task* t, RunResult& out, std::string& what) {
     try {
@@ -1469,7 +988,7 @@ void Interp::keepOutermost(Task* t) {
 }
 
 // The Defect branch of runLoop's L_status for a task that run() has to fail from outside the loop: report the
-// runtime error with the DM stack, end the top frame and give its caller null (the object, for `new`). True when
+// runtime error with the DM stack, end the top frame and give its caller `.` (the object, for `new`). True when
 // that was the last frame.
 bool Interp::failTop(Task* t) {
     Frame* ff = t->top;
@@ -1481,8 +1000,7 @@ bool Interp::failTop(Task* t) {
         dropFrames(t);
         return true;
     }
-    Value rv;
-    if (ff->flags & FF_NEWOBJ) rv = ff->retOverride;
+    Value rv = ff->flags & FF_NEWOBJ ? ff->retOverride : ff->dot;
     Frame* c = ff->caller;
     t->top = c;
     freeFrame(ff);

@@ -5,8 +5,8 @@ if(NOT TARGET within_dmb)
 endif()
 
 add_library(within_vm STATIC
-  interp.cpp program.cpp stackcheck.cpp values.cpp vars.cpp text.cpp casemap.cpp
-  objects.cpp movement.cpp contents.cpp verblist.cpp callee.cpp ops_atom.cpp ops_json.cpp ops_core.cpp ops_call.cpp ops_flow.cpp ops_text.cpp ops_list.cpp ops_math.cpp
+  interp.cpp loop.cpp program.cpp stackcheck.cpp values.cpp vars.cpp text.cpp casemap.cpp
+  objects.cpp movement.cpp contents.cpp verblist.cpp callee.cpp srcgone.cpp ops_atom.cpp ops_json.cpp ops_core.cpp ops_call.cpp ops_flow.cpp ops_text.cpp ops_list.cpp ops_math.cpp
   ops_std.cpp security.cpp ops_move.cpp png.cpp deflate.cpp icon.cpp gif.cpp builtins_icon.cpp ops_file.cpp ops_jsondec.cpp ops_callext.cpp client.cpp builtins.cpp hash.cpp ops_ui.cpp ops_gradient.cpp savefile.cpp database.cpp memcap.cpp memstats.cpp guard.cpp bigstack.cpp dmregex.cpp regexops.cpp vector.cpp visual.cpp looks.cpp filters.cpp varlist.cpp pixloc.cpp)
 target_include_directories(within_vm PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(within_vm PUBLIC within_core within_dmb ${CMAKE_DL_LIBS})
@@ -45,4 +45,4 @@ if(BUILD_TESTING)
 endif()
 
 # step.cpp drives the scheduler one tick at a time for the game layer.
-target_sources(within_vm PRIVATE step.cpp ticktime.cpp)
+target_sources(within_vm PRIVATE step.cpp ticktime.cpp profile.cpp)

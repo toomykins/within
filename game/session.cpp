@@ -232,10 +232,11 @@ void Game::closeSession(Session& s) {
     uploadDrop(s);
     dropPending(s);
     if (statFlight_.pending && statFlight_.sess == s.id) statDrop();
-    for (const auto& e : s.screen) screenLose(e.tag);
+    for (const auto& e : s.screen) screenLose(s, e);
     s.screen.clear();
     appr_.releaseClient(s.apprKey());
     interp_->endClient(std::exchange(s.client, Value()));
+    knownForget(s);
     s.rscWaiting.clear();
     s.rscWords = 0;
     s.rscActive.clear();
@@ -350,7 +351,10 @@ std::vector<OutFrame> Game::burstForGuest(const std::string& ckey, uint32_t majo
     s.ckey = ckey;
     s.major = major;
     bindMob(s);
-    return buildBurstFor(s);
+    std::vector<OutFrame> burst = buildBurstFor(s);
+    for (const auto& e : s.screen) screenLose(s, e);
+    knownForget(s);
+    return burst;
 }
 
 // Connects the session to the world: a /client, a mob made of world.mob, then the mob's Login(), whose default places
@@ -362,6 +366,8 @@ void Game::bindMob(Session& s) {
     if (s.ended) s.client = Value();
     if (s.ended) return;
     if (!s.client.isNull()) {
+        imagesOf_[&s] = &s, screensOf_[&s.screen] = &s;
+        imagesStale_.push_back(&s);
         adoptClientMob(s);
         return;
     }

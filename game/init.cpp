@@ -329,12 +329,28 @@ Atom* Game::registryArea() const {
 }
 
 // What a client needs to redraw the area: the vars of its appearance, hashed.
-uint64_t Game::areaSig(Atom* area) {
-    if (!area) return 0;
+uint64_t Game::areaSigRaw(Atom* area) {
     Value av = Value::of(area);
     uint64_t h = atomSigRaw(av, true, false);
     for (unsigned char c : overlaySig(av)) h = fnv(h, c);
     return h;
+}
+
+// `from` gets the entry that keeps it, null when it cannot be kept.
+uint64_t Game::areaSig(Atom* area, const SigEntry** from) {
+    if (from) *from = nullptr;
+    if (!area) return 0;
+    SigEntry* e = sigParts(Value::of(area), kHaveArea);
+    if (!e) return areaSigRaw(area);
+    e->is = SigEntry::Is::Area;
+    if (from) *from = e;
+    return e->turf;
+}
+
+// Asks to be told when a turf leaves the area or comes to it.
+void Game::watchArea(uint32_t index) {
+    const Atom* area = areaByIndex(index);
+    if (area && area->contents.isList()) watchFor(area->contents.list(), &areasMoved_);
 }
 
 // An area is named by its place in the world's registry, the number of its \ref.
@@ -354,7 +370,10 @@ AreaBinds Game::bindAreas(Session& s, const std::set<uint32_t>& which, std::vect
     for (uint32_t index : which) {
         Atom* area = areaByIndex(index);
         if (!area) continue;
-        const uint64_t sig = areaSig(area);
+        const SigEntry* from = nullptr;
+        const uint64_t sig = areaSig(area, &from);
+        s.ground.mints |= from && from->mintDep;
+        s.ground.loose |= !from;
         auto [told, fresh] = s.areas.try_emplace(index, sig);
         if (!fresh && told->second == sig) continue;
         told->second = sig;
@@ -1025,12 +1044,7 @@ std::vector<OutFrame> Game::buildBurstFor(Session& s) {
     std::vector<InViewObj> hudRecs;
     if (s.client.isHeap()) {
         Value sv = varOf(s.client, "screen");
-        std::vector<Value> cur;
-        if (sv.isList())
-            for (const Value& e : *sv.list()) {
-                Atom* a = in.atomOf(e);
-                if (a && !a->deleted() && in.typeOf(e) >= 0) cur.push_back(e);
-            }
+        const std::vector<Value> cur = screenThings(sv);
         std::vector<Bytes> kidFrames, bodyFrames;
         std::vector<proto::HudSlot> slots;
         for (const Value& obj : cur) {
@@ -1038,7 +1052,7 @@ std::vector<OutFrame> Game::buildBurstFor(Session& s) {
                 floorLifted = true;
                 appr_.raiseFloor(burstTop + 1);
             }
-            screenGain(obj);
+            screenGain(s, obj);
             std::vector<Bytes> kids;
             OvSink sink = burstSink(kids);
             Bytes body = screenFlyweight(obj, &sink);
@@ -1102,14 +1116,27 @@ std::vector<OutFrame> Game::buildBurstFor(Session& s) {
 
     // placed objs first (their 0x26, then the 0x08 in-view list), then placed mobs
     std::vector<InViewObj> recs;
-    // A placed atom's appearance, its overlay children first.
+    // Sends an atom's look under the id its content has, and gives that id.
+    auto emitOwn = [&](Bytes body) {
+        if (!floorLifted) {
+            floorLifted = true;
+            appr_.raiseFloor(burstTop);
+        }
+        const uint32_t id = appr_.alloc(Bytes(body.begin() + 4, body.end()));
+        for (int i = 0; i < 4; i++) body[size_t(i)] = uint8_t(id >> (8 * i));
+        emitAppr(body);
+        return id;
+    };
+    // A placed atom's appearance, its overlay children first. The atoms of a type share an id while they look alike; one
+    // that has changed since the world began has its own. Gives the id.
     auto emitPlaced = [&](const Layout::Placed& p) {
         std::vector<Bytes> kids;
         OvSink sink = burstSink(kids);
         Bytes body = movableFlyweight(p.appid, p.path, p.isMob, p.obj ? Value::of(p.obj) : Value(), &sink);
         for (const Bytes& k : kids) emitAppr(k);
+        if (emitted.count(p.appid) && wi26_[p.appid] != body) return emitOwn(std::move(body));
         emitAppr(body);
-        return body;
+        return p.appid;
     };
     // Only what the client can see is streamed: a placed atom outside the map window, on another level, gone, or
     // carried inside something names a tile or a place the client was never sent. A window that covers the whole map
@@ -1127,12 +1154,17 @@ std::vector<OutFrame> Game::buildBurstFor(Session& s) {
         int lx, ly;
         if (!liveSpot(p, lx, ly)) continue;
         if (windowed && (lx < x0 + 1 || lx > x0 + sx || ly < y0 + 1 || ly > y0 + sy)) continue;
-        emitPlaced(p);
         InViewObj r;
-        r.slot = p.slot, r.ref = p.netid, r.x = lx, r.y = ly, r.z = 1, r.appid = p.appid;
+        r.slot = p.slot, r.ref = p.netid, r.x = lx, r.y = ly, r.z = 1, r.appid = emitPlaced(p);
+        if (p.obj) {
+            int16_t px[4];
+            readPixels(Value::of(p.obj), px);
+            r.pixelX = px[0], r.pixelY = px[1], r.pixelW = px[2], r.pixelZ = px[3];
+            r.dir = dirOf(Value::of(p.obj));
+        }
         recs.push_back(r);
         if (p.obj) {
-            ViewEnt e{Value::of(p.obj), r.slot, p.netid, lx, ly, 1, 2, false, p.appid};
+            ViewEnt e{Value::of(p.obj), r.slot, p.netid, lx, ly, 1, r.dir, false, r.appid};
             remember(e);
             s.view.push_back(std::move(e));
         }
@@ -1144,14 +1176,8 @@ std::vector<OutFrame> Game::buildBurstFor(Session& s) {
         std::vector<Bytes> kids;
         OvSink sink = burstSink(kids);
         Bytes body = movableFlyweight(0, in.prog.types[a->vmFlags]->path, false, m.obj, &sink);
-        if (!floorLifted) {
-            floorLifted = true;
-            appr_.raiseFloor(burstTop);
-        }
-        m.id.appid = appr_.alloc(Bytes(body.begin() + 4, body.end()));
-        for (int i = 0; i < 4; i++) body[size_t(i)] = uint8_t(m.id.appid >> (8 * i));
         for (const Bytes& k : kids) emitAppr(k);
-        emitAppr(body);
+        m.id.appid = emitOwn(std::move(body));
         InViewObj r;
         r.slot = m.id.slot, r.ref = m.id.ref, r.x = lx, r.y = ly, r.z = lz, r.appid = m.id.appid;
         r.dir = dirOf(m.obj);
@@ -1176,13 +1202,18 @@ std::vector<OutFrame> Game::buildBurstFor(Session& s) {
         if (windowed && (lx < std::max(x0 + 1, eyeX - view.loX - 2) || lx > std::min(x0 + sx, eyeX + view.hiX + 2) ||
                          ly < std::max(y0 + 1, eyeY - view.loY - 2) || ly > std::min(y0 + sy, eyeY + view.hiY + 2)))
             continue;
-        emitPlaced(p);
         ActAtom a;
-        a.appid = p.appid, a.netid = p.netid, a.x = lx, a.y = ly, a.z = 1, a.dir = 2;
+        a.appid = emitPlaced(p), a.netid = p.netid, a.x = lx, a.y = ly, a.z = 1, a.dir = 2;
         a.id = uint32_t(p.mobOrd);
+        if (p.obj) {
+            int16_t px[4];
+            readPixels(Value::of(p.obj), px);
+            a.pixelX = px[0], a.pixelY = px[1], a.pixelW = px[2], a.pixelZ = px[3];
+            a.dir = dirOf(Value::of(p.obj));
+        }
         acts.push_back(a);
         if (p.obj) {
-            ViewEnt e{Value::of(p.obj), a.id, p.netid, lx, ly, 1, 2, true, p.appid};
+            ViewEnt e{Value::of(p.obj), a.id, p.netid, lx, ly, 1, uint8_t(a.dir), true, a.appid};
             remember(e);
             s.view.push_back(std::move(e));
         }

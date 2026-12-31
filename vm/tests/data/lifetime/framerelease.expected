@@ -1,0 +1,266 @@
+no arguments
+ = 0
+more arguments than there are parameters
+  Del x3 1.87905e+09
+  Del x2 1.87905e+09
+  Del x1 1.87905e+09
+ = 0
+one, returned
+ = one 2
+one, dropped
+  Del dropped 1.87905e+09
+five
+  Del e 1.87905e+09
+  Del d 1.87905e+09
+  Del c 1.87905e+09
+  Del b 1.87905e+09
+  Del a 1.87905e+09
+ = five
+five with others between
+  Del d 1.87905e+09
+  Del b 1.87905e+09
+ = five
+one object as three
+  Del p2 1.87905e+09
+  Del q 1.87905e+09
+  Del p 1.87905e+09
+ = same
+held elsewhere
+ = same
+ 1
+locals
+  Del L e 1.87905e+09
+  Del L d 1.87905e+09
+  Del L c 1.87905e+09
+  Del L c's kid 1.87905e+09
+  Del L b 1.87905e+09
+  Del L a 1.87905e+09
+ = locals5
+both
+  Del a 1.87905e+09
+  a replaced
+  Del local x 1.87905e+09
+  Del instead of a 1.87905e+09
+  Del b 1.87905e+09
+ = 0
+forty
+  Del m40 1.87905e+09
+  Del m39 1.87905e+09
+  Del m38 1.87905e+09
+  Del m37 1.87905e+09
+  Del m36 1.87905e+09
+  Del m35 1.87905e+09
+  Del m34 1.87905e+09
+  Del m33 1.87905e+09
+  Del m32 1.87905e+09
+  Del m31 1.87905e+09
+  Del m30 1.87905e+09
+  Del m29 1.87905e+09
+  Del m28 1.87905e+09
+  Del m27 1.87905e+09
+  Del m26 1.87905e+09
+  Del m25 1.87905e+09
+  Del m24 1.87905e+09
+  Del m23 1.87905e+09
+  Del m22 1.87905e+09
+  Del m21 1.87905e+09
+  Del m20 1.87905e+09
+  Del m19 1.87905e+09
+  Del m18 1.87905e+09
+  Del m17 1.87905e+09
+  Del m16 1.87905e+09
+  Del m15 1.87905e+09
+  Del m14 1.87905e+09
+  Del m13 1.87905e+09
+  Del m12 1.87905e+09
+  Del m11 1.87905e+09
+  Del m10 1.87905e+09
+  Del m9 1.87905e+09
+  Del m8 1.87905e+09
+  Del m7 1.87905e+09
+  Del m6 1.87905e+09
+  Del m5 1.87905e+09
+  Del m4 1.87905e+09
+  Del m3 1.87905e+09
+  Del m2 1.87905e+09
+  Del m1 1.87905e+09
+ = many
+forty locals
+  Del v40 1.87905e+09
+  Del v39 1.87905e+09
+  Del v38 1.87905e+09
+  Del v37 1.87905e+09
+  Del v36 1.87905e+09
+  Del v35 1.87905e+09
+  Del v34 1.87905e+09
+  Del v33 1.87905e+09
+  Del v32 1.87905e+09
+  Del v31 1.87905e+09
+  Del v30 1.87905e+09
+  Del v29 1.87905e+09
+  Del v28 1.87905e+09
+  Del v27 1.87905e+09
+  Del v26 1.87905e+09
+  Del v25 1.87905e+09
+  Del v24 1.87905e+09
+  Del v23 1.87905e+09
+  Del v22 1.87905e+09
+  Del v21 1.87905e+09
+  Del v20 1.87905e+09
+  Del v19 1.87905e+09
+  Del v18 1.87905e+09
+  Del v17 1.87905e+09
+  Del v16 1.87905e+09
+  Del v15 1.87905e+09
+  Del v14 1.87905e+09
+  Del v13 1.87905e+09
+  Del v12 1.87905e+09
+  Del v11 1.87905e+09
+  Del v10 1.87905e+09
+  Del v9 1.87905e+09
+  Del v8 1.87905e+09
+  Del v7 1.87905e+09
+  Del v6 1.87905e+09
+  Del v5 1.87905e+09
+  Del v4 1.87905e+09
+  Del v3 1.87905e+09
+  Del v2 1.87905e+09
+  Del v1 1.87905e+09
+  Del the argument 1.87905e+09
+ = manylocals
+mixed
+  Del v18 1.87905e+09
+  Del v15 1.87905e+09
+  Del v12 1.87905e+09
+  Del v9 1.87905e+09
+  Del v6 1.87905e+09
+  Del v3 1.87905e+09
+  Del a17 1.87905e+09
+  Del a13 1.87905e+09
+  Del a9 1.87905e+09
+  Del a5 1.87905e+09
+  Del a1 1.87905e+09
+ = mixed
+receiver
+  Del one 1.87905e+09
+ = none
+receiver and one
+  Del recv 1.87905e+09
+  Del arg 1.87905e+09
+ = one
+receiver and five
+  Del recv 1.87905e+09
+  Del a5 1.87905e+09
+  Del a4 1.87905e+09
+  Del a3 1.87905e+09
+  Del a2 1.87905e+09
+  Del a1 1.87905e+09
+ = 5
+receiver and nine
+  Del recv 1.87905e+09
+  Del a9 1.87905e+09
+  Del a8 1.87905e+09
+  Del a7 1.87905e+09
+  Del a6 1.87905e+09
+  Del a5 1.87905e+09
+  Del a4 1.87905e+09
+  Del a3 1.87905e+09
+  Del a2 1.87905e+09
+  Del a1 1.87905e+09
+ = 9
+receiver returned
+  Del recv 1.87905e+09
+ = recv 2
+argument returned by a member
+  Del recv 1.87905e+09
+  Del e 1.87905e+09
+  Del d 1.87905e+09
+  Del b 1.87905e+09
+  Del a 1.87905e+09
+  Del recv 1.87905e+09
+ = c 2
+overridden
+  Del c 1.87905e+09
+  after the parent's
+  Del b 1.87905e+09
+  Del a 1.87905e+09
+ = over
+overridden twice
+  Del recv 1.87905e+09
+  after the parent's
+  after the other
+  Del b 1.87905e+09
+  Del a 1.87905e+09
+ = over
+detached
+  Del recv 1.87905e+09
+  Del b 1.87905e+09
+  Del recv 1.87905e+09
+ = a 2
+a field set
+  Del old kid 1.87905e+09
+  Del a 1.87905e+09
+  Del new kid 1.87905e+09
+ = new kid
+a chain read
+  Del a 1.87905e+09
+  Del b 1.87905e+09
+  Del c 1.87905e+09
+ = c
+the receiver register
+  Del local 1.87905e+09
+  Del in the register 1.87905e+09
+  Del b 1.87905e+09
+  Del a 1.87905e+09
+ = in the register
+  Del a 1.87905e+09
+  Del local 1.87905e+09
+  Del in the register 1.87905e+09
+  Del a 1.87905e+09
+ = in the register
+swapped
+  Del b 1.87905e+09
+  Del a kid 1.87905e+09
+  Del a 1.87905e+09
+  Del b kid 1.87905e+09
+ = b kid a kid
+dot
+  Del dotted 1.87905e+09
+what the dying one sees
+  Del middle sees w1:6 w2:5
+  Del front sees w1:5 w2:5
+  Del back sees w1:6 w2:6
+  Del w1 1.87905e+09
+  Del w2 1.87905e+09
+a null receiver
+  Del recv 1.87905e+09
+  Del c 1.87905e+09
+  Del b 1.87905e+09
+  Del a 1.87905e+09
+ caught Cannot execute null.over().
+a missing proc
+  Del c 1.87905e+09
+  Del b 1.87905e+09
+  Del a 1.87905e+09
+ caught undefined proc or verb /datum/watch/over().
+
+  Del odd sees
+a list's own procs
+  Del g 1.87905e+09
+  Del f 1.87905e+09
+  Del i 1.87905e+09
+  Del h 1.87905e+09
+ = 3 0 0
+  Del b 1.87905e+09
+  Del a 1.87905e+09
+a null receiver with one
+  Del a 1.87905e+09
+ caught Cannot execute null.one().
+a replaced receiver register
+  Del first 1.87905e+09
+ first kid
+  Del first kid 1.87905e+09
+ second
+end
+  Del held 1.87905e+09
+  Del second 1.87905e+09

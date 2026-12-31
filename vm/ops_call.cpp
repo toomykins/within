@@ -34,6 +34,23 @@ std::vector<Value> popArgs(Frame& f, uint32_t argc, Value* spread = nullptr, boo
     return out;
 }
 
+// The arguments of a call on the way from the operand stack to the callee. What nobody took goes last to first.
+struct CallArgs {
+    static constexpr uint32_t kMost = 8;
+    Value v[kMost];
+    uint32_t n;
+    CallArgs(Frame& f, uint32_t argc) : n(argc) {
+        for (uint32_t k = n; k-- > 0;) v[k] = f.pop();
+    }
+    CallArgs(const Value* from, uint32_t argc) : n(argc) { std::copy(from, from + n, v); }
+    CallArgs(const CallArgs&) = delete;
+    CallArgs& operator=(const CallArgs&) = delete;
+    ~CallArgs() {
+        for (uint32_t k = n; k-- > 0;) v[k] = Value();
+    }
+    static bool fits(const Frame& f, uint32_t argc) { return argc <= kMost && argc <= f.sp; }
+};
+
 const char* kDepthMsg = kRecursionMsg;
 
 }  // namespace
@@ -64,28 +81,31 @@ Status bindNamed(Interp& in, Frame& f, ProcInfo* p, std::vector<Value>& args, co
     return Status::Ok;
 }
 
-namespace {
-
-// Starts `p` on top of `f`. A waitfor = 0 proc runs detached: the caller resumes at once.
-}  // namespace
-
-Status callProc(Interp& in, Frame& f, ProcInfo* p, const Value& src, std::vector<Value>& args) {
-    const Code& c = in.prog.code(*p);
-    if (c.ins.size() < 2) return in.defect(f, "proc %s has no body", p->path.c_str());
-    if (!p->waitfor) {
-        if (in.overCap("a waitfor = 0 call")) {
-            f.push(Value());
-            return Status::Ok;
-        }
-        in.sleptDot = Value();
-        in.wantSleptDot = true;
-        Value r = in.callFromNative(p, src, std::move(args), f.usr);  // usr carries over
-        if (r.isNull()) r = std::move(in.sleptDot);                   // it slept: the caller gets its `.` as of then
-        in.sleptDot = Value();
-        f.push(std::move(r));
+// Runs `p` on its own: when it sleeps the caller goes on at once, with its `.` as of then.
+static Status callDetached(Interp& in, Frame& f, ProcInfo* p, const Value& src, std::vector<Value> args,
+                           const char* site) {
+    if (in.overCap(site)) {
+        f.push(Value());
         return Status::Ok;
     }
-    Frame* callee = in.enter(&f, p, src, args.data(), static_cast<uint32_t>(args.size()));
+    in.sleptDot = Value();
+    in.wantSleptDot = true;
+    in.wantByName = std::exchange(in.nextByName, false);
+    Value r = in.callFromNative(p, src, std::move(args), f.usr);  // usr carries over
+    if (r.isNull()) r = std::move(in.sleptDot);
+    in.sleptDot = Value();
+    f.push(std::move(r));
+    return Status::Ok;
+}
+
+// Starts `p` on top of `f`. A waitfor = 0 proc runs detached: the caller resumes at once.
+static Status callProc(Interp& in, Frame& f, ProcInfo* p, const Value& src, Value* args, uint32_t argc) {
+    const Code& c = in.prog.code(*p);
+    if (c.ins.size() < 2) return in.defect(f, "proc %s has no body", p->path.c_str());
+    if (!p->waitfor)
+        return callDetached(in, f, p, src, {std::make_move_iterator(args), std::make_move_iterator(args + argc)},
+                            "a waitfor = 0 call");
+    Frame* callee = in.enter(&f, p, src, args, argc);
     callee->usr = f.usr;
     in.curTask->top = callee;
     if (callee->depth >= static_cast<uint32_t>(in.maxDepth)) {
@@ -97,9 +117,28 @@ Status callProc(Interp& in, Frame& f, ProcInfo* p, const Value& src, std::vector
     return Status::Call;
 }
 
+Status callProc(Interp& in, Frame& f, ProcInfo* p, const Value& src, std::vector<Value>& args) {
+    return callProc(in, f, p, src, args.data(), static_cast<uint32_t>(args.size()));
+}
+
+Status begunByName(Interp& in, Frame& f, Status st) {
+    in.nextByName = false;
+    if (st == Status::Call && in.curTask->top->caller == &f) in.curTask->top->flags |= FF_BYNAME;
+    return st;
+}
+
+Status callNoWait(Interp& in, Frame& f, ProcInfo* p, const Value& src, std::vector<Value>& args) {
+    if (in.prog.code(*p).ins.size() < 2) return in.defect(f, "proc %s has no body", p->path.c_str());
+    return callDetached(in, f, p, src, std::move(args), "a call()() by path");
+}
+
 namespace {
 
 Status opCall(Interp& in, Frame& f, const Ins& i) {
+    if (i.a < in.prog.procs.size() && CallArgs::fits(f, i.b)) {
+        CallArgs args(f, i.b);
+        return callProc(in, f, in.prog.procs[i.a].get(), Value(), args.v, args.n);
+    }
     Value spread;
     std::vector<Value> args = popArgs(f, i.b, &spread);
     if (i.a >= in.prog.procs.size()) {
@@ -136,23 +175,49 @@ static bool registerCannotOwn(Interp& in, const Value& recv, const DmString* nam
     return false;
 }
 
-Status opMemberCall(Interp& in, Frame& f, const Ins& i) {
+// Sends the call on, to src when a bare name was meant for it.
+Status sendMember(Interp& in, Frame& f, const VRNode& rn, Value recv, const DmString* name, std::vector<Value>& args,
+                  const Value& spread) {
+    if (rn.kind == VK::BareMember && !recv.identical(f.src) && (f.src.isHeap() || f.src.tag() == Tag::Turf) &&
+        !f.src.isString() && !f.src.isList() && registerCannotOwn(in, recv, name) &&
+        (in.prog.findProc(in.typeOf(f.src), name) || in.prog.findVerb(in.typeOf(f.src), name)))
+        recv = f.src;
+    return callMember(in, f, std::move(recv), name, args, spread);
+}
+
+// Arguments nobody took go last to first.
+struct DropArgs {
+    std::vector<Value>& args;
+    ~DropArgs() {
+        while (!args.empty()) args.pop_back();
+    }
+};
+
+bool isMemberMark(const VRNode& n) { return n.kind == VK::Field && !n.name && n.sub >= 0; }
+
+// `x.contents.Add(...)` or `.Remove(...)`, by the node of x.contents; null for any other call.
+const VRNode* contentsCall(const Interp& in, const Code& c, const VRNode& rn, const DmString* name) {
+    const VRNode& cn = isMemberMark(rn) ? c.vr[static_cast<size_t>(rn.sub)] : rn;
+    if (cn.kind != VK::Field || cn.name != in.prog.nm.contents || !name) return nullptr;
+    return name->view() == "Add" || name->view() == "Remove" ? &cn : nullptr;
+}
+
+// Any member call, its arguments in a vector.
+Status memberCall(Interp& in, Frame& f, const Ins& i, const DmString* name) {
     const VRNode& rn = f.code->vr[i.a];
     Value spread;
     std::vector<Value> args = popArgs(f, i.c, &spread);
-    const DmString* name = memberName(in, i.aux, i.b);
-    std::string pname = name ? std::string(name->view()) : "?";
+    const DropArgs drop{args};
+    const std::string_view pname = name ? name->view() : std::string_view("?");
     Value recv;
     if (rn.kind == VK::BareMember) {
         // The receiver register: whatever last set it, with a bracketed expression's changes undone (0x142/0x143).
         recv = receiverOf(f);
     } else {
-        const bool terminated = rn.kind == VK::Field && rn.idx >= 0xffdd && rn.idx <= 0xffe0 && rn.sub >= 0;
-        const VRNode& cn = terminated ? f.code->vr[static_cast<size_t>(rn.sub)] : rn;
-        if (cn.kind == VK::Field && cn.name == in.prog.nm.contents && (pname == "Add" || pname == "Remove")) {
+        if (const VRNode* cn = contentsCall(in, *f.code, rn, name)) {
             // area.contents.Add/Remove without composing the whole list (it is O(turfs), once per call)
             Value base;
-            Status s = in.loadRef(f, *f.code, cn.sub, base);
+            Status s = in.loadRef(f, *f.code, cn->sub, base);
             if (s != Status::Ok) return s;
             if (Atom* area = in.atomOf(base); area && area->tag() == Tag::Area) {
                 if (pname == "Remove")
@@ -167,13 +232,13 @@ Status opMemberCall(Interp& in, Frame& f, const Ins& i) {
             }
             if (base.isNull()) return in.raise(f, "Cannot read null.contents");
             f.cached = base;
-            s = in.getField(f, base, cn.name, recv);
+            s = in.getField(f, base, cn->name, recv);
             if (s != Status::Ok) return s;
         } else {
             Status s = in.loadRef(f, *f.code, static_cast<int32_t>(i.a), recv);
             if (s != Status::Ok) return s;
         }
-        if (recv.isNull()) return in.raise(f, "Cannot execute null.%s().", pname.c_str());
+        if (recv.isNull()) return in.raise(f, "Cannot execute null.%s().", std::string(pname).c_str());
     }
     if (!name) return in.defect(f, "member call names an unknown proc (axis %u, id %u)", i.aux, i.b);
     if (i.aux == 1 || i.aux == 3) {  // the verb form of a name call: a type without that verb does nothing
@@ -190,12 +255,32 @@ Status opMemberCall(Interp& in, Frame& f, const Ins& i) {
             return Status::Ok;
         }
     }
-    if (rn.kind == VK::BareMember && !recv.identical(f.src) && (f.src.isHeap() || f.src.tag() == Tag::Turf) &&
-        !f.src.isString() && !f.src.isList() && registerCannotOwn(in, recv, name) &&
-        (in.prog.findProc(in.typeOf(f.src), name) || in.prog.findVerb(in.typeOf(f.src), name)))
-        recv = f.src;
+    return sendMember(in, f, rn, std::move(recv), name, args, spread);
+}
 
-    return callMember(in, f, std::move(recv), name, args, spread);
+// The call as compiled code mostly has it: a few arguments for a proc of the receiver's type.
+Status opMemberCall(Interp& in, Frame& f, const Ins& i) {
+    const VRNode& rn = f.code->vr[i.a];
+    const DmString* name = memberName(in, i.aux, i.b);
+    if (!name || i.aux == 1 || i.aux == 3 || !CallArgs::fits(f, i.c) || contentsCall(in, *f.code, rn, name))
+        return memberCall(in, f, i, name);
+    CallArgs args(f, i.c);
+    Value recv;
+    if (rn.kind == VK::BareMember) {
+        recv = receiverOf(f);
+    } else {
+        if (Status s = in.loadRef(f, *f.code, static_cast<int32_t>(i.a), recv); s != Status::Ok) return s;
+        if (recv.isNull()) return in.raise(f, "Cannot execute null.%s().", std::string(name->view()).c_str());
+    }
+    if (recv.isHeap() && !recv.isString() && !recv.isList()) {
+        const uint32_t t = recv.datum()->vmFlags;
+        if (!in.prog.isOwnType(t))
+            if (ProcInfo* p = in.prog.findProc(static_cast<int>(t), name); p && !p->ofIcon)
+                return callProc(in, f, p, recv, args.v, args.n);
+    }
+    std::vector<Value> rest(std::make_move_iterator(args.v), std::make_move_iterator(args.v + args.n));
+    const DropArgs drop{rest};
+    return sendMember(in, f, rn, std::move(recv), name, rest, Value());
 }
 
 // What /client's own procs do, reached by `..()` or by a call of one the world has no override of.
@@ -253,15 +338,23 @@ bool badMove(Interp& in, Frame& f, const Atom* self, const DmString* name, const
 
 // `..()`: the next override up the chain, with this frame's live arguments.
 Status opSuper(Interp& in, Frame& f, const Ins& i) {
+    ProcInfo* parent = in.prog.parentProc(f.proc);
+    const uint32_t nloc = f.proc->nlocals;
+    if (parent && i.op == OP_SUPERARGS && CallArgs::fits(f, i.a)) {
+        CallArgs args(f, i.a);
+        return callProc(in, f, parent, f.src, args.v, args.n);
+    }
+    if (parent && i.op != OP_SUPERARGS && std::min(f.argc, f.nslots - nloc) <= CallArgs::kMost) {
+        CallArgs args(f.slots() + nloc, std::min(f.argc, f.nslots - nloc));
+        return callProc(in, f, parent, f.src, args.v, args.n);
+    }
     std::vector<Value> args;
     if (i.op == OP_SUPERARGS) {
         args = popArgs(f, i.a);
     } else {
-        uint32_t nloc = f.proc->nlocals;
         for (uint32_t k = 0; k < f.nslots - nloc; ++k) args.push_back(f.slots()[nloc + k]);
         if (f.argc < args.size()) args.resize(f.argc);
     }
-    ProcInfo* parent = in.prog.parentProc(f.proc);
     if (parent) return callProc(in, f, parent, f.src, args);
     if (Status st; saveHook(in, f, f.src, f.proc->name, args, st)) {
         if (st == Status::Ok) f.push(Value());
@@ -299,8 +392,8 @@ Status opSuper(Interp& in, Frame& f, const Ins& i) {
         }
     }
     const DmString* del = in.heap.strings().find("Del");
-    if (del && f.proc->name == del && f.src.tag() != Tag::Client && f.src.isHeap() && f.src.tag() != Tag::String &&
-        f.src.tag() != Tag::List) {
+    if (del && f.proc->name == del && f.src.tag() != Tag::Client && f.src.tag() != Tag::Turf && f.src.isHeap() &&
+        f.src.tag() != Tag::String && f.src.tag() != Tag::List) {
         in.destroyDatum(f.src.datum());
         f.dot = Value();
         f.ip = static_cast<uint32_t>(f.code->ins.size()) - 1;
@@ -334,6 +427,17 @@ Status opSelfCall(Interp& in, Frame& f, const Ins& i) {
         for (uint32_t k = 0; k < f.argc; ++k) args.push_back(f.slots()[nloc + k]);
     }
     return callProc(in, f, f.proc, f.src, args);
+}
+
+// The same in a proc begun by name, which passes that on. Its `..()` needs a src.
+template <OpFn Op, bool Super>
+Status opAgain(Interp& in, Frame& f, const Ins& i) {
+    if (!(f.flags & FF_BYNAME)) [[likely]]
+        return Op(in, f, i);
+    if (Super && (f.src.isNull() || f.src.tag() == Tag::Gone))
+        return in.raise(f, "Cannot execute null.%s().", std::string(f.proc->name->view()).c_str());
+    in.nextByName = true;
+    return begunByName(in, f, Op(in, f, i));
 }
 
 }  // namespace
@@ -535,9 +639,15 @@ Status opDel(Interp& in, Frame& f, const Ins&) {
         in.endWorld();
         return Status::Ok;
     }
-    if (v.isHeap() && v.tag() == Tag::Image && v.datum()->frozen()) return in.raise(f, "bad del");
+    if (v.tag() == Tag::Gone) in.logLine("BUG: Del(ref type=34)");
+    if (v.tag() == Tag::Gone || (v.isHeap() && v.tag() == Tag::Image && v.datum()->frozen()))
+        return in.raise(f, "bad del");
     if (in.isFilter(v)) return Status::Ok;  // it stays where it is
+    const Atom* a = in.atomOf(v);           // what is in it holds it too
+    const bool looks = !v.isHeap() || v.ptr()->rc > 1 || (a && a->contents.isList() && a->contents.list()->size());
     in.delObject(std::move(v), f.usr);
+    if (f.goneIp && looks) [[unlikely]]
+        in.endGone(f);
     return Status::Ok;
 }
 
@@ -555,8 +665,7 @@ Status opSpawn(Interp& in, Frame& f, const Ins& i) {
         f.ip = i.a;
         return Status::Ok;
     }
-    Frame* c = in.newFrame(f.proc, f.nslots);
-    c->code = f.code;
+    Frame* c = in.newFrame(f.proc, *f.code, f.nslots);
     c->ip = f.ip;  // the block starts at the next instruction
     c->argc = f.argc;
     c->depth = 1;
@@ -569,6 +678,7 @@ Status opSpawn(Interp& in, Frame& f, const Ins& i) {
     c->cached = f.cached;
     c->elemIdx = f.elemIdx;
     c->condFlag = f.condFlag;
+    c->flags = f.flags & FF_BYNAME;
     if (f.enums) c->enums = new std::vector<Enum>(*f.enums);
     Task* nt = in.newTask(c);
     f.ip = i.a;
@@ -861,11 +971,11 @@ void registerCallOps() {
         "CALL1C");
     reg(OP_MEMBERCALLK, opMemberCall, "MEMBERCALLK");
     reg(OP_MEMBERCALL, opMemberCall, "MEMBERCALL");
-    reg(OP_SUPER, opSuper, "SUPER");
-    reg(OP_SUPERARGS, opSuper, "SUPERARGS");
-    reg(0xc9, opSuperNamed, "SUPERNAMED");
-    reg(OP_SELFFWD, opSelfCall, "SELFFWD");
-    reg(OP_SELF, opSelfCall, "SELF");
+    reg(OP_SUPER, opAgain<opSuper, true>, "SUPER");
+    reg(OP_SUPERARGS, opAgain<opSuper, true>, "SUPERARGS");
+    reg(0xc9, opAgain<opSuperNamed, true>, "SUPERNAMED");
+    reg(OP_SELFFWD, opAgain<opSelfCall, false>, "SELFFWD");
+    reg(OP_SELF, opAgain<opSelfCall, false>, "SELF");
     reg(OP_NEW, opNew, "NEW");
     reg(0xcf, opNewVariant, "NEWVAR");
     reg(OP_DEL, opDel, "DEL");

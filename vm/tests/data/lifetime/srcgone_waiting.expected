@@ -1,0 +1,164 @@
+start: src of a spawn not begun
+  1 deleted
+start2: bottom
+  8 deleted
+  10 nap went on
+top
+  15 deleted
+  15 nap returned nap.
+mid
+  22 deleted
+  24 nap went on
+  24 mid returned mid.
+innermost
+  29 deleted
+  29 mid went on nap.
+  29 mid returned nap.
+many frames
+  36 deleted
+  36 c went on d.
+  36 a returned a.
+many frames, the other
+  43 deleted
+  47 d went on
+  47 b went on
+  47 a went on b.
+  47 a returned b.
+many frames, both
+  50 deleted 1
+  50 deleted 2
+  50 a returned a.
+held, top
+  57 deleted
+  57 release e2
+  57 release e1
+  57 release in list
+  57 release l2
+  57 release l1
+  57 release arg
+  57 held returned /datum/t
+  57 release dot
+  57 slept 0
+held, middle
+  64 deleted
+  64 slept 0
+  66 nap went on
+  66 release e2
+  66 release e1
+  66 release in list
+  66 release l2
+  66 release l1
+  66 release arg
+  66 held returned /datum/t
+  66 release dot
+held, bottom
+  71 deleted
+  71 slept 0
+  73 nap went on
+  73 release e2
+  73 release e1
+  73 release in list
+  73 release l2
+  73 release l1
+  73 release arg
+  73 release dot
+try, callee
+  78 deleted
+  78 after nap in try nap.
+  78 tryit goes on
+  78 tryit returned tried
+try, itself
+  85 deleted
+  87 nap went on
+  87 tryit returned tryit.
+thrower, the catcher is gone
+  92 deleted
+  94 catcher caught ball
+  94 outer got catcher.
+  94 outer returned catcher.
+thrower, the thrower is gone
+  99 deleted
+  99 no throw
+  99 catcher goes on
+  99 outer got catcher.
+  99 outer returned catcher.
+faulter, the catcher is gone
+  106 deleted
+  108 catcher caught error
+  108 outer got catcher.
+  108 outer returned catcher.
+faulter, the thrower is gone
+  113 deleted
+  113 no throw
+  113 catcher goes on
+  113 outer got catcher.
+  113 outer returned catcher.
+nw
+  119 nw returned nw.
+  120 deleted
+nw2
+  126 nw2 returned nw2.
+  127 deleted
+  129 nap went on
+nw2, inner
+  133 nw2 returned nw2.
+  134 deleted
+  134 nw2 went on
+loops
+  141 nap went on
+  142 deleted
+  142 nap went on
+  142 loops returned loop 2
+loops, inner
+  149 nap went on
+  150 deleted
+runtime error: Cannot execute null.nap().
+proc name: loops (/datum/x/proc/loops)
+  usr: null
+  src: /datum/x (/datum/x)
+  call stack:
+/datum/x (/datum/x): loops()
+world: New()
+  150 loops returned loop 3
+stop
+  158 deleted
+  158 usestop went on
+  158 usestop returned us.
+stop, user
+  166 deleted
+  169 stop went on
+  169 usestop returned us.
+changed src, old
+  173 deleted
+  175 chg went on /datum/x
+  175 chg returned chg.
+changed src, new
+  180 deleted
+  180 chg returned chg.
+..()
+  187 deleted
+  187 k returned k.
+call()()
+  194 deleted
+  194 call returned nap.
+New, waiting
+  201 found
+  201 deleted
+  201 new returned null
+New, deletes itself
+  207 new returned null
+Del that waits
+  208 Del begins
+  208 deleted null
+  209 still null
+  211 Del goes on /datum/x/sdel
+  211 nap returned nap.
+  221 now null
+Del that waits, again
+  222 Del begins
+  222 deleted null
+  223 deleted twice null
+  225 Del goes on /datum/x/sdel
+  225 nap returned nap.
+  235 now null
+end

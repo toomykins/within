@@ -1,0 +1,75 @@
+before: max 5,4,2: o41:4,1,1,/turf/save in41:0,0,0,/obj/o saved:4,1,1,/turf/save o42:4,2,1,/turf/save in42:0,0,0,/obj/o saved:4,2,1,/turf/save o51:5,1,1,/turf/keep in51:0,0,0,/obj/o saved:5,1,1,/turf/keep o52:5,2,1,/turf/plain in52:0,0,0,/obj/o saved:5,2,1,/turf/plain wide:3,3,1,/turf/plain vis:1,4,1,/turf/plain
+save Del 4,1,1 max 5,4,2 n 2 loc y locate y here y step y
+save after y
+Del o41 at 0,0,0 loc null max 5 n 1
+Del in41 at 0,0,0 loc null max 5 n 0
+keep Del 5,1 n 2
+Del o51 at 0,0,0 loc null max 5 n 1
+Del in51 at 0,0,0 loc null max 5 n 0
+Del saved at 0,0,0 loc null max 5 n 0
+save Del 4,2,1 max 5,4,2 n 2 loc y locate y here y step y
+save after y
+Del o42 at 0,0,0 loc null max 5 n 1
+Del o52 at 0,0,0 loc null max 5 n 1
+Del saved at 0,0,0 loc null max 5 n 0
+after: max 3,4,2: saved:1,1,1,/turf/plain o42:0,0,0,null in42:0,0,0,/obj/o saved:1,1,1,/turf/plain o52:0,0,0,null in52:0,0,0,/obj/o wide:3,3,1,/turf/plain vis:1,4,1,/turf/plain
+K null S /obj/o(0,0,0 loc null) area 0 vis 0 W obounds 1
+G1 41=null
+G2 null
+G3 null
+G4 42=null
+G5 null
+G6 /obj/o(0,0,0 loc null)
+G7 51=null
+G8 null
+G9 null
+G10 52=null
+G11 null
+G12 /obj/o(0,0,0 loc null)
+runtime error: Cannot read null.x
+proc name: tick (/turf/proc/tick)
+  usr: (src)
+  src: null
+  call stack:
+tick()
+o42 runs 0,0 n
+runtime error: Cannot read null.x
+proc name: tick (/turf/proc/tick)
+  usr: (src)
+  src: null
+  call stack:
+tick()
+runtime error: Cannot read null.x
+proc name: tick (/turf/proc/tick)
+  usr: (src)
+  src: null
+  call stack:
+tick()
+runtime error: Cannot read null.x
+proc name: tick (/turf/proc/tick)
+  usr: (src)
+  src: null
+  call stack:
+tick()
+o42 runs 0,0 n
+o42 runs 0,0 n
+o42 runs 0,0 n
+later: max 3,4,2: saved:1,1,1,/turf/plain o42:0,0,0,null in42:0,0,0,/obj/o saved:1,1,1,/turf/plain o52:0,0,0,null in52:0,0,0,/obj/o wide:3,3,1,/turf/plain vis:1,4,1,/turf/plain
+grown: max 4,4,2: saved:1,1,1,/turf/plain o42:0,0,0,null in42:0,0,0,/obj/o saved:1,1,1,/turf/plain o52:0,0,0,null in52:0,0,0,/obj/o wide:3,3,1,/turf/plain vis:1,4,1,/turf/plain
+K null area 0 of /area
+Del saved at 0,0,0 loc null max 4 n 0
+Del saved at 0,0,0 loc null max 4 n 0
+Del wide at 0,0,0 loc null max 4 n 0
+Del vis at 0,0,0 loc null max 4 n 0
+maxy 0: max 4,0,2: o42:0,0,0,null in42:0,0,0,/obj/o o52:0,0,0,null in52:0,0,0,/obj/o
+0 n
+maxy 2: max 4,2,2: o42:0,0,0,null in42:0,0,0,/obj/o o52:0,0,0,null in52:0,0,0,/obj/o
+2 y
+back: max 4,3,2: o42:0,0,0,null in42:0,0,0,/obj/o o52:0,0,0,null in52:0,0,0,/obj/o
+z0: max 4,3,0: o42:0,0,0,null in42:0,0,0,/obj/o o52:0,0,0,null in52:0,0,0,/obj/o
+z1: max 4,3,1: o42:0,0,0,null in42:0,0,0,/obj/o o52:0,0,0,null in52:0,0,0,/obj/o
+o42 runs 0,0 n
+o42 runs 0,0 n
+o42 runs 0,0 n
+end
+o42 runs 0,0 n

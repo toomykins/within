@@ -1,0 +1,35 @@
+T 4,1 V 4,1 4,2 4,3 W 4,1 4,2 4,3 locs 2
+T after V 4,1 4,2 4,3 W 4,1 4,2 4,3 locs 2
+o V 4,2 4,3 W 4,2 4,3 locs 0
+T 4,2 V 4,2 4,3 W 4,2 4,3 locs 0
+T after V 4,2 4,3 W 4,2 4,3 locs 0
+o V 4,3 W 4,3 locs 0
+runtime error: Cannot read null.vis_contents
+proc name: vis (/proc/vis)
+  usr: (src)
+  src: null
+  call stack:
+vis()
+the turf (4,3,1) (/turf): Del()
+world: New()
+T 4,3 V 4,3 W
+runtime error: Cannot read null.vis_contents
+proc name: vis (/proc/vis)
+  usr: (src)
+  src: null
+  call stack:
+vis()
+the turf (4,3,1) (/turf): Del()
+world: New()
+T after V 4,3 W
+runtime error: Cannot read null.vis_contents
+proc name: vis (/proc/vis)
+  usr: (src)
+  src: null
+  call stack:
+vis()
+the o (/obj/o): Del()
+world: New()
+o V W
+V 0 null
+end

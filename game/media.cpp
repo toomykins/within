@@ -192,32 +192,81 @@ Bytes offViewUpdates(std::vector<InUpd> recs) {
 
 }  // namespace
 
-void Game::screenGain(const Value& obj) {
+void Game::screenGain(Session& s, const Value& obj) {
+    knownTo_.emplace(obj.ptr(), &s);
     if (++onScreens_[idWord(obj)] == 1) obj.datum()->setOnScreen(true);
 }
 
-void Game::screenLose(uint32_t word) {
-    auto it = onScreens_.find(word);
+void Game::screenLose(Session& s, const Session::ScreenEnt& e) {
+    knownLose(e.key, s);
+    auto it = onScreens_.find(e.tag);
     if (it == onScreens_.end() || --it->second > 0) return;
     onScreens_.erase(it);
-    if (auto* d = static_cast<Datum*>(heap_.byId(Tag(word >> 24), word & 0xffffff))) d->setOnScreen(false);
+    if (auto* d = static_cast<Datum*>(heap_.byId(Tag(e.tag >> 24), e.tag & 0xffffff))) d->setOnScreen(false);
+}
+
+// What client.screen has for the client: each live thing once, where it comes first.
+std::vector<Value> Game::screenThings(const Value& list) {
+    std::vector<Value> out;
+    if (!list.isList()) return out;
+    const List& l = *list.list();
+    out.reserve(l.size());
+    PtrIndex met(l.size());
+    for (const Value& v : l) {
+        const Atom* a = interp_->atomOf(v);
+        if (!a || a->deleted() || interp_->typeOf(v) < 0 || met.find(v.ptr())) continue;
+        met.insert(v.ptr(), 0);
+        out.push_back(v);
+    }
+    return out;
 }
 
 void Game::screenDrive(Session& s) {
     vm::Interp& in = *interp_;
     if (!s.client.isHeap()) return;
+    sigDrain();
+    Session::ScreenSeen& seen = s.screenSeen;
+    const bool same = !seen.stale && seen.whole && seen.freed == appr_.freed() && seen.dirAt == dirSideGen_ &&
+                      (!seen.mints || seen.mint == mint_.size());
+    if (same && !sigVerifying()) return;
+    seen.stale = seen.whole = false;
+    seen.freed = appr_.freed(), seen.dirAt = dirSideGen_, seen.mint = mint_.size();
     Value sv = varOf(s.client, "screen");
-    std::vector<Value> cur;
-    if (sv.isList())
-        for (const Value& e : *sv.list()) {
-            Atom* a = in.atomOf(e);
-            if (a && !a->deleted() && in.typeOf(e) >= 0) cur.push_back(e);
+    watchFor(s.client.ptr(), &s.screen);
+    if (sv.isList()) watchFor(sv.list(), &s.screen);
+    // The usual tick has the same live entries in the same order. Check their stamps before copying any Values.
+    if (sv.isList() && sv.list()->size() == s.screen.size() && !sigRec_ && !sigVerifying()) {
+        size_t i = 0;
+        for (const Value& obj : *sv.list()) {
+            auto& e = s.screen[i];
+            Atom* a = in.atomOf(obj);
+            if (!a || a->deleted() || e.key != obj.ptr() || e.tag != idWord(obj) || !e.built || in.typeOf(obj) < 0)
+                break;
+            if (e.sigGen != sigGen_) {
+                auto it = sigEntries_.find(e.key);
+                if (it == sigEntries_.end()) break;
+                e.sigAt = &it->second;
+                e.sigGen = sigGen_;
+            }
+            const auto& sig = *static_cast<const SigEntry*>(e.sigAt);
+            const auto& look = sig.look[kLookScreen];
+            if (!look || look->stamp != e.built || look->freed != appr_.freed() || !sigStands(sig)) break;
+            ++i;
         }
-    if (cur.empty() && s.screen.empty()) return;
+        if (i == s.screen.size()) {
+            seen.whole = true;
+            return;
+        }
+    }
+    const std::vector<Value> cur = screenThings(sv);
+    if (cur.empty() && s.screen.empty()) {
+        seen.holds = seen.mints = false, seen.whole = true;
+        return;
+    }
     const auto entry = [](auto& list, const Value& v) {
         return list.find(v.ptr(), [&](const auto& e) { return e.tag == idWord(v); });
     };
-    // The usual tick: the same things, none of them changed.
+    // Filtering invalid entries or reordering the list may still leave the client up to date.
     if (cur.size() == s.screen.size()) {
         size_t i = 0;
         for (; i < cur.size(); i++) {
@@ -225,7 +274,10 @@ void Game::screenDrive(Session& s) {
             if (e->key != cur[i].ptr() || e->tag != idWord(cur[i])) e = entry(s.screen, cur[i]);
             if (!e || !e->built || lookOf(cur[i], kLookScreen).stamp != e->built) break;
         }
-        if (i == cur.size()) return;
+        if (i == cur.size()) {
+            seen.whole = true;
+            return;
+        }
     }
 
     std::vector<Bytes> apprFrames, kidFrames;
@@ -238,6 +290,18 @@ void Game::screenDrive(Session& s) {
     // the `+=` that replaces what it took out; the final list is the same either way.
     std::vector<Bytes> retract;
     size_t removedSoFar = 0, at = 0;
+    // The client has one record of an obj that is on its screen and in its view, and the view tells of it.
+    const auto inView = [&](const Value& obj) {
+        const auto it = [&](const ViewEnt& x) { return !x.isMob && obj.identical(x.obj); };
+        return obj.isNull() ? nullptr : s.view.find(obj.ptr(), it);
+    };
+    // That it is on a screen is part of its signature, but no news to this client.
+    const auto unnoticed = [&](const Value& obj, auto change) {
+        ViewEnt* e = inView(obj);
+        if (e) e->sig ^= dirSig(obj.datum());
+        change();
+        if (e) e->sig ^= dirSig(obj.datum());
+    };
     for (size_t i = 0; i < s.screen.size(); i++) {
         const auto& e = s.screen[i];
         bool still = at < cur.size() && cur[at].ptr() == e.key && idWord(cur[at]) == e.tag;
@@ -248,14 +312,15 @@ void Game::screenDrive(Session& s) {
             next.push_back(e);
             continue;
         }
-        screenLose(e.tag);
+        const Value obj = liveKey(e);
+        unnoticed(obj, [&] { screenLose(s, e); });
         slots.push_back({proto::kHudRemove, 0, uint32_t(i - removedSoFar), 0, 0, 0x0001});
         removedSoFar++;
-        retract.push_back(inView08Delta(e.slot, e.ver));
+        if (!inView(obj)) retract.push_back(inView08Delta(e.slot, e.ver));
     }
     for (const Value& obj : cur) {
         Session::ScreenEnt* old = entry(next, obj);
-        if (!old) screenGain(obj);
+        if (!old) unnoticed(obj, [&] { screenGain(s, obj); });
         const Look& look = lookOf(obj, kLookScreen);
         const uint64_t stamp = look.stamp;
         // Unchanged since this client was told of it.
@@ -278,12 +343,17 @@ void Game::screenDrive(Session& s) {
         bool changed = old && old->appid != appid;
         e.appid = appid;
         e.built = stamp;
+        const SigEntry* now = sigParts(obj, kHavePose);
+        e.holds = !now || now->holds, e.mints = !now || now->mintDep;
         if (isNew) {
             InUpd u;
             u.slot = e.slot, u.ver = e.ver, u.appid = appid, u.dir = dirOf(obj);
             u.px = clamp16(varOf(obj, "pixel_x").isNumber() ? varOf(obj, "pixel_x").num() : 0);
             u.py = clamp16(varOf(obj, "pixel_y").isNumber() ? varOf(obj, "pixel_y").num() : 0);
-            upd.push_back(u);
+            int x = 0, y = 0, z = 0;
+            const ViewEnt* placed = inView(obj);
+            if (placed) in.coordsOf(in.atomOf(obj), x, y, z);
+            if (!placed || x != placed->x || y != placed->y || z != placed->z) upd.push_back(u);
             slots.push_back({proto::kHudAdd, 0x02, e.slot, e.ver, appid, 0});
             chainMeet(s, obj, 2, e.slot, e.ver);
         } else if (needSend || changed) {
@@ -297,7 +367,13 @@ void Game::screenDrive(Session& s) {
             next.push_back(e);
     }
     s.screen = std::move(next);
+    seen.holds = seen.mints = false, seen.whole = true;
+    for (const Session::ScreenEnt& e : s.screen) {
+        seen.holds |= e.holds, seen.mints |= e.mints;
+        if (!e.built) seen.stale = true;
+    }
     if (apprFrames.empty() && kidFrames.empty() && slots.empty() && retract.empty() && rebinds.empty()) return;
+    if (same) sigMismatch("screen", s.client);
     for (const Bytes& f : kidFrames) sendFrame(s, ft::Appearance, f);
     for (const Bytes& f : apprFrames) sendFrame(s, ft::Appearance, f);
     if (!slots.empty()) sendFrame(s, kTypeHud, proto::encodeWorld(proto::HudList{slots}));
@@ -582,6 +658,9 @@ uint64_t mix(uint64_t h, uint64_t v) {
     return (h << 31) | (h >> 33);
 }
 
+// A value as the signatures see it. Text counts by its content, for new text can take the memory of the old.
+uint64_t sigBits(const Value& v) { return v.isString() ? uint64_t(v.str()->hash()) << 32 | v.str()->len() : v.bits(); }
+
 }  // namespace
 
 // The slots of the signature's vars in a type, found once.
@@ -599,13 +678,11 @@ const Game::SigSlots& Game::sigSlotsOf(const ObjType* type) {
     return sigSlots_.emplace(type, ss).first->second;
 }
 
-// The appearance vars of an atom that reach the wire, as a hash: a change in any is a new appearance. Strings
-// are interned, so their bits stand for their text; a list is walked, for a filter or colour list changes in place.
 // The part of the hash that tells whether a facing is sent as the thing's own.
 uint64_t Game::dirSig(const Datum* d) { return mix(d->dirState() | uint32_t(d->onScreen()), 0); }
 
-// The appearance vars of an atom that reach the wire, as a hash: a change in any is a new appearance. Strings
-// are interned, so their bits stand for their text; a list is walked, for a filter or colour list changes in place.
+// The appearance vars of an atom that reach the wire, as a hash: a change in any is a new appearance. A list is walked,
+// for a filter or colour list changes in place.
 uint64_t Game::atomSigRaw(const Value& obj, bool withPixel, bool withVis) {
     uint64_t h = 0xcbf29ce484222325ull;
     if (!obj.isHeap() || obj.isString() || obj.isList()) return h;
@@ -616,21 +693,21 @@ uint64_t Game::atomSigRaw(const Value& obj, bool withPixel, bool withVis) {
     for (size_t i = 0; i < kSigVarCount; i++) {
         if ((!withPixel && ss.pixel[i]) || (!withVis && ss.vis[i])) continue;
         const Value& v = ss.slot[i] == ObjType::kNoSlot ? kNull : d->peek(ss.slot[i]);
-        h = mix(h, v.bits());
+        h = mix(h, sigBits(v));
         if (!v.isHeap() || v.isString()) continue;
         if (v.isList()) noteRead(v);
         if (v.isList()) {
             for (const Value& e : *v.list()) {
-                h = mix(h, e.bits());
+                h = mix(h, sigBits(e));
                 const Value* sub = &e;
                 if (interp_->isFilter(e)) noteRead(e), sub = &e.datum()->peek(0);  // its parameters
                 if (sub->isList()) noteRead(*sub);
                 if (sub->isList())
                     for (const Value& k : *sub->list())
-                        h = mix(h, k.bits()), h = mix(h, sub->list()->assocGet(k).bits());
+                        h = mix(h, sigBits(k)), h = mix(h, sigBits(sub->list()->assocGet(k)));
             }
             if (v.list()->hasAssoc())
-                for (const Value& k : *v.list()) h = mix(h, v.list()->assocGet(k).bits());
+                for (const Value& k : *v.list()) h = mix(h, sigBits(v.list()->assocGet(k)));
         } else if (isType(v, "/matrix")) {
             static constexpr Name kCells[] = {"a", "b", "c", "d", "e", "f"};
             for (Name c : kCells) h = mix(h, varOf(v, c).bits());
@@ -647,14 +724,49 @@ uint64_t Game::atomSigRaw(const Value& obj, bool withPixel, bool withVis) {
 // many clients look at it.
 uint64_t Game::turfSig(Atom* t) {
     size_t idx = t->tile ? size_t(t->tile - 1) : size_t(-1);
-    bool cacheable = idx < interp_->gridSize();
-    if (cacheable) {
-        if (sigCache_.size() != interp_->gridSize()) sigCache_.assign(interp_->gridSize(), {-1, 0});
-        if (sigCache_[idx].first == tick_) return sigCache_[idx].second;
+    TurfSeen none{};
+    if (idx >= interp_->gridSize()) return turfSigCached(t, none);
+    mapSync();
+    TurfSeen& seen = sigCache_[idx];
+    if (seen.at != seenAt()) seen.sig = turfSigCached(t, seen), seen.at = seenAt() & (~0ull >> 2);
+    return seen.sig;
+}
+
+void Game::turfChanged(uint32_t cell) {
+    if (tilesOf_ != interp_->gridGen()) return;  // a tile of the map as it was: mapSync() starts all of it again
+    turfLog_.push_back(cell);
+    if (cell >= sigCache_.size()) return;
+    // turfSig() gives one answer in a tick. A client that was served in this one had the tile in its window, so the
+    // answer is what was kept for it, whether or not it was asked for again.
+    const int w = interp_->maxX(), h = interp_->maxY();
+    const int x = int(cell) % w, y = int(cell) / w % h, z = int(cell) / (w * h) + 1;
+    const auto had = [&](const auto& kv) {
+        const auto& win = kv.second->win;
+        return kv.second->ground.tick == tick_ && win.set && win.z == z && x >= win.x0 && y >= win.y0 &&
+               x < win.x0 + win.sx && y < win.y0 + win.sy;
+    };
+    const bool served = served_ == tick_ && std::any_of(sessions_.begin(), sessions_.end(), had);
+    if (served && sigCache_[cell].at) sigCache_[cell].at = seenAt() & (~0ull >> 2);
+    if (sigCache_[cell].at == seenAt()) turfAgain_.push_back(cell);
+}
+
+// Before a tick's work: what the clients have all read goes, and all of it when a client does not keep up.
+void Game::turfLogStep() {
+    uint64_t read = turfLogEnd();
+    for (const auto& kv : sessions_) {
+        const Session& s = *kv.second;
+        if (s.phase != Session::Phase::Live) continue;
+        if (s.ground.done) read = std::min(read, s.ground.at);
+        if (s.naming.known) read = std::min(read, s.naming.at);
     }
-    uint64_t h = turfSigCached(t);
-    if (cacheable) sigCache_[idx] = {tick_, h};
-    return h;
+    constexpr size_t kMost = 1 << 16;
+    if (turfLogEnd() - read > kMost) read = turfLogEnd();
+    if (read > turfLogFrom_) {
+        turfLog_.erase(turfLog_.begin(), turfLog_.begin() + long(read - turfLogFrom_));
+        turfLogFrom_ = read;
+    }
+    for (uint32_t cell : turfAgain_) turfLog_.push_back(cell);
+    turfAgain_.clear();
 }
 
 // Whether a turf wears overlays or underlays (a map decal, a paint coat).
@@ -693,6 +805,7 @@ void Game::seedCells(Session& s) {
     s.cellSig.clear();
     s.cellLive.clear();
     s.cellArea.clear();
+    s.ground.done = false;
     if (!s.win.set) return;
     vm::Interp& in = *interp_;
     int maxx = in.maxX(), maxy = in.maxY();
@@ -747,39 +860,74 @@ void Game::refreshTurfs(Session& s) {
         }
     } timed{cellRefreshNs_};
     if (!s.win.set || s.cellSig.size() != size_t(s.win.sx) * size_t(s.win.sy)) return;
+    tilesSync();
     vm::Interp& in = *interp_;
-    int maxx = in.maxX(), maxy = in.maxY();
+    const int maxx = in.maxX(), maxy = in.maxY(), sx = s.win.sx, sy = s.win.sy;
+    Session::Ground& was = s.ground;
+    const bool still = was.done && !was.loose && was.map == tilesGen_ && was.areas == areasMoved_ &&
+                       was.dirAt == dirSideGen_ && (!was.mints || was.mint == mint_.size()) && was.at >= turfLogFrom_ &&
+                       turfLogEnd() - was.at < s.cellSig.size();
+    std::vector<uint32_t> look;  // the cells to compare when the ground is that of the last time, in order
+    if (still) {
+        const uint32_t level = uint32_t(maxx) * uint32_t(maxy), base = uint32_t(s.win.z - 1) * level;
+        for (uint64_t i = was.at; i < turfLogEnd(); i++) {
+            const uint32_t c = turfLog_[size_t(i - turfLogFrom_)] - base;
+            if (c >= level) continue;
+            const int x = int(c) % maxx - s.win.x0, y = int(c) / maxx - s.win.y0;
+            if (x >= 0 && y >= 0 && x < sx && y < sy) look.push_back(uint32_t(y * sx + x));
+        }
+        std::sort(look.begin(), look.end());
+        look.erase(std::unique(look.begin(), look.end()), look.end());
+    }
+    const bool nothing = still && look.empty() && was.areaLooks == areaLooks_;
+    was = {nothing,     false,      still && was.mints, turfLogEnd(), tilesGen_,
+           areasMoved_, areaLooks_, dirSideGen_,        mint_.size(), tick_};
+    served_ = tick_;
+    if (nothing && !sigVerifying()) return;
+
     std::vector<CellLook> cells;
     std::set<uint32_t> areas;  // to look at for changes: those the client holds, and those a turf came into
     for (const auto& a : s.areas) areas.insert(a.first);
     std::vector<Bytes> appr;
-    for (int y = s.win.y0; y < s.win.y0 + s.win.sy; y++)
-        for (int x = s.win.x0; x < s.win.x0 + s.win.sx; x++) {
-            if (x < 0 || y < 0 || x >= maxx || y >= maxy) continue;
-            Atom* t = in.turfAt(x + 1, y + 1, s.win.z);
-            if (!t) continue;
-            size_t idx = size_t(y - s.win.y0) * size_t(s.win.sx) + size_t(x - s.win.x0);
-            uint64_t sig = turfSig(t);
-            const uint32_t area = t->loc ? t->loc->id() : 0;
-            if (sig == s.cellSig[idx] && area == s.cellArea[idx]) continue;
-            s.cellSig[idx] = sig;
-            s.cellArea[idx] = area;
-            areas.insert(area);
-            if (holdsVis(t) || s.visTurfItems.count(uint32_t(t->tile - 1))) s.visTurfPending.push_back(t);
-            std::vector<Bytes> kids;
-            OvSink sink = sinkFor(s, kids);
-            Bytes body = turfLiveBody(s, t, &sink);
-            Bytes content(body.begin() + 4, body.end());
-            uint32_t appid = appr_.alloc(content);
-            for (int i = 0; i < 4; i++) body[size_t(i)] = uint8_t(appid >> (8 * i));
-            for (Bytes& k : kids) appr.push_back(std::move(k));
-            if (!appr_.wasSent(s.apprKey(), appid)) appr.push_back(body);
-            appr_.markSent(s.apprKey(), appid);
-            cells.push_back({uint32_t((s.win.z - 1) * maxx * maxy + y * maxx + x), appid, area});
-            s.cellLive[idx] = appid;
-        }
+    const auto compare = [&](size_t idx) {
+        const int x = s.win.x0 + int(idx) % sx, y = s.win.y0 + int(idx) / sx;
+        if (x < 0 || y < 0 || x >= maxx || y >= maxy) return;
+        Atom* t = in.turfAt(x + 1, y + 1, s.win.z);
+        if (!t) return;
+        uint64_t sig = turfSig(t);
+        const TurfSeen& seen = sigCache_[size_t(t->tile - 1)];
+        if (seen.mint) s.ground.mints = true;
+        if (seen.loose) s.ground.loose = true;
+        const uint32_t area = t->loc ? t->loc->id() : 0;
+        if (sig == s.cellSig[idx] && area == s.cellArea[idx]) return;
+        if (still && !std::binary_search(look.begin(), look.end(), uint32_t(idx))) sigMismatch("cell", Value::of(t));
+        s.cellSig[idx] = sig;
+        s.cellArea[idx] = area;
+        areas.insert(area);
+        if (holdsVis(t) || s.visTurfItems.count(uint32_t(t->tile - 1)))
+            s.visTurfPending.push_back(uint32_t(t->tile - 1));
+        std::vector<Bytes> kids;
+        OvSink sink = sinkFor(s, kids);
+        Bytes body = turfLiveBody(s, t, &sink);
+        Bytes content(body.begin() + 4, body.end());
+        uint32_t appid = appr_.alloc(content);
+        for (int i = 0; i < 4; i++) body[size_t(i)] = uint8_t(appid >> (8 * i));
+        for (Bytes& k : kids) appr.push_back(std::move(k));
+        if (!appr_.wasSent(s.apprKey(), appid)) appr.push_back(body);
+        appr_.markSent(s.apprKey(), appid);
+        cells.push_back({uint32_t((s.win.z - 1) * maxx * maxy + y * maxx + x), appid, area});
+        s.cellLive[idx] = appid;
+    };
+    if (still && !sigVerifying()) {
+        for (uint32_t idx : look) compare(idx);
+    } else {
+        for (size_t idx = 0; idx < s.cellSig.size(); idx++) compare(idx);
+        for (uint32_t index : std::set<uint32_t>(s.cellArea.begin(), s.cellArea.end())) watchArea(index);
+    }
     const AreaBinds binds = bindAreas(s, areas, appr);
+    was.done = true;
     if (cells.empty() && binds.empty()) return;
+    if (nothing) sigMismatch("ground", s.client);
     for (const Bytes& b : appr) sendFrame(s, ft::Appearance, b);
     sendCells(s, cells, binds);
 }
@@ -1027,6 +1175,8 @@ void Game::contentsDrive(Session& s) {
 
 void Game::mediaTick(Session& s) {
     imageDrive(s, true);
+    imagesSync();  // before a list loses what the client has just been told of
+    imagesSettle(s);
     imageDrive(s, false);
     for (auto& r : s.anims)  // a client image's tween follows the image's own update
         if (r.dirty && r.kind == 13) sendRun(s, r);

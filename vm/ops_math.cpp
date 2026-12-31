@@ -425,17 +425,20 @@ Status opMinMaxList(Interp& in, Frame& f, const Ins&) {
     return Status::Ok;
 }
 
+}  // namespace
+
 bool typeMatches(Interp& in, const Value& v, const Value& t) {
+    if (in.atomOf(v) && t.tag() == Tag::DatumType) return in.prog.isA(int(v.datum()->vmFlags), int(t.immediateId()));
     if (v.isHeap() && v.tag() == Tag::Image && v.datum()->frozen()) return false;  // an appearance is of no type
     int vt = in.typeOf(v), tt = in.typeOf(t);
     if (v.isList() && v.list()->role() == List::kFilters && !v.list()->liveEntries()) return false;
     if (v.isList() && v.list()->role() == List::kAlist) return vt == tt && tt >= 0;
     if (v.isList() && static_cast<uint8_t>(t.tag()) == 0x28) return true;  // the /list type constant
-    if (vt >= 0 && tt >= 0 && v.tag() != Tag::DatumType)
-        for (int c = vt; c >= 0; c = in.prog.types[static_cast<size_t>(c)]->parent)
-            if (c == tt) return true;
-    return false;
+    if (v.isList() && t.isList() && t.list()->role() == List::kPlain) return true;
+    return v.tag() != Tag::DatumType && in.prog.isA(vt, tt);
 }
+
+namespace {
 
 Status opIsType(Interp& in, Frame& f, const Ins&) {  // istype(value, typepath)
     Value t = f.pop(), v = f.pop();

@@ -1,0 +1,195 @@
+/proc/register
+  ERROR Undefined operation: "register" / 0
+  Del local
+  Del op2
+  Del op1
+  Del register
+  Del arg2
+  Del arg
+ = 
+/proc/in_loops
+  ERROR Division by zero
+  Del in list 2
+  Del in list
+  Del local
+  Del op2
+  Del op1
+  Del arg2
+  Del arg
+ = 
+/proc/out_of_loops
+  Del in list 2
+  Del in list
+  Del local
+  Del arg2
+  Del arg
+ = 5
+/proc/with_dot
+  ERROR Division by zero
+  Del local
+  Del op1
+  Del arg2
+  Del arg
+  Del dot
+ = dot
+/proc/with_all
+  ERROR Division by zero
+  Del local
+  Del op1
+  Del usr
+  Del src
+  Del arg2
+  Del arg
+  Del dot
+ = dot
+/proc/args_set
+  Del arg
+  Del local
+  Del usr
+  Del arg2
+  Del into args
+ = 5
+/proc/left_registers
+  Del last
+  Del regd
+  Del usr
+  Del src
+  Del arg2
+  Del arg
+  Del dot
+ = dot
+/proc/left_args
+  Del arg
+  Del last
+  Del regd
+  Del usr
+  Del src
+  Del arg2
+  Del replaced arg
+  Del dot
+ = dot
+/proc/everything
+  ERROR Division by zero
+  Del in 2
+  Del in 4
+  Del last
+  Del in 3
+  Del in 1
+  Del idx
+  Del op2
+  Del op1
+  Del regd
+  Del usr
+  Del src
+  Del arg2
+  Del arg
+  Del dot
+ = dot
+/proc/returns_one
+  Del dot
+  Del e3
+  Del e2
+  Del e1
+  Del z
+  Del usr
+  Del src
+  Del arg2
+  Del arg
+  Del returned
+ = returned
+/proc/three_loops
+  Del 2c
+  Del 2b
+  Del 1c
+  Del 1b
+  Del 3c
+  Del 3b
+  Del 3a
+  Del 2a
+  Del 1a
+  Del local
+  Del arg2
+  Del arg
+ = three
+/proc/four_loops
+  Del 3c
+  Del 3b
+  Del 2c
+  Del 2b
+  Del 1c
+  Del 1b
+  Del 4c
+  Del 4b
+  Del 4a
+  Del 3a
+  Del 2a
+  Del 1a
+  Del local
+  Del arg2
+  Del arg
+ = four
+/proc/range_loop
+  Del 1c
+  Del 1b
+  Del 3c
+  Del 3b
+  Del 3a
+  Del 1a
+  Del local
+  Del arg2
+  Del arg
+ = range
+/proc/index_register
+  Del register
+  Del index
+  Del usr
+  Del arg2
+  Del arg
+ = idx
+/proc/stored
+  Del h
+  Del stored last
+  Del usr
+  Del src
+  Del arg2
+  Del arg
+  Del dot
+ = dot
+/proc/stored_then_error
+  ERROR Division by zero
+  Del h
+  Del stored last
+  Del usr
+  Del src
+  Del arg2
+  Del arg
+  Del dot
+ = dot
+member
+  ERROR Division by zero
+  Del local
+  Del op1
+  Del arg
+ = 
+  ERROR Division by zero
+/proc/r1 = 5
+  ERROR Division by zero
+  ERROR Cannot modify null.name.
+/proc/r2 = 6
+  ERROR Division by zero
+/proc/r3 = null
+/proc/r6 = 9
+  ERROR Division by zero
+  ERROR Division by zero
+/proc/r7 = 10
+  ERROR Division by zero
+/proc/r9 = 5
+  ERROR Division by zero
+direct 5
+  Del recv
+  ERROR Division by zero
+  ERROR Division by zero
+r5 7
+  ERROR Division by zero
+/datum/k
+  Del 

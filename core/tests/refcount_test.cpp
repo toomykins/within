@@ -328,6 +328,109 @@ TEST(sweep_finds_every_holder_in_lists_and_datums) {
     }
 }
 
+// A world with many more lists and turfs than anything else, as a game has: the walk reaches what an image or a datum
+// holds before those two tables.
+TEST(sweep_looks_at_the_small_tables_first) {
+    Heap h;
+    ObjType t;
+    uint16_t v = t.declare(h.str("v"), Value());
+    for (Tag k : {Tag::Turf, Tag::Image, Tag::Obj}) h.registerDatumKind(k, sizeof(Datum));
+    std::vector<Value> big, small;
+    for (int i = 0; i < 100000; ++i) {
+        big.push_back(h.newList());
+        big.push_back(h.newDatum(&t, Tag::Turf));
+    }
+    for (int i = 0; i < 1000; ++i) small.push_back(h.newDatum(&t, i % 2 ? Tag::Image : Tag::Datum));
+    constexpr uint64_t kHints = 16;
+    uint64_t smallIds = 0;
+    auto entries = [&](const Value& target) {
+        smallIds = h.table(Tag::Image).bound() + h.table(Tag::Datum).bound() + h.table(Tag::Obj).bound();
+        uint64_t before = h.sweepEntries();
+        h.destroyDatum(target.datum(), 1);
+        CHECK_EQ(target.datum()->rc, 1u);  // the caller's
+        return h.sweepEntries() - before;
+    };
+
+    Value target = h.newDatum(&t, Tag::Obj);
+    small[999].datum()->set(v, target);
+    CHECK(entries(target) <= smallIds + kHints);
+    CHECK(small[999].datum()->get(v).isNull());
+
+    // Held by a list alone, the newest, then the oldest.
+    target = h.newDatum(&t, Tag::Obj);
+    List* newest = big[big.size() - 2].list();
+    newest->append(target);
+    CHECK(entries(target) <= smallIds + kHints + 1);
+    CHECK(newest->at(0).isNull());
+    target = h.newDatum(&t, Tag::Obj);
+    big[0].list()->append(target);
+    CHECK(entries(target) > 100000);
+    CHECK(big[0].list()->at(0).isNull());
+
+    // Held from three tables, the turfs last.
+    target = h.newDatum(&t, Tag::Obj);
+    small[501].datum()->set(v, target);
+    big[1000].list()->append(target);
+    big[1001].datum()->set(v, target);
+    CHECK(entries(target) > 100000);
+    CHECK(small[501].datum()->get(v).isNull());
+    CHECK(big[1000].list()->at(0).isNull());
+    CHECK(big[1001].datum()->get(v).isNull());
+}
+
+// Big tables are looked at in parts by several threads: every holder is found wherever it is, the walk ends at the last
+// of them, and one that comes after it is not looked at.
+TEST(sweep_in_parts_finds_every_holder_and_stops_at_the_last) {
+    Heap h;
+    ObjType t;
+    uint16_t v = t.declare(h.str("v"), Value());
+    for (Tag k : {Tag::Turf, Tag::Obj}) h.registerDatumKind(k, sizeof(Datum));
+    std::vector<Value> lists, turfs;
+    for (int i = 0; i < 150000; ++i) {
+        lists.push_back(h.newList());
+        turfs.push_back(h.newDatum(&t, Tag::Turf));
+    }
+    for (int round = 0; round < 60; ++round) {
+        Value target = h.newDatum(&t, Tag::Obj);
+        std::vector<uint32_t> at;
+        for (uint32_t i = 0, k = uint32_t(round) * 7919 + 1; i < 40; ++i) at.push_back(k = (k * 48271u + 11) % 150000);
+        const bool turfsToo = round % 2;
+        uint32_t last = 150000;  // the lists go newest first
+        for (uint32_t i : at) {
+            lists[i].list()->append(target);
+            if (turfsToo) turfs[i].datum()->set(v, target);
+            last = std::min(last, i);
+        }
+        const uint64_t before = h.sweepEntries();
+        h.destroyDatum(target.datum(), 1);
+        CHECK_EQ(target.datum()->rc, 1u);
+        for (uint32_t i : at) {
+            CHECK(lists[i].list()->at(lists[i].list()->size() - 1).isNull());
+            if (turfsToo) CHECK(turfs[i].datum()->get(v).isNull());
+        }
+        if (!turfsToo) CHECK(h.sweepEntries() - before <= 150000 - last + h.table(Tag::Obj).bound() + 16 + 1);
+    }
+}
+
+// What several lists held under a deleted key goes in ascending order of the lists' ids, whichever list the walk
+// found first: a list of the last sweep is tried before the others.
+TEST(values_under_a_deleted_key_go_in_order_of_their_lists) {
+    World w;
+    ObjType t;
+    std::vector<Value> lists;
+    for (int i = 0; i < 4; ++i) lists.push_back(w.heap.newList());
+    for (int alone : {2, 0, 3}) {
+        Value key = w.make(&t, "key");
+        lists[size_t(alone)].list()->assocSet(key, w.make(&t, "alone"));
+        w.heap.destroyDatum(key.datum(), 1);
+        key = w.make(&t, "key");
+        for (int i : {1, 3, 0, 2}) lists[size_t(i)].list()->assocSet(key, w.make(&t, std::to_string(i)));
+        w.log.clear();
+        w.heap.destroyDatum(key.datum(), 1);
+        CHECK_EQ(w.order(), std::string("Del 0;Del 1;Del 2;Del 3;"));
+    }
+}
+
 TEST(a_self_reference_needs_no_walk) {
     World w;
     ObjType t;

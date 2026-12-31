@@ -1,17 +1,22 @@
 #include "heap.h"
 
 #include <algorithm>
+#include <atomic>
 #include <cassert>
 #include <chrono>
+#include <csignal>
 #include <malloc.h>
+#include <memory>
 #include <cstdlib>
 #include <cstring>
 #include <new>
 #include <stdexcept>
+#include <thread>
 
 #include "assoc.h"
 #include "atom.h"
 #include "datum.h"
+#include "devenv.h"
 
 namespace within {
 
@@ -21,9 +26,10 @@ namespace detail {
 void onZero(HeapObject* o) { Heap::get().onZero(o); }
 }  // namespace detail
 
-bool truthy(const Value& v) noexcept {
+bool truthySlow(const Value& v) noexcept {
     switch (v.tag()) {
-        case Tag::Null: return false;
+        case Tag::Null:
+        case Tag::Gone: return false;
         case Tag::Number: return v.num() != 0.0f;
         case Tag::String: return v.str()->len() != 0;
         default: return true;
@@ -359,8 +365,8 @@ void Heap::dispatchZero(HeapObject* o) {
             return;
         }
         case Tag::List: freeList(static_cast<List*>(o)); return;
-        case Tag::Area:
-        case Tag::Turf: return;
+        case Tag::Area: return;
+        case Tag::Turf:
         case Tag::Client:
             if (!static_cast<Datum*>(o)->deleted()) return;
             break;
@@ -472,7 +478,114 @@ void sweepSlot(void* c, Value& slot) {
     if (slot.bits() == s->bits && s->target->rc > s->until) slot = Value();
 }
 
+// Threads that share a search with the one that asks for it, which waits until all of it is done. They sleep in between,
+// and one that wakes late finds nothing left to do.
+class Helpers {
+public:
+    static Helpers& get() {
+        static Helpers h;
+        return h;
+    }
+    bool any() const { return !threads_.empty(); }
+    // Calls fn(ctx, i) for each i below n, in any order and on any of the threads.
+    void run(uint32_t n, void (*fn)(void*, uint32_t), void* ctx) {
+        fn_ = fn, ctx_ = ctx, n_ = n;
+        next_.store(0);
+        open_.store(true);
+        round_.fetch_add(1);
+        round_.notify_all();
+        work();
+        open_.store(false);
+        while (inside_.load() != 0) std::this_thread::yield();
+    }
+
+private:
+    Helpers() {
+        unsigned n = std::min(std::thread::hardware_concurrency() / 2, 8u);
+        if (const char* e = devEnv("WITHIN_SWEEP_THREADS")) n = std::min(unsigned(std::atoi(e)), 64u);
+        // Signals are for the threads that were there before.
+        sigset_t all, old;
+        sigfillset(&all);
+        for (int s : {SIGSEGV, SIGBUS, SIGFPE, SIGILL, SIGABRT}) sigdelset(&all, s);
+        pthread_sigmask(SIG_BLOCK, &all, &old);
+        try {
+            for (unsigned i = 1; i < n; ++i) threads_.emplace_back([this] { loop(); });
+        } catch (const std::system_error&) {}  // then with fewer
+        pthread_sigmask(SIG_SETMASK, &old, nullptr);
+    }
+    ~Helpers() {
+        stop_.store(true);
+        round_.fetch_add(1);
+        round_.notify_all();
+        for (std::thread& t : threads_) t.join();
+    }
+    void work() {
+        for (uint32_t i; (i = next_.fetch_add(1)) < n_;) fn_(ctx_, i);
+    }
+    void loop() {
+        for (uint32_t seen = 0;;) {
+            round_.wait(seen);
+            seen = round_.load();
+            if (stop_.load()) return;
+            inside_.fetch_add(1);
+            if (open_.load()) work();
+            inside_.fetch_sub(1);
+        }
+    }
+
+    std::vector<std::thread> threads_;
+    void (*fn_)(void*, uint32_t) = nullptr;
+    void* ctx_ = nullptr;
+    uint32_t n_ = 0;
+    std::atomic<uint32_t> next_{0}, round_{0}, inside_{0};
+    std::atomic<bool> open_{false}, stop_{false};
+};
+
 }  // namespace
+
+// Whether eachSlot() has a slot of o to show that holds these bits.
+bool Heap::holds(const HeapObject* o, uint64_t bits) {
+    auto among = [bits](const uint64_t* v, uint32_t n) {
+        for (uint32_t i = 0; i < n; ++i)
+            if (v[i] == bits) return true;
+        return false;
+    };
+    if (o->tag() != Tag::List) {
+        auto* d = static_cast<const Datum*>(o);
+        return among(static_cast<const uint64_t*>(d->mem_), d->n_);
+    }
+    auto* l = static_cast<const List*>(o);
+    if (among(l->mem_ + l->head_, l->len_)) return true;
+    if (l->assoc_ && l->assoc_->valued())
+        for (uint32_t i = 0; i < l->assoc_->used(); ++i)
+            if (l->assoc_->at(i).count && l->assoc_->at(i).val == bits) return true;
+    return false;
+}
+
+// The ids among n that holds() is true for, in the order the walk takes them: up from `from`, or down from it.
+void Heap::holdersAmong(size_t k, uint32_t from, uint32_t n, bool down, uint64_t bits,
+                        std::vector<uint32_t>& out) const {
+    constexpr uint32_t kAhead = 12;
+    const IdTable& table = *tables_[k];
+    const HeapObject* soon[kAhead];
+    auto at = [&](uint32_t i) { return table.get(down ? from - i : from + i); };
+    auto fetch = [&](uint32_t i) {
+        const HeapObject* o = i < n ? at(i) : nullptr;
+        if (o) __builtin_prefetch(o);
+        return o;
+    };
+    for (uint32_t i = 0; i < kAhead; ++i) soon[i] = fetch(i);
+    for (uint32_t i = 0; i < n; ++i) {
+        // What is met next is on its way: first the object, then its slots.
+        if (const HeapObject* o = soon[(i + kAhead / 2) % kAhead])
+            __builtin_prefetch(k == idx(Tag::List)
+                                   ? static_cast<const List*>(o)->mem_ + static_cast<const List*>(o)->head_
+                                   : static_cast<const Datum*>(o)->mem_);
+        const HeapObject* o = soon[i % kAhead];
+        soon[i % kAhead] = fetch(i + kAhead);
+        if (o && holds(o, bits)) out.push_back(down ? from - i : from + i);
+    }
+}
 
 void Heap::sweepReferences(HeapObject* target, uint32_t until) {
     auto t0 = std::chrono::steady_clock::now();
@@ -487,26 +600,32 @@ void Heap::sweepReferences(HeapObject* target, uint32_t until) {
         if (target->rc != before) static_cast<Datum*>(target)->noteChanged();
     }
     if (!done() && hooks.visitRoots) hooks.visitRoots(hooks.ctx, sweepSlot, &ctx);
+    // Nothing can observe a sweep before drain(). Only invalidate lists where a slot actually lost the target.
     if (!done())
         eachShared([&](List* l) {
             uint32_t before = target->rc;
             l->eachSlot(sweepSlot, &ctx);
-            if (target->rc != before) l->noteChanged();
+            if (target->rc != before) l->touched();
         });
     if (!done()) ++tableWalks_;
 
+    constexpr size_t kLists = idx(Tag::List), kTurfs = idx(Tag::Turf);
+    std::vector<std::pair<uint32_t, uint64_t>> dropped;  // what each list held under the target, by the list's id
     auto visit = [&](size_t k, uint32_t id) {
         HeapObject* o = tables_[k]->get(id);
-        if (!o) return;
+        if (!o || !holds(o, ctx.bits)) return;
         uint32_t before = target->rc;
-        if (k == idx(Tag::List))
+        if (k == kLists) {
+            size_t queued = pending_.size();
             static_cast<List*>(o)->eachSlot(sweepSlot, &ctx);
-        else
+            for (; pending_.size() > queued; pending_.pop_back()) dropped.emplace_back(id, pending_.back());
+        } else {
             static_cast<Datum*>(o)->eachSlot(sweepSlot, &ctx);
+        }
         if (target->rc != before) {
             sweepHints_[sweepHintPos_++ % kSweepHints] = uint64_t(k) << 32 | id;
-            if (k == idx(Tag::List))
-                static_cast<List*>(o)->noteChanged();
+            if (k == kLists)
+                static_cast<List*>(o)->touched();
             else
                 static_cast<Datum*>(o)->noteChanged();
         }
@@ -514,29 +633,53 @@ void Heap::sweepReferences(HeapObject* target, uint32_t until) {
     // Whoever held a reference last time tends to hold the next one (a registry list, a loop's snapshot).
     for (uint64_t h : sweepHints_) {
         if (done()) break;
-        if (h != ~0ULL && tables_[h >> 32]) visit(h >> 32, static_cast<uint32_t>(h));
+        if (h == ~0ULL || !tables_[h >> 32]) continue;
+        ++sweepEntries_;
+        visit(h >> 32, static_cast<uint32_t>(h));
     }
-    // Every table advances together, so the walk costs about what the holder's own table costs rather than
-    // the sum of the tables before it (an atom table holds far more slots than a list table, and a list
-    // table far more ids). Lists run newest first: what refers to an object is usually younger than it.
-    constexpr size_t kLists = static_cast<size_t>(Tag::List);
-    constexpr uint64_t kRounds = 32;
+    // The small tables first, each to its end: the objects, mobs, images and datums of a game are a fraction of its
+    // lists and turfs, and hold most of what is deleted. Lists run newest first: what refers to an object is usually
+    // younger than it.
     std::vector<size_t> scan;
     for (size_t k = 0; k < tables_.size(); ++k)
-        if (tables_[k] && (k == kLists || datumPools_[k])) scan.push_back(k);
-    for (uint64_t r = 0; r < kRounds && !done(); ++r) {
-        for (size_t k : scan) {
-            uint64_t end = tables_[k]->bound();
-            uint32_t lo = static_cast<uint32_t>(end * r / kRounds), hi = static_cast<uint32_t>(end * (r + 1) / kRounds);
-            if (k == kLists) {
-                for (uint32_t id = static_cast<uint32_t>(end) - lo; id-- > static_cast<uint32_t>(end) - hi && !done();)
+        if (tables_[k] && datumPools_[k] && k != kTurfs) scan.push_back(k);
+    std::stable_sort(scan.begin(), scan.end(),
+                     [&](size_t a, size_t b) { return tables_[a]->bound() < tables_[b]->bound(); });
+    scan.push_back(kLists);
+    if (tables_[kTurfs] && datumPools_[kTurfs]) scan.push_back(kTurfs);
+    for (size_t k : scan) {
+        uint32_t end = tables_[k]->bound(), n = 0;
+        // Looking takes most of the time and changes nothing, so parts of a big table are looked at side by side. What
+        // was found is then let go of in the order of the walk, up to where the last reference went.
+        constexpr uint32_t kPart = 4096, kFirstParts = 4, kMostParts = 256;
+        const bool down = k == kLists;
+        for (uint32_t parts = 1; n < end && !done(); parts = std::min(std::max(parts * 4, kFirstParts), kMostParts)) {
+            const uint32_t many = std::min(parts * kPart, end - n);
+            std::vector<std::vector<uint32_t>> found((many + kPart - 1) / kPart);
+            auto look = [&](uint32_t p) {
+                const uint32_t first = n + p * kPart;
+                holdersAmong(k, down ? end - 1 - first : first, std::min(kPart, n + many - first), down, ctx.bits,
+                             found[p]);
+            };
+            if (found.size() > 1 && Helpers::get().any())
+                Helpers::get().run(
+                    uint32_t(found.size()), [](void* f, uint32_t p) { (*static_cast<decltype(look)*>(f))(p); }, &look);
+            else
+                for (uint32_t p = 0; p < found.size(); ++p) look(p);
+            uint32_t to = n + many;
+            for (const auto& part : found)
+                for (uint32_t id : part) {
+                    if (done()) break;
                     visit(k, id);
-            } else {
-                for (uint32_t id = lo; id < hi && !done(); ++id) visit(k, id);
-            }
-            if (done()) break;
+                    if (done()) to = (down ? end - 1 - id : id) + 1;
+                }
+            n = to;
         }
+        sweepEntries_ += n;
     }
+    // What the lists held under the target goes in ascending order of the lists' ids. Descending here: LIFO.
+    std::sort(dropped.begin(), dropped.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
+    for (auto& d : dropped) pending_.push_back(d.second);
     drain(base);
     ++sweeps_;
     sweepNanos_ += static_cast<uint64_t>(

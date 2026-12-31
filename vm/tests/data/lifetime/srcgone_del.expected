@@ -1,0 +1,129 @@
+f with a Del, 0
+  0 Del begins
+  0 Del goes on
+  0 f returned f.
+  0 o null
+  10 o null
+f2 with a Del, 0
+  10 Del begins
+  10 Del goes on
+  10 f2 returned f2.
+  10 o null
+  20 o null
+f3 with a Del, 0
+  20 Del begins
+  20 Del goes on
+  20 f3 returned f3.
+  20 o null
+  30 o null
+f with a Del, 2
+  30 Del begins
+  30 f went on /datum/d1
+  30 f went on 2 /datum/d1
+  32 Del goes on
+  32 f returned f.
+  32 o null
+  42 o null
+f2 with a Del, 2
+  42 Del begins
+  42 f2 returned f2.
+  42 o /datum/d1
+  44 Del goes on
+  52 o null
+f3 with a Del, 2
+  52 Del begins
+  52 f went on /datum/d1
+  52 f went on 2 /datum/d1
+  54 Del goes on
+  54 f3 returned f3.
+  54 o null
+  64 o null
+f with a Del, 6
+  64 Del begins
+  64 f went on /datum/d1
+  64 f went on 2 /datum/d1
+  68 f went on 3 /datum/d1
+  68 f returned f.
+  68 o /datum/d1
+  70 Del goes on
+  78 o null
+f2 with a Del, 6
+  78 Del begins
+  78 f2 returned f2.
+  78 o /datum/d1
+  84 Del goes on
+  88 o null
+f3 with a Del, 6
+  88 Del begins
+  88 f went on /datum/d1
+  88 f went on 2 /datum/d1
+  92 f went on 3 /datum/d1
+  92 f3 went on
+  92 f3 returned f3.
+  92 o /datum/d1
+  94 Del goes on
+  102 o null
+several tasks of one src
+  103 deleted
+  103 nap3 returned nap5.
+  103 nap3 returned nap7.
+  103 nap3 returned nap4.
+  103 nap3 returned nap3.
+  103 nap3 returned nap2.
+  103 nap3 returned nap1.
+  103 nap3 returned nap6.
+box
+  112 f4 returned f4.
+slow New 1
+  113 deleted
+  115 nap went on
+  115 new null
+slow New 2
+  119 deleted
+  121 nap went on
+  121 new null
+s1
+  124 s1 returned s.
+s2
+  128 on1
+  128 on2
+  128 t
+  128 t
+  128 on3
+  128 on4
+  128 s2 returned s.
+s3
+  132 s3 returned s.
+s4
+  136 on1
+  137 on2
+  137 s4 returned s.
+s5
+  out
+  141 on1
+  141 on2
+  141 on3
+  141 on4
+  141 on5
+  141 s5 returned s.
+s6
+  145 a [1] 0cc175b9c0f1b6a831c399e269772661
+  145 on1
+  145 s6 returned s.
+s7
+  149 s7 returned s.
+s8
+  153 on1
+  153 s8 returned s.
+call
+  159 gnap went on
+  159 call path returned g
+  164 nap went on
+  164 call obj name returned napped
+  167 call obj path returned nap.
+  169 nap went on
+  170 call obj ref returned nap.
+  172 nap went on
+  175 gnap went on
+  175 statement
+end

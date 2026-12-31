@@ -1,0 +1,557 @@
+uncaught
+runtime error: Cannot execute null.act().
+proc name: do act (/proc/do_act)
+  usr: (src)
+  src: null
+  call stack:
+do act(null, 1, 2)
+world: New()
+runtime error: undefined proc or verb /datum/without/act().
+
+proc name: do act (/proc/do_act)
+  usr: (src)
+  src: null
+  call stack:
+do act(/datum/without (/datum/without), 1, 2)
+world: New()
+pass 1 /proc/do_act
+  /datum/base: base act p q /datum/base
+  /datum/base/inherits: base act p q /datum/base/inherits
+  /datum/base/inherits/deeper: base act p q /datum/base/inherits/deeper
+  /datum/base/overrides: override p then base act p q /datum/base/overrides
+  /datum/base/overrides/deeper: override p then base act p q /datum/base/overrides/deeper
+  /datum/base/overrides/twice: twice  override q then base act q p /datum/base/overrides/twice
+  /datum/base/redefines: second body, first body
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/act().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/act().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/act().
+
+  /datum/adds: ERROR undefined proc or verb /datum/adds/act().
+
+  /datum/nowait: early p
+  /obj/thing: obj act p q        
+  /mob/thing: ERROR undefined proc or verb /mob/thing/act().
+
+  /regex: ERROR undefined proc or verb /regex/act().
+
+  list: ERROR undefined proc or verb /list/act().
+
+  null: ERROR Cannot execute null.act().
+  text: ERROR Cannot execute "text".act().
+  number: ERROR Cannot execute 3.act().
+  world: ERROR undefined proc or verb /act().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).act().
+pass 1 /proc/do_act0
+  /datum/base: base act   /datum/base
+  /datum/base/inherits: base act   /datum/base/inherits
+  /datum/base/inherits/deeper: base act   /datum/base/inherits/deeper
+  /datum/base/overrides: override  then base act   /datum/base/overrides
+  /datum/base/overrides/deeper: override  then base act   /datum/base/overrides/deeper
+  /datum/base/overrides/twice: twice  override  then base act   /datum/base/overrides/twice
+  /datum/base/redefines: second body, first body
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/act().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/act().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/act().
+
+  /datum/adds: ERROR undefined proc or verb /datum/adds/act().
+
+  /datum/nowait: early 
+  /obj/thing: obj act          
+  /mob/thing: ERROR undefined proc or verb /mob/thing/act().
+
+  /regex: ERROR undefined proc or verb /regex/act().
+
+  list: ERROR undefined proc or verb /list/act().
+
+  null: ERROR Cannot execute null.act().
+  text: ERROR Cannot execute "text".act().
+  number: ERROR Cannot execute 3.act().
+  world: ERROR undefined proc or verb /act().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).act().
+pass 1 /proc/do_act10
+  /datum/base: base act 1 2 /datum/base
+  /datum/base/inherits: base act 1 2 /datum/base/inherits
+  /datum/base/inherits/deeper: base act 1 2 /datum/base/inherits/deeper
+  /datum/base/overrides: override 1 then base act 1 2 /datum/base/overrides
+  /datum/base/overrides/deeper: override 1 then base act 1 2 /datum/base/overrides/deeper
+  /datum/base/overrides/twice: twice 3 override 2 then base act 2 1 /datum/base/overrides/twice
+  /datum/base/redefines: second body, first body
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/act().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/act().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/act().
+
+  /datum/adds: ERROR undefined proc or verb /datum/adds/act().
+
+  /datum/nowait: early 1
+  /obj/thing: obj act 1 2 3 4 5 6 7 8 9 10
+  /mob/thing: ERROR undefined proc or verb /mob/thing/act().
+
+  /regex: ERROR undefined proc or verb /regex/act().
+
+  list: ERROR undefined proc or verb /list/act().
+
+  null: ERROR Cannot execute null.act().
+  text: ERROR Cannot execute "text".act().
+  number: ERROR Cannot execute 3.act().
+  world: ERROR undefined proc or verb /act().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).act().
+pass 1 /proc/do_act_args
+  /datum/base: base act p q /datum/base
+  /datum/base/inherits: base act p q /datum/base/inherits
+  /datum/base/inherits/deeper: base act p q /datum/base/inherits/deeper
+  /datum/base/overrides: override p then base act p q /datum/base/overrides
+  /datum/base/overrides/deeper: override p then base act p q /datum/base/overrides/deeper
+  /datum/base/overrides/twice: twice  override q then base act q p /datum/base/overrides/twice
+  /datum/base/redefines: second body, first body
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/act().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/act().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/act().
+
+  /datum/adds: ERROR undefined proc or verb /datum/adds/act().
+
+  /datum/nowait: early p
+  /obj/thing: obj act p q        
+  /mob/thing: ERROR undefined proc or verb /mob/thing/act().
+
+  /regex: ERROR undefined proc or verb /regex/act().
+
+  list: ERROR undefined proc or verb /list/act().
+
+  null: ERROR Cannot execute null.act().
+  text: ERROR Cannot execute "text".act().
+  number: ERROR Cannot execute 3.act().
+  world: ERROR undefined proc or verb /act().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).act().
+pass 1 /proc/do_act_named
+  /datum/base: base act ay bee /datum/base
+  /datum/base/inherits: base act ay bee /datum/base/inherits
+  /datum/base/inherits/deeper: base act ay bee /datum/base/inherits/deeper
+  /datum/base/overrides: ERROR bad arg name 'b'
+  /datum/base/overrides/deeper: ERROR bad arg name 'b'
+  /datum/base/overrides/twice: twice  override bee then base act bee ay /datum/base/overrides/twice
+  /datum/base/redefines: ERROR bad arg name 'b'
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/act().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/act().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/act().
+
+  /datum/adds: ERROR undefined proc or verb /datum/adds/act().
+
+  /datum/nowait: ERROR bad arg name 'b'
+  /obj/thing: obj act ay bee        
+  /mob/thing: ERROR undefined proc or verb /mob/thing/act().
+
+  /regex: ERROR undefined proc or verb /regex/act().
+
+  list: ERROR undefined proc or verb /list/act().
+
+  null: ERROR Cannot execute null.act().
+  text: ERROR Cannot execute "text".act().
+  number: ERROR Cannot execute 3.act().
+  world: ERROR undefined proc or verb /act().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).act().
+pass 1 /proc/do_do_it
+  /datum/base: ERROR undefined proc or verb /datum/base/do it().
+
+  /datum/base/inherits: ERROR undefined proc or verb /datum/base/inherits/do it().
+
+  /datum/base/inherits/deeper: ERROR undefined proc or verb /datum/base/inherits/deeper/do it().
+
+  /datum/base/overrides: ERROR undefined proc or verb /datum/base/overrides/do it().
+
+  /datum/base/overrides/deeper: ERROR undefined proc or verb /datum/base/overrides/deeper/do it().
+
+  /datum/base/overrides/twice: ERROR undefined proc or verb /datum/base/overrides/twice/do it().
+
+  /datum/base/redefines: ERROR undefined proc or verb /datum/base/redefines/do it().
+
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/do it().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/do it().
+
+  /datum/named: do_it
+  /datum/adds: ERROR undefined proc or verb /datum/adds/do it().
+
+  /datum/nowait: ERROR undefined proc or verb /datum/nowait/do it().
+
+  /obj/thing: ERROR undefined proc or verb /obj/thing/do it().
+
+  /mob/thing: ERROR undefined proc or verb /mob/thing/do it().
+
+  /regex: ERROR undefined proc or verb /regex/do it().
+
+  list: ERROR undefined proc or verb /list/do it().
+
+  null: ERROR Cannot execute null.do it().
+  text: ERROR Cannot execute "text".do it().
+  number: ERROR Cannot execute 3.do it().
+  world: ERROR undefined proc or verb /do it().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).do it().
+pass 1 /proc/do_add
+  /datum/base: ERROR undefined proc or verb /datum/base/Add().
+
+  /datum/base/inherits: ERROR undefined proc or verb /datum/base/inherits/Add().
+
+  /datum/base/inherits/deeper: ERROR undefined proc or verb /datum/base/inherits/deeper/Add().
+
+  /datum/base/overrides: ERROR undefined proc or verb /datum/base/overrides/Add().
+
+  /datum/base/overrides/deeper: ERROR undefined proc or verb /datum/base/overrides/deeper/Add().
+
+  /datum/base/overrides/twice: ERROR undefined proc or verb /datum/base/overrides/twice/Add().
+
+  /datum/base/redefines: ERROR undefined proc or verb /datum/base/redefines/Add().
+
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/Add().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/Add().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/Add().
+
+  /datum/adds: own Add 1 
+  /datum/nowait: ERROR undefined proc or verb /datum/nowait/Add().
+
+  /obj/thing: ERROR undefined proc or verb /obj/thing/Add().
+
+  /mob/thing: ERROR undefined proc or verb /mob/thing/Add().
+
+  /regex: ERROR undefined proc or verb /regex/Add().
+
+  list: null
+  null: ERROR Cannot execute null.Add().
+  text: ERROR Cannot execute "text".Add().
+  number: ERROR Cannot execute 3.Add().
+  world: ERROR undefined proc or verb /Add().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).Add().
+pass 1 /proc/do_find
+  /datum/base: ERROR undefined proc or verb /datum/base/Find().
+
+  /datum/base/inherits: ERROR undefined proc or verb /datum/base/inherits/Find().
+
+  /datum/base/inherits/deeper: ERROR undefined proc or verb /datum/base/inherits/deeper/Find().
+
+  /datum/base/overrides: ERROR undefined proc or verb /datum/base/overrides/Find().
+
+  /datum/base/overrides/deeper: ERROR undefined proc or verb /datum/base/overrides/deeper/Find().
+
+  /datum/base/overrides/twice: ERROR undefined proc or verb /datum/base/overrides/twice/Find().
+
+  /datum/base/redefines: ERROR undefined proc or verb /datum/base/redefines/Find().
+
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/Find().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/Find().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/Find().
+
+  /datum/adds: own Find p
+  /datum/nowait: ERROR undefined proc or verb /datum/nowait/Find().
+
+  /obj/thing: ERROR undefined proc or verb /obj/thing/Find().
+
+  /mob/thing: ERROR undefined proc or verb /mob/thing/Find().
+
+  /regex: 0
+  list: 1
+  null: ERROR Cannot execute null.Find().
+  text: ERROR Cannot execute "text".Find().
+  number: ERROR Cannot execute 3.Find().
+  world: ERROR undefined proc or verb /Find().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).Find().
+pass 2 /proc/do_act
+  /datum/base: base act p q /datum/base
+  /datum/base/inherits: base act p q /datum/base/inherits
+  /datum/base/inherits/deeper: base act p q /datum/base/inherits/deeper
+  /datum/base/overrides: override p then base act p q /datum/base/overrides
+  /datum/base/overrides/deeper: override p then base act p q /datum/base/overrides/deeper
+  /datum/base/overrides/twice: twice  override q then base act q p /datum/base/overrides/twice
+  /datum/base/redefines: second body, first body
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/act().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/act().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/act().
+
+  /datum/adds: ERROR undefined proc or verb /datum/adds/act().
+
+  /datum/nowait: early p
+  /obj/thing: obj act p q        
+  /mob/thing: ERROR undefined proc or verb /mob/thing/act().
+
+  /regex: ERROR undefined proc or verb /regex/act().
+
+  list: ERROR undefined proc or verb /list/act().
+
+  null: ERROR Cannot execute null.act().
+  text: ERROR Cannot execute "text".act().
+  number: ERROR Cannot execute 3.act().
+  world: ERROR undefined proc or verb /act().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).act().
+pass 2 /proc/do_act0
+  /datum/base: base act   /datum/base
+  /datum/base/inherits: base act   /datum/base/inherits
+  /datum/base/inherits/deeper: base act   /datum/base/inherits/deeper
+  /datum/base/overrides: override  then base act   /datum/base/overrides
+  /datum/base/overrides/deeper: override  then base act   /datum/base/overrides/deeper
+  /datum/base/overrides/twice: twice  override  then base act   /datum/base/overrides/twice
+  /datum/base/redefines: second body, first body
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/act().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/act().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/act().
+
+  /datum/adds: ERROR undefined proc or verb /datum/adds/act().
+
+  /datum/nowait: early 
+  /obj/thing: obj act          
+  /mob/thing: ERROR undefined proc or verb /mob/thing/act().
+
+  /regex: ERROR undefined proc or verb /regex/act().
+
+  list: ERROR undefined proc or verb /list/act().
+
+  null: ERROR Cannot execute null.act().
+  text: ERROR Cannot execute "text".act().
+  number: ERROR Cannot execute 3.act().
+  world: ERROR undefined proc or verb /act().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).act().
+pass 2 /proc/do_act10
+  /datum/base: base act 1 2 /datum/base
+  /datum/base/inherits: base act 1 2 /datum/base/inherits
+  /datum/base/inherits/deeper: base act 1 2 /datum/base/inherits/deeper
+  /datum/base/overrides: override 1 then base act 1 2 /datum/base/overrides
+  /datum/base/overrides/deeper: override 1 then base act 1 2 /datum/base/overrides/deeper
+  /datum/base/overrides/twice: twice 3 override 2 then base act 2 1 /datum/base/overrides/twice
+  /datum/base/redefines: second body, first body
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/act().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/act().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/act().
+
+  /datum/adds: ERROR undefined proc or verb /datum/adds/act().
+
+  /datum/nowait: early 1
+  /obj/thing: obj act 1 2 3 4 5 6 7 8 9 10
+  /mob/thing: ERROR undefined proc or verb /mob/thing/act().
+
+  /regex: ERROR undefined proc or verb /regex/act().
+
+  list: ERROR undefined proc or verb /list/act().
+
+  null: ERROR Cannot execute null.act().
+  text: ERROR Cannot execute "text".act().
+  number: ERROR Cannot execute 3.act().
+  world: ERROR undefined proc or verb /act().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).act().
+pass 2 /proc/do_act_args
+  /datum/base: base act p q /datum/base
+  /datum/base/inherits: base act p q /datum/base/inherits
+  /datum/base/inherits/deeper: base act p q /datum/base/inherits/deeper
+  /datum/base/overrides: override p then base act p q /datum/base/overrides
+  /datum/base/overrides/deeper: override p then base act p q /datum/base/overrides/deeper
+  /datum/base/overrides/twice: twice  override q then base act q p /datum/base/overrides/twice
+  /datum/base/redefines: second body, first body
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/act().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/act().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/act().
+
+  /datum/adds: ERROR undefined proc or verb /datum/adds/act().
+
+  /datum/nowait: early p
+  /obj/thing: obj act p q        
+  /mob/thing: ERROR undefined proc or verb /mob/thing/act().
+
+  /regex: ERROR undefined proc or verb /regex/act().
+
+  list: ERROR undefined proc or verb /list/act().
+
+  null: ERROR Cannot execute null.act().
+  text: ERROR Cannot execute "text".act().
+  number: ERROR Cannot execute 3.act().
+  world: ERROR undefined proc or verb /act().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).act().
+pass 2 /proc/do_act_named
+  /datum/base: base act ay bee /datum/base
+  /datum/base/inherits: base act ay bee /datum/base/inherits
+  /datum/base/inherits/deeper: base act ay bee /datum/base/inherits/deeper
+  /datum/base/overrides: ERROR bad arg name 'b'
+  /datum/base/overrides/deeper: ERROR bad arg name 'b'
+  /datum/base/overrides/twice: twice  override bee then base act bee ay /datum/base/overrides/twice
+  /datum/base/redefines: ERROR bad arg name 'b'
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/act().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/act().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/act().
+
+  /datum/adds: ERROR undefined proc or verb /datum/adds/act().
+
+  /datum/nowait: ERROR bad arg name 'b'
+  /obj/thing: obj act ay bee        
+  /mob/thing: ERROR undefined proc or verb /mob/thing/act().
+
+  /regex: ERROR undefined proc or verb /regex/act().
+
+  list: ERROR undefined proc or verb /list/act().
+
+  null: ERROR Cannot execute null.act().
+  text: ERROR Cannot execute "text".act().
+  number: ERROR Cannot execute 3.act().
+  world: ERROR undefined proc or verb /act().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).act().
+pass 2 /proc/do_do_it
+  /datum/base: ERROR undefined proc or verb /datum/base/do it().
+
+  /datum/base/inherits: ERROR undefined proc or verb /datum/base/inherits/do it().
+
+  /datum/base/inherits/deeper: ERROR undefined proc or verb /datum/base/inherits/deeper/do it().
+
+  /datum/base/overrides: ERROR undefined proc or verb /datum/base/overrides/do it().
+
+  /datum/base/overrides/deeper: ERROR undefined proc or verb /datum/base/overrides/deeper/do it().
+
+  /datum/base/overrides/twice: ERROR undefined proc or verb /datum/base/overrides/twice/do it().
+
+  /datum/base/redefines: ERROR undefined proc or verb /datum/base/redefines/do it().
+
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/do it().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/do it().
+
+  /datum/named: do_it
+  /datum/adds: ERROR undefined proc or verb /datum/adds/do it().
+
+  /datum/nowait: ERROR undefined proc or verb /datum/nowait/do it().
+
+  /obj/thing: ERROR undefined proc or verb /obj/thing/do it().
+
+  /mob/thing: ERROR undefined proc or verb /mob/thing/do it().
+
+  /regex: ERROR undefined proc or verb /regex/do it().
+
+  list: ERROR undefined proc or verb /list/do it().
+
+  null: ERROR Cannot execute null.do it().
+  text: ERROR Cannot execute "text".do it().
+  number: ERROR Cannot execute 3.do it().
+  world: ERROR undefined proc or verb /do it().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).do it().
+pass 2 /proc/do_add
+  /datum/base: ERROR undefined proc or verb /datum/base/Add().
+
+  /datum/base/inherits: ERROR undefined proc or verb /datum/base/inherits/Add().
+
+  /datum/base/inherits/deeper: ERROR undefined proc or verb /datum/base/inherits/deeper/Add().
+
+  /datum/base/overrides: ERROR undefined proc or verb /datum/base/overrides/Add().
+
+  /datum/base/overrides/deeper: ERROR undefined proc or verb /datum/base/overrides/deeper/Add().
+
+  /datum/base/overrides/twice: ERROR undefined proc or verb /datum/base/overrides/twice/Add().
+
+  /datum/base/redefines: ERROR undefined proc or verb /datum/base/redefines/Add().
+
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/Add().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/Add().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/Add().
+
+  /datum/adds: own Add 2 
+  /datum/nowait: ERROR undefined proc or verb /datum/nowait/Add().
+
+  /obj/thing: ERROR undefined proc or verb /obj/thing/Add().
+
+  /mob/thing: ERROR undefined proc or verb /mob/thing/Add().
+
+  /regex: ERROR undefined proc or verb /regex/Add().
+
+  list: null
+  null: ERROR Cannot execute null.Add().
+  text: ERROR Cannot execute "text".Add().
+  number: ERROR Cannot execute 3.Add().
+  world: ERROR undefined proc or verb /Add().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).Add().
+pass 2 /proc/do_find
+  /datum/base: ERROR undefined proc or verb /datum/base/Find().
+
+  /datum/base/inherits: ERROR undefined proc or verb /datum/base/inherits/Find().
+
+  /datum/base/inherits/deeper: ERROR undefined proc or verb /datum/base/inherits/deeper/Find().
+
+  /datum/base/overrides: ERROR undefined proc or verb /datum/base/overrides/Find().
+
+  /datum/base/overrides/deeper: ERROR undefined proc or verb /datum/base/overrides/deeper/Find().
+
+  /datum/base/overrides/twice: ERROR undefined proc or verb /datum/base/overrides/twice/Find().
+
+  /datum/base/redefines: ERROR undefined proc or verb /datum/base/redefines/Find().
+
+  /datum/verbed: ERROR undefined proc or verb /datum/verbed/Find().
+
+  /datum/without: ERROR undefined proc or verb /datum/without/Find().
+
+  /datum/named: ERROR undefined proc or verb /datum/named/Find().
+
+  /datum/adds: own Find p
+  /datum/nowait: ERROR undefined proc or verb /datum/nowait/Find().
+
+  /obj/thing: ERROR undefined proc or verb /obj/thing/Find().
+
+  /mob/thing: ERROR undefined proc or verb /mob/thing/Find().
+
+  /regex: 0
+  list: 1
+  null: ERROR Cannot execute null.Find().
+  text: ERROR Cannot execute "text".Find().
+  number: ERROR Cannot execute 3.Find().
+  world: ERROR undefined proc or verb /Find().
+
+  path: ERROR Cannot execute /datum/base (/datum/base).Find().
+through src
+  base act 1  /datum/base; base act 1  /datum/base
+  base act 2  /datum/base/inherits; base act 2  /datum/base/inherits
+  base act 3  /datum/base/inherits/deeper; base act 3  /datum/base/inherits/deeper
+  override 4 then base act 4  /datum/base/overrides; override 4 then base act 4  /datum/base/overrides
+  override 5 then base act 5  /datum/base/overrides/deeper; override 5 then base act 5  /datum/base/overrides/deeper
+  twice  override  then base act  6 /datum/base/overrides/twice; twice  override  then base act  6 /datum/base/overrides/twice
+  second body, first body; second body, first body
+  base act 1  /datum/base; base act 1  /datum/base
+  base act 2  /datum/base/inherits; base act 2  /datum/base/inherits
+  base act 3  /datum/base/inherits/deeper; base act 3  /datum/base/inherits/deeper
+  override 4 then base act 4  /datum/base/overrides; override 4 then base act 4  /datum/base/overrides
+  override 5 then base act 5  /datum/base/overrides/deeper; override 5 then base act 5  /datum/base/overrides/deeper
+  twice  override  then base act  6 /datum/base/overrides/twice; twice  override  then base act  6 /datum/base/overrides/twice
+  second body, first body; second body, first body
+argument counts
+/dflt/2 1/dflt/2 1/2/2 1/2/3 /dflt/2
+0 8 9 1
+done

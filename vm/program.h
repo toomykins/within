@@ -7,6 +7,7 @@
 #include <string>
 #include <tuple>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include "core/datum.h"
@@ -19,7 +20,9 @@ namespace within::vm {
 // One decoded instruction: 16 bytes, jump targets already instruction indices, constants resolved.
 struct Ins {
     uint16_t op;
-    uint16_t aux;
+    uint8_t aux;
+    uint8_t
+        run;  // the path of the run loop that takes it, on its own or with those after it (loop.cpp); 0 is the handler
     uint32_t a;
     uint32_t b, c;
     // PUSHK / PUSHI16 / switch constants keep a non-owned Value's bits in b and c.
@@ -58,30 +61,53 @@ enum class VK : uint8_t {
     Deref,
     Unsupported,
 };
+// What a var's name alone says about reading and writing it (Interp::nameTraits).
+enum NameTrait : uint8_t {
+    NT_KNOWN = 1,
+    NT_READ = 2,      // a read of the slot is its value and nothing else
+    NT_WRITE = 4,     // a write stores the value as it is and does nothing else
+    NT_STATIC = 8,    // some type has a var/static or var/global of this name
+    NT_KEYED = 16,    // its string id is its own, so ObjType::keyAt tells whether a slot is this var's
+    NT_COMPUTED = 32  // loc, x, y, z, type: a thing without a slot of this name works it out
+};
+struct ProcInfo;
 struct VRNode {
     VK kind;
     uint8_t memberTag = 0;  // Field: terminator tag 0xffdd..0xffe0 when the field word is a member marker
-    uint16_t cacheSlot = 0xffff;
+    // Of a Field or BareField: the last type met whose instances keep the var in a slot that holds all there is to it.
+    // A slot of a type stays as it is, so the pair never goes stale; a turf made another in place has another type.
+    mutable uint16_t cacheSlot = 0xffff;
     uint32_t idx = 0;                // Arg/Local/Global index, or the raw base word
     int32_t sub = -1;                // Field: sub-ref node; Initial/IsSaved: wrapped node
+    mutable uint8_t traits = 0;      // NameTrait bits, 0 until the name has been looked at
+    mutable uint8_t hint = 0;        // of the cached slot: where among the written vars it last was (Datum::at)
+    uint16_t word = 0;               // Usr, Src, Dot, Arg, Local: its place in a Frame, in words; 0 for none
     const DmString* name = nullptr;  // Field/BareField: the var name
-    const ObjType* cacheType = nullptr;
+    union {
+        mutable const ObjType* cacheType = nullptr;
+        // Of a member call's receiver: the proc the call reaches on the type numbered cacheSlot.
+        mutable ProcInfo* cacheProc;
+    };
 };
 
-struct ProcInfo;
 struct Code {
     std::vector<Ins> ins;  // a kNoTarget instruction ends it
     std::vector<VRNode> vr;
     std::vector<uint32_t> tab;          // switch and pick tables, flattened
     std::vector<const DmString*> file;  // reserved
     uint32_t maxLocal = 0;
-    bool defect = false;  // an operand shape the decoder does not model
+    uint32_t maxStack = 0;  // the most operands its instructions leave
+    bool defect = false;    // an operand shape the decoder does not model
+    bool regular = false;   // each instruction is reached with one number of operands, whatever the path
 };
 
+class Program;
 // What an instruction takes from the operand stack and leaves there; false for an opcode no handler runs.
 bool stackEffect(const Code& c, const Ins& i, int64_t& pops, int64_t& pushes);
 // Puts a kNoOperands instruction in the place of each one a damaged body can reach with too few operands.
 void checkStack(Code& c);
+// Chooses for each instruction the path of the run loop that takes it (loop.cpp).
+void linkCode(Code& c, const ProcInfo& p, const Program& prog);
 
 struct ProcInfo {
     uint32_t gid = 0;  // index into dmb.procs (the CALL procRef space); of a renamed verb, its place after them
@@ -94,10 +120,13 @@ struct ProcInfo {
     uint32_t nargs = 0, nlocals = 0;
     bool waitfor = true;
     bool isVerb = false;
-    ProcInfo* prevBody = nullptr;       // an earlier definition of the same proc on the same type
-    std::unique_ptr<Code> code;         // decoded on first call
-    const ProcInfo* renamed = nullptr;  // of a verb made by `new path(loc, name, desc)`: the proc at that path
-    const DmString* desc = nullptr;     // and its own desc
+    bool ofIcon = false;                 // a proc of /icon, which the engine may have a body for
+    ProcInfo* prevBody = nullptr;        // an earlier definition of the same proc on the same type
+    std::unique_ptr<Code> code;          // decoded on first call
+    const ProcInfo* renamed = nullptr;   // of a verb made by `new path(loc, name, desc)`: the proc at that path
+    const DmString* desc = nullptr;      // and its own desc
+    mutable ProcInfo* parent = nullptr;  // what `..()` in it reaches, once parentKnown
+    mutable bool parentKnown = false;
 };
 
 // One step of instantiating an object, run root type first: a fresh list, a
@@ -151,6 +180,14 @@ struct TypeInfo {
     uint8_t bkind = 0xff;  // the built-in value type this descends from (builtins.cpp), 0xff not yet known
 };
 
+// What the short paths to a var ask about a type.
+enum TypeTrait : uint8_t {
+    TT_SLOTS = 1,   // its vars are what their slots hold, but for those whose name says otherwise (NameTrait)
+    TT_LOC = 2,     // an atom without a slot called loc
+    TT_COORDS = 4,  // an atom without a slot called x, y or z
+    TT_TYPE = 8,    // no slot called type
+};
+
 class Program {
 public:
     Program(Heap& heap, const dmb::Dmb& d);
@@ -162,6 +199,8 @@ public:
     const dmb::Dmb& dmb;
 
     std::vector<std::unique_ptr<TypeInfo>> types;
+    std::vector<uint8_t> typeTraits;                      // TypeTrait bits, by type
+    std::unordered_set<const DmString*> staticNames;      // what some type has a var/static or var/global called
     std::vector<std::unique_ptr<ProcInfo>> procs;         // 1:1 with dmb.procs
     std::vector<std::unique_ptr<ProcInfo>> renamedVerbs;  // a proc-path value numbers these after procs
     ProcInfo* procAt(uint32_t id) const {                 // what a proc-path value names; null for none
@@ -196,18 +235,31 @@ public:
     Value resourceByName(std::string_view name) const;  // null when no record is called that
     const dmb::RscResource* resourceOf(const Value& v) const;
     ProcInfo* textProc(int type) const { return type < 0 ? nullptr : types[size_t(type)]->textProc; }
-    // Own proc on type t, else up the parent chain. Null when none.
-    ProcInfo* findProc(int type, const DmString* name) const;
+    // Own proc on type t, else up the parent chain. Null when none. Answers are kept: the tables are complete once the
+    // world is loaded, and every name in them is pinned, so text that comes to lie where a dead name lay is none either.
+    ProcInfo* findProc(int type, const DmString* name) const {
+        const uint64_t key = uint64_t(uint32_t(type)) << 43 | reinterpret_cast<uintptr_t>(name) >> 4;
+        const Found& e = found_[(key ^ key >> 43 ^ key >> 13) & (kFound - 1)];
+        return e.key == key ? e.proc : findProcSlow(type, name, key);
+    }
     ProcInfo* findVerb(int type, const DmString* name) const;
     // What call(obj, "name") and hascall() reach: a verb by its name, then by its path leaf, then a proc the same way.
     ProcInfo* findCallable(int type, const DmString* name) const;
     // Next override above `from` for `..()`: the same name on the owner's parents.
-    ProcInfo* parentProc(const ProcInfo* from) const;
+    ProcInfo* parentProc(const ProcInfo* from) const {
+        if (from && from->parentKnown) return from->parent;
+        return findParentProc(from);
+    }
     ProcInfo* globalProc(const DmString* name) const;
     int procForGlobal(uint32_t gid) const;
     const DmString* globalProcName(uint32_t gid) const;
     ProcInfo* worldNew() const { return worldNew_; }
     int typeCount() const { return static_cast<int>(types.size()); }
+    // Whether `type` is `of` or descends from it; false when either is no type (-1).
+    bool isA(int type, int of) const {
+        if (size_t(type) >= spans_.size() || size_t(of) >= spans_.size()) return false;
+        return spans_[size_t(type)].first - spans_[size_t(of)].first < spans_[size_t(of)].count;
+    }
 
     // Decodes on first call. Never null for a body that exists.
     const Code& code(ProcInfo& p);
@@ -271,16 +323,26 @@ public:
     struct Names {
         const DmString *name, *loc, *contents, *x, *y, *z, *density, *dir, *overlays, *underlays, *vis_contents,
             *vis_locs, *verbs, *type, *parent_type, *tag, *vars, *icon_size, *view, *transform, *filters, *appearance,
-            *key, *ckey, *screen, *images, *color, *alpha, *group;
+            *key, *ckey, *screen, *images, *color, *alpha, *group, *len;
+        const DmString *world_time, *tick_usage, *tick_lag, *timeofday;  // null when nothing in the world is called so
         const DmString* toText;  // `operator""`, or null when the world has none
     } nm{};
 
 private:
+    struct Found {
+        uint64_t key = ~uint64_t(0);  // the type over the name's address, whose low four bits and top bits are 0
+        ProcInfo* proc = nullptr;
+    };
+    static constexpr size_t kFound = 8192;
+    bool keepFound_ = false;  // the tables of procs are complete, and a type fits the key's 21 bits
+    mutable std::vector<Found> found_ = std::vector<Found>(kFound);
+    ProcInfo* findProcSlow(int type, const DmString* name, uint64_t key) const;
+    ProcInfo* findParentProc(const ProcInfo* from) const;
     std::string procText(const ProcInfo& p, bool desc) const;
     std::unique_ptr<Code> decode(ProcInfo& p);
     std::map<std::tuple<uint32_t, const DmString*, const DmString*>, ProcInfo*> renamedBy_;
     std::unordered_map<const DmString*, ProcInfo*> globalProcs_;
-    mutable std::unordered_map<uint32_t, const DmString*> gidNames_;
+    mutable std::vector<std::pair<bool, const DmString*>> gidNames_;  // by gid: whether it was looked up, and the name
     ProcInfo* worldNew_ = nullptr;
     std::unordered_map<std::string, int> typeIdx_;
     mutable std::unordered_map<std::string_view, int> procIdx_;  // filled on first use
@@ -289,6 +351,12 @@ private:
     std::vector<std::unique_ptr<ProcInfo>> thunkStore_;
     std::vector<std::unique_ptr<dmb::Proc>> thunkDmb_;
     void declareVars(int ord, TypeInfo& ti, const TypeInfo* parent);
+    void findTraits();
+    struct Span {
+        uint32_t first = 0, count = 0;  // its number, and how many numbers from there on it and its descendants have
+    };
+    std::vector<Span> spans_;  // by type
+    void numberTypes();
     std::vector<std::string> sizedNames_;
     std::unordered_map<uint32_t, int> rscById_;
     std::unordered_map<std::string, int> rscByName_;

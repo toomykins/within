@@ -20,7 +20,19 @@
 
 namespace within::game {
 
-// One file of the world: a place in the .rsc, bytes the world holds, or a file on disk (what a player gave).
+// A file on the world's disk that is held open while players are sent it.
+struct OpenFile {
+    explicit OpenFile(int f) : fd(f) {}
+    ~OpenFile();
+    OpenFile(const OpenFile&) = delete;
+    OpenFile& operator=(const OpenFile&) = delete;
+    // Reads bytes [at, at + n) as they are now. What the file no longer has reads as zeros.
+    bool read(size_t at, uint8_t* out, size_t n) const;
+    const int fd;
+};
+
+// One file of the world: a place in the .rsc, bytes the world holds, or a file on disk (what a player gave, or a large
+// one the world sends).
 struct RscFile {
     uint32_t id = 0xffffffffu;
     uint8_t kind = 0;
@@ -29,6 +41,7 @@ struct RscFile {
     const uint8_t* data = nullptr;
     const dmb::RscResource* record = nullptr;  // set when data is in the .rsc
     std::string path;                          // set when the bytes are on disk
+    std::shared_ptr<const OpenFile> open;      // set when they are read from this
     // Reads bytes [at, at + n).
     bool read(size_t at, uint8_t* out, size_t n) const;
 };

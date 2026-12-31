@@ -110,7 +110,9 @@ struct ApprArgs {
 };
 Bytes atomAppearance(const ApprArgs& a);
 // While set, atomAppearance also leaves a copy of its arguments here.
-extern thread_local ApprArgs* apprTap;
+extern constinit thread_local ApprArgs* apprTap;
+// The same for a look that is built as it always is: apprTap has what a thing wears numbered anew.
+extern constinit thread_local ApprArgs* apprKeep;
 
 Bytes verbSectionIds(const std::vector<uint16_t>& ids, bool cow);
 std::vector<uint16_t> verbIdsIn(const Bytes& look);  // the verbs an appearance body names

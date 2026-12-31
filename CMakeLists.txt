@@ -43,6 +43,8 @@ add_library(within_core STATIC
   core/list.cpp
   core/string_table.cpp)
 target_include_directories(within_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+find_package(Threads REQUIRED)
+target_link_libraries(within_core PUBLIC Threads::Threads)
 if(WITHIN_ATOMIC_RC)
   target_compile_definitions(within_core PUBLIC WITHIN_ATOMIC_RC=1)
 endif()

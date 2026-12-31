@@ -4,6 +4,7 @@
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
+#include <sys/time.h>
 #include <atomic>
 #include <cctype>
 #include <cstdio>
@@ -391,6 +392,31 @@ TEST(registry_covers_the_stock_corpus_opcodes) {
     CHECK(!vm::Interp::dispatched(vm::kOpUnknown));
 }
 
+// Ends the tests with the name of what it guards, once that has used up so much CPU time.
+class RunawayLimit {
+public:
+    RunawayLimit(const std::string& what, int seconds) {
+        std::snprintf(text_, sizeof text_, "FAIL %s runs on without end\n", what.c_str());
+        std::fflush(stdout);
+        std::signal(SIGPROF, [](int) {
+            [[maybe_unused]] const ssize_t n = write(STDOUT_FILENO, text_, std::strlen(text_));
+            _exit(1);
+        });
+        arm(seconds);
+    }
+    ~RunawayLimit() {
+        arm(0);
+        std::signal(SIGPROF, SIG_DFL);
+    }
+
+private:
+    static void arm(int seconds) {
+        const itimerval t{{0, 0}, {seconds, 0}};
+        setitimer(ITIMER_PROF, &t, nullptr);
+    }
+    static inline char text_[160];
+};
+
 // Altered bytes in compiled code: the worlds run on, or fault, and nothing of the server's own is touched.
 TEST(altered_code_runs_without_a_crash) {
     uint64_t rng = 0x9e3779b97f4a7c15ull;
@@ -430,6 +456,8 @@ TEST(altered_code_runs_without_a_crash) {
             vm::Interp in(prog);  // -ultrasafe: altered code opens no file and calls no library
             in.virtualTickClock = true;
             in.logSink = [](std::string_view) {};
+            const RunawayLimit limit(
+                "altered_code_runs_without_a_crash: " + std::string(name) + ", change " + std::to_string(m), 10);
             in.boot(200);
             ++ran;
         }
@@ -525,6 +553,8 @@ TEST(del_contents_match_stock) { world("contents/del_contents", 0, nullptr, fals
 TEST(icon_unreadable_match_stock) { world("graphics/icon_unreadable", 0, "BUG: ", false); }
 TEST(world_lang_alist) { world("lists/langalist", 0, nullptr, false); }
 TEST(world_lang_calls) { world("calls/langcalls", 0, nullptr, false); }
+// A caller waits for a proc named by path only when its arguments come as a list.
+TEST(world_call_by_path_does_not_wait) { world("calls/callnowait", 0, nullptr, false); }
 TEST(world_lang_call_by_path) { world("calls/langcallpath", 0, nullptr, false); }
 TEST(world_lang_verbs) { world("calls/langverbs", 0, nullptr, false); }
 TEST(world_lang_verb_calls) { world("calls/langverbcall", 0, nullptr, false); }
@@ -560,6 +590,16 @@ TEST(jpeg_read_pixels) {
 TEST(world_lists) { world("lists/lists"); }
 TEST(world_iterator_delete) { world("lists/iterator_delete"); }
 TEST(world_control) { world("language/control"); }
+TEST(instructions_taken_together_match_stock) { world("language/fused"); }
+TEST(an_assignment_through_a_null_leaves_no_operand) { world("language/nullassign", 0, nullptr, false); }
+// Its turfs, their area and a mob are there at the end.
+TEST(a_call_or_var_met_by_one_thing_after_another_matches_stock) { world("language/callsites", 0, nullptr, false); }
+TEST(range_loop_bounds_match_stock) { world("language/range_bounds"); }
+// Compiled code with words changed, so that a loop's test finds something else than numbers.
+TEST(range_loop_reads_other_operands_as_stock) {
+    world("language/range_altered", 0, nullptr, false);
+    world("contents/altered_loop", 0, nullptr, false);
+}
 TEST(world_calls) { world("calls/calls"); }
 TEST(world_errors) { world("errors/errors"); }
 
@@ -578,6 +618,9 @@ TEST(animate_tag_is_not_the_tag_var) { world("graphics/animate_tag", 0, nullptr,
 TEST(animate_accepts_only_animatable_args) { world("graphics/animate_args", 0, nullptr, false); }
 TEST(ref_of_a_type_path_is_distinct) { world("errors/ref_typepath", 0, nullptr, false); }
 
+// &a.v leaves a in the receiver register.
+TEST(address_of_a_field_keeps_the_receiver) { world("types/pointer_receiver", 0, nullptr, false); }
+
 // locate("[tag]"): the bracketed text finds a tagged datum.
 TEST(locate_finds_a_bracketed_tag) { world("types/locate_tagref", 0, nullptr, false); }
 
@@ -593,17 +636,61 @@ TEST(world_new_runs_before_map_load_tasks) { world("boot/boot_order", 0, nullptr
 
 TEST(world_sched) { world("scheduling/sched"); }
 TEST(world_del) { world("lifetime/del", 1); }
+TEST(del_clears_every_reference_as_stock) { world("lifetime/delholds", 0, nullptr, false); }
+// What the deletion of an object ends: the procs it is the src of, one at a time, and `usr` where it names the object.
+TEST(procs_of_a_deleted_src_end_as_in_stock) {
+    for (const char* n : {"waiting", "running", "order", "statements", "callees", "contents", "del", "reads", "dels",
+                          "holders", "registers", "receivers", "byname", "byname2", "mix1", "mix2"})
+        world((std::string("lifetime/srcgone_") + n).c_str(), 0, nullptr, false);
+}
+TEST(usr_reads_null_after_the_mob_is_deleted) { world("lifetime/usrgone", 0, nullptr, false); }
+TEST(a_smaller_map_deletes_what_it_cuts_off_as_stock_does) {
+    for (const char* n : {"order", "del", "meanwhile", "refs", "late", "running", "vis"})
+        world((std::string("world/cut_") + n).c_str(), 0, nullptr, false);
+}
 TEST(world_sched2) { world("scheduling/sched2"); }
 TEST(world_deep) { world("language/deep"); }
 TEST(world_ops2) { world("language/ops2"); }
+TEST(operators_on_every_pair_of_kinds_match_stock) { world("language/operators", 0, nullptr, false); }
 
 // Named arguments bind by parameter name, which the loader's var tables deliver.
 TEST(world_named_args) { world("calls/named"); }
+
+// One access or call site that receivers of many types go through, twice: what a site keeps from one must not show on the
+// next.
+TEST(var_sites_of_many_types_match_stock) { world("types/varsites", 0, nullptr, false); }
+TEST(compound_sites_of_many_types_match_stock) { world("types/compoundsites", 0, nullptr, false); }
+TEST(call_sites_of_many_types_match_stock) { world("calls/callsites", 0, nullptr, false); }
+
+// istype() tells by the types' numbers what a walk up the parents tells, for every pair of types.
+TEST(type_numbers_match_the_parents) {
+    world("types/istypes", 0, nullptr, false);
+    for (const char* name : {"types/istypes", "types/varsites", "language/ops2", "lifetime/del"}) {
+        const auto d = dmb::Dmb::load(std::string(WITHIN_VM_DATA) + "/" + name + ".dmb", nullptr);
+        CHECK(d != nullptr);
+        if (!d) continue;
+        Heap heap;
+        vm::Program prog(heap, *d);
+        int wrong = 0;
+        for (int a = -1; a <= prog.typeCount(); ++a)
+            for (int b = -1; b <= prog.typeCount(); ++b) {
+                bool below = false;
+                for (int t = a < prog.typeCount() ? a : -1; t >= 0 && !below; t = prog.types[size_t(t)]->parent)
+                    below = t == b;
+                wrong += below != prog.isA(a, b);
+            }
+        CHECK_EQ(wrong, 0);
+    }
+}
 
 // Reference counts, deletion, lists and the object model.
 TEST(oracle_p1_refcount_and_del) { world("lifetime/oracle_p1", 0, nullptr, false); }
 // Differs on one line: the third reuse of two freed string ids ("N").
 TEST(oracle_p2_release_order) { world("lifetime/oracle_p2", 0, "4 N ", false); }
+// What a proc still holds when it ends: its locals, the receiver register, its arguments, each last to first.
+TEST(frame_release_order_matches_stock) { world("lifetime/framerelease"); }
+// The same after a runtime error, whose caller gets what `.` held.
+TEST(fault_release_order_matches_stock) { world("lifetime/faultrelease"); }
 TEST(oracle_p3_var_order_and_native_move) { world("lifetime/oracle_p3", 0, nullptr, false); }
 TEST(oracle_p4_list_associations) { world("lifetime/oracle_p4"); }
 TEST(contrast_var_release_order_is_by_name_id) {
@@ -733,6 +820,9 @@ TEST(worn_colour_matches_stock) { world("appearance/color_worn", 0, nullptr, fal
 TEST(objects_with_their_own_text_match_stock) { world("text/text_operator", 0, nullptr, false); }
 TEST(math_vector_matrix_match_stock) { world("language/stock_math", 0, nullptr, false); }
 TEST(bounds_pixloc_and_del_of_containers_match_stock) { world("movement/stock_bounds", 0, nullptr, false); }
+// Loops over view(), oview(), range() and orange(), typed and not, beside the same loops over the finished list.
+TEST(view_loops_match_stock) { world("visibility/viewloops", 0, nullptr, false); }
+TEST(an_area_comes_in_a_view_with_the_first_of_its_turfs_listed) { world("visibility/area_place", 0, nullptr, false); }
 // Things wider than a tile in the contents of the areas and turfs they reach over.
 TEST(overhanging_contents_match_stock) { world("visibility/stock_overhang", 0, nullptr, false); }
 TEST(infrared_sight_matches_stock) { world("visibility/stock_infrared", 0, nullptr, false); }

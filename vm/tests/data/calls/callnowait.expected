@@ -1,0 +1,83 @@
+  0 name
+  2 nap went on 1 /datum/x usr null
+  2 got napped
+  6 path
+  6 got nap.
+  8 nap went on 1 /datum/x usr null
+  10 ref
+  10 got nap.
+  12 nap went on 1 /datum/x usr null
+  14 fast
+  14 got fast2
+  18 deep
+  18 got deep.
+  20 nap went on null /datum/x usr null
+  22 fail
+  22 ERROR Cannot execute null.fast(). line 
+  22 | proc name: fail (/datum/x/proc/fail)
+  22 |   usr: null
+  22 |   src: /datum/x (/datum/x)
+  22 |   call stack:
+  22 | /datum/x (/datum/x): fail(2)
+  22 | world: New()
+  22 | 
+  22 got fail.
+  26 verb
+  26 got null
+  28 v went on
+  30 nw
+  30 got nw.
+  32 nw went on
+  34 arglist
+  36 nap went on 1 /datum/x usr null
+  36 got napped
+  40 arglist name
+  42 nap went on 1 /datum/x usr null
+  42 got napped
+  46 named
+  48 nap went on 5 /datum/x usr null
+  48 got napped
+  52 named name
+  54 nap went on 5 /datum/x usr null
+  54 got napped
+  58 global
+  60 gnap went on
+  60 got g
+  64 global arglist
+  66 gnap went on
+  66 got g
+  70 global on obj
+  70 got gnap.
+  72 gnap went on
+  74 path in var
+  74 got nap.
+  76 nap went on 1 /datum/x usr null
+  78 null obj, global
+  78 got gnap.
+  80 gnap went on
+  82 path, statement
+  82 got 0
+  86 after statement
+  88 nap went on null /datum/x usr null
+  90 /datum/x/y name
+  90 override
+  92 nap went on 1 /datum/x/y usr null
+  92 override goes on napped
+  92 got napped
+  96 /datum/x/y base path
+  96 got nap.
+  98 nap went on 1 /datum/x/y usr null
+  100 /datum/x/y fast
+  100 got fast2
+  104 /datum/x/z name
+  106 z went on
+  106 got z
+  110 /datum/x/z base path
+  110 got nap.
+  112 nap went on 1 /datum/x/z usr null
+  114 /datum/x/z fast
+  114 got fast2
+  118 override path
+  118 got null
+  120 z went on
+end

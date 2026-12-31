@@ -12,7 +12,10 @@
 #include <array>
 #include <chrono>
 #include <cstdint>
+#include <cstdlib>
+#include <cstring>
 #include <deque>
+#include <cmath>
 #include <functional>
 #include <map>
 #include <memory>
@@ -53,6 +56,8 @@ enum FrameFlag : uint8_t {
     FF_DEL = 4,          // a Del() run from a zero count
     FF_NOWAIT = 8,       // waitfor = 0 split point
     FF_BACKGROUND = 16,  // a loop check moved this activation to the background
+    FF_SPAWNED = 32,     // the body of a spawn() that runs at once, on the stack of the proc around it
+    FF_BYNAME = 64,      // begun by call(o, "name")(), or by the `..()` of one that was
 };
 
 // An open `try`: where its catch block is and the depths to restore when something is thrown.
@@ -74,17 +79,19 @@ struct Enum {
     uint32_t flag = 0;        // the loop variable's coarse class mask
 };
 
-// One proc activation. A header, then `nslots` Values (args then locals), then the operand stack. The
-// block is pooled by size and never moves, so a suspended activation is just an allocation that stays.
+// One proc activation. A header, then `nslots` Values (locals then args), then the operand stack, with room for as much
+// as the proc's code puts there. The block never moves, so a suspended activation is just an allocation that stays. A
+// block that waits in the pool holds no references and has none of the parts that few frames need.
 struct Frame {
     Frame* caller = nullptr;
     Frame* traceParent = nullptr;  // the frame a native call came from, for the trace only
     ProcInfo* proc = nullptr;
     const Code* code = nullptr;
-    uint32_t ip = 0, sp = 0, cap = 0, nslots = 0, argc = 0, hw = 0;
+    uint32_t ip = 0, sp = 0, cap = 0, nslots = 0, argc = 0;
     uint32_t blockWords = 0, depth = 0;
     uint8_t flags = 0;
     uint32_t loops = 0;      // backward jumps taken, for the infinite-loop check
+    uint32_t goneIp = 0;     // its src is gone (srcgone.cpp): where it was then, or goes on
     uint32_t serial = 0;     // names the frame to `callee` values and pointers; 0 until one is made
     Value* stack = nullptr;  // inline after the slots, or malloc'd once it outgrows them
     bool stackOwned = false;
@@ -103,13 +110,16 @@ struct Frame {
         if (sp == cap) [[unlikely]]
             growStack();
         stack[sp++] = std::move(v);
-        if (sp > hw) hw = sp;
     }
     Value pop() { return std::move(stack[--sp]); }
     // A store's pop: the slot keeps its reference until something overwrites it or the frame ends.
     Value popStale() { return stack[--sp]; }
     Value& top() { return stack[sp - 1]; }
     void growStack();
+    // Whether it has any of the parts few frames need.
+    bool extras() const {
+        return enums || enumSaves || regSaves || scopes || stackOwned || serial || !argsList.isNull();
+    }
 };
 
 // A walk, walk_to, walk_towards, walk_away or walk_rand loop installed on an atom (ops_move.cpp).
@@ -136,9 +146,8 @@ struct Task {
     bool hooked = false;  // a finish hook waits in Interp::finishHooks_
     bool detached = false;
     Value result;
-    // A question this task asked a client and is waiting on (host.h): the host's ticket and the ticks left.
+    // A question this task asked a client and is waiting on (host.h): the host's ticket.
     uint32_t ticket = 0;
-    int64_t budget = 0;
     // The question was asked by a native proc (client.MeasureText), whose call has already left the stack: the
     // answer is pushed onto the top frame when the task resumes.
     bool nativeWait = false;
@@ -184,6 +193,8 @@ public:
     static void initRegistry();
     // Replaces a registered handler and returns the old one: how a test makes the engine fail inside a proc.
     static OpFn swapOp(uint16_t op, OpFn fn);
+    static constexpr size_t kOpSpace = 0x200;
+    static OpFn handlers[kOpSpace];
     static bool dispatched(uint16_t op);
     static size_t dispatchedCount();
     static const char* opName(uint16_t op);
@@ -205,6 +216,8 @@ public:
     // The `.` of the proc a callFromNative left asleep: what a waitfor = 0 caller receives.
     Value sleptDot;
     bool wantSleptDot = false;  // set by the caller, consumed on entry
+    bool nextByName = false;    // the proc that callDetached() begins next is FF_BYNAME
+    bool wantByName = false;    // the same for callFromNative(), consumed on entry
     Value callFromNative(ProcInfo* p, Value src, std::vector<Value> args, Value usr = Value());
     // Boots /world/New and drives the scheduler until idle, the world ends, or maxTicks pass.
     void boot(int64_t maxTicks);
@@ -263,6 +276,9 @@ public:
     double tickUsage() const;
     double cpuAverage() const;
     double wallDs() const;
+    double timeOfDay() const { return double(float(std::fmod(wallDs(), 864000.0))); }
+    // world.tick_lag.
+    double tickLag() const { return double(float(tickLagMs_) * 0.01f); }
     int tickLagMs() const { return tickLagMs_; }
     void setTickLagMs(int ms) { tickLagMs_ = std::max(1, ms); }
     static constexpr double kVirtNsPerInstr = 25.0;
@@ -279,8 +295,59 @@ public:
     bool overCap(const char* site);
 
     // ---- frames ----
-    Frame* newFrame(ProcInfo* p, uint32_t nslots);
-    void freeFrame(Frame* f);
+    Frame* newFrame(ProcInfo* p, const Code& c, uint32_t nslots) {
+        // A body whose operands cannot be counted gets room for a few, and more when it runs out.
+        const uint32_t cap = c.regular ? c.maxStack : 12;
+        const uint32_t words = uint32_t(sizeof(Frame) / 8) + nslots + cap;
+        Frame* f = words < kPooledWords ? framePool_[words].head : nullptr;
+        if (f) [[likely]] {
+            framePool_[words].head = f->caller;
+            --framePool_[words].count;
+        } else {
+            f = makeFrame(words);
+        }
+        f->caller = f->traceParent = nullptr;
+        f->proc = p;
+        f->code = &c;
+        f->ip = f->sp = 0;
+        f->cap = cap;
+        f->nslots = nslots;
+        f->loops = f->goneIp = 0;
+        f->flags = 0;
+        f->condFlag = false;
+        Value* s = f->slots();
+        std::memset(static_cast<void*>(s), 0, (nslots + cap) * sizeof(Value));
+        f->stack = s + nslots;
+        return f;
+    }
+    void freeFrame(Frame* f) {
+        const bool more = f->extras();
+        if (more) [[unlikely]]
+            dropExtras(f);
+        unwindFrame(f);
+        if (more) [[unlikely]]
+            dropStorage(f);
+        keepFrame(f);
+    }
+    void unwindFrame(Frame* f) {
+        Value* s = f->slots();
+        const uint32_t nloc = std::min(f->proc->nlocals, f->nslots);
+        for (uint32_t i = nloc; i-- > 0;) drop(s[i]);
+        while (f->sp) f->pop();
+        clear(f->cached);
+        for (uint32_t i = f->cap; i-- > 0;) drop(f->stack[i]);
+        clear(f->elemIdx);
+        clear(f->usr);
+        clear(f->src);
+        for (uint32_t i = f->nslots; i-- > nloc;) drop(s[i]);
+        clear(f->argsList);
+        clear(f->retOverride);
+        clear(f->dot);
+    }
+    static void drop(Value& v) {  // a number stays
+        if (v.isHeap()) Value::fromBits(v.releaseBits());
+    }
+    static void clear(Value& v) { Value::fromBits(v.releaseBits()); }
     // Pushes a callee for `p` on top of `caller` with the given args; null if the depth limit is hit.
     Frame* enter(Frame* caller, ProcInfo* p, const Value& src, Value* args, uint32_t argc);
 
@@ -376,6 +443,24 @@ public:
     Value transformCopy(const Value& stored);
     Value lazyList(Datum* d, uint16_t slot, const DmString* name);
     Status getField(Frame& f, const Value& recv, const DmString* name, Value& out);
+    // The same through what the node keeps from one receiver to the next.
+    Status siteField(Frame& f, const Value& recv, const VRNode& n, Value& out) {
+        if (recv.isHeap() && !recv.isString() && !recv.isList()) {
+            const Datum* d = recv.datum();
+            if (d->type() == n.cacheType && !d->frozen()) [[likely]] {
+                const Value* v = d->at(n.cacheSlot, n.hint);
+                out = v ? *v : d->get(n.cacheSlot);
+                return Status::Ok;
+            }
+        }
+        return siteFieldMiss(f, recv, n, out);
+    }
+    Status siteFieldMiss(Frame& f, const Value& recv, const VRNode& n, Value& out);
+    // loc, x, y, z and type of a thing without a slot called so; false when its type has one.
+    bool computedVar(Datum* d, const VRNode& n, Value& out);
+    Status siteStore(Frame& f, const Value& recv, const VRNode& n, Value v);
+    bool siteSlot(const Datum* d, const VRNode& n);  // whether the node now holds d's type and slot
+    uint8_t nameTraits(const DmString* name) const;
     Status initialOf(Frame& f, const Value& recv, const DmString* name, Value& out);
     Status setField(Frame& f, const Value& recv, const DmString* name, Value v);
     std::vector<Value> globals;
@@ -574,6 +659,7 @@ public:
     bool clientDerivedVar(const Value& client, std::string_view name, Value& out);
     // The player left: the mob loses its client but keeps key and ckey, so a reconnect finds it.
     void endClient(Value client);
+    void endPlayerOf(Atom* mob);
     void disconnectClient(const Value& client);
     std::vector<Value> endingClients_;  // those whose Del() or Logout() is running
     // mob.key = K / mob.ckey = K: the connected client of that key moves onto the mob (Logout, Login), as
@@ -641,7 +727,10 @@ public:
     int maxX() const { return maxX_; }
     int maxY() const { return maxY_; }
     int maxZ() const { return maxZ_; }
+    uint64_t gridGen() const { return gridGen_; }  // moves when the map gets another size
     void resizeGrid(int nx, int ny, int nz);
+    bool cutTiles(int nx, int ny, int nz);
+    void dropTurfs(std::vector<Value> cut);
     Value locateTag(const DmString* tag) const;
     void setTag(Datum* d, const Value& oldTag, const Value& tag);
     // Named lists an atom serves lazily: overlays, underlays, vis_contents, vis_locs, verbs.
@@ -649,6 +738,7 @@ public:
     void refreshVisLocs(Datum* d, const Value& list);
     void visHoldersOf(const Datum* d, std::vector<Datum*>& hs);
     void visUnshow(Datum* d);
+    void clientsUnshow(Datum* d);
     bool visReaches(Datum* d, const Datum* target);
     bool visTakes(const List* l, const Value& e);
     // The live vis_contents lists made so far (only their atoms can hold anything): list -> its holder, with bit 0 set
@@ -676,14 +766,19 @@ public:
     Status newObject(Frame& f, const Value& type, Value* args, uint32_t argc, bool& pushedFrame);
     void datumZero(Datum* d);
     void datumDestroying(Datum* d);
-    // Every suspended proc whose src is d dies silently with it.
+    // What becomes of the procs that have d as src or usr when it goes (srcgone.cpp).
     void killProcsOf(const Datum* d);
-    void parkSrcs(Task* t);
+    bool inCall(const Frame* fr) const;
+    void dropQuestion(Task* t);
+    void resumeGone(Frame& f, uint32_t ip);
+    void caughtGone(Frame& f);
+    void endGone(Frame& f);  // ends it at its next instruction, if it still has no other src
+    Status runGone(Frame& f);
     // `del x`: Del() with the real count, or the engine half when none is declared.
     void delObject(Value v, const Value& usr = Value());  // usr: that of an atom's Del()
-    void destroyDatum(Datum* d);
-    uint32_t engineHolds(const Datum* d);
-    uint32_t extraHolds = 0;
+    void destroyDatum(Datum* d, uint32_t own = 0);        // own: references of the caller's
+    uint32_t engineHolds(const Datum* d, uint32_t own);
+    bool queued(const Task* t) const;
     uint32_t netSeq_ = 0;
 
     // ---- state shared with handlers ----
@@ -848,13 +943,15 @@ public:
     bool echoFileWrites() const { return echoFileWrites_; }
 
 private:
-    friend struct Loop;
     std::deque<Task*> ready_;
     std::vector<Task*> netWaiters_;
     std::map<int64_t, std::vector<Task*>> sleeping_;
     std::vector<std::unique_ptr<Task>> tasks_;
     std::unordered_map<Task*, std::function<void(Value)>> finishHooks_;
     std::vector<Task*> freeTasks_;
+    const Datum* goneOf_ = nullptr;  // what is being deleted, and the frames that name it
+    std::vector<std::pair<Task*, Frame*>> goneFrames_;
+    std::vector<Value> goneHeld_;  // what frames had as usr and is gone; let go of at the next tick
     uint64_t seq_ = 0;
     int64_t ticks_ = 0, timeMs_ = 0;
     int tickLagMs_ = 100;
@@ -869,7 +966,27 @@ private:
     size_t cpuAt_ = 0;
     void beginTick();
     static int64_t wallNs();
-    std::vector<std::vector<Frame*>> framePool_;
+    // Frames that wait to be used again, by the words of their block, linked by `caller`.
+    static constexpr uint32_t kPooledWords = 256;
+    struct FreeFrames {
+        Frame* head = nullptr;
+        uint32_t count = 0;
+    };
+    std::array<FreeFrames, kPooledWords> framePool_;
+    static Frame* makeFrame(uint32_t words);
+    void dropExtras(Frame* f);
+    void dropStorage(Frame* f);
+    void keepFrame(Frame* f) {
+#ifndef WITHIN_NO_POOL
+        if (const uint32_t w = f->blockWords; w < kPooledWords && framePool_[w].count < 256) [[likely]] {
+            f->caller = framePool_[w].head;
+            framePool_[w].head = f;
+            ++framePool_[w].count;
+            return;
+        }
+#endif
+        std::free(static_cast<void*>(f));
+    }
     std::unordered_map<uint32_t, Frame*> namedFrames_;  // by serial
     uint32_t frameSerials_ = 0;
     std::vector<std::vector<int>> typeKids_;
@@ -885,6 +1002,8 @@ private:
     std::array<const DmString*, 9> moveNames_{};
     bool moveNamesKnown_ = false;
     int maxX_ = 0, maxY_ = 0, maxZ_ = 0;
+    uint64_t gridGen_ = 0;
+    std::vector<Value> cutTurfs_;  // deleted with their tiles in this tick, as native code under way may name them
     Value worldDatum_;
     bool worldNameCleared_ = false, worldMobCleared_ = false;  // set to null, so the compiled value no longer shows
     Value worldParams_;                                        // world.params
@@ -909,7 +1028,7 @@ private:
     uint32_t mtState_[624];
     int mtIdx_ = 625;
     uint32_t nestBase_ = 0;  // depth of the frame that called into native code, so nested runs keep counting
-    void unwindFrame(Frame* f);
+    void dropEnums(Frame* f);
 
 public:
     uint64_t internalFaults = 0;               // exceptions and fatal signals the proc boundary turned into a defect

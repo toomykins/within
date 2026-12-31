@@ -471,7 +471,7 @@ bool builtinMemberName(const std::string& n) {
 // A world that mixes call arities gets a compiled `/icon/proc/Blend` stub; it only marshals arguments into the
 // native, which is what the member call runs instead.
 bool isIconBuiltinStub(Interp& in, const Value& recv, const ProcInfo* p) {
-    if (!p || p->path.rfind("/icon/proc/", 0) != 0 || !isIconDatum(in, recv)) return false;
+    if (!p || !p->ofIcon || !isIconDatum(in, recv)) return false;
     return builtinMemberName(p->path.substr(11));
 }
 

@@ -56,6 +56,106 @@ double Game::tickSec() const { return double(tickLagMs()) / 1000.0; }
 
 // ---- who sees what ----------------------------------------------------------------------------------------
 
+void Game::knownLose(const void* key, const Session& s) {
+    auto [at, end] = knownTo_.equal_range(key);
+    for (; at != end; ++at)
+        if (at->second == &s) {
+            knownTo_.erase(at);
+            return;
+        }
+}
+
+namespace {
+const void* objectOf(uint64_t bits) { return reinterpret_cast<const void*>(bits & 0x00ffffffffffffffull); }
+bool isObject(uint64_t bits) { return bits >> 63; }
+}  // namespace
+
+// The session is over.
+void Game::knownForget(Session& s) {
+    std::erase_if(knownTo_, [&](const auto& kv) { return kv.second == &s; });
+    s.visObjs.clear(), s.imagesIn.clear(), s.imagesLeft.clear();
+    imagesOf_.erase(&s), screensOf_.erase(&s.screen);
+    std::erase(imagesStale_, &s);
+}
+
+// Brings knownTo_ up to date with the client.images lists that changed. What left one stays until the client is told.
+void Game::imagesSync() {
+    sigDrain();
+    while (!imagesStale_.empty()) {
+        Session& s = *imagesStale_.back();
+        imagesStale_.pop_back();
+        if (!s.client.isHeap()) continue;
+        const Value v = varOf(s.client, "images");
+        const List* l = v.isList() ? v.list() : nullptr;
+        watchFor(s.client.ptr(), &s);
+        if (l) watchFor(l, &s);
+        std::vector<uint64_t>& had = s.imagesIn;
+        const size_t n = l ? l->size() : 0, most = std::min(n, had.size());
+        size_t head = 0, tail = 0;  // how much of either end is as it was
+        while (head < most && had[head] == l->at(uint32_t(head)).bits()) head++;
+        while (tail < most - head && had[had.size() - 1 - tail] == l->at(uint32_t(n - 1 - tail)).bits()) tail++;
+        for (size_t i = head; i < had.size() - tail; i++)
+            if (isObject(had[i])) s.imagesLeft.push_back(objectOf(had[i]));
+        std::vector<uint64_t> now;
+        for (size_t i = head; i < n - tail; i++) {
+            now.push_back(l->at(uint32_t(i)).bits());
+            if (isObject(now.back())) knownTo_.emplace(objectOf(now.back()), &s);
+        }
+        had.erase(had.begin() + long(head), had.end() - long(tail));
+        had.insert(had.begin() + long(head), now.begin(), now.end());
+    }
+}
+
+// The client has been told which images are gone.
+void Game::imagesSettle(Session& s) {
+    if (!s.client.isHeap()) return;
+    for (const void* p : s.imagesLeft) knownLose(p, s);
+    s.imagesLeft.clear();
+}
+
+// The live sessions seenOrUnseen() has to be asked about `atom` for, in session order: any other does not know it, and
+// asking would change nothing.
+void Game::mayKnow(const Value& atom, std::vector<Session*>& out) {
+    out.clear();
+    if (!atom.isHeap()) return;
+    imagesSync();
+    for (auto [at, end] = knownTo_.equal_range(atom.ptr()); at != end; ++at)
+        if (at->second->phase == Session::Phase::Live) out.push_back(at->second);
+    const auto before = [](const Session* a, const Session* b) { return a->id < b->id; };
+    if (out.size() > 1) {
+        std::sort(out.begin(), out.end(), before);
+        out.erase(std::unique(out.begin(), out.end()), out.end());
+    }
+    if (Atom* a = interp_->atomOf(atom)) {  // an image is on no map
+        const std::vector<Session*> held(out);
+        const int kind = interp_->atomKindOf(a);
+        const bool placed = (kind == 1 || kind == 3) && !a->deleted();
+        int x = 0, y = 0, z = 0;
+        if (placed) interp_->coordsOf(a, x, y, z);
+        out.clear();
+        size_t next = 0;
+        for (auto& kv : sessions_) {
+            Session& s = *kv.second;
+            if (s.phase != Session::Phase::Live) continue;
+            const bool has = next < held.size() && held[next] == &s;
+            next += has;
+            const Session::Win& w = s.win;
+            if (has || atom.identical(s.mob) ||
+                (placed && w.set && z == w.z && x > w.x0 && x <= w.x0 + w.sx && y > w.y0 && y <= w.y0 + w.sy) ||
+                (kind >= 3 && s.view.find(a, [&](const ViewEnt& e) { return atom.identical(e.obj); })))
+                out.push_back(&s);
+        }
+    }
+    if (!sigVerifying()) return;
+    for (auto& kv : sessions_) {
+        ViewEnt pending;
+        if (kv.second->phase == Session::Phase::Live &&
+            !std::binary_search(out.begin(), out.end(), kv.second.get(), before) &&
+            seenOrUnseen(*kv.second, atom, pending).ok)
+            sigMismatch("list of who knows it", atom);
+    }
+}
+
 // How a session knows an atom: the wire kind of its record, the ref and key it was sent under and the appearance
 // it wears now. The session's own mob is bound through its login record.
 Game::Seen Game::seenBy(Session& s, const Value& atom) {
@@ -162,19 +262,18 @@ bool Game::chainSpent(const Session::AnimRun& r) const {
 // on it. That is what the first step tweens from.
 void Game::animateBegin(const Value& target) {
     pre_.clear();
-    blind_.clear();
     begunFor_ = target.ptr();
+    fresh_.of = nullptr, fresh_.wanted = false;
     chainPre_.clear();
     if (chainable(target) && !chainOf(target)) chainLook(target, chainPre_);
-    for (auto& kv : sessions_) {
-        Session& s = *kv.second;
-        if (s.phase != Session::Phase::Live) continue;
+    mayKnow(target, seers_);
+    size_t kept = 0;
+    for (Session* asked : seers_) {
+        Session& s = *asked;
         ViewEnt pending;
         Seen seen = seenOrUnseen(s, target, pending);
-        if (!seen.ok) {
-            blind_.push_back(&s);
-            continue;
-        }
+        if (!seen.ok) continue;
+        seers_[kept++] = asked;
         bool running = false;
         for (const auto& r : s.anims)
             if (r.key == target.ptr() && r.keyTag == target.ptr()->idKind) running = !chainSpent(r);
@@ -183,6 +282,7 @@ void Game::animateBegin(const Value& target) {
         p.s = &s, p.key = target.ptr();
         if (animBody(s, seen, target, p.frames, p.appid)) pre_.push_back(std::move(p));
     }
+    seers_.resize(kept);
 }
 
 // Forgets what a chain about to take a new sequence no longer needs, `now` deciseconds after it began. A replaced
@@ -309,16 +409,12 @@ void Game::animate(const Value& args, const Value& target, bool named) {
             ever ? -1 : run->beganTick + long(std::ceil((double(ends) / 10.0 + kCloseGraceSec) / lag - kEps));
         return run;
     };
-    // animateBegin() has just asked who sees the target, in the same order.
-    const bool begun = std::exchange(begunFor_, nullptr) == target.ptr();
-    size_t nextBlind = 0;
-    for (auto& kv : sessions_) {
-        Session& s = *kv.second;
+    // animateBegin() has just asked who sees the target.
+    if (std::exchange(begunFor_, nullptr) != target.ptr()) mayKnow(target, seers_);
+    fresh_.of = nullptr, fresh_.wanted = true;
+    for (Session* asked : seers_) {
+        Session& s = *asked;
         if (s.phase != Session::Phase::Live) continue;
-        if (begun && nextBlind < blind_.size() && blind_[nextBlind] == &s) {
-            ++nextBlind;
-            continue;
-        }
         Session::AnimRun* run = nullptr;
         for (auto& r : s.anims)
             if (r.key == target.ptr() && r.keyTag == target.ptr()->idKind) run = &r;
@@ -344,10 +440,12 @@ void Game::animate(const Value& args, const Value& target, bool named) {
         run->kind = seen.kind, run->ref = seen.ref, run->ver = seen.key;
         for (OutFrame& f : frames) run->frames.push_back(std::move(f));
     }
+    fresh_.wanted = false;
     chainCall(target, named, [&](std::vector<Session::AnimRun>& runs, uint32_t from, uint32_t to) {
         apply(runs, runs.empty() ? nullptr : &runs.front(), from, to);
     });
     pre_.clear();
+    fresh_.of = nullptr;
 }
 
 // animate(target) alone: the chain ends where it stands. A bare turf's loop is left running on the clients.
@@ -527,9 +625,15 @@ void Game::flick(const Value& atom, const Value& what) {
     Atom* a = interp_->atomOf(atom);
     if (!a || a->deleted()) return;
     int kind = interp_->atomKindOf(a);
-    for (auto& kv : sessions_) {
-        Session& s = *kv.second;
-        if (s.phase != Session::Phase::Live) continue;
+    std::vector<Session*> asked;
+    if (kind == 2) {
+        for (auto& kv : sessions_)
+            if (kv.second->phase == Session::Phase::Live) asked.push_back(kv.second.get());
+    } else {
+        mayKnow(atom, asked);
+    }
+    for (Session* one : asked) {
+        Session& s = *one;
         Seen seen = seenBy(s, atom);
         if (kind == 2) {
             // An area is named by its place in the registry.

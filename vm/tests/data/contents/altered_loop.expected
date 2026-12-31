@@ -1,0 +1,6 @@
+runtime error: list index out of bounds
+proc name: New (/world/New)
+  usr: null
+  src: world
+  call stack:
+world: New()

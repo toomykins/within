@@ -139,6 +139,7 @@ Program::Program(Heap& h, const dmb::Dmb& d) : heap(h), dmb(d) {
         std::string leaf = slash == std::string::npos ? dp.path : dp.path.substr(slash + 1);
         std::string rest = slash == std::string::npos ? "" : stripProcSuffix(dp.path.substr(0, slash));
         p->isVerb = dp.path.find("/verb/") != std::string::npos;
+        p->ofIcon = dp.path.rfind("/icon/proc/", 0) == 0;
         p->typePath = rest;
         // Calls name a proc by its NameRef code string, so key on that; a path-derived name is the fallback.
         p->name = codeString(dp.nameRef);
@@ -245,6 +246,11 @@ Program::Program(Heap& h, const dmb::Dmb& d) : heap(h), dmb(d) {
                pin(heap, "color"),
                pin(heap, "alpha"),
                pin(heap, "group"),
+               pin(heap, "len"),
+               heap.strings().find("time"),
+               heap.strings().find("tick_usage"),
+               heap.strings().find("tick_lag"),
+               heap.strings().find("timeofday"),
                heap.strings().find("operator\"\"")};
     if (nm.toText)
         for (size_t i = 0; i < types.size(); ++i) types[i]->textProc = findProc(static_cast<int>(i), nm.toText);
@@ -294,6 +300,9 @@ Program::Program(Heap& h, const dmb::Dmb& d) : heap(h), dmb(d) {
     }
     for (auto& t : types)
         if (t->ot) t->ot->seal();
+    findTraits();
+    numberTypes();
+    keepFound_ = types.size() < size_t(1) << 21;
     d.dropResident();  // loading touched every page; code is paged back in as procs are decoded
 }
 
@@ -305,6 +314,24 @@ bool startsWithSeg(const std::string& p, const char* seg) {
 }
 
 }  // namespace
+
+// Numbers the types so that each comes right before its descendants.
+void Program::numberTypes() {
+    const size_t n = types.size();
+    std::vector<std::vector<uint32_t>> below(n + 1);  // the last: those without a parent
+    for (size_t i = 0; i < n; ++i) below[types[i]->parent < 0 ? n : size_t(types[i]->parent)].push_back(uint32_t(i));
+    spans_.assign(n, {});
+    std::vector<uint32_t> order, open(below[n].rbegin(), below[n].rend());
+    while (!open.empty()) {
+        const uint32_t t = open.back();
+        open.pop_back();
+        spans_[t] = {uint32_t(order.size()), 1};
+        order.push_back(t);
+        open.insert(open.end(), below[t].rbegin(), below[t].rend());
+    }
+    for (size_t k = order.size(); k-- > 0;)
+        if (const int p = types[order[k]]->parent; p >= 0) spans_[size_t(p)].count += spans_[order[k]].count;
+}
 
 std::vector<std::string> Program::paramNames(const ProcInfo& p) const {
     if (!p.d) return {};
@@ -881,6 +908,30 @@ int Program::procByPath(std::string_view path) const {
     return it == procIdx_.end() ? -1 : it->second;
 }
 
+void Program::findTraits() {
+    const int client = typeByPath("/client"), world = typeByPath("/world");
+    typeTraits.assign(types.size(), 0);
+    for (size_t i = 0; i < types.size(); ++i) {
+        const TypeInfo& ti = *types[i];
+        for (const auto& e : ti.statics) staticNames.insert(e.first);
+        const int t = static_cast<int>(i);
+        bool own = isOwnType(static_cast<uint32_t>(i)) || t == vectorType || t == pixlocType || t == calleeType;
+        for (int c = t; c >= 0 && !own; c = types[size_t(c)]->parent) own = c == client || c == world;
+        if (own) continue;
+        auto has = [&](const DmString* n) { return ti.ot->slotOf(n) != ObjType::kNoSlot; };
+        uint8_t& tr = typeTraits[i];
+        tr = TT_SLOTS;
+        if (!has(nm.type)) tr |= TT_TYPE;
+        if (!ti.atomRooted || !ti.atomKind) continue;
+        if (!has(nm.loc)) tr |= TT_LOC;
+        if (!has(nm.x) && !has(nm.y) && !has(nm.z)) tr |= TT_COORDS;
+    }
+    for (size_t i = 0; i < types.size(); ++i) {
+        types[i]->ot->vmIndex = static_cast<uint32_t>(i);
+        types[i]->ot->vmTraits = typeTraits[i];
+    }
+}
+
 void Program::declareProcs() {
     // Only the first definition says `verb` or `proc`; an override (`/obj/a/b/foo()`) is what it overrides.
     for (auto& p : procs)
@@ -952,12 +1003,12 @@ ProcInfo* Program::renamedVerb(ProcInfo* from, const DmString* name, const DmStr
     return made;
 }
 
-ProcInfo* Program::findProc(int type, const DmString* name) const {
-    for (int t = type; t >= 0; t = types[t]->parent) {
-        auto it = types[t]->procs.find(name);
-        if (it != types[t]->procs.end()) return it->second;
-    }
-    return nullptr;
+ProcInfo* Program::findProcSlow(int type, const DmString* name, uint64_t key) const {
+    ProcInfo* p = nullptr;
+    for (int t = type; t >= 0 && !p; t = types[t]->parent)
+        if (auto it = types[t]->procs.find(name); it != types[t]->procs.end()) p = it->second;
+    if (keepFound_ && type >= 0) found_[(key ^ key >> 43 ^ key >> 13) & (kFound - 1)] = {key, p};
+    return p;
 }
 
 ProcInfo* Program::findVerb(int type, const DmString* name) const {
@@ -978,24 +1029,33 @@ ProcInfo* Program::findCallable(int type, const DmString* name) const {
     return nullptr;
 }
 
-ProcInfo* Program::parentProc(const ProcInfo* from) const {
-    if (!from || from->ownerType < 0) return nullptr;
-    if (from->prevBody) return from->prevBody;
-    if (from->isVerb)
-        for (int t = types[from->ownerType]->parent; t >= 0; t = types[t]->parent)
-            if (auto it = types[t]->verbLeaves.find(from->leaf); it != types[t]->verbLeaves.end()) return it->second;
-    return findProc(types[from->ownerType]->parent, from->name);
+ProcInfo* Program::findParentProc(const ProcInfo* from) const {
+    const auto find = [&]() -> ProcInfo* {
+        if (from->ownerType < 0) return nullptr;
+        if (from->prevBody) return from->prevBody;
+        if (from->isVerb)
+            for (int t = types[from->ownerType]->parent; t >= 0; t = types[t]->parent)
+                if (auto it = types[t]->verbLeaves.find(from->leaf); it != types[t]->verbLeaves.end())
+                    return it->second;
+        return findProc(types[from->ownerType]->parent, from->name);
+    };
+    if (!from) return nullptr;
+    ProcInfo* p = find();
+    if (keepFound_) from->parent = p, from->parentKnown = true;  // the tables of procs are complete
+    return p;
 }
 
 // The name a global proc table index carries. That index space counts every descriptor, built-in procs without a
 // body included, so it is not the index of a body.
 const DmString* Program::globalProcName(uint32_t gid) const {
-    auto it = gidNames_.find(gid);
-    if (it != gidNames_.end()) return it->second;
+    if (gid < gidNames_.size() && gidNames_[gid].first) return gidNames_[gid].second;
     const DmString* n = nullptr;
     if (auto r = dmb.procByGlobalIndex(static_cast<int>(gid))) n = heap.strings().find(r->second);
     if (!n && gid < procs.size()) n = procs[gid]->name;
-    gidNames_.emplace(gid, n);
+    if (gid < 1u << 22) {
+        if (gid >= gidNames_.size()) gidNames_.resize(gid + 1);
+        gidNames_[gid] = {true, n};
+    }
     return n;
 }
 
@@ -1277,14 +1337,14 @@ struct Decoder {
                 continue;
             }
             auto op3 = [&] {
-                x.aux = static_cast<uint16_t>(std::min<size_t>(n, 0xffff));
+                x.aux = static_cast<uint8_t>(std::min<size_t>(n, 0xff));
                 if (n > 0) x.a = o[0];
                 if (n > 1) x.b = o[1];
                 if (n > 2) x.c = o[2];
             };
             switch (in.op) {
                 case 0x0d:  // JZ [mode][target]
-                    x.aux = static_cast<uint16_t>(o[0]);
+                    x.aux = static_cast<uint8_t>(std::min<uint32_t>(o[0], 0xff));
                     x.a = target(o[1]);
                     break;
                 case 0x0f:
@@ -1299,7 +1359,7 @@ struct Decoder {
                 case 0x13d:
                 case 0x13e:
                     x.a = target(o.back());
-                    x.aux = static_cast<uint16_t>(n);
+                    x.aux = static_cast<uint8_t>(std::min<size_t>(n, 0xff));
                     break;
                 case 0x12c:
                 case 0x12e:
@@ -1490,6 +1550,7 @@ std::unique_ptr<Code> Program::decode(ProcInfo& p) {
     Decoder d{*this, p, *c, {}, false};
     d.decode(src);
     p.nlocals = std::max(p.nlocals, c->maxLocal);
+    linkCode(*c, p, *this);
     return c;
 }
 

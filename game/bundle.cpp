@@ -122,6 +122,7 @@ bool isCiphered(uint8_t kind) {
 
 bool RscFile::read(size_t at, uint8_t* out, size_t n) const {
     if (at + n > size) return false;
+    if (open) return open->read(at, out, n);
     if (path.empty()) {
         std::memcpy(out, data + at, n);
     } else {
@@ -129,6 +130,21 @@ bool RscFile::read(size_t at, uint8_t* out, size_t n) const {
         const bool ok = fd >= 0 && readAt(fd, at, out, n);
         if (fd >= 0) ::close(fd);
         return ok;
+    }
+    return true;
+}
+
+OpenFile::~OpenFile() { ::close(fd); }
+
+bool OpenFile::read(size_t at, uint8_t* out, size_t n) const {
+    while (n) {
+        const ssize_t got = ::pread(fd, out, n, off_t(at));
+        if (got < 0) return false;
+        if (got == 0) {
+            std::memset(out, 0, n);
+            return true;
+        }
+        out += got, at += size_t(got), n -= size_t(got);
     }
     return true;
 }

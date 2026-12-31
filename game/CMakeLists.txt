@@ -24,6 +24,13 @@ if(BUILD_TESTING)
   add_test(NAME within_link_test COMMAND within_link_test $<TARGET_FILE:within_d> ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/linked.dmb)
   set_tests_properties(within_link_test PROPERTIES TIMEOUT 120)
 
+  # Which players with an account the hub is asked about. The test never answers the challenge, so nothing leaves the machine.
+  add_executable(within_accounts_test tests/accounts_test.cpp)
+  target_link_libraries(within_accounts_test PRIVATE within_net)
+  target_include_directories(within_accounts_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+  add_test(NAME within_accounts_test COMMAND within_accounts_test $<TARGET_FILE:within_d> ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/hello.dmb)
+  set_tests_properties(within_accounts_test PROPERTIES TIMEOUT 60)
+
   add_executable(within_memberpages_test tests/memberpages_test.cpp)
   target_link_libraries(within_memberpages_test PRIVATE within_game)
   target_include_directories(within_memberpages_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)

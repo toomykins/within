@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -27,7 +28,7 @@ int32_t modOperand(float v) {
     if (v == 2147483648.0f) return INT32_MIN;
     return static_cast<int32_t>(v);
 }
-uint32_t mask24(float f) { return static_cast<uint32_t>(toI32(f)) & 0xffffff; }
+uint32_t mask24(float f) { return static_cast<uint32_t>(modOperand(f)) & 0xffffff; }
 
 // ---------------------------------------------------------------------------------------------------
 // text and identity
@@ -156,6 +157,7 @@ std::string Interp::nameText(const Value& v) {
         case Tag::String: return std::string(v.str()->view());
         case Tag::List: return v.list()->role() == List::kFilters ? filterListText(v.list()) : typePath(v);
         case Tag::Image: return "";
+        case Tag::Gone:
         case Tag::World: return "";
         default: return typePath(v);
     }
@@ -173,6 +175,7 @@ std::string Interp::dmOperand(const Value& v) {
     if (v.tag() == Tag(0x26)) return nameText(v) + " (" + nameText(v) + ")";
     switch (v.tag()) {
         case Tag::Null: return "null";
+        case Tag::Gone: return "";
         case Tag::Number: return formatNum(v.num());
         case Tag::String: return "\"" + shortened(faultText(v.str()->view())) + "\"";
         case Tag::List: return typePath(v) + " (" + typePath(v) + ")";
@@ -248,10 +251,11 @@ const char* symOf(ArithKind k, bool compound) {
     return compound ? cmp[k] : bin[k];
 }
 
-uint32_t shiftCount(float f) {
-    int64_t n = toI64(f);
-    if (n < 0) n = 0;
-    return static_cast<uint32_t>(n % 32);
+// A count too large is the largest there is: 2^16 - 1 for `<<=` and `>>=`, 2^32 - 1 for `<<` and `>>`.
+uint32_t shiftCount(float f, bool compound) {
+    if (!(f > 0)) return 0;
+    if (compound ? f > 65535.0f : f > 4294967296.0f) return 31;
+    return static_cast<uint32_t>(toI64(f) % 32);
 }
 
 }  // namespace
@@ -263,7 +267,7 @@ ProcInfo* Interp::userOperator(const Value& recv, const char* name) {
 }
 
 Status arith(Interp& in, Frame& f, ArithKind k, const Value& a0, const Value& b, bool compound, Value& out) {
-    {
+    if (!a0.isNumber() || !b.isNumber()) {
         Status ms;
         if (iconArith(in, f, static_cast<int>(k), a0, b, compound, out, ms)) return ms;
         if (a0.isHeap() && !a0.isString() && !a0.isList() &&
@@ -330,6 +334,10 @@ Status arith(Interp& in, Frame& f, ArithKind k, const Value& a0, const Value& b,
             return Status::Ok;
         case AK_MUL:
             if (!arithNum(a)) return undefinedOp(in, f, a, sym, b);
+            if (!compound && a.isNull()) {
+                out = Value::number(0);
+                return Status::Ok;
+            }
             out = Value::number(numOf(a) * numOf(b));
             return Status::Ok;
         case AK_DIV:
@@ -358,7 +366,7 @@ Status arith(Interp& in, Frame& f, ArithKind k, const Value& a0, const Value& b,
         case AK_POW: {
             if (!arithNum(a)) return typeMismatch(in, f, a, sym, b);
             double base = numOf(a), ex = numOf(b);
-            if (base < 0 && ex != std::trunc(ex)) return in.raise(f, "illegal: pow(%f,%f)", base, ex);
+            if (base < 0 && ex != toI32(numOf(b))) return in.raise(f, "illegal: pow(%f,%f)", base, ex);
             out = Value::number(static_cast<float>(std::pow(base, ex)));
             return Status::Ok;
         }
@@ -368,11 +376,11 @@ Status arith(Interp& in, Frame& f, ArithKind k, const Value& a0, const Value& b,
                 const bool datum = a.isHeap() && !a.isString() && !a.isList();
                 return typeMismatch(in, f, a, sym, compound && !datum ? Value() : b);
             }
-            uint32_t sh = shiftCount(numOf(b));
+            uint32_t sh = shiftCount(numOf(b), compound);
             if (k == AK_SHL) {
                 out = Value::number(sh >= 24 ? 0.0f : static_cast<float>((mask24(numOf(a)) << sh) & 0xffffff));
             } else if (compound) {
-                out = Value::number(static_cast<float>((static_cast<uint32_t>(toI32(numOf(a))) >> sh) & 0xffffff));
+                out = Value::number(static_cast<float>((static_cast<uint32_t>(modOperand(numOf(a))) >> sh) & 0xffffff));
             } else {
                 out = Value::number(sh >= 24 ? 0.0f : static_cast<float>(mask24(numOf(a)) >> sh));
             }
@@ -466,7 +474,7 @@ Status relational(Interp& in, Frame& f, uint16_t op, const Value& a, const Value
         if (!a.isNumber() && !a.isNull())
             return in.raiseText(f, "type mismatch: cannot compare " + in.dmOperand(a) + " to " + formatNum(numOf(b)));
         float x = numOf(a), y = numOf(b);
-        out = boolv(apply(x < y ? -1 : x > y ? 1 : 0));
+        out = boolv(x == x && y == y && apply(x < y ? -1 : x > y ? 1 : 0));
         return Status::Ok;
     }
     out = a;
@@ -720,28 +728,6 @@ void Interp::datumZero(Datum* d) {
     } catch (const RebootUnwind&) {}
 }
 
-// References the engine owns and the del() walk must not look for: the receiver-style registers of live
-// frames (the walk visits slots, stacks and globals, never these) plus a handler's own temporaries.
-uint32_t Interp::engineHolds(const Datum* d) {
-    uint64_t bits = Value::adopt(const_cast<Datum*>(d)).releaseBits();
-    // Once they account for every reference there is nothing left to look for. Most are the running task's.
-    const uint32_t all = d->rc >= kDyingRc ? d->rc - kDyingRc : d->rc;
-    uint32_t n = extraHolds;
-    auto count = [&](const Task* t) {
-        for (Frame* fr = t->top; fr && n < all; fr = fr->caller)
-            for (const Value* r : {&fr->src, &fr->usr, &fr->cached, &fr->elemIdx, &fr->retOverride})
-                if (r->bits() == bits) ++n;
-    };
-    if (curTask) count(curTask);
-    for (auto& t : tasks_) {
-        if (n >= all) break;
-        if (&*t != curTask) count(&*t);
-    }
-    return n;
-}
-
-void Interp::destroyDatum(Datum* d) { heap.destroyDatum(d, engineHolds(d)); }
-
 void Interp::delObject(Value v, const Value& usr) {
     if (!v.isHeap() || v.isString() || v.isList()) return;
     Datum* d = v.datum();
@@ -754,19 +740,12 @@ void Interp::delObject(Value v, const Value& usr) {
         v = Value();
         return;
     }
-    const uint32_t outer = extraHolds;  // those of the object this one is inside of
-    if (p) {
-        extraHolds = 0;
-        try {
-            // Inspect the operand before moving it into the Del frame's src. Only atoms inherit usr.
-            const bool passUsr = atomOf(v) != nullptr;
-            callFromNative(p, std::move(v), {}, passUsr ? usr : Value());
-        } catch (const RebootUnwind&) {}
-    } else {
-        extraHolds = 1;
-        destroyDatum(d);
-    }
-    extraHolds = outer;
+    if (!p) return destroyDatum(d, 1);
+    try {
+        // Inspect the operand before moving it into the Del frame's src. Only atoms inherit usr.
+        const bool passUsr = atomOf(v) != nullptr;
+        callFromNative(p, std::move(v), {}, passUsr ? usr : Value());
+    } catch (const RebootUnwind&) {}
 }
 
 }  // namespace within::vm

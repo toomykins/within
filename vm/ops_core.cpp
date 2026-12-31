@@ -64,8 +64,40 @@ Status opIncDec(Interp& in, Frame& f, const Ins& i) {
     return Status::Ok;
 }
 
+// a op b for two numbers, as arith() works it out; false where that is left to it.
+template <ArithKind K>
+bool numberOp(float a, float b, float& out) {
+    if constexpr (K == AK_ADD) {
+        out = a + b;
+    } else if constexpr (K == AK_SUB) {
+        out = a - b;
+    } else if constexpr (K == AK_MUL) {
+        out = a * b;
+    } else if constexpr (K == AK_DIV) {
+        if (b == 0) return false;
+        out = a / b;
+    } else if constexpr (K == AK_AND) {
+        out = static_cast<float>(mask24(a) & mask24(b));
+    } else if constexpr (K == AK_OR) {
+        out = static_cast<float>(mask24(a) | mask24(b));
+    } else if constexpr (K == AK_XOR) {
+        out = static_cast<float>(mask24(a) ^ mask24(b));
+    } else {
+        return false;
+    }
+    return true;
+}
+
 template <ArithKind K>
 Status opBinary(Interp& in, Frame& f, const Ins&) {
+    {
+        Value &r = f.stack[f.sp - 1], &l = f.stack[f.sp - 2];
+        if (float x; l.isNumber() && r.isNumber() && numberOp<K>(l.num(), r.num(), x)) {
+            l = Value::number(x);
+            --f.sp;
+            return Status::Ok;
+        }
+    }
     Value b = f.pop();
     Value a = f.pop();
     if (a.isList() && (K == AK_ADD || K == AK_SUB || K == AK_OR || K == AK_AND || K == AK_XOR)) {
@@ -96,7 +128,7 @@ Status opCompound(Interp& in, Frame& f, const Ins& i) {
     if constexpr (K == AK_ADD) {
         // area.contents += x is area.contents.Add(x): the area's list is not composed to be added to
         const VRNode& n = f.code->vr[i.a];
-        if (n.kind == VK::Field && n.name == in.prog.nm.contents && n.memberTag == 0 && n.idx < 0xffdd && n.sub >= 0) {
+        if (n.kind == VK::Field && n.name == in.prog.nm.contents && n.sub >= 0) {
             VK bk = f.code->vr[static_cast<size_t>(n.sub)].kind;
             if (bk == VK::Local || bk == VK::Arg || bk == VK::Src || bk == VK::Global) {
                 Value base;
@@ -118,6 +150,8 @@ Status opCompound(Interp& in, Frame& f, const Ins& i) {
     Place at;
     s = readPlace(in, f, static_cast<int32_t>(i.a), at, cur);
     if (s != Status::Ok) return s;
+    if (float x; cur.isNumber() && rhs.isNumber() && numberOp<K>(cur.num(), rhs.num(), x))
+        return writePlace(in, f, at, Value::number(x));
     Value out;
     if (cur.isList() && (K == AK_ADD || K == AK_SUB || K == AK_OR || K == AK_AND || K == AK_XOR)) {
         s = listCompound(in, f, i.op, cur, rhs);
@@ -126,6 +160,8 @@ Status opCompound(Interp& in, Frame& f, const Ins& i) {
     } else {
         s = arith(in, f, K, cur, rhs, true, out);
         if (s != Status::Ok) return s;
+        // An object's own operator has answered: `a <<= b` leaves `a` as it is.
+        if ((K == AK_SHL || K == AK_SHR) && cur.isHeap()) return Status::Ok;
     }
     return writePlace(in, f, at, std::move(out));
 }
@@ -312,40 +348,45 @@ Status opSwitch(Interp& in, Frame& f, const Ins& i) {
     return Status::Ok;
 }
 
-// for(i = lo to hi): the counter lives on the stack, the loop variable is written only when it continues.
-Status opForSetup(Interp&, Frame& f, const Ins&) {
-    Value& lo = f.stack[f.sp - 2];
-    lo = Value::number(numOf(lo) - 1);
+// for(i = lo to hi step s): the bounds stay on the stack, the counter in the place of lo. It holds what the next iteration
+// stores in the loop variable. Whatever is not a number is refused before the first test.
+Status opForSetup(Interp& in, Frame& f, const Ins&) {
+    if (!f.stack[f.sp - 2].isNumber() || !f.stack[f.sp - 1].isNumber()) return in.raise(f, "bad number");
     return Status::Ok;
 }
-Status opForStepSetup(Interp&, Frame& f, const Ins&) {
-    Value& lo = f.stack[f.sp - 3];
-    lo = Value::number(numOf(lo) - numOf(f.stack[f.sp - 1]));
+Status opForStepSetup(Interp& in, Frame& f, const Ins&) {
+    for (uint32_t k = 3; k > 0; --k)
+        if (!f.stack[f.sp - k].isNumber()) return in.raise(f, "bad number");
     return Status::Ok;
+}
+// What the test reads. The setup has refused everything but numbers, so another kind is here only when the body left an
+// operand above the bounds, which no compiler makes it do. The low 24 bits of its \ref then count as the bits of a
+// float: 0, or next to 0.
+float loopNumber(const Value& v) {
+    if (v.isNumber()) [[likely]]
+        return v.num();
+    return std::bit_cast<float>(refWord(v) & 0xffffff);
 }
 Status opForRange(Interp& in, Frame& f, const Ins& i) {
-    float hi = numOf(f.stack[f.sp - 1]);
     Value& ctr = f.stack[f.sp - 2];
-    float next = numOf(ctr) + 1;
-    ctr = Value::number(next);
-    if (next > hi) {
+    const float at = loopNumber(ctr);
+    if (!(at <= loopNumber(f.stack[f.sp - 1]))) {
         f.ip = i.b;
         return Status::Ok;
     }
-    return in.storeRef(f, *f.code, static_cast<int32_t>(i.a), Value::number(next));
+    return in.storeRef(f, *f.code, static_cast<int32_t>(i.a), std::exchange(ctr, Value::number(at + 1)));
 }
+// A step of 0 counts down, so it never ends when it starts at or above the bound.
 Status opForStep(Interp& in, Frame& f, const Ins& i) {
-    float step = numOf(f.stack[f.sp - 1]);
-    float hi = numOf(f.stack[f.sp - 2]);
+    const float step = loopNumber(f.stack[f.sp - 1]);
+    const float hi = loopNumber(f.stack[f.sp - 2]);
     Value& ctr = f.stack[f.sp - 3];
-    float next = numOf(ctr) + step;
-    ctr = Value::number(next);
-    bool done = (step >= 0 && next > hi) || (step < 0 && next < hi);
-    if (done) {
+    const float at = loopNumber(ctr);
+    if (!(step > 0 ? at <= hi : at >= hi)) {
         f.ip = i.b;
         return Status::Ok;
     }
-    return in.storeRef(f, *f.code, static_cast<int32_t>(i.a), Value::number(next));
+    return in.storeRef(f, *f.code, static_cast<int32_t>(i.a), std::exchange(ctr, Value::number(at + step)));
 }
 
 // Pushes what the preceding compound assign wrote: re-reads its target.

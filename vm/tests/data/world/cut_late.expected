@@ -1,0 +1,12 @@
+turf Del 4,1 area 6; gone 4,1; 4,1 /turf/plain 4,1 loc the a n 1 same 1 step n block 6 range 8 turfs 12 tag y
+p Del, gone y src.loc n
+turf Del 4,2 area 5; gone 4,1; 4,1 /turf/plain 4,1 loc the a n 0 same 1 step y block 6 range 10 turfs 12 tag y
+  put n 1
+p Del, gone y src.loc n
+turf Del 4,3 area 5; gone 4,1; 4,1 /turf/plain 4,1 loc the a n 1 same 1 step y block 6 range 7 turfs 12 tag y
+  n is 1
+p Del, gone y src.loc n
+left /obj/n 0,0 n
+area 0
+area 0
+end

@@ -3,11 +3,15 @@
 // interpreter reaches this through vm::Host; each call resolves the players it names and puts the frame on
 // their wire in the order the world raised it. A frame for a client whose world-init burst is still being
 // delivered waits and goes out when the session goes live.
+#include <fcntl.h>
 #include <sys/stat.h>
+#include <sys/statvfs.h>
+#include <unistd.h>
 
 #include <algorithm>
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <limits.h>
 #include <sstream>
@@ -30,7 +34,7 @@ constexpr uint16_t kTypeLink = 0x0079, kTypeBrowse = 0x0084, kTypeWinset = 0x00a
                    kTypeVerbExpansion = 0x003f, kTypeResolveReply = 0x0039;
 constexpr uint32_t kNullRef = 0xffff0000u;
 constexpr uint8_t kInputFilterList = 0x40;
-constexpr size_t kMaxDiskFile = 8u << 20;
+constexpr size_t kMaxDiskFile = 8u << 20;  // a larger file is pushed from the disk, not from memory
 constexpr size_t kMaxDiskTotal = 64u << 20;
 
 std::string lower(std::string s) {
@@ -181,7 +185,7 @@ std::vector<Session*> Game::sessionsFor(const Value& recv) {
 }
 
 void Game::sendUi(Session& s, uint16_t type, const Bytes& body) {
-    if (s.phase == Session::Phase::Closed) return;
+    if (s.phase == Session::Phase::Closed || s.ended) return;
     if (s.phase != Session::Phase::Live) {
         s.early.push_back({type, body});
         return;
@@ -211,9 +215,10 @@ void Game::link(const Value& recv, const std::string& url) {
 }
 
 // The bytes of a resource the world named: a compiled literal from the .rsc, else a file under the world's
-// directory. `compiled` says which.
-bool Game::fileBytes(const Value& file, std::string& name, Bytes& data, uint32_t& resId, uint8_t& kind,
-                     bool& compiled) {
+// directory. `compiled` says which. With `large`, an empty file is a file too, and one too large to hold gives its path
+// there and no bytes.
+bool Game::fileBytes(const Value& file, std::string& name, Bytes& data, uint32_t& resId, uint8_t& kind, bool& compiled,
+                     std::string* large) {
     compiled = false;
     // Snapshot live icons immediately so a later mutation cannot change an
     // already advertised picture. No persistent VM resource copy is needed.
@@ -270,10 +275,14 @@ bool Game::fileBytes(const Value& file, std::string& name, Bytes& data, uint32_t
     std::string full = contained(name);
     if (full.empty()) return false;
     struct stat st;
-    if (stat(full.c_str(), &st) != 0 || st.st_size == 0 || size_t(st.st_size) > kMaxDiskFile) return false;
-    if (!readAll(full, data) || data.empty()) return false;
-    resId = net::resId(data);
+    if (stat(full.c_str(), &st) != 0 || !S_ISREG(st.st_mode)) return false;
     kind = kindForName(name);
+    if (size_t(st.st_size) > kMaxDiskFile) {
+        if (large) *large = full;
+        return large != nullptr;
+    }
+    if (!readAll(full, data) || (data.empty() && !large)) return false;
+    resId = net::resId(data);
     return true;
 }
 
@@ -332,15 +341,16 @@ void Game::sendMintExtension(Session& s) {
     sendUi(s, ft::ResourceList, b);
 }
 
+Game::FileNote::Stamp Game::stampOf(const struct stat& f) {
+    return {f.st_ino, f.st_size, f.st_mtim.tv_sec, f.st_mtim.tv_nsec, f.st_ctim.tv_nsec};
+}
+
 // The wire ordinal of a resource and what an offer for it carries; mints it when the world read it off disk.
 bool Game::resourceOrdinal(const Value& file, std::string& name, uint32_t& ord, uint32_t& resId, uint8_t& kind,
                            size_t& size) {
     // A world sends every player who joins the same files off its disk. One not written to since is not read again; a
     // file as young as the clock is coarse is not taken for finished.
     struct stat st{};
-    const auto stampOf = [](const struct stat& f) {
-        return FileNote::Stamp{f.st_ino, f.st_size, f.st_mtim.tv_sec, f.st_mtim.tv_nsec, f.st_ctim.tv_nsec};
-    };
     const bool plain = interp_->isFileValue(file) && !interp_->givenName(file);
     std::string full;
     if (plain) {
@@ -363,8 +373,16 @@ bool Game::readOrdinal(const Value& file, std::string& name, uint32_t& ord, uint
                        size_t& size) {
     Bytes data;
     bool compiled;
-    if (!fileBytes(file, name, data, resId, kind, compiled)) return false;
-    size = data.size();
+    std::string large;
+    if (!fileBytes(file, name, data, resId, kind, compiled, &large)) return false;
+    Minted copy;
+    if (!large.empty()) {
+        if (!largeCopy(large, copy)) return false;
+        resId = copy.resId;
+    } else if (data.empty() && !compiled) {
+        return false;
+    }
+    size = large.empty() ? data.size() : copy.size;
     if (refAt_.empty())
         for (uint32_t i = 0; i < dmb_->resourceRefs.size(); i++) refAt_.try_emplace(dmb_->resourceRefs[i].resId, i);
     if (auto it = refAt_.find(resId); it != refAt_.end()) {  // the cache is by content: a copy is the compiled file
@@ -376,7 +394,9 @@ bool Game::readOrdinal(const Value& file, std::string& name, uint32_t& ord, uint
         if (mintedBytes_ + data.size() > kMaxDiskTotal) return false;
         mintedBytes_ += data.size();
     }
+    const size_t before = mint_.size();
     ord = mintKnown(resId, data, kind, name);
+    if (mint_.size() != before && copy.open) mint_.back().open = std::move(copy.open), mint_.back().size = copy.size;
     return true;
 }
 
@@ -410,20 +430,90 @@ void Game::outputControl(const Value& recv, const std::string& value, const std:
     for (Session* s : sessionsFor(recv)) sendUi(*s, kTypeOutput, body);
 }
 
+// A file too large to hold: it stays open while players are sent it, and they are sent what it has at that time. The id
+// is that of its bytes now.
+bool Game::largeFile(const std::string& path, RscFile& f) {
+    auto open = std::make_shared<const OpenFile>(::open(path.c_str(), O_RDONLY | O_CLOEXEC));
+    struct stat st{};
+    if (open->fd < 0 || fstat(open->fd, &st) != 0 || st.st_size > UINT32_MAX) {
+        log("file " + path + " cannot be opened to be sent, or is over 4 GiB");
+        return false;
+    }
+    const FileNote::Stamp stamp = stampOf(st);
+    LargeFile& l = large_[path];
+    if (const auto held = l.open.lock(); held && l.stamp.inode == stamp.inode) open = held;
+    if (!l.stands || !(l.stamp == stamp)) {
+        Bytes part(256u << 10);
+        uint32_t id = net::kResIdStart;
+        for (size_t at = 0, size = size_t(st.st_size); at < size; at += part.size()) {
+            const size_t n = std::min(part.size(), size - at);
+            if (!open->read(at, part.data(), n)) {
+                log("file " + path + " cannot be read to be sent");
+                l = {};
+                return false;
+            }
+            id = net::resIdAdd(id, part.data(), n);
+        }
+        l.id = id, l.stamp = stamp, l.stands = st.st_mtim.tv_sec + 2 < time(nullptr);
+    }
+    l.open = open;
+    f.id = l.id, f.size = uint32_t(st.st_size), f.open = std::move(open);
+    return true;
+}
+
+// Copies a file too large to hold to a file without a name in the temporary folder: a resource keeps the bytes it had
+// when the world named it, whatever becomes of the file.
+bool Game::largeCopy(const std::string& path, Minted& m) {
+    constexpr uint64_t kSpare = 256u << 20;  // left free on the disk
+    const OpenFile from(::open(path.c_str(), O_RDONLY | O_CLOEXEC));
+    struct stat st{};
+    if (from.fd < 0 || fstat(from.fd, &st) != 0 || st.st_size > UINT32_MAX) {
+        log("file " + path + " cannot be opened to be sent, or is over 4 GiB");
+        return false;
+    }
+    const size_t size = size_t(st.st_size);
+    std::error_code ec;
+    const std::filesystem::path dir = std::filesystem::temp_directory_path(ec);
+    std::string name = (dir / "within-file-XXXXXX").string();
+    struct statvfs fs{};
+    const bool room = !ec && (::statvfs(dir.c_str(), &fs) != 0 || uint64_t(fs.f_bavail) * fs.f_frsize >= size + kSpare);
+    auto to = std::make_shared<const OpenFile>(room ? ::mkostemp(name.data(), O_CLOEXEC) : -1);
+    if (to->fd >= 0) ::unlink(name.c_str());
+    Bytes part(256u << 10);
+    uint32_t id = net::kResIdStart;
+    bool ok = to->fd >= 0;
+    for (size_t at = 0; ok && at < size; at += part.size()) {
+        const size_t n = std::min(part.size(), size - at);
+        ok = from.read(at, part.data(), n) && ::write(to->fd, part.data(), n) == ssize_t(n);
+        id = net::resIdAdd(id, part.data(), n);
+    }
+    if (!ok) {
+        log("file " + path + " not sent: no copy of it can be made in the temporary folder");
+        return false;
+    }
+    m.resId = id, m.size = size, m.open = std::move(to);
+    return true;
+}
+
 // Offers a file to the players recv names as a direct push with the given directive; the client asks for the bytes by
 // their id. False when the file cannot be read, in which case nothing is sent.
 bool Game::pushFile(const Value& recv, const Value& file, const std::string& params, const std::string* name) {
-    std::string path;
+    std::string path, large;
     Bytes data;
     uint32_t resId;
     uint8_t kind;
     bool compiled;
-    if (!fileBytes(file, path, data, resId, kind, compiled)) return false;
+    if (!fileBytes(file, path, data, resId, kind, compiled, &large)) return false;
     if (name) path = *name;
     Session::Transfer t;
     t.params = params;
-    if (!fileById(resId, t.file)) {
-        if (mintedBytes_ + data.size() > kMaxDiskTotal) return false;
+    if (!large.empty()) {
+        if (!largeFile(large, t.file)) return false;
+    } else if (!fileById(resId, t.file)) {
+        if (mintedBytes_ + data.size() > kMaxDiskTotal) {
+            log("file " + path + " not sent: the files sent before take all the room there is");
+            return false;
+        }
         mintedBytes_ += data.size();
         pushed_.push_back({resId, kind, path, std::move(data), {}, 0, uint32_t(std::time(nullptr))});
         t.file = fileOf(pushed_.back());
