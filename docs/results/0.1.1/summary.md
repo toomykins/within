@@ -29,15 +29,31 @@ Within 0.1.1 used 66% to 88% less CPU time than 0.1.0 on the four nonempty workl
 
 Each cell gives the median user plus system CPU time in milliseconds over five fresh processes. Lower is better. The first run of each combination warmed the caches and was excluded. All runs used logical CPU 6. The measurements include startup, loading, execution and shutdown. They exclude DreamMaker compilation.
 
-| Workload | DreamDaemon | Within 0.1.0 | Within 0.1.1 |
-| --- | ---: | ---: | ---: |
-| Empty world | 15.838 | 2.942 | 3.634 |
-| Mixed loop | 858.902 | 379.233 | 87.074 |
-| Arithmetic | 1502.449 | 692.668 | 85.143 |
-| Procedure calls | 2073.901 | 937.471 | 251.242 |
-| Lists | 994.557 | 363.231 | 122.970 |
+### Within 0.1.1
 
-Within 0.1.1 and 0.1.0 ran one after the other on the same shared host with variable load. DreamDaemon ran beside each of them. Its medians beside 0.1.0 were 13.185, 778.221, 1486.806, 2182.590 and 989.667 ms, up to 17% apart from the ones in the table, which shows the effect of the load. Individual trials: [0.1.1](cpu.txt), [0.1.0](cpu-0.1.0.txt). RustDream and DMRun were not measured for this release. These small programs do not predict the speed of a game.
+| Workload | DreamDaemon | Within |
+| --- | --- | --- |
+| Empty world | 15.838 | 3.634 |
+| Mixed loop | 858.902 | 87.074 |
+| Arithmetic | 1502.449 | 85.143 |
+| Procedure calls | 2073.901 | 251.242 |
+| Lists | 994.557 | 122.970 |
+
+[Individual trials for 0.1.1](cpu.txt)
+
+### Within 0.1.0, measured again
+
+| Workload | DreamDaemon | Within |
+| --- | --- | --- |
+| Empty world | 13.185 | 2.942 |
+| Mixed loop | 778.221 | 379.233 |
+| Arithmetic | 1486.806 | 692.668 |
+| Procedure calls | 2182.590 | 937.471 |
+| Lists | 989.667 | 363.231 |
+
+[Individual trials for 0.1.0](cpu-0.1.0.txt)
+
+The two runs followed one another on the same shared host with variable load. DreamDaemon's medians differ by up to 17% between them, which shows the effect of the load. RustDream and DMRun were not measured for this release. These small programs do not predict the speed of a game.
 
 ## Local multiplayer sample
 
