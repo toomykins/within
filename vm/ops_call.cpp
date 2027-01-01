@@ -708,6 +708,7 @@ std::string unstyled(std::string_view text) {
 
 // `F << v` on a file(). A file with no name writes to the world log.
 bool fileWrite(Interp& in, const Value& recv, const Value& v) {
+    if (in.givenName(recv)) return true;  // what fcopy_rsc() copied, or a player gave, does not change
     const std::string& path = in.filePath(recv);
     if (writesText(v)) {
         std::string t = v.isNull() ? std::string() : unstyled(in.toText(v));

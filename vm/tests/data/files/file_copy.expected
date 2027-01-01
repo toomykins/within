@@ -1,0 +1,41 @@
+a: 'a.txt' file 1 icon 0 len 4 null 0 text 'one
+'
+file: 'a.txt' file 1 icon 0 len 4 null 0 text 'one
+'
+same: file 0
+a after change: 'a.txt' file 1 icon 0 len 4 null 0 text 'one
+'
+file after change: 'a.txt' file 1 icon 0 len 5 null 0 text 'two2
+'
+b: 'a.txt' file 1 icon 0 len 5 null 0 text 'two2
+'
+same: a==b 0
+c same text: 'a.txt' file 1 icon 0 len 4 null 0 text 'one
+'
+same: a==c 1
+a after del: 'a.txt' file 1 icon 0 len 4 null 0 text 'one
+'
+b after del: 'a.txt' file 1 icon 0 len 5 null 0 text 'two2
+'
+file after del: 'a.txt' file 1 icon 0 len  null 0 text ''
+d copy of copy: 'a.txt' file 1 icon 0 len 4 null 0 text 'one
+'
+same: d==a 1 fcopy 1 'one
+' exists 
+x: 'dir/x.json' file 1 icon 0 len 3 null 0 text '{}
+'
+y gone: '' file 0 icon 0 len 0 null 1 text ''
+md5: 9926db7599ee97d022c6344580a15342
+json: ["a.txt"]
+fdel: raised bad file
+exists: 
+b after fdel: 'a.txt' file 1 icon 0 len 5 null 0 text 'two2
+'
+text2file: 0 0
+fcopy onto: raised bad file 0
+output: 0
+b after writes: 'a.txt' file 1 icon 0 len 5 null 0 text 'two2
+'
+saved: 'a.txt' file 1 icon 0 len 5 null 0 text 'two2
+'
+END

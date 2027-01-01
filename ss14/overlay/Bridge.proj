@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup>
+    <P Include="OpenDreamClient/OpenDreamClient.csproj;OpenDreamBridgeHost/OpenDreamBridgeHost.csproj"/>
+  </ItemGroup>
+  <Target Name="Restore"><MSBuild Projects="@(P)" Targets="Restore" Properties="Configuration=Release"/></Target>
+  <Target Name="Build"><MSBuild Projects="@(P)" Targets="Build" BuildInParallel="true" Properties="Configuration=Release"/></Target>
+</Project>

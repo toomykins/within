@@ -248,9 +248,15 @@ bool Game::fileBytes(const Value& file, std::string& name, Bytes& data, uint32_t
     }
     if (!interp_->isFileValue(file)) return false;
     if (const std::string* given = interp_->givenName(file)) {
+        name = *given;
+        struct stat st;
+        if (large && stat(interp_->filePath(file).c_str(), &st) == 0 && size_t(st.st_size) > kMaxDiskFile) {
+            kind = kindForName(name);
+            *large = interp_->filePath(file);
+            return true;
+        }
         data = givenBytes(interp_->filePath(file));
         if (data.empty()) return false;
-        name = *given;
         resId = net::resId(data);
         kind = kindForName(name);
         return true;
@@ -329,16 +335,11 @@ uint32_t Game::mintKnown(uint32_t resId, const Bytes& data, uint8_t kind, const 
     return base + uint32_t(mint_.size() - 1);
 }
 
-// Tells a client of the minted resources it has not heard of, as the 0x0e availability extension.
+// Tells a client of the minted resources it has not heard of, as the 0x0e availability extension. The frame is filled in
+// when it goes out: one that waits must not be passed by a later one, as a client counts the places of its list.
 void Game::sendMintExtension(Session& s) {
     if (s.minted >= mint_.size()) return;
-    Bytes b;
-    for (size_t i = s.minted; i < mint_.size(); i++) {
-        proto::put32(b, mint_[i].resId);
-        b.push_back(mint_[i].kind);
-    }
-    s.minted = uint32_t(mint_.size());
-    sendUi(s, ft::ResourceList, b);
+    sendUi(s, ft::ResourceList, {});
 }
 
 Game::FileNote::Stamp Game::stampOf(const struct stat& f) {
@@ -351,12 +352,14 @@ bool Game::resourceOrdinal(const Value& file, std::string& name, uint32_t& ord, 
     // A world sends every player who joins the same files off its disk. One not written to since is not read again; a
     // file as young as the clock is coarse is not taken for finished.
     struct stat st{};
-    const bool plain = interp_->isFileValue(file) && !interp_->givenName(file);
-    std::string full;
+    const bool plain = interp_->isFileValue(file);
+    std::string path, full;
     if (plain) {
-        name = interp_->filePath(file);
-        full = contained(name);
-        auto it = fileNotes_.find(name);
+        const std::string* given = interp_->givenName(file);
+        path = interp_->filePath(file);
+        name = given ? *given : path;
+        full = given ? path : contained(path);
+        auto it = fileNotes_.find(path);
         if (it != fileNotes_.end() && !full.empty() && stat(full.c_str(), &st) == 0 &&
             it->second.stamp == stampOf(st)) {
             ord = it->second.ord, resId = it->second.resId, kind = it->second.kind, size = it->second.size;
@@ -365,7 +368,7 @@ bool Game::resourceOrdinal(const Value& file, std::string& name, uint32_t& ord, 
     }
     const bool stands = plain && !full.empty() && stat(full.c_str(), &st) == 0 && st.st_mtim.tv_sec + 2 < time(nullptr);
     if (!readOrdinal(file, name, ord, resId, kind, size)) return false;
-    if (stands) fileNotes_[name] = {stampOf(st), ord, resId, kind, size};
+    if (stands) fileNotes_[path] = {stampOf(st), ord, resId, kind, size};
     return true;
 }
 

@@ -605,6 +605,7 @@ private:
     void answerInbox();
     void sendPhase(Session& s, size_t from, size_t to);
     void sendFrame(Session& s, uint16_t type, const Bytes& body);
+    void deliver(Session& s, uint16_t type, const Bytes& body);
     void sendReply(Session& s, uint16_t type, const Bytes& body);
     void send6ATail(Session& s);
     void answerQueued(Session& s);

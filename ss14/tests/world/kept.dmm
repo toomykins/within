@@ -1,0 +1,10 @@
+"a" = (/turf,/area)
+"b" = (/obj/sign,/turf,/area)
+
+(1,1,1) = {"
+aaaaa
+ababa
+aabaa
+aaaaa
+aaaaa
+"}

@@ -1,0 +1,68 @@
+// fcopy_rsc() of a file that is no picture: what the file held then, whatever is written to the file later. The same
+// bytes are one resource, under the name they were first copied by, and nothing writes to it.
+/proc/mk(name, text)
+	fdel(name)
+	text2file(text, name)
+/proc/say(tag, r)
+	world.log << "[tag]: '[r]' file [isfile(r)] icon [isicon(r)] len [length(r)] null [isnull(r)] text '[isnull(r) ? "" : file2text(r)]'"
+/world/New()
+	mk("a.txt", "one")
+	var/a = fcopy_rsc("a.txt")
+	say("a", a)
+	var/f = file("a.txt")
+	say("file", f)
+	world.log << "same: file [a == f]"
+	mk("a.txt", "two2")
+	say("a after change", a)
+	say("file after change", f)
+	var/b = fcopy_rsc("a.txt")
+	say("b", b)
+	world.log << "same: a==b [a == b]"
+	mk("c.txt", "one")
+	var/c = fcopy_rsc("c.txt")
+	say("c same text", c)
+	world.log << "same: a==c [a == c]"
+	fdel("a.txt")
+	say("a after del", a)
+	say("b after del", b)
+	say("file after del", f)
+	var/d = fcopy_rsc(a)
+	say("d copy of copy", d)
+	world.log << "same: d==a [d == a] fcopy [fcopy(a, "out.txt")] '[file2text("out.txt")]' exists [fexists(a)]"
+	mk("dir/x.json", "{}")
+	var/x = fcopy_rsc("dir/x.json")
+	fdel("dir/x.json")
+	say("x", x)
+	var/y = fcopy_rsc(file("dir/x.json"))
+	say("y gone", y)
+	for(var/n in list("md5", "json", "fdel", "exists"))
+		try
+			world.log << "[n]: [n == "md5" ? md5(b) : n == "json" ? json_encode(list(a)) : n == "fdel" ? fdel(b) : fexists(b)]"
+		catch(var/exception/e)
+			world.log << "[n]: raised [e.name]"
+	say("b after fdel", b)
+	try
+		world.log << "text2file: [text2file("more", b)] [fexists("a.txt")]"
+	catch(var/exception/e2)
+		world.log << "text2file: raised [e2.name] [fexists("a.txt")]"
+	fdel("a.txt")
+	try
+		world.log << "fcopy onto: [fcopy(a, b)] [fexists("a.txt")]"
+	catch(var/exception/e3)
+		world.log << "fcopy onto: raised [e3.name] [fexists("a.txt")]"
+	fdel("a.txt")
+	try
+		b << "appended"
+		world.log << "output: [fexists("a.txt")]"
+	catch(var/exception/e4)
+		world.log << "output: raised [e4.name] [fexists("a.txt")]"
+	fdel("a.txt")
+	say("b after writes", b)
+	var/savefile/S = new("s.sav")
+	S["k"] << b
+	var/k
+	S["k"] >> k
+	say("saved", k)
+	fdel("s.sav")
+	world.log << "END"
+	del(world)

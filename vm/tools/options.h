@@ -35,6 +35,16 @@ public:
     // Whether a value follows the current argument.
     bool hasValue() const { return at_ + 1 < argc_ && !looksLikeOption(argv_[at_ + 1]); }
 
+    // The same for an option that takes a whole number or nothing: text() is empty for nothing.
+    bool numberOrNone(const char* name) {
+        if (!flag(name)) return false;
+        name_ = name;
+        value_ = "";
+        if (at_ + 1 < argc_ && *argv_[at_ + 1] && !argv_[at_ + 1][std::strspn(argv_[at_ + 1], "0123456789")])
+            value_ = argv_[++at_];
+        return true;
+    }
+
     // The current argument, which is no option, is then what whole() reads.
     void positional(const char* what) {
         name_ = what;

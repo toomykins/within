@@ -952,6 +952,22 @@ struct Writer {
 
 // ---- bytes into values --------------------------------------------------------------------------------
 
+// A file of its own in the server's folder of them, which DM sees under `name`. null: it could not be written.
+Value keptFile(Interp& in, std::string_view name, uint64_t key, std::string_view bytes) {
+    if (in.savedDir.empty()) {
+        std::error_code ec;
+        std::string dir = (fs::temp_directory_path(ec) / "within-save-XXXXXX").string();
+        if (ec || !mkdtemp(dir.data())) return Value();
+        in.savedDir = dir;
+    }
+    const std::string path = in.savedDir + "/" + std::to_string(key);
+    std::ofstream o(path, std::ios::binary | std::ios::trunc);
+    o.write(bytes.data(), std::streamsize(bytes.size()));
+    o.close();
+    if (!o) return Value();
+    return in.savedFiles[key] = in.givenFile(path, std::string(name));
+}
+
 // A file kept in a savefile: the world's own when it has it, an icon, or a file of its own to read.
 Value fileFrom(Interp& in, std::string_view name, uint32_t crc, std::string_view bytes) {
     if (Value own = in.prog.resourceValue(crc); !own.isNull())
@@ -967,18 +983,7 @@ Value fileFrom(Interp& in, std::string_view name, uint32_t crc, std::string_view
         in.copiedIcons.insert(id);
         out = Value::immediate(Tag(Program::kResourceTag), id);
     } else {
-        if (in.savedDir.empty()) {
-            std::error_code ec;
-            std::string dir = (fs::temp_directory_path(ec) / "within-save-XXXXXX").string();
-            if (ec || !mkdtemp(dir.data())) return Value();
-            in.savedDir = dir;
-        }
-        const std::string path = in.savedDir + "/" + std::to_string(key);
-        std::ofstream o(path, std::ios::binary | std::ios::trunc);
-        o.write(bytes.data(), std::streamsize(bytes.size()));
-        o.close();
-        if (!o) return Value();
-        out = in.givenFile(path, std::string(name));
+        return keptFile(in, name, key, bytes);
     }
     in.savedFiles.emplace(key, out);
     return out;
@@ -2161,6 +2166,17 @@ std::string fileKey(const std::string& path) {
 SaveTree::SaveTree() {
     nodes.emplace_back();
     nodes[0].serial = ++serials;
+}
+
+// The same bytes are the same file, under the name it was first copied by.
+Value copiedFile(Interp& in, const Value& file) {
+    std::vector<uint8_t> bytes;
+    if (in.givenName(file) || !fileBytesOf(in, file, bytes) || bytes.empty()) return file;
+    const std::string_view data(reinterpret_cast<const char*>(bytes.data()), bytes.size());
+    const uint64_t key = uint64_t(resCrc(data)) << 32 | uint32_t(data.size());
+    if (auto it = in.savedFiles.find(key); it != in.savedFiles.end()) return it->second;
+    const Value out = keptFile(in, in.filePath(file), key, data);
+    return out.isNull() ? file : out;
 }
 
 // ---- the surface --------------------------------------------------------------------------------------

@@ -242,6 +242,8 @@ bool iconIsIcon(Interp& in, const Value& v);
 bool iconIsPicture(Interp& in, const Value& v);  // whether a file holds an image
 bool resourceIsIcon(Interp& in, const dmb::RscResource& r);
 Value fileAsIcon(Interp& in, const Value& v);
+// What a file() holds now, as a file of its own that a later write or fdel() does not reach.
+Value copiedFile(Interp& in, const Value& file);
 Value iconAsResource(Interp& in, const Value& v);  // an /icon as a derived-icon resource
 bool iconTurn(Interp& in, const Value& v, float angle, Value& out);
 

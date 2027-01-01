@@ -43,7 +43,7 @@ open(sys.argv[1], "wb").write(b.replace(b"\x45\0\xd9\xff", b"\x33\0\xd9\xff"))' 
       [ "$n" = icon_files ] || python3 "$here/dmitext.py" "$root/out" > "$n.dmitext"
       rm -rf "${root:?}" ;;
     *) level=trusted; [ "$n" = icon_safety ] && level=safe
-       secs=30; [ "$n" = rx_cons ] && secs=900  # its largest patterns take stock minutes
+       secs=30; [ "$n" = rx_cons ] && secs=900
        timeout -k 25 $secs "$WITHIN_BYOND/bin/DreamDaemon" "$n.dmb" 0 -$level -close -log "$n.stock.log" >/dev/null 2>&1 || true ;;
   esac
   awk 'f{print} /^Welcome BYOND!/{f=1}' "$n.stock.log" | awk '/^\*\*\*\*\*/{exit} {print}' | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' > "$n.expected"

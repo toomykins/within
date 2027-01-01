@@ -55,6 +55,9 @@ foreach(dir dmb net proto sqlitedb netclient)
     add_subdirectory(${dir})
   endif()
 endforeach()
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/ss14/CMakeLists.txt)
+  add_subdirectory(ss14)
+endif()
 
 # The interpreter needs core and dmb already defined, so it is added after the siblings.
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/vm/CMakeLists.txt)
@@ -74,6 +77,10 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/game/CMakeLists.txt AND TARGET within_vm A
   if(TARGET within_netclient)
     target_link_libraries(within_d PRIVATE within_netclient)
     target_compile_definitions(within_d PRIVATE WITHIN_HAVE_NETCLIENT=1)
+  endif()
+  if(TARGET within_ss14)
+    target_link_libraries(within_d PRIVATE within_ss14)
+    target_compile_definitions(within_d PRIVATE WITHIN_HAVE_SS14=1)
   endif()
 endif()
 

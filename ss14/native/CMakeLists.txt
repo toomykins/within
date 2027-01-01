@@ -1,0 +1,28 @@
+# libfugue_bridge: the half of Fugue (https://github.com/toomykins/fugue) that needs no Qt, behind a C interface.
+cmake_minimum_required(VERSION 3.20)
+project(fugue_bridge LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(CMAKE_CXX_VISIBILITY_PRESET hidden)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo)
+endif()
+file(REAL_PATH ${CMAKE_CURRENT_SOURCE_DIR} HERE) # it may be reached through a link
+get_filename_component(FUGUE ${HERE}/../fugue ABSOLUTE)
+# Compiled in directly, not through archives: the proto/ decoders register themselves from static initialisers.
+file(GLOB srcs CONFIGURE_DEPENDS ${FUGUE}/net/*.cpp ${FUGUE}/model/*.cpp ${FUGUE}/proto/*.cpp ${FUGUE}/tools/canon_json/*.cpp)
+list(APPEND srcs ${FUGUE}/render/ddmi.cpp ${FUGUE}/render/dmi.cpp ${FUGUE}/render/gif.cpp ${FUGUE}/render/jpeg.cpp)
+list(APPEND srcs ${FUGUE}/audio/decode.cpp ${FUGUE}/audio/midi.cpp ${FUGUE}/audio/mixer.cpp ${FUGUE}/audio/module.cpp ${FUGUE}/audio/note.cpp
+     ${FUGUE}/audio/stb_vorbis_impl.cpp ${FUGUE}/audio/mp3.cpp ${FUGUE}/audio/dr_mp3_impl.cpp)
+list(APPEND srcs ${FUGUE}/shell/mapvisibility.cpp)
+list(APPEND srcs ${HERE}/../../net/link.cpp)
+add_library(fugue_bridge SHARED fugue_bridge.cpp icon.cpp maptext.cpp sound.cpp ${srcs})
+target_include_directories(fugue_bridge PRIVATE ${FUGUE} ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/qt)
+find_package(Threads REQUIRED)
+find_package(PNG REQUIRED)
+find_package(JPEG REQUIRED)
+target_link_libraries(fugue_bridge PRIVATE Threads::Threads PNG::PNG JPEG::JPEG)
+if(UNIX AND NOT APPLE)
+  target_link_options(fugue_bridge PRIVATE -Wl,--no-undefined)
+endif()

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Configurations>Debug;Release;Tools</Configurations>
+    <Platforms>AnyCPU</Platforms>
+    <!-- vgstation-coders/OpenDream, some of whose messages are not upstream's -->
+    <DefineConstants Condition="Exists('../OpenDreamShared/Rendering/AnimateCall.cs')">$(DefineConstants);VGSTATION</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    
+    
+    <ProjectReference Include="..\OpenDreamShared\OpenDreamShared.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\RobustToolbox\Imports\Server.props" />
+  <Import Project="..\RobustToolbox\Imports\Shared.props" />
+
+  <ItemGroup>
+    <PackageReference Include="SpaceWizards.Sodium" />
+  </ItemGroup>
+
+  <Import Project="..\RobustToolbox\MSBuild\Robust.Properties.targets" />
+</Project>

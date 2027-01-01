@@ -1095,6 +1095,9 @@ TEST(file_operations_match_stock) {
 // length() of a file(), a resource and the rest, and fcopy_rsc() of a file().
 TEST(file_length_matches_stock) { world("files/file_length", 0, nullptr, false); }
 
+// What fcopy_rsc() made of a file, once the file is written to or gone.
+TEST(copied_files_match_stock) { worldInFolder("files/file_copy"); }
+
 // A resource literal handed to the file builtins.
 TEST(file_builtins_on_a_resource_match_stock) { world("files/file_resource", 0, nullptr, false); }
 

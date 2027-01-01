@@ -1,0 +1,14 @@
+// What shell/mapvisibility.cpp uses of Qt's QPoint, so that the bridge needs no Qt.
+#pragma once
+class QPoint {
+public:
+    constexpr QPoint() = default;
+    constexpr QPoint(int x, int y) : x_(x), y_(y) {}
+    constexpr int x() const { return x_; }
+    constexpr int y() const { return y_; }
+    constexpr bool operator==(const QPoint&) const = default;
+    friend constexpr QPoint operator-(QPoint a, QPoint b) { return {a.x_ - b.x_, a.y_ - b.y_}; }
+
+private:
+    int x_ = 0, y_ = 0;
+};

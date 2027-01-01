@@ -62,6 +62,27 @@ issue.
 
 The mechanism is documented in `net/link.h`.
 
+## Players from the Space Station 14 launcher
+
+`-ss14` starts the bridge of [docs/SS14.md](docs/SS14.md), a second program with a port of its own. Nothing of it runs
+without that option.
+
+* **The bridge listens on every address of the machine**, for UDP and TCP, also when `-ip` restricts the game to the local
+  machine. `bindto` under `[net]` and `bind` under `[status]` in its settings change that.
+* **Its players are certified by Space Station 14's account service,** which the bridge asks over HTTPS. Real
+  accounts have only joined from the server's own machine; for other machines, a program stood in for that service. Players on the bridge's own machine need no account and join as
+  guests; `allowlocal = false` under `[auth]` ends that. Behind a proxy or tunnel on the machine, every player is such a
+  player.
+* **Names are given out by the bridge.** An account keeps the key it had when it first joined, whatever it is called now.
+  Staff ranks and bans should use the key that `bridge_status` shows.
+* **The secret between server and bridge** is drawn anew at each start and passed through a private socket. It is on no command
+  line and in no environment, file or log. It is not protected from native code that a `-trusted` world loads with `call_ext`,
+  and such a world can also change the bridge's own files.
+* **With `-ss14-wait`,** a program of the same user can take the place of the next server while the bridge waits, and would
+  have control of its players.
+* **The bridge contains a .NET runtime and other libraries** which the system's updates do not reach. They are renewed only
+  with a new release of the bridge, or by building it again.
+
 ## Development options
 
 `-topic-file FILE` is intended for development only. Each line of the file is treated as a click by the first player. It

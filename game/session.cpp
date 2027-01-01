@@ -4,6 +4,7 @@
 #include <cctype>
 #include <cstring>
 #include <unordered_map>
+#include <utility>
 
 #include "game.h"
 #include "net/resid.h"
@@ -281,7 +282,18 @@ void Game::sendFrame(Session& s, uint16_t type, const Bytes& body) {
         s.held.push_back({type, body});
         return;
     }
-    if (type == ft::ResourceList) s.listSent = true;
+    if (type == ft::ResourceList) {
+        const bool told = std::exchange(s.listSent, true);
+        if (body.empty() && (told || s.minted < mint_.size())) {  // from sendMintExtension()
+            Bytes grown;
+            for (; s.minted < mint_.size(); s.minted++) {
+                put32(grown, mint_[s.minted].resId);
+                grown.push_back(mint_[s.minted].kind);
+            }
+            if (!grown.empty()) deliver(s, type, grown);
+            return;
+        }
+    }
     if (type == ft::Text && s.listSent && s.minted < mint_.size() && textWearsMint(body)) sendMintExtension(s);
     if (type == ft::Appearance) {
         if (body.size() < 4) return;
@@ -289,19 +301,15 @@ void Game::sendFrame(Session& s, uint16_t type, const Bytes& body) {
         if (!s.sent26.insert(id).second) return;  // this session already holds that definition
         s.held26[id] = body;
         // An appearance may wear a resource minted since the client was last told: the list grows first.
-        if (s.listSent && s.minted < mint_.size()) {
-            Bytes b;
-            for (size_t i = s.minted; i < mint_.size(); i++) {
-                put32(b, mint_[i].resId);
-                b.push_back(mint_[i].kind);
-            }
-            s.minted = uint32_t(mint_.size());
-            sendFrame(s, ft::ResourceList, b);
-        }
+        if (s.listSent && s.minted < mint_.size()) sendFrame(s, ft::ResourceList, {});
     }
     if (type == ft::Appearance)
         for (const Bytes& v : freshVerbs(s, body)) sendFrame(s, ft::VerbEntry, v);
     if (type == ft::Ack09 && body.size() >= 4 && s.ack09Tail.empty()) s.ack09Tail.assign(body.begin() + 4, body.end());
+    deliver(s, type, body);
+}
+
+void Game::deliver(Session& s, uint16_t type, const Bytes& body) {
     if (frameTap) frameTap(s.ckey, type, body);
     if (server_) server_->send(s.id, type, body);
 }

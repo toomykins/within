@@ -41,6 +41,9 @@
 #ifdef WITHIN_HAVE_NETCLIENT
 #include "netclient/netclient.h"
 #endif
+#ifdef WITHIN_HAVE_SS14
+#include "ss14/keeper.h"
+#endif
 #ifdef WITHIN_HAVE_SQLITE
 #include "sqlitedb/sqlitedb.h"
 #endif
@@ -51,7 +54,21 @@ namespace {
 game::Game* volatile gGame = nullptr;  // null while one world is gone and the next not loaded
 std::mutex gGameLife;                  // held to end a world, and by the watchdog while it looks at one
 game::Requests gRequests;
-void onSignal(int) { gRequests.stop = true; }
+#ifdef WITHIN_HAVE_SS14
+ss14::Keeper gKeeper;
+// Until the server listens. The signal ends it then as if this were not here.
+void onEarlyStop(int sig) {
+    gKeeper.told();
+    std::signal(sig, SIG_DFL);
+    raise(sig);
+}
+#endif
+void onSignal(int) {
+    gRequests.stop = true;
+#ifdef WITHIN_HAVE_SS14
+    gKeeper.told();
+#endif
+}
 void onReboot(int) { gRequests.reboot = true; }
 
 // SIGUSR2 prints where the game thread is: native frames, then the DM proc stack of the running task. It is the
@@ -234,6 +251,16 @@ constexpr const char* kHelp =
     "who\n"
     "                          its players are and where they come from. Only its owner may be able to read FILE.\n"
     "                          The variable WITHIN_BRIDGE_SECRET may hold the secret instead\n"
+#ifdef WITHIN_HAVE_SS14
+    "  -ss14 [PORT]            let players of the Space Station 14 launcher in too, on PORT (default 1212, UDP and "
+    "TCP).\n"
+    "                          The next argument is PORT if it is a whole number\n"
+    "  -ss14-bridge DIR        the folder of ss14/build.sh (default: ss14 beside this program)\n"
+    "  -ss14-data DIR          where the bridge keeps the players' accounts, its settings and its files (default: a\n"
+    "                          folder for this world in ~/.local/state/within/ss14)\n"
+    "  -ss14-wait DUR          when the server dies or the world ends it, keep these players for DUR, 10m at most,\n"
+    "                          for the next server with the same folder. Not after SIGTERM or SIGINT\n"
+#endif
     "  -worlddir DIR           the world is the only .dmb in this folder\n"
     "  -dmb FILE, -rsc FILE    the world, and its resources (default: the .rsc beside the .dmb)\n"
     "\n"
@@ -416,6 +443,10 @@ int main(int argc, char** argv) {
     bool portGiven = false, levelGiven = false, logSelf = false, once = false, quiet = false;
     double runtimesEvery = 0, tickEvery = 0, memEvery = 0;
     std::string memLimitSpec = "auto";
+#ifdef WITHIN_HAVE_SS14
+    ss14::Settings ss14Set;
+    bool ss14On = false, coreDumps = false;
+#endif
     int logRate = 500;
     auto setPort = [&](long long p) {
         cfg.port = uint16_t(p);
@@ -480,6 +511,9 @@ int main(int argc, char** argv) {
             getrlimit(RLIMIT_CORE, &lim);
             lim.rlim_cur = lim.rlim_max;
             setrlimit(RLIMIT_CORE, &lim);
+#ifdef WITHIN_HAVE_SS14
+            coreDumps = true;
+#endif
         } else if (opt.value("-worlddir"))
             dir = opt.text();
         else if (opt.value("-dmb"))
@@ -516,6 +550,20 @@ int main(int argc, char** argv) {
             textLog = true;
         else if (opt.flag("-no-export-net"))
             exportNet = false;
+#ifdef WITHIN_HAVE_SS14
+        else if (opt.numberOrNone("-ss14")) {
+            ss14On = true;
+            if (*opt.text()) ss14Set.port = uint16_t(opt.whole(1, 65535));
+        } else if (opt.value("-ss14-bridge"))
+            ss14Set.bridge = opt.text();
+        else if (opt.value("-ss14-data"))
+            ss14Set.data = opt.text();
+        else if (opt.value("-ss14-wait")) {
+            if (opt.duration() > 600)
+                opt.fail(std::string("-ss14-wait ") + opt.text() + ": 10m at most, as no player waits longer");
+            ss14Set.wait = int(opt.duration() + 0.999);
+        }
+#endif
         else if (opt.value("-bridge-secret")) {
             std::string why = readSecret(opt.text(), cfg.linkSecret);
             if (!why.empty()) opt.fail(std::string("-bridge-secret ") + opt.text() + ": " + why);
@@ -548,6 +596,15 @@ int main(int argc, char** argv) {
     }
     if (cfg.bindAddr.empty()) cfg.bindAddr = "127.0.0.1";
     if (cfg.dmbPath.empty()) opt.fail("no world given");
+#ifdef WITHIN_HAVE_SS14
+    if (!ss14On && (!ss14Set.bridge.empty() || !ss14Set.data.empty() || ss14Set.wait))
+        opt.fail("-ss14-bridge, -ss14-data and -ss14-wait do nothing without -ss14");
+    if (ss14On && linked)
+        opt.fail("-ss14 makes a secret of its own for its bridge; leave out -bridge-secret and WITHIN_BRIDGE_SECRET");
+    if (ss14On && cfg.port == ss14Set.port)
+        opt.fail("-ss14 " + std::to_string(cfg.port) +
+                 ": that is the port of the game; the bridge needs one of its own");
+#endif
     while (!cfg.linkSecret.empty() && std::isspace(static_cast<unsigned char>(cfg.linkSecret.back())))
         cfg.linkSecret.pop_back();
     if (linked && cfg.linkSecret.size() < net::kLinkSecretMin)
@@ -561,6 +618,20 @@ int main(int argc, char** argv) {
     }
     if (!secretFile.empty() && worldCanRead(secretFile, cfg.dmbPath, cfg.workDir))
         opt.fail("-bridge-secret " + secretFile + ": the world can read it; keep it outside the world's folder");
+#ifdef WITHIN_HAVE_SS14
+    if (ss14On) {
+        if (std::string why = ss14::prepare(ss14Set, cfg.dmbPath); !why.empty()) {
+            std::fprintf(stderr, "within_d: -ss14: %s\n", why.c_str());
+            return 1;
+        }
+        if (worldCanRead(ss14Set.data, cfg.dmbPath, cfg.workDir))
+            opt.fail("-ss14: the world can read " + ss14Set.data +
+                     ", where the bridge keeps its files; -ss14-data DIR names a folder outside the world's");
+        ss14Set.dates = gDates;
+        ss14Set.quiet = quiet;
+        cfg.linkSecret = ss14Set.secret;
+    }
+#endif
     if (logSelf) logFile = std::filesystem::path(cfg.dmbPath).stem().string() + ".log";
     if (!logFile.empty()) {
         const std::string rsc =
@@ -576,6 +647,24 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "within_d: this world is not announced to the BYOND hub; players need its address\n");
     if (linked && !quiet) std::fprintf(stderr, "within_d: a bridge that knows the secret may name its players\n");
     if (!quiet) std::fprintf(stderr, "within_d: security level -%s\n", vm::securityName(cfg.security));
+
+#ifdef WITHIN_HAVE_SS14
+    if (ss14On) {
+        // No other program of this user, such as one the world starts, may read the secret from this one's memory
+        if (!coreDumps) prctl(PR_SET_DUMPABLE, 0);
+        if (std::string why = gKeeper.start(ss14Set); !why.empty()) {
+            std::fprintf(stderr, "within_d: -ss14: %s\n", why.c_str());
+            return 1;
+        }
+        vm::wipe(ss14Set.secret);
+        std::signal(SIGINT, onEarlyStop);
+        std::signal(SIGTERM, onEarlyStop);
+        if (!quiet)
+            std::fprintf(stderr,
+                         "within_d: players of the SS14 launcher may join on port %d; their accounts are in %s\n",
+                         ss14Set.port, ss14Set.data.c_str());
+    }
+#endif
 
     // Where the world's own output goes: any mix of off, stderr, stdout and file paths.
     std::vector<FILE*> sinks;
@@ -703,6 +792,16 @@ int main(int argc, char** argv) {
     std::vector<double> allTotal;
     cfg.requests = &gRequests;
     bool visited = false;  // someone has played this world
+#ifdef WITHIN_HAVE_SS14
+    auto ss14Next = t0;
+    auto ss14Name = [&] {  // world.name as it is now
+        vm::Interp& in = gGame->interp();
+        const DmString* name = in.heap.strings().find("name");
+        const Value v = name ? in.worldVar(name) : Value();
+        gKeeper.worldName(v.isString() ? std::string(v.str()->view())
+                                       : std::filesystem::path(cfg.dmbPath).stem().string());
+    };
+#endif
     cfg.onTick = [&]() {
         vm::memCapCheck(gGame->interp());
         if (once) {
@@ -712,6 +811,18 @@ int main(int argc, char** argv) {
                 gRequests.stop = true;
         }
         auto now = Clock::now();
+#ifdef WITHIN_HAVE_SS14
+        if (ss14On && now >= ss14Next) {
+            ss14Next = now + std::chrono::seconds(1);
+            ss14Name();
+            if (gKeeper.lost()) {
+                ss14On = false;
+                stamp(stderr,
+                      "ss14: the keeper of the bridge has ended, and the bridge with it. The game goes on; "
+                      "players of the SS14 launcher can join again when the server is started anew");
+            }
+        }
+#endif
         // -topic-file: each line is delivered as a Topic to the first live session, then the file is removed.
         // It stands in for a browse() window's links while the client has none.
         if (!topicFile.empty()) {
@@ -852,6 +963,12 @@ int main(int argc, char** argv) {
     if (!quiet)
         stamp(stderr, "within_d listening on " + at +
                           (cfg.bindAddr == "0.0.0.0" || cfg.bindAddr == "::" ? ", every address of this machine" : ""));
+#ifdef WITHIN_HAVE_SS14
+    if (ss14On) {
+        ss14Name();
+        gKeeper.serve(cfg.bindAddr, g->port());
+    }
+#endif
     // -stall: once the loop is running, a game thread that makes no progress for DUR gets a stack dump every
     // 250 ms until it moves again, which separates one slow call from a spin.
     std::atomic<bool> done{false};
@@ -913,6 +1030,10 @@ int main(int argc, char** argv) {
                           fmtDur(std::chrono::duration<double, std::micro>(Clock::now() - began).count()));
     }
     vm::profile::stop();
+#ifdef WITHIN_HAVE_SS14
+    if (gRequests.stop) gKeeper.told();
+    gKeeper.stop();
+#endif
     done = true;
     if (dog.joinable()) dog.join();
     if (memEvery > 0 && gGame) memLine("end");

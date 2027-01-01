@@ -187,6 +187,30 @@ int main(int argc, char** argv) {
     fs::create_symlink(tmp / "one" / "elsewhere" / "secret", secret);
     refuses(stock({lines, "-bridge-secret", secret}), "the world can read it");
 
+    // The bridge for players of the SS14 launcher. Its port may be left out, and is not the game's.
+    const std::string noBridge = (tmp / "none").string();
+    auto ss14 = [&](const Args& a) { return with(stock({lines, "-ss14-bridge", noBridge}), a); };
+    for (const Args& a : {Args{"-ss14"}, Args{"-ss14", "5000"}, Args{"-ss14", "5000", "5001"}, Args{"5001", "-ss14"}}) {
+        const std::string log = ends(ss14(a), 1, noBridge + "/bin/Bridge.Server/OpenDreamBridgeHost: No such file");
+        CHECK_MSG(log.find("ss14/build.sh") != std::string::npos && log.find("memlimit") == std::string::npos, log);
+    }
+    refuses(ss14({"-ss14", "5000", "5000"}), "-ss14 5000: that is the port of the game");
+    refuses(ss14({"5000", "-ss14", "5000"}), "-ss14 5000: that is the port of the game");
+    refuses(ss14({"1212", "-ss14"}), "-ss14 1212: that is the port of the game");
+    refuses(ss14({"-ss14", "x"}), "port x: expected a whole number");
+    for (const char* port : {"0", "70000", "99999999999999999999"})
+        refuses(ss14({"-ss14", port}), "-ss14 " + std::string(port) + ": expected a whole number from 1 to 65535");
+    refuses(ss14({}), "do nothing without -ss14");
+    refuses(stock({lines, "-ss14-wait", "1m"}), "do nothing without -ss14");
+    refuses(ss14({"-ss14", "-ss14-wait", "5"}), "-ss14-wait 5: expected a duration");
+    refuses(ss14({"-ss14", "-ss14-wait", "11m"}), "-ss14-wait 11m: 10m at most");
+    ends(stock({lines, "-ss14"}), 1, fs::path(server).parent_path().string() + "/ss14/bin/Bridge.Server/");
+    fs::remove(secret);
+    std::ofstream(secret) << std::string(32, 's');
+    ::chmod(secret.c_str(), 0600);
+    refuses(ss14({"-ss14", "-bridge-secret", secret}), "-ss14 makes a secret of its own");
+    refuses(ss14({"-ss14"}), "-ss14 makes a secret of its own", {{"WITHIN_BRIDGE_SECRET", std::string(32, 's')}});
+
     // The logs.
     for (const std::string& name : {(tmp / "x.log").string(), std::string("../x.log"), std::string("a..b.log")})
         ends(stock({lines, "-log", name}), 1, "only a file in the world's folder");

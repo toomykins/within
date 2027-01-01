@@ -11,6 +11,7 @@
 | `netclient/` | `world.Export`, by means of `curl` |
 | `jpeg/` | Optional JPEG pixel decoder installed by the host |
 | `sqlitedb/` | `/database`, by means of SQLite |
+| `ss14/` | The optional bridge for players of the Space Station 14 launcher, and the process that watches it |
 
 `core` and `dmb` do not depend on the other components. `vm` accesses a player's client only through the interface in
 `vm/host.h`.
@@ -71,3 +72,20 @@ A single thread owns the heap and executes all DM code. While it deletes an obje
 find what still refers to that object; the owning thread waits for them and makes every change itself. Network input
 arrives on another thread and is queued for the next tick. In each tick, the server runs the tasks that are due, sends
 each client its updates, and then processes the input received from clients.
+
+## The bridge for the Space Station 14 launcher
+
+`ss14/keeper.cpp` is part of `within_d`. With `-ss14` it leaves a process beside the server that starts the bridge, passes
+on its output, starts it again when it fails and ends it with the server. The bridge itself is a program of its own, a
+server for the OpenDream client on the RobustToolbox engine:
+
+| Directory | Contents |
+|---|---|
+| `ss14/overlay/OpenDreamBridge/` | The bridge. Each player has a connection of their own to the game, and what it receives is shown on a map that only this player is on |
+| `ss14/native/` | `libfugue_bridge`, a C interface over a client for BYOND servers |
+| `ss14/fugue/` | That client: the parts of [Fugue](https://github.com/toomykins/fugue) that are needed, copied from its repository |
+| `ss14/overlay-*.patch` | Changes to OpenDream's client, one file for each of the two versions |
+| `ss14/tests/` | Its tests, and small worlds for them |
+
+`ss14/build.sh` fetches OpenDream at a fixed commit, adds these files and makes one folder. `ss14/package.sh` makes the
+archive of a release from it. Neither is part of the CMake build.

@@ -37,6 +37,25 @@ otherwise the test does not exercise the intended code.
 A build configured with `-DWITHIN_DEV=ON` also reads debugging settings from the environment. Their names are those passed
 to `devEnv()` in the code. They have no effect in other builds.
 
+### The bridge for the Space Station 14 launcher
+
+CTest covers only the part in `within_d`. The other tests need the bridge, the folder with the OpenDream sources that its
+build leaves, .NET 10 and `unshare`. They run in a network of their own and contact nobody. From the repository root:
+
+```bash
+ss14/build.sh build/ss14 vg
+ss14/tests/embedded.py build/ss14 build/ss14.src /tmp/embedded build/within_d
+ss14/tests/identity.py build/ss14 build/ss14.src /tmp/identity build/within_d
+ss14/tests/probe.sh build/ss14 build/ss14.src /tmp/probe build/within_d
+ss14/tests/abitest/run.sh /tmp/abitest build/within_d
+```
+
+`ss14/tests/package.py` tests an archive that `ss14/package.sh` made. Run all of them with both versions of OpenDream after a
+change to the bridge, and `ss14/tests/world/gen.sh` after a change to one of its worlds. With `WITHIN_BYOND` set,
+`probe.sh` and `run.sh` play on DreamDaemon as well.
+
+The files in `ss14/fugue` come from [Fugue](https://github.com/toomykins/fugue), where changes to them belong.
+
 ## Code
 
 * Code is written in C++20 and formatted with the `.clang-format` file in the root directory.

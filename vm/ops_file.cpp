@@ -35,7 +35,7 @@ std::string slashes(std::string p) {
 // fcopy(Src, Dst): Dst is created or truncated first, so a source that cannot be read still leaves it empty.
 Status opFCopy(Interp& in, Frame& f, const Ins&) {
     Value dst = f.pop(), src = f.pop();
-    if (src.isNull()) return in.raise(f, "bad file");
+    if (src.isNull() || in.givenName(dst)) return in.raise(f, "bad file");
     std::string dstName = slashes(pathOf(in, dst));
     if (Status s = in.checkDisk(f, dstName); s != Status::Ok) return s;
     if (!iconIsIcon(in, src) && !in.prog.resourceOf(src))
@@ -62,7 +62,7 @@ Status opFCopy(Interp& in, Frame& f, const Ins&) {
 // text2file(Text, File): appends Text and a newline.
 Status opText2File(Interp& in, Frame& f, const Ins&) {
     Value file = f.pop(), text = f.pop();
-    if (in.prog.resourceOf(file)) {  // a resource is not written to
+    if (in.prog.resourceOf(file) || in.givenName(file)) {  // a resource is not written to
         f.push(Value::number(0));
         return Status::Ok;
     }
@@ -83,7 +83,7 @@ Status opText2File(Interp& in, Frame& f, const Ins&) {
 // fdel(File): a file, an empty directory, or a whole directory named with a trailing slash.
 Status opFDel(Interp& in, Frame& f, const Ins&) {
     Value v = f.pop();
-    if (in.prog.resourceOf(v)) return in.raise(f, "bad file");
+    if (in.prog.resourceOf(v) || in.givenName(v)) return in.raise(f, "bad file");
     std::error_code ec;
     std::string p = slashes(pathOf(in, v));
     if (!p.empty())
@@ -126,7 +126,7 @@ Status opFList(Interp& in, Frame& f, const Ins&) {
     return Status::Ok;
 }
 
-// fcopy_rsc(File): the file itself as a resource, an /icon as a derived-icon resource; null when there is no
+// fcopy_rsc(File): what the file holds now as a resource, an /icon as a derived-icon resource; null when there is no
 // such file.
 Status opFCopyRsc(Interp& in, Frame& f, const Ins&) {
     Value v = f.pop();
@@ -144,7 +144,10 @@ Status opFCopyRsc(Interp& in, Frame& f, const Ins&) {
     }
     if (ok && v.isString()) v = in.fileValue(slashes(pathOf(in, v)));
     if (ok && in.isFileValue(v)) v = fileAsIcon(in, v);
-    if (ok && in.isFileValue(v)) in.copiedFiles.insert(v.immediateId());
+    if (ok && in.isFileValue(v)) {
+        v = copiedFile(in, v);
+        in.copiedFiles.insert(v.immediateId());
+    }
     f.push(ok ? std::move(v) : Value());
     return Status::Ok;
 }

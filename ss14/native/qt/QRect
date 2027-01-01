@@ -1,0 +1,38 @@
+// What shell/mapvisibility.cpp uses of Qt's QRect. As there, right() and bottom() are the last cells inside.
+#pragma once
+#include <QPoint>
+#include <algorithm>
+
+class QRect {
+public:
+    constexpr QRect() = default;
+    constexpr QRect(int x, int y, int w, int h) : x_(x), y_(y), w_(w), h_(h) {}
+    constexpr QRect(QPoint a, QPoint b) : x_(a.x()), y_(a.y()), w_(b.x() - a.x() + 1), h_(b.y() - a.y() + 1) {}
+    constexpr int x() const { return x_; }
+    constexpr int y() const { return y_; }
+    constexpr int width() const { return w_; }
+    constexpr int height() const { return h_; }
+    constexpr int left() const { return x_; }
+    constexpr int top() const { return y_; }
+    constexpr int right() const { return x_ + w_ - 1; }
+    constexpr int bottom() const { return y_ + h_ - 1; }
+    constexpr bool isEmpty() const { return w_ <= 0 || h_ <= 0; }
+    constexpr bool contains(int x, int y) const { return x >= x_ && y >= y_ && x <= right() && y <= bottom(); }
+    constexpr bool contains(QPoint p) const { return contains(p.x(), p.y()); }
+    constexpr QRect adjusted(int l, int t, int r, int b) const { return {x_ + l, y_ + t, w_ + r - l, h_ + b - t}; }
+    constexpr QRect united(const QRect& o) const {
+        if (isEmpty()) return o;
+        if (o.isEmpty()) return *this;
+        return {QPoint(std::min(x_, o.x_), std::min(y_, o.y_)),
+                QPoint(std::max(right(), o.right()), std::max(bottom(), o.bottom()))};
+    }
+    constexpr QRect intersected(const QRect& o) const {
+        const QRect r{QPoint(std::max(x_, o.x_), std::max(y_, o.y_)),
+                      QPoint(std::min(right(), o.right()), std::min(bottom(), o.bottom()))};
+        return r.isEmpty() ? QRect() : r;
+    }
+    constexpr bool operator==(const QRect&) const = default;
+
+private:
+    int x_ = 0, y_ = 0, w_ = 0, h_ = 0;
+};
